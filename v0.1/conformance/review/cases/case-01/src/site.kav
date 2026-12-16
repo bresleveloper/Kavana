@@ -1,0 +1,34 @@
+// A small portfolio site for a photographer.
+@html @static @css
+website LenaPhoto {
+
+    theme {
+        primary:    #222222
+        background: #FAFAFA
+        font:       "Lora"
+        mood:       "quiet and elegant, lots of white space, the photos come first"
+    }
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Lena Weiss", links: [Home, Work, About])
+        body
+        WebpartsCommon.Footer(text: "Lena Weiss Photography")
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Light, people, places", subtitle: "Photography by Lena Weiss", cta: "See the work", target: Work)
+        webpart("three large photos from {shots} side by side, slowly fading into the next three every few seconds")
+    }
+
+    page Work at "/work" {
+        WebpartsCommon.Heading(text: "Selected work")
+        WebpartsCommon.Gallery(images: shots, rows: 2, columns: 3)
+    }
+
+    page About at "/about" {
+        WebpartsCommon.TextBlock(text: "I photograph people and the places they live in.")
+        webpart("a small round portrait, the file img/lena.jpg, with the name Lena Weiss and the line 'Based in Haifa' under it")
+    }
+}
+
+var shots: image[] = ["img/1.jpg", "img/2.jpg", "img/3.jpg", "img/4.jpg", "img/5.jpg", "img/6.jpg"]

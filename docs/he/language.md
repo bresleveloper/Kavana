@@ -1,0 +1,618 @@
+<div dir="rtl">
+
+# השפה
+
+הדף הזה מסביר את כל מה שאפשר לכתוב בקובץ Kavana. הוא מסודר לפי הדקדוק: קודם קובץ ומה שמוצהר בו, אחר כך כל סוג של הצהרה, אחר כך השורות שבתוך דף, רכיב ופונקציה, ובסוף הערכים.
+
+כל פרק מציין בכותרת שלו את הכללים של הדקדוק שהוא מסביר. הדקדוק עצמו נמצא בדף [הדקדוק](grammar.md). לשלוש השורות של תיאור יש דף משלהן: [תיאורים](descriptions.md).
+
+כל דוגמה בדף הזה היא קובץ שלם. אפשר לשמור אותה כמו שהיא ולבדוק אותה עם `kavana check`.
+
+## כללי כתיבה
+
+- **בלוקים** סגורים בתוך `{ }`. להזחה ולשבירות שורה אין משמעות. מותר לכתוב `;` או `,` אחרי שורה, וזה לא משנה דבר.
+- **הערות** הן `// to the end of the line` (עד סוף השורה) ו־`/* a block */` (בלוק). ההערות שייכות למשתמש. הן אף פעם לא מגיעות לבונה, ושינוי בהערה לא בונה דבר. סוכן לא כותב הערות לתוך המקור.
+- **שמות** מורכבים מאותיות, ספרות ו־`_`, ומתחילים באות או ב־`_`. את השמות של אתר, דף, רכיב, צורת נתונים, בסיס נתונים, טבלה, שירות, תפקיד וספרייה נהוג לכתוב `LikeThis`, ואת השמות של פונקציה, ערך בעל שם, שדה ועמודה נהוג לכתוב `likeThis`. את השם של ממשק כותבים `I_LikeThis`, וה־`I_` שלו הוא כלל, לא מנהג.
+- **שמות אומרים למה הדברים משמשים,** ולא איך שומרים אותם: `received`, ולא `created_at`.
+- **טקסט** נכתב בין מירכאות כפולות, בינתיים באנגלית. טקסט של כמה שורות נכתב בין מירכאות משולשות: `"""first line`, וכן הלאה, עד ה־`"""` הסוגר. בין מירכאות כפולות, `\"` הוא סימן מירכאות, `\\` הוא לוכסן הפוך ו־`\n` הוא שורה חדשה. לוכסן הפוך לפני כל תו אחר נשאר לוכסן הפוך, ולכן `C:\temp` נקרא כמו שהוא כתוב.
+- **קבצים** נשמרים כ־UTF-8. קובץ Kavana בקידוד אחר הוא שגיאה של הבדיקה (Check), `K003`.
+- **מרחב שמות אחד.** השמות משותפים לכל הקבצים של פרויקט. ברכיב שקובץ אחד מצהיר עליו אפשר להשתמש בכל קובץ אחר. מה שבא מחוץ לפרויקט נושא את השם של המקום שממנו הוא בא: `WebpartsCommon.Hero`, `TeamOne.Cards`.
+- **אותיות גדולות וקטנות.** שני דברים מאותו סוג שהשמות שלהם נבדלים רק באותיות גדולות וקטנות, כמו שני רכיבים `Cards` ו־`cards`, הם שגיאה, `K022`. בקוד שנוצר כל אחד מהם היה קובץ בשמו, באותה תיקייה.
+
+### המילים של השפה
+
+המילים האלה שמורות. מילה שמורה לא יכולה לשמש שם לדבר שמצהירים עליו. היא עדיין יכולה לשמש שם לשדה, לעמודה או לערך שניתן לפי שם, ולכן `{ name: "Noa Levi", role: "Founder" }` כתוב נכון.
+
+</div>
+
+<!-- generated: keywords (by ide-src/build-docs.mjs, from the tool: do not edit by hand) -->
+| Word | What it is |
+|---|---|
+| `website` | Declares the project: a website. It takes the place of main. Exactly one per project. Decorators above it pick the technology. Inside: theme, layout and pages. |
+| `page` | Declares a page of the website. The webparts inside appear top to bottom, in the order written. Also the type of a value that refers to a page. |
+| `webpart` | Declares a webpart: a function that builds one piece of a web page and hands it back. With one line inside, that line is what it hands back. With more lines, it ends with return. Inside a page or a webpart, webpart("...") builds one from your words. |
+| `role` | Declares a role: a name for who may enter. Write it above a page: @auth(Owner). Nothing is built for a role. |
+| `library` | Makes this folder a library: its name, one sentence about it, and its version. A project takes it in with import. |
+| `import` | Takes a library into the project: its name, and the folder it is in. Everything that comes from it is written with its name in front: TeamOne.Cards(...). |
+| `interface` | Declares a contract: named signals with typed values. It says what can be said to a webpart, not what happens. |
+| `data` | Declares the shape of a piece of data: its fields and their types. |
+| `database` | Declares the database. Inside: its tables. The engine is chosen with a decorator such as @sqlite. |
+| `table` | Declares a table of the database: its columns, their types, and what each one is for. Also the type of a value that refers to a table. |
+| `service` | Declares a service: one shared connection to something outside, such as e-mail. It exposes functions. Use it with a dot: Email.send(...). |
+| `setting` | A setting of a service. A setting of type secret has no value in the source. |
+| `function` | Declares a function that runs on the server. Its lines run in order, one after the other. Also the type of a value that refers to a function. |
+| `api` | Declares a block of api entries: named pieces of data that the server gives back to the browser. Each entry is one function that reads the database and returns a value. |
+| `var` | Gives a name to something: a webpart on a page, or a piece of content. |
+| `theme` | Design values of the site. Colors, fonts and radius are exact; mood is words. |
+| `layout` | What surrounds every page. The word body marks where the page itself goes. |
+| `body` | Inside layout: the place where the current page is shown. |
+| `new` | Optional. new webpart(...) and webpart(...) mean the same thing. |
+| `return` | Hands back the webpart that a webpart function built. Needed when the webpart has more than one line. |
+| `implements` | The webpart promises to handle every signal of the interface. Each signal needs an on line. |
+| `at` | Sets the address of a page. |
+| `on` | Handles a signal of an implemented interface: on signal(values) => what happens. on a + b handles both arriving together. |
+| `when` | Words trigger structure: when { what happens, in words } => target.signal(...). |
+| `true` | Yes. |
+| `false` | No. |
+<!-- end generated -->
+
+<div dir="rtl">
+
+שלוש מילים נוספות, `from`, `version` ו־`decisions`, נקראות כמילים של השפה רק במקום האחד שבו הדקדוק מראה אותן. בכל מקום אחר הן שמות רגילים.
+
+## קובץ ומה שמוצהר בו (`file`, `decl`)
+
+קובץ Kavana הוא רשימה של הצהרות, בכל סדר. הסדר של ההצהרות לא משנה דבר, וגם לא הקובץ שבו נמצאת הצהרה.
+
+| הצהרה | על מה היא מצהירה | פרק |
+|---|---|---|
+| `website` | הפרויקט עצמו: ערכת העיצוב שלו, ה־layout שלו (מה שעוטף כל דף) והדפים שלו. | [האתר](#האתר-website-theme-layout-page) |
+| `webpart` | רכיב של הפרויקט: חלק אחד של דף. | [רכיבים](#רכיבים-webpart-use-fromwords) |
+| `interface` | חוזה בין רכיבים: אותות שרכיב אחד יכול לשלוח לרכיב אחר. | [ממשקים ואותות](#ממשקים-ואותות-interface-signal-on-when) |
+| `data` | הצורה של פיסת נתונים. | [נתונים, בסיס נתונים, שירות, פונקציות](#נתונים-בסיס-נתונים-שירות-פונקציות-data-database-table-service-setting-function-var) |
+| `database` | טבלאות ששומרות נתונים. | אותו פרק |
+| `service` | חיבור משותף אחד למשהו שמחוץ למערכת. | אותו פרק |
+| `function` | שורות שרצות בשרת, לפי הסדר. | אותו פרק |
+| `var` | ערך בעל שם: תוכן. | אותו פרק |
+| `role` | תפקיד שיכול להיות למבקר. | [מי רשאי לפתוח דף](#מי-רשאי-לפתוח-דף-role-auth) |
+| `library` | הופכת את התיקייה לספרייה. | [ספריות](#ספריות-library-import-name) |
+| `import` | אומרת שהפרויקט משתמש בספרייה. | אותו פרק |
+
+מעל הצהרה יכולות לעמוד שורות שמתחילות ב־`@`. אלה דקורייטורים (`decorator`): כל אחד אומר דבר אחד על ההצהרה שמתחתיו. הדף [טיפוסים, דקורייטורים וערכת העיצוב](types.md) מפרט את כולם.
+
+## האתר (`website`, `theme`, `layout`, `page`)
+
+</div>
+
+```kavana
+@vue @python @tailwind
+website StudioNoa {
+
+    theme {
+        primary:    #2F5D50
+        background: #FAF7F2
+        font:       "Inter"
+        mood:       "calm and warm, like a gallery"
+    }
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Studio Noa", links: [Home, Contact])
+        body
+        WebpartsCommon.Footer(text: "Studio Noa Architects")
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Homes that feel like you")
+    }
+
+    page Contact at "/contact" {
+        WebpartsCommon.Heading(text: "Write to us")
+    }
+}
+```
+
+<div dir="rtl">
+
+- **`website`** הוא הפרויקט. בפרויקט יש בדיוק אחד. בספרייה לבדה אין אף אחד.
+- **הדקורייטורים שמעליו** בוחרים את הטכנולוגיה: אחד לצד הדפדפן, אחד לצד השרת, אחד לסגנון. **טכנולוגיה לא מופיעה בשום מקום אחר.** מחליפים דקורייטור, ואותה מערכת נבנית במשהו אחר. `@static` אומר שאין שרת. לשורת טכנולוגיה אחת יש מדריך עד כה: `@vue @python @tailwind`. פרויקט עם שורה אחרת אפשר לבדוק ולסקור, אבל הוא לא נבנה.
+- **`theme`** היא ערכת העיצוב. היא מחזיקה ערכי עיצוב מדויקים, כמו צבעים, גופנים ועיגול הפינות, ותיאור אחד, `mood`. המפתחות מפורטים בדף [טיפוסים, דקורייטורים וערכת העיצוב](types.md).
+- **`layout`** הוא מה שעוטף כל דף. המילה `body` מסמנת איפה נכנס הדף עצמו.
+- **`page Name at "/address" { ... }`** מצהיר על דף ועל כתובת הדף. מה שכתוב בפנים מופיע בדף מלמעלה למטה, באותו סדר. דף פתוח לכולם, אלא אם `@auth` עומד מעליו.
+
+## רכיבים (`webpart`, `use`, `fromwords`)
+
+חלק של דף הוא רכיב. יש שלושה סוגים, ואת שלושתם מציבים בדף באותה דרך.
+
+</div>
+
+```kavana
+website Shop {
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Fresh bread", subtitle: "Every morning.")
+        webpart("today's breads in a row, each with its name under it")
+        OpeningHours()
+    }
+}
+
+webpart OpeningHours() {
+    webpart("the opening hours for each day of the week, with today highlighted")
+}
+```
+
+<div dir="rtl">
+
+| סוג | איך כותבים אותו | מה הוא |
+|---|---|---|
+| רכיב מוכן | `WebpartsCommon.Hero(title: "...")` | אחד מהרכיבים שבאים עם השפה. כותבים אותו תמיד עם `WebpartsCommon.` לפניו. הוא מקבל ערכים מדויקים לפי שם, והכלי בודק כל ערך. כולם נמצאים בדף [הרכיבים המוכנים](webparts.md). |
+| רכיב שנבנה ממילים | `webpart("...")` | רכיב שנבנה מתיאור. מותר לכתוב `new` לפניו, וזה לא משנה דבר. |
+| רכיב של הפרויקט | `OpeningHours()` | רכיב שהפרויקט מצהיר עליו עם `webpart`. יש לו שם, הוא יכול לקבל ערכים, והוא מחזיר חלק אחד של דף. משתמשים בו בשמו בלבד. |
+
+המילה `webpart` עושה שתי עבודות, והמקום מבדיל ביניהן. ברמה העליונה של קובץ, כשאחריה בא שם, היא מצהירה על רכיב של הפרויקט. בתוך דף או רכיב, כשאחריה בא `(`, היא בונה רכיב ממילים.
+
+לרכיב מוכן אין קוד שנכתב מראש. השם שלו מייצג תיאור במילים, וכל פרויקט בונה אותו מהתיאור הזה, בטכנולוגיה שהפרויקט בחר.
+
+### ערכים וילדים
+
+רכיב של הפרויקט אומר אילו ערכים הוא מקבל, בסוגריים שאחרי השם שלו: שם וטיפוס לכל ערך, וברירת מחדל אם יש. מי שמציב את הרכיב נותן את הערכים לפי שם.
+
+</div>
+
+```kavana
+website Shop {
+    page Home at "/" {
+        Greeting(name: "Noa")
+        WebpartsCommon.Section(title: "Our breads") {
+            Greeting(name: "Dan", times: 2)
+        }
+    }
+}
+
+webpart Greeting(name: text, times: number = 1) {
+    webpart("a friendly greeting to {name}, shown {times} times")
+}
+```
+
+<div dir="rtl">
+
+- ערך שיש לו ברירת מחדל אפשר להשמיט. גם ערך שהטיפוס שלו מסתיים ב־`?` אפשר להשמיט.
+- אפשר להשמיט את השם של ערך, ואז הערכים נלקחים בסדר שבו הרכיב מצהיר עליהם: `Greeting("Noa")`. כתיבה עם שמות ברורה יותר, והדוגמאות בדפים האלה תמיד כותבות אותם.
+- `{name}` בתוך תיאור מפנה לדבר שהוצהר: כאן, לערך של הרכיב. הכלי בודק שהשם קיים.
+- יש רכיבים מוכנים שעוטפים רכיבים אחרים, כמו `WebpartsCommon.Section`. את הרכיבים שבפנים כותבים בתוך `{ }` אחריו. רכיב של הפרויקט לא מקבל ילדים.
+
+### שורה אחת, או יותר מאחת (`block`, `stmt`, `var`, `return`)
+
+רכיב שיש בו **שורה אחת** מחזיר את השורה הזאת. לא צריך `return`.
+
+רכיב שיש בו **יותר משורה אחת** נותן שם למה שהוא בונה, עם `var`, ומסתיים ב־`return`:
+
+</div>
+
+```kavana
+interface I_Pausable {
+    pause()
+}
+
+webpart Clock() implements I_Pausable {
+    var clock = new webpart("big numbers that count down to midnight")
+
+    on pause() => "the numbers stop and turn grey"
+
+    return clock
+}
+
+website Demo {
+    page Home at "/" {
+        Clock()
+    }
+}
+```
+
+<div dir="rtl">
+
+"שורה אחת" פירושה הוראה אחת. תיאור שגדל לכמה שורות הוא עדיין הוראה אחת.
+
+בדף, `var` עושה אותו דבר: הוא נותן שם לרכיב שהשורה שלו בונה. השורה מציבה את הרכיב בדף בדיוק כמו אותה שורה בלי `var`.
+
+## ממשקים ואותות (`interface`, `signal`, `on`, `when`)
+
+רכיבים מדברים זה עם זה דרך ממשק. ממשק הוא חוזה: אותות עם שמות, ולכל אות ערכים עם טיפוסים. הוא אומר מה אפשר לומר לרכיב, ולא מה קורה אז.
+
+</div>
+
+```kavana
+interface I_ArrowControl "Directional control, like the arrow keys." {
+    pressUp(duration: ms)    "Up was pressed and released. duration is how long it was held."
+    pressDown(duration: ms)
+}
+
+webpart Banana() implements I_ArrowControl {
+    var banana = new webpart("a cute banana on a little stage")
+
+    on pressUp(duration)   => "jump! longer press, higher jump"
+    on pressDown(duration) => "duck"
+
+    return banana
+}
+
+webpart Arrows(controls: I_ArrowControl) {
+    var pad = new webpart("two arrow buttons, up and down")
+
+    when "the up arrow is let go; duration is how long it was held"   => controls.pressUp(duration)
+    when "the down arrow is let go; duration is how long it was held" => controls.pressDown(duration)
+
+    return pad
+}
+
+website BananaDisco {
+    page Home at "/" {
+        var banana = Banana()
+        Arrows(controls: banana)
+    }
+}
+```
+
+<div dir="rtl">
+
+השם של ממשק מתחיל תמיד ב־`I_`: `I_ArrowControl`. כך ברור, בכל מקום שהשם מופיע, שזה ממשק. ממשק בשם אחר הוא שגיאה של שלב 1 (בדיקה, `K023`), וההודעה אומרת מה לכתוב. שם שמתחיל ב־`I_` שמור לממשקים: דף, רכיב, טבלה או כל הצהרה אחרת בשם כזה הם שגיאה (`K024`).
+
+- **`interface`** מצהיר על האותות. המשפט שאחרי השם שלו, ואחרי אות, הוא תווית: משפט רגיל אחד בשביל הקורא.
+- **`implements`** אומר שרכיב מקבל את האותות של ממשק. לרכיב כזה חייבת להיות שורת `on` אחת לכל אות. שורה חסרה היא שגיאה, `K201`.
+- **`on signal(values) => ...`** אומר מה קורה כשהאות מגיע. כאן המבנה מפעיל את המילים.
+- **`when "..." => target.signal(values)`** הוא תמונת הראי, בצד ששולח: כשקורה מה שהמילים מתארות, האות נשלח. כאן המילים מפעילות את המבנה. שם שעומד לבדו ושווה לשם של ערך של האות, כמו `duration`, פירושו "הערך שהתיאור הזה מודד".
+- **החיווט נעשה בדף.** הדף נותן לבננה שם עם `var`, ומוסר אותה אל החצים. לערך `controls` יש הטיפוס של הממשק, ולכן הכלי בודק שמה שנמסר באמת מממש אותו. החצים אף פעם לא יודעים שזאת בננה.
+
+### שני אותות יחד
+
+`on a + b => ...` מטפל בשני אותות שמגיעים יחד: בהפרש של 150 אלפיות שנייה לכל היותר זה מזה. בצורה הזאת כותבים את האותות בלי הערכים שלהם.
+
+כשהשורה של השניים יחד רצה, השורות של `a` לבדו ושל `b` לבדו לא רצות. לכן אות שיכול להיות חצי של זוג כזה מחכה 150 אלפיות שנייה לפני שהשורה שלו רצה. זה קבוע בשפה. תיאור לא יכול לבקש משך זמן אחר, או תנאי אחר.
+
+### מה בא אחרי `=>` (`act`, `call`)
+
+אחרי `=>`, בשורת `on` או בשורת `when`, בא אחד מאלה, או כמה מהם בתוך `{ }`:
+
+| אחרי `=>` | דוגמה |
+|---|---|
+| תיאור | `on pressDown(duration) => "duck"` |
+| אות של רכיב שנמסר | `when "..." => controls.pressUp(duration)` |
+| קריאה לפונקציה | `when "the big button is pressed" => saveTheOrder()` |
+| פעולה מובנית | `goto(Home)`, `open("https://example.com")`, `notify("Saved.")` |
+
+הפעולות המובנות מפורטות בדף [טיפוסים, דקורייטורים וערכת העיצוב](types.md).
+
+## נתונים, בסיס נתונים, שירות, פונקציות (`data`, `database`, `table`, `service`, `setting`, `function`, `var`)
+
+</div>
+
+```kavana
+@vue @python @tailwind
+website StudioNoa {
+
+    page Contact at "/contact" {
+        WebpartsCommon.Form(collects: Lead, callbacks: [emailTheOwner, saveTheLead], thanks: "Thank you.")
+    }
+
+    @auth
+    page Admin at "/admin" {
+        WebpartsCommon.DataTable(rows: Leads, newestFirst: received)
+    }
+}
+
+data Lead {
+    name:    text
+    email:   email
+    message: text?
+}
+
+@sqlite
+database StudioData {
+    table Leads "Everyone who filled in the contact form." {
+        name:     text   "The visitor's full name."
+        email:    email  "Where to write back."
+        message:  text?  "What they asked for."
+        received: date   "When the form arrived."
+    }
+}
+
+@provider("Resend")
+service Email "Sends e-mail on behalf of the studio." {
+    setting apiKey: secret
+    setting sender: email = "hello@studionoa.example"
+
+    function send(to: email, subject: text, body: text) {
+        human: "send one email from {sender}"
+    }
+}
+
+function emailTheOwner(lead: Lead) {
+    Email.send(
+        to: "noa@studionoa.example",
+        subject: "New lead",
+        body: { human: "short summary of the lead" }
+    )
+}
+
+function saveTheLead(lead: Lead) {
+    Leads.add(lead, received: now)
+}
+
+var services: WebpartsCommon.Feature[] = [
+    { icon: "🏠", title: "Private homes", text: "From the first sketch to the keys." }
+]
+```
+
+<div dir="rtl">
+
+- **`data`** מצהיר על הצורה של פיסת נתונים: שדות והטיפוסים שלהם. `?` אחרי טיפוס מסמן שדה שיכול להישאר ריק.
+- **`database`** מחזיק טבלאות. כל טבלה וכל עמודה אומרות במשפט אחד למה הן משמשות. המנוע הוא דקורייטור, כאן `@sqlite`.
+- **`service`** הוא חיבור משותף אחד למשהו שמחוץ למערכת. מצהירים עליו פעם אחת, והוא היחיד מסוגו במערכת. ל־`setting` מהטיפוס `secret` אין אף פעם ערך במקור. הגוף של פונקציה של שירות הוא תיאור אחד.
+- **`function`** רצה בשרת. **השורות שלה רצות לפי הסדר.** שורה היא קריאה לשירות (`Email.send(...)`), הוספה של שורה לטבלה (`Leads.add(...)`), קריאה לפונקציה אחרת, או שורה במילים. לפונקציה יכול להיות גם תיאור אחד שהוא כל הגוף שלה.
+- **`Table.add(shape, column: value)`** מוסיף שורה לטבלה. השדות של הצורה ממלאים את העמודות שיש להן אותם שמות, וכל עמודה אחרת ניתנת לפי שם. `now` הוא הרגע שבו השורה רצה.
+- **`var name: Type[] = [...]`** ברמה העליונה של קובץ הוא תוכן: ערך בעל שם. עריכה של ערך כזה בונה מחדש רק את החלק הזה. צורת נתונים שבאה עם הרכיבים המוכנים נכתבת כמוהם: `WebpartsCommon.Feature[]`.
+
+### הכללים של עמודה
+
+</div>
+
+```kavana
+@vue @python @tailwind
+website StudioNoa {
+    page Home at "/" { }
+}
+
+@sqlite
+@sqlParamsOnly
+@scanForInjects
+database StudioData {
+    table Leads "Everyone who filled in the contact form." {
+        @min(2) @max(60)
+        @secCol("really a normal name of a person")
+        name:     text   "The visitor's full name."
+
+        email:    email  "Where to write back."
+
+        @max(2000)
+        message:  text?  "What they asked for."
+
+        received: date   "When the form arrived."
+    }
+}
+```
+
+<div dir="rtl">
+
+כלל אומר מה מותר לעמודה לקבל. כותבים אותו פעם אחת, מעל העמודה.
+
+| מה כותבים מעל עמודה | הערך | מתאים לעמודה מהטיפוס |
+|---|---|---|
+| `@regex("pattern")` | טקסט אחד: תבנית שכל הערך חייב להתאים לה | `text`, `email`, `url` |
+| `@min(n)`, `@max(n)` | מספר אחד | `text`, `email`, `url`: מספר התווים. `number`, `money`, `ms`: הערך |
+| `@secCol("...")` | תיאור: כלל במילים | כל טיפוס |
+| `@scanForInjects` | בלי ערך, או הבלוק שהסקירה כותבת | `text`, `email`, `url` |
+
+הטיפוסים `email` ו־`url` הם כלל בעצמם: עמודה מהטיפוס `email` מקבלת רק כתובת דואר, ועמודה מהטיפוס `url` רק כתובת של דף. עמודה שמותר להשאיר ריקה (`text?`) נבדקת רק כשיש בה ערך. עמודה שחייבת לקבל ערך לא מקבלת טקסט ריק.
+
+**שלושה מקומות שומרים על כלל.** כלל שנכתב פעם אחת נשמר בשלושה מקומות:
+
+- הטופס בדפדפן בודק כל שדה לפני השליחה, ואומר ליד השדה מה לא בסדר.
+- השרת בודק שוב כשהטופס מגיע, לפני שפונקציה כלשהי רצה. הוא לא סומך על הדפדפן. גם ערך שפונקציה נותנת לעמודה בשמה נבדק, לפני שהשורה נכתבת.
+- בסיס הנתונים מחזיק את הכלל בעצמו, כאילוץ (constraint), בכל מקום שהמנוע שלו יודע לבטא אותו. SQLite מחזיק את `@min` ואת `@max`.
+
+כשערך לא עומד בכלל, שום פונקציה חוזרת לא רצה ושום שורה לא נכתבת.
+
+**איזה שדה חייב באיזה כלל.** הכלי מוצא זאת מהמקור, בלי מודל. טופס אוסף צורת נתונים, הפונקציות החוזרות שלו מקבלות אותה, ו־`Table.add(shape, ...)` ממלא את העמודות שיש להן אותו שם. גם ערך שניתן לעמודה בשמה (`owner: lead.name`) נחשב, וגם צורה או שדה שפונקציה מעבירה לפונקציה אחרת. גם פונקציה שמועברת כערך נחשבת. שדה שמגיע לשתי עמודות חייב לעמוד בכללים של שתיהן. כשאין ערך שיכול לעמוד בשתיהן, זו שגיאה (`K136`). ערך במילים (`{ ... }`) הוא ערך חדש שבונה מחשב, ולכן שום שדה של הטופס לא נושא את הכלל שלו: הכלל של העמודה שלו נשמר כשהשורה נכתבת. כך גם כשהמילים מזכירות שדה של הטופס, כמו `{ name: lead.name }`: כדי שהכלל יישמר גם בטופס, נותנים את השדה עצמו (`name: lead.name`). טופס בודק את השדות של הצורה שהוא אוסף, ולא עמוק מזה. לכן כששדה של צורה שנמצאת בתוך הצורה הזאת (`order.customer.mail`) נכתב לעמודה שיש לה כללים, זו שגיאה (`K137`): הפכו את הערך לשדה של הצורה שהטופס אוסף. הפקודה `kavana entry` מראה, ליד כל טופס, את הכללים של כל שדה.
+
+**כלל במילים.** `@secCol` הוא תיאור כמו כל תיאור, עם שלוש שורות. הסקירה כותבת את שורת הכוונה שלו ככלל מדויק, שקוד יכול לבדוק: אילו תווים מותרים, כמה, ומה אסור תמיד. כשהיא לא מצליחה לנסח כלל כזה, היא מסמנת את התיאור כלא ברור, והבנייה נעצרת עד שתענו. בונה הופך את הכוונה לקוד פעם אחת. שום מודל לא בודק ערך בזמן שהאתר רץ. הכלל נבדק בצד השרת, והטופס מציג את התשובה ליד השדה. עמודה נושאת לכל היותר `@secCol` אחד.
+
+</div>
+
+```kavana
+@secCol({
+    human:  "really a normal name of a person",
+    intent: "Only letters of any language, spaces, hyphens, apostrophes and dots, with at least two letters. No digits and no other signs.",
+    agent:  "A letter is whatever Unicode calls a letter. A combining mark counts with its letter."
+})
+```
+
+<div dir="rtl">
+
+**ההגנות של בסיס נתונים.** שני דקורייטורים עומדים מעל בסיס נתונים. `@sqlParamsOnly`: ערך מגיע אל שאילתה רק כפרמטר, ולעולם לא כחלק מהטקסט שלה. הכלי בודק זאת בקוד שנוצר, ובנייה שלא עומדת בכך לא עוברת את שלב 5 (אימות). `@scanForInjects`: כל עמודת טקסט של בסיס הנתונים מקבלת סריקה נגד הזרקות. אפשר לכתוב אותו גם מעל עמודת טקסט אחת. הסריקה היא רשת נוספת, ולא תחליף לפרמטרים.
+
+**סריקה נגד הזרקות.** הזרקה היא ערך שמנסה להפוך לחלק ממה שקורא אותו: חלק משאילתה, מדף או מההוראות של מודל. גם `@scanForInjects` הוא כלל במילים, בהבדל אחד: את שורת האדם שלו לא כותבים. המשפט בנוי בתוך השפה:
+
+</div>
+
+> Refuse a value that could attack what this column feeds: a query, a page, an e-mail, a model. For example SQL injection and prompt injection.
+
+<div dir="rtl">
+
+בעברית: לסרב לערך שיכול לתקוף את מה שהעמודה הזאת מזינה: שאילתה, דף, דואר או מודל. למשל הזרקת SQL והזרקת פרומפט (prompt injection), שהיא טקסט שמנסה לתת הוראות למודל שקורא אותו.
+
+מה זה אומר לעמודה אחת תלוי בעמודה ובמקומות שהערך שלה מגיע אליהם, ולכן הסקירה מחליטה. היא קוראת את כל הפרויקט, רואה לאן הערך של העמודה הולך, וכותבת מעל העמודה את שורת הכוונה שלה: משפט אחד שאפשר לבדוק. לעמודה שהצורה שלה צרה, כמו שם או מספר טלפון, המשפט אומר מה מותר. לטקסט חופשי הוא אומר מה נדחה, ורק בשביל המקומות שהערך באמת מגיע אליהם. ערך רגיל של העמודה תמיד עובר.
+
+</div>
+
+```kavana
+@scanForInjects({
+    intent: "Refuse a message that holds an HTML tag or a javascript: address, because it is shown on the Admin page and sent in an e-mail; everything else passes, also quotes, dashes and words of SQL.",
+    agent:  "A tag is a < followed by a letter, a slash or an exclamation mark."
+})
+```
+
+<div dir="rtl">
+
+הכלי כותב את הבלוק הזה מעל העמודה, גם כשרק בסיס הנתונים נושא את `@scanForInjects`. כך אחרי סקירה כל עמודה שנסרקת מראה את השורה שלה במקור. בונה הופך את השורה לפונקציה אחת, בצד השרת, ולא מוסיף בדיקה משלו. הטופס מציג את התשובה של השרת ליד השדה. עמודה יכולה לשאת גם `@secCol` וגם סריקה. רוצים שורת כוונה חדשה? מוחקים את הבלוק, והסריקה מחכה שוב לסקירה. טקסט משלכם בתוך `@scanForInjects` הוא שגיאה (`K131`): כלל במילים שלכם הוא `@secCol`. לעמודה שמקבלת טקסט מזרים כדאי לתת `@max`: הפונקציה של הסריקה קוראת את כל הטקסט.
+
+**תבנית.** תבנית נכתבת רק במה שהדפדפן והשרת קוראים באותה צורה. את השאר הכלי דוחה (`K131`), ואומר מה לכתוב במקומו: `\s`, `\p`, הפניה לאחור, קבוצה בעלת שם, מבט לאחור, ועוד כמה. בתבנית יש לכל היותר 1000 תווים, והקבוצות שלה עומדות לכל היותר 20 זו בתוך זו. הוא דוחה גם קבוצה שחוזרת ושאותו טקסט מתאים לה ביותר מדרך אחת, כמו `(a+)+`: תבנית כזאת יכולה לקחת דקות על ערך קצר. קבוצה כמו `(-[a-z]+)*`, שבה כל סיבוב מתחיל בתו ששאר הקבוצה לא יכול להכיל, עוברת. עוברת גם קבוצה שיש לה מספר חזרות מרבי ושאפשר לקרוא אותה רק בכמה דרכים, כמו החלקים של כתובת IPv4. הכלי לא מוצא כל תבנית איטית: כמה חזרות ברצף שיכולות לקחת את אותו טקסט עוברות, ושש כאלה, כמו `a*a*a*a*a*a*b`, לוקחות יותר משנייה על 60 תווים. ליד `@regex` כותבים `@max`, כדי שטקסט ארוך מאוד יידחה לפני שהתבנית נבדקת (`K135` מזהיר כשהתבנית יכולה לחזור בלי גבול ו־`@max` חסר).
+
+**מה הכלי בודק.** בשלב 1: כלל שלא מתאים לטיפוס של העמודה שלו (`K130`), ערך לא תקין של כלל, כמו תבנית שאיננה תבנית או מינימום שגדול מהמקסימום (`K131`), אותו כלל פעמיים (`K132`), כלל שעומד במקום שאין בו עמודה (`K133`), ערך שכתוב בשורת `add` ולא עומד בכלל של העמודה שלו (`K134`), שדה ששום ערך לא יכול לעבור (`K136`), וערך של טופס שנכתב לעמודה שיש לה כללים בדרך שבה הטופס לא יכול לשמור עליהם (`K137`). בשלב 5: שהאילוצים והבדיקות המוכנות נמצאים בקוד, ושקובץ הכללים הוא מה שהמקור נותן.
+
+**מה נבנה מחדש כשכלל משתנה.** רק הטבלה של העמודה, או בסיס הנתונים כשמדובר בהגנה. הטופס והשרת קוראים את הכללים מקובץ שהכלי עצמו כותב, ולכן הם מתעדכנים בלי בנייה.
+
+**עוד לא נבנה.** כלל מעל שדה של צורת נתונים. `@min` ו־`@max` מעל תאריך. הודעה משלכם למבקר כשערך נדחה: הבונה מנסח אותה. כלל שמשתנה כשבטבלה כבר יש שורות שלא עומדות בו. מודל שבודק ערך בזמן שהאתר רץ. סוכן אבטחה שבודק את כל הפרויקט בסוף, לפי רשימת נקודות הכניסה.
+
+### גבול השרת
+
+לשירותים ולטבלאות אפשר להגיע רק מפונקציות. רכיב מגיע לשרת בקריאה לפונקציה: דרך הערך `callbacks` של טופס, דרך הערך `onClick` של כפתור, או אחרי `=>`.
+
+בזכות זה רשימת נקודות הכניסה שלמה. כל מה שיכול להיכנס למערכת עובר דרך דף, טופס או פונקציה שהוצהרו, והפקודה `kavana entry` מפרטת את כולם.
+
+### טפסים ופונקציות חוזרות
+
+`WebpartsCommon.Form(collects: Lead, callbacks: [emailTheOwner, saveTheLead])` מציג תיבת קלט אחת לכל שדה של `Lead`, ולא יכול לשלוח שום דבר אחר. כל פונקציה חוזרת (callback) מקבלת את הצורה כערך הראשון שלה.
+
+כשהטופס נשלח, **כל הפונקציות החוזרות מקבלות אותו ורצות באותו זמן**. אם אחת נכשלת, האחרות רצות בכל זאת. כדי לעשות דברים לפי הסדר, כותבים פונקציה חוזרת אחת, ושמים בתוכה את השורות לפי הסדר.
+
+`WebpartsCommon.DataTable(rows: Leads)` מציג את השורות של טבלה. דף עם `@auth` שמציג טבלה הוא ההיסטוריה של כל מה שנכנס.
+
+## מי רשאי לפתוח דף (`role`, `@auth`)
+
+</div>
+
+```kavana
+role Owner "The owner of the studio."
+
+@vue @python @tailwind
+website StudioNoa {
+    page Home at "/" {
+        WebpartsCommon.Heading(text: "Studio Noa")
+    }
+
+    @auth(Owner)
+    page Admin at "/admin" {
+        WebpartsCommon.Heading(text: "Leads")
+    }
+}
+```
+
+<div dir="rtl">
+
+| מעל הדף | מי רשאי לפתוח אותו |
+|---|---|
+| שום דבר | כולם |
+| `@auth` | כל מבקר שנכנס לחשבון |
+| `@auth(Owner)` | רק מבקר שנכנס לחשבון ויש לו התפקיד הזה. הדקורייטור מקבל תפקיד אחד. |
+
+- `role Owner "..."` מצהיר על תפקיד, פעם אחת, ברמה העליונה של קובץ. המשפט אומר מי זה. תפקיד שדף מציין ואף אחד לא הצהיר עליו הוא שגיאה.
+- מי רשאי לפתוח דף כותבים פעם אחת. שתי שורות `@auth` מעל דף אחד הן שגיאה של הבדיקה, `K031`.
+- לתפקיד לא נבנה שום דבר. הוא נבדק ונסקר, ורשימת נקודות הכניסה והמפה מציגות אותו.
+- **Kavana עדיין לא בונה כניסה לחשבון.** הבדיקה נותנת אזהרה, `K402`, על כל דף שיש לו `@auth`. פרויקט עם דף כזה אפשר לבדוק ולסקור, אבל אי אפשר לבנות אותו. בדף [מה שנשאר פתוח](open.md) יש פרטים נוספים.
+
+## הנתונים מהשרת: api ו־@restApi (`api`, `@restApi`, `@restApiOData`)
+
+רכיב לא יכול להשתמש בטבלה או בשירות ישירות. נתונים של בסיס הנתונים מגיעים לדפדפן בשתי דרכים, ושתיהן עוברות דרך השרת: בלוק `api`, שנותן פריטים בשם, וממשק REST של טבלה, שמאפשר לדפדפן לקרוא ולכתוב את השורות שלה.
+
+### בלוק `api`
+
+בלוק `api` מצהיר על נקודות קצה. כל נקודת קצה היא פונקציה אחת שקוראת את בסיס הנתונים ומחזירה ערך. נקודת קצה רק קוראת, ועדיין היא לא מקבלת ערכים. בין הסוגריים לא כותבים כלום, או כותבים מילים שאומרות מה נקודת הקצה נותנת:
+
+- `getTopScore()` בלי מילים. השם שלה הוא השורה האנושית שלה.
+- `getAvgRating("The average rating")` עם מילים. המילים הן השורה האנושית שלה.
+- `getWeeklyScore({ intent: "The highest score since last Sunday" })` יש לה שורות משלה. שורת `intent` שכותבים בעצמכם נשמרת, והסקירה לא כותבת אותה. בלי שורה כזאת הסקירה כותבת את שורת הכוונה. אפשר גם לכתוב שורות `agent`, החלטה אחת בכל שורה.
+
+רכיב מבקש נקודת קצה כשכותבים את השם שלה בסוגריים מסולסלים, בתוך המילים של הרכיב עצמו, למשל `webpart("a strip with the highest score ever: {getTopScore}")`. בזמן שהתשובה בדרך, הרכיב מציג שהוא טוען, ואומר במילים מעטות כשהתשובה נכשלת. רק המילים של רכיב, של שורת `when` ושל שורת `on` יכולות לבקש. תיאור של צד השרת לא יכול (`K218`).
+
+### ממשק REST של טבלה
+
+`@restApi` מעל טבלה נותן לה ממשק REST ב־`/odata/<Table>`: רשימה של השורות, קריאה של שורה אחת, הוספה של שורה, שינוי של שורה ומחיקה של שורה. שורה אחת נמצאת ב־`/odata/<Table>(<id>)`. `@restApiOData` נותן את אותו דבר, ומוסיף את השאילתות `$filter`, `$orderby`, `$top`, `$skip`, `$select` ו־`$count`.
+
+לכל שורה בטבלה כזאת יש מפתח בשם `id`, ולכן לטבלה אין עמודה בשם הזה (`K217`). רכיב שהמילים שלו מציינות את הטבלה בסוגריים מסולסלים, כמו `{Ratings}`, יכול להשתמש בממשק ה־REST שלה.
+
+### מי יכול להגיע לנתונים
+
+בלי `@auth`, כל מי שמגיע לשרת יכול לקרוא את מה שנקודות הקצה נותנות, ובטבלה עם ממשק REST הוא יכול גם לקרוא, להוסיף, לשנות ולמחוק את השורות שלה (`K403`, `K404`). `@auth` מעל בלוק `api` או מעל טבלה עם ממשק REST מבקש כניסה לחשבון, בדיוק כמו מעל דף (`K402`). Kavana בודקת ומסקרת את זה, אבל עדיין לא בונה כניסה לחשבון.
+
+### הפעלה של אתר שנבנה
+
+אתר שנבנה ויש לו שרת מתחיל עם `python app/api/kavana/server.py`. אחר כך פותחים את `http://127.0.0.1:8000/`. כברירת מחדל השרת מקשיב רק למחשב הזה, בפורט 8000, והמשתנה `KAVANA_PORT` משנה את הפורט. הפקודה `python app/api/kavana/server.py --check` טוענת את צד השרת ולא מגישה כלום.
+
+### עדיין לא נבנה
+
+- כניסה לחשבון. `@auth` נבדק ונסקר, ולא נבנה.
+- בלוק `api` או ממשק REST בתוך ספרייה. הם נמצאים בפרויקט עצמו (`K219`).
+- שורות ב־`WebpartsCommon.DataTable`. הרכיב מציג את העמודות של הטבלה ונשאר ריק (`K405`). כדי להציג שורות, מתארים רכיב משלכם במילים.
+- הפעלת סוכן משורת הפקודה. הסוכנים רצים בתוך `Claude Code`.
+
+הדף [מה שנשאר פתוח](open.md) מפרט יותר.
+
+## ספריות (`library`, `import`, `name`)
+
+ספרייה היא מקור רגיל של Kavana שנמצא בתיקייה משלו, ויש בו שורת `library` אחת. פרויקט מייבא אותה בשורת `import` אחת, וכותב את מה שבא ממנה עם שם הספרייה ונקודה: `TeamOne.Cards(...)`.
+
+</div>
+
+```kavana
+library TeamOne "Webparts that team one shares." version "1.2.0"
+
+webpart Cards(titles: text[]) {
+    webpart("a row of cards, one for each title")
+}
+```
+
+```kavana
+import TeamOne from "libraries/TeamOne" version "1.2.0"
+
+website BreadShop {
+    page Home at "/" {
+        TeamOne.Cards(titles: ["Sourdough", "Rye"])
+    }
+}
+```
+
+<div dir="rtl">
+
+כל הכללים נמצאים בדף [ספריות](libraries.md).
+
+## ערכים וטיפוסים (`value`, `args`, `arg`, `params`, `param`, `type`)
+
+ערך הוא אחד מאלה:
+
+| ערך | דוגמה |
+|---|---|
+| טקסט | `"Fresh bread"` |
+| מספר | `12`, `1.5` |
+| צבע | `#2F5D50` |
+| כן או לא | `true`, `false` |
+| שם של דבר שהוצהר | `Home`, `Leads`, `received`, `TeamOne.breads` |
+| רשימה | `[Home, Contact]` |
+| אובייקט: שמות עם ערכים | `{ icon: "🏠", title: "Private homes" }` |
+| תיאור במקום ערך, בצורה המלאה שלו | `body: { human: "short summary of the lead" }` |
+
+`"text"` רגיל, במקום שבו מצפים לערך, הוא הטקסט עצמו, ולא תיאור. כדי לבקש מסוכן טקסט, מספר או תמונה, כותבים את הצורה המלאה עם שורת `human`, כמו בשורה האחרונה של הטבלה. תמונה אפשר לתאר בכל מקום שמחכה לתמונה, וטקסט או מספר רק בשורה שרצה כשהאתר פועל. הדף [תיאורים](descriptions.md) מונה את השורות האלה.
+
+טיפוס הוא שם, עם `[]` אחריו לרשימה ועם `?` לערך שאפשר להשמיט: `text`, `text?`, `image[]`, `Lead`, `WebpartsCommon.Card[]`. הטיפוסים מפורטים בדף [טיפוסים, דקורייטורים וערכת העיצוב](types.md).
+
+## יחידות, סעיפים וכתובות
+
+הכלי מחלק פרויקט ליחידות, וכל יחידה לסעיפים. יחידה היא מה שסוכן אחד בונה. סעיף הוא שורה אחת או חלק קטן אחד של יחידה, שיש לו קטע קוד משלו.
+
+כתובת היא יחידה, לוכסן וסעיף: `webpart:Banana/on:pressUp`. בכתובות משתמשים הזמנת העבודה, ההסברים, הממצאים של הסקירה (Review) והתגיות שבתוך הקוד שנוצר כדי להצביע על מקום. השם של מקום מורכב מהמילים של השפה: יחידה נקראת על שם המילה שמצהירה עליה, וסעיף על שם המילה שפותחת את השורה שלו.
+
+| יחידה | הסעיפים שלה |
+|---|---|
+| `site` | `stack`, `theme`, `layout`, `routes`, וסעיף אחד לכל רכיב מוכן שהפרויקט משתמש בו: `WebpartsCommon.Hero`, `WebpartsCommon.Navbar`, ... |
+| `page:Home` | `route`, `composition`, `webpart:1`, `webpart:2`, ... |
+| `webpart:Banana` | `signature`, `composition`, `webpart:1`, `on:pressUp`, `on:pressLeft+pressRight` |
+| `webpart:Arrows` | `signature`, `composition`, `webpart:1`, `when:controls.pressUp`, `when:controls.pressDown` |
+| `interface:I_ArrowControl` | `about`, `signal:pressUp`, ... |
+| `data:Lead` | `field:name`, ... |
+| `database:StudioData` | `engine`, `tables`, ו־`protection` כשבסיס הנתונים נושא `@sqlParamsOnly` או `@scanForInjects` |
+| `table:Leads` | `about`, `column:name`, ..., ו־`scan:name` לכל עמודה שנסרקת |
+| `service:Email` | `about`, `setting:apiKey`, `send/signature`, `send/body` |
+| `function:saveTheLead` | `signature`, ו־`line:1`, `line:2`, ... או `body` |
+| `var:services` | `value` |
+| `role:Owner` | `about` |
+| `webpart:TeamOne.Cards`, `data:TeamOne.Product`, ... | אותם סעיפים כמו של יחידה מאותו סוג בפרויקט |
+
+- `webpart:1` הוא ה־`webpart("...")` הראשון ביחידה שלו, לפי סדר הכתיבה, ו־`line:2` היא השורה השנייה של הפונקציה שלה.
+- שורת `when` נקראת על שם מה שהיא קוראת לו אחרי `=>`: `when "..." => controls.pressUp(duration)` הוא `when:controls.pressUp`. לכן עריכה של המילים של שורת `when` היא עריכה של אותו סעיף. כמה קריאות בתוך `{ }` מחוברות לפי סדר הכתיבה: `when:controls.pressUp+notify`. שורת `when` שיש בה רק מילים אחרי `=>` היא `when:words`, ושורה שנייה באותו שם ביחידה אחת מקבלת `#2`.
+- פרויקט מקבל יחידה לכל דבר של ספרייה שהוא משתמש בו, ולשום דבר אחר של אותה ספרייה.
+- `kavana units` מציג את כל היחידות של פרויקט עם הסעיפים שלהן, ו־`kavana explain <file>:<line>` נותן את הכתובת של שורה.
+
+## מה הכלי בודק, ומה הוא לא יכול לבדוק
+
+הכלי בודק את כל מה שמוצהר: שמות, טיפוסים, ערכים שחובה לתת, שלכל אות יש שורה משלו, שמה שנמסר לערך שהטיפוס שלו הוא ממשק מממש את הממשק הזה, שפונקציה חוזרת מקבלת את הצורה של הטופס שלה, שכל עמודה מקבלת ערך, שבשירותים ובטבלאות משתמשים רק מתוך פונקציות, שתפקיד שדף מציין הוצהר, ושספרייה מיובאת נמצאת בתיקייה שלה ומצהירה על הגרסה שהתבקשה. כל הודעה של הבדיקה נמצאת בדף [ההודעות](messages.md).
+
+הכלי לא יכול לבדוק משמעות. האם אפשר לבנות תיאור, האם הנתונים שהוא מניח קיימים, האם שני תיאורים סותרים זה את זה: זאת העבודה של הסקירה, שלב 2 של בנייה. האם הקוד של תיאור עושה את מה ששלוש השורות שלו אומרות: זאת העבודה של הסוכן שבודק את הקוד, בשלב 5 (אימות, Verify). הדף [ששת השלבים של בנייה](stages.md) מסביר את שניהם.
+
+</div>

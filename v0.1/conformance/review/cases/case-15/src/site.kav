@@ -1,0 +1,18 @@
+// A small browser game: catch the falling stars.
+@html @static @css
+website StarCatcher {
+
+    theme {
+        primary:    #FFD166
+        background: #073B4C
+        text:       #FFFFFF
+        font:       "Space Grotesk"
+        mood:       "night sky, playful, glowing"
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Heading(text: "Star Catcher", level: 1)
+        webpart("a game where stars fall from the top and the player moves a basket left and right with the arrow keys to catch them; each caught star is one point; the game ends after sixty seconds and shows the points")
+        webpart("a leaderboard with the ten best scores of all players from all over the world, saved forever, with each player's name")
+    }
+}

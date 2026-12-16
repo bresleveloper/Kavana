@@ -1,0 +1,8 @@
+// A webpart with one line inside hands back that line. No return needed.
+webpart ClientLogos() {
+    webpart({
+        human:  "a thin strip of client logos that slides slowly",
+        intent: "A narrow strip of client logos that moves slowly from right to left and stops while the mouse is over it.",
+        agent:  "Grey logos on one line, in an endless loop."
+    })
+}

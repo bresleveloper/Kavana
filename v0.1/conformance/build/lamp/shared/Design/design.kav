@@ -1,0 +1,10 @@
+// The library Design. It declares no version, so whoever imports it takes what the folder holds.
+library Design "The small things that every team uses."
+
+webpart Badge(label: text) {
+    webpart({
+        human:  "a small rounded label",
+        intent: "A small label with rounded ends that shows the text it was given.",
+        agent:  "One line of text, in the main color of the site. It never wraps."
+    })
+}

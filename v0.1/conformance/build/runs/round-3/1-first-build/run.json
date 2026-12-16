@@ -1,0 +1,341 @@
+{
+ "how": "claude -p --plugin-dir <plugin> --model sonnet --no-session-persistence --setting-sources project --permission-mode acceptEdits, the sentence below on standard input, in the project folder, started without the variables that a session of Claude Code hands down (see README.md)",
+ "claudeCode": "2.1.346",
+ "userSaid": "Build this site.",
+ "seconds": 295,
+ "turns": 25,
+ "listPriceUsd": 0.75,
+ "ended": "success",
+ "build": "recorded",
+ "models": {
+  "claude-sonnet-5-5": {
+   "outputTokens": 18098,
+   "inputTokens": 50,
+   "cacheReadTokens": 927190,
+   "cacheWriteTokens": 102547,
+   "listPriceUsd": 0.59
+  },
+  "claude-opus-5-5": {
+   "outputTokens": 822,
+   "inputTokens": 6,
+   "cacheReadTokens": 22813,
+   "cacheWriteTokens": 15950,
+   "listPriceUsd": 0.1
+  },
+  "claude-haiku-5-5": {
+   "outputTokens": 66195,
+   "inputTokens": 48,
+   "cacheReadTokens": 428038,
+   "cacheWriteTokens": 166671,
+   "listPriceUsd": 0.06
+  }
+ },
+ "agents": [
+  {
+   "agent": "kavana:kavana-reviewer",
+   "task": "Review Kavana project",
+   "seconds": 11,
+   "tokens": 15955,
+   "toolUses": 2,
+   "files": [
+    "Read review-request.md",
+    "Write review-answer.json"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-2",
+   "task": "Build site",
+   "seconds": 141,
+   "tokens": 58895,
+   "toolUses": 12,
+   "files": [
+    "Read site.md",
+    "Read vue-python.md",
+    "Write AppLayout.vue",
+    "Write Button.vue",
+    "Write Footer.vue",
+    "Write Heading.vue",
+    "Write Hero.vue",
+    "Write Navbar.vue",
+    "Write TextBlock.vue",
+    "Write router.ts",
+    "Write site.md",
+    "Write theme.css"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build Home page",
+   "seconds": 10,
+   "tokens": 22927,
+   "toolUses": 4,
+   "files": [
+    "Read page.Home.md",
+    "Read vue-python.md",
+    "Write Home.vue",
+    "Write page.Home.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build About page",
+   "seconds": 8,
+   "tokens": 22447,
+   "toolUses": 4,
+   "files": [
+    "Read page.About.md",
+    "Read vue-python.md",
+    "Write About.vue",
+    "Write page.About.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build ArrowControl interface",
+   "seconds": 9,
+   "tokens": 22970,
+   "toolUses": 4,
+   "files": [
+    "Read interface.ArrowControl.md",
+    "Read vue-python.md",
+    "Write ArrowControl.ts",
+    "Write interface.ArrowControl.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-3",
+   "task": "Build Banana webpart",
+   "seconds": 55,
+   "tokens": 29241,
+   "toolUses": 4,
+   "files": [
+    "Read vue-python.md",
+    "Read webpart.Banana.md",
+    "Write Banana.vue",
+    "Write webpart.Banana.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-2",
+   "task": "Build Arrows webpart",
+   "seconds": 82,
+   "tokens": 41556,
+   "toolUses": 4,
+   "files": [
+    "Read vue-python.md",
+    "Read webpart.Arrows.md",
+    "Write Arrows.vue",
+    "Write webpart.Arrows.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-checker",
+   "task": "Check generated code",
+   "seconds": 27,
+   "tokens": 23611,
+   "toolUses": 1,
+   "files": [
+    "Read sheet-1.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-2",
+   "task": "Rebuild site unit",
+   "seconds": 37,
+   "tokens": 31893,
+   "toolUses": 7,
+   "files": [
+    "Edit Hero.vue",
+    "Glob src",
+    "Read Footer.vue",
+    "Read Hero.vue",
+    "Read site.md",
+    "Read vue-python.md",
+    "Write site.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-checker",
+   "task": "Check generated code",
+   "seconds": 12,
+   "tokens": 14915,
+   "toolUses": 1,
+   "files": [
+    "Read sheet-1.md"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "at": 1,
+   "skill": "kavana:kavana"
+  },
+  {
+   "at": 3,
+   "run": "ls -la && kavana next",
+   "seconds": 1,
+   "result": "total 1 / drwxr-xr-x 1 <user> 197121  0 Dec 14 13:53 ."
+  },
+  {
+   "at": 7,
+   "agent": "kavana:kavana-reviewer",
+   "task": "Review Kavana project",
+   "seconds": 11,
+   "tokens": 15955,
+   "toolUses": 2
+  },
+  {
+   "at": 18,
+   "run": "kavana next",
+   "seconds": 1,
+   "result": "(the reviewer's answer was applied: 0 description(s) written into the source, 0 finding(s)) / STEP: BUILD   (stage 4: 6 units)"
+  },
+  {
+   "at": 21,
+   "agent": "kavana:kavana-builder-2",
+   "task": "Build site",
+   "seconds": 141,
+   "tokens": 58895,
+   "toolUses": 12
+  },
+  {
+   "at": 23,
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build Home page",
+   "seconds": 10,
+   "tokens": 22927,
+   "toolUses": 4
+  },
+  {
+   "at": 25,
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build About page",
+   "seconds": 8,
+   "tokens": 22447,
+   "toolUses": 4
+  },
+  {
+   "at": 26,
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build ArrowControl interface",
+   "seconds": 9,
+   "tokens": 22970,
+   "toolUses": 4
+  },
+  {
+   "at": 28,
+   "agent": "kavana:kavana-builder-3",
+   "task": "Build Banana webpart",
+   "seconds": 55,
+   "tokens": 29241,
+   "toolUses": 4
+  },
+  {
+   "at": 30,
+   "agent": "kavana:kavana-builder-2",
+   "task": "Build Arrows webpart",
+   "seconds": 82,
+   "tokens": 41556,
+   "toolUses": 4
+  },
+  {
+   "at": 163,
+   "say": "Building the banana site: all six units are built, and I'm running the next step to check them."
+  },
+  {
+   "at": 164,
+   "run": "kavana next",
+   "seconds": 1,
+   "result": "STEP: THE BUILD OF THE TECHNOLOGY   (it proves that the units fit each other) / Run these two commands, one after the other:"
+  },
+  {
+   "at": 167,
+   "run": "npm --prefix \"<project>/app/web\" ci",
+   "seconds": 6,
+   "result": "added 110 packages, and audited 117 packages in 4s / 25 packages are looking for funding"
+  },
+  {
+   "at": 174,
+   "run": "npm --prefix \"<project>/app/web\" run build",
+   "seconds": 9,
+   "result": "> web@0.0.0 build / > vue-tsc --build && vite build"
+  },
+  {
+   "at": 185,
+   "run": "kavana next --ok",
+   "seconds": 0,
+   "result": "STEP: CHECK   (stage 5: does the code do what the descriptions say; 17 places) / Start the agent kavana-checker. Give it exactly this line and nothing else:"
+  },
+  {
+   "at": 187,
+   "agent": "kavana:kavana-checker",
+   "task": "Check generated code",
+   "seconds": 27,
+   "tokens": 23611,
+   "toolUses": 1
+  },
+  {
+   "at": 215,
+   "say": "Not \"passed\", so I'll save the answer and report the failure."
+  },
+  {
+   "at": 216,
+   "tool": "Write",
+   "on": "<project>/.kavana/failed.txt"
+  },
+  {
+   "at": 217,
+   "run": "kavana next --failed",
+   "seconds": 0,
+   "result": "STEP: BUILD   (stage 4: 1 unit) / Start these agents, all at the same time: one message with one Agent call for each. Give each agent exactly its four lines and nothing else."
+  },
+  {
+   "at": 220,
+   "agent": "kavana:kavana-builder-2",
+   "task": "Rebuild site unit",
+   "seconds": 37,
+   "tokens": 31893,
+   "toolUses": 7
+  },
+  {
+   "at": 258,
+   "run": "kavana next",
+   "seconds": 1,
+   "result": "STEP: THE BUILD OF THE TECHNOLOGY   (it proves that the units fit each other) / Run this command:"
+  },
+  {
+   "at": 260,
+   "run": "npm --prefix \"<project>/app/web\" run build",
+   "seconds": 9,
+   "result": "> web@0.0.0 build / > vue-tsc --build && vite build"
+  },
+  {
+   "at": 270,
+   "run": "kavana next --ok",
+   "seconds": 1,
+   "result": "STEP: CHECK   (stage 5: does the code do what the descriptions say; 7 places) / Start the agent kavana-checker. Give it exactly this line and nothing else:"
+  },
+  {
+   "at": 274,
+   "agent": "kavana:kavana-checker",
+   "task": "Check generated code",
+   "seconds": 12,
+   "tokens": 14915,
+   "toolUses": 1
+  },
+  {
+   "at": 286,
+   "say": "Check passed; running the final step to record the build."
+  },
+  {
+   "at": 287,
+   "run": "kavana next --ok",
+   "seconds": 1,
+   "result": "DONE: the build is recorded.   (source 858f88d2, 6 units) / What was built"
+  },
+  {
+   "at": 295,
+   "say": "The site is built, but nobody has looked at it in a browser yet. The project's technology build (type check plus bundling) passes, and the check that the code does what each description says also passed. / **What was built** (six units from your Kavana source): / - **site**: the layout, theme, navigation bar, footer, and the ready-made Hero, Heading, Text and Button webparts. / - **page Home**: th …"
+  }
+ ]
+}

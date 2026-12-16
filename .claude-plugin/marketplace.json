@@ -1,0 +1,16 @@
+{
+  "name": "kavana",
+  "owner": {
+    "name": "The Kavana Authors"
+  },
+  "metadata": {
+    "description": "The Kavana language for Claude Code, installed from the repository of Kavana itself."
+  },
+  "plugins": [
+    {
+      "name": "kavana",
+      "source": "./claude-plugin",
+      "description": "The Kavana language: a readable layer above the code. Version 0.1."
+    }
+  ]
+}

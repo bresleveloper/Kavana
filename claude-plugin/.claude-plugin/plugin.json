@@ -1,0 +1,8 @@
+{
+  "name": "kavana",
+  "description": "The Kavana language: a readable layer above the code. Build, review, explain and change a project, one step at a time.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "The Kavana Authors"
+  }
+}

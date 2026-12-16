@@ -1,0 +1,16 @@
+library TeamOne "A bakery that takes orders." version "1.0.0"
+
+@sqlite
+@sqlParamsOnly
+database BakeryData {
+    table Orders "Every loaf that was asked for." {
+        @min(1) @max(100)
+        bread:  number  "How many loaves."
+
+        placed: date    "When it was asked for."
+    }
+}
+
+function tellTheBaker(bread: number) {
+    Orders.add(bread: bread, placed: now)
+}

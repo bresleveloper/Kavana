@@ -1,0 +1,52 @@
+// The library Lights. A library is ordinary Kavana source: the line below gives it a name,
+// and a project that imports it writes that name in front of what it takes, as in Lights.Lamp()
+library Lights "Lamps, and what switches them." version "1.0.0"
+
+// A library may import another library. The folder is counted from the folder of this library.
+import Design from "../../../shared/Design"
+
+// The contract between whoever switches a lamp and the lamp.
+interface I_Switch "Turns something on and off." {
+    turnOn()
+    turnOff()
+    dim(level: number)  "level is from 0 to 100."
+}
+
+// Inside the library its own things are written without its name: I_Switch, and not Lights.I_Switch.
+webpart Lamp() implements I_Switch {
+    var lamp = new webpart({
+        human:  "a round lamp that glows",
+        intent: "A round lamp. When it is on, it glows.",
+        agent:  "It starts dark. The glow is a soft ring of light around the lamp."
+    })
+
+    on turnOn() => {
+        human:  "the lamp lights up",
+        intent: "The lamp lights up at full strength.",
+        agent:  "It takes about a quarter of a second."
+    }
+    on turnOff() => {
+        human:  "the lamp goes dark",
+        intent: "The lamp goes dark.",
+        agent:  "It fades out in about a quarter of a second."
+    }
+    on dim(level) => {
+        human:  "the lamp glows at that level",
+        intent: "The lamp glows at the strength that level gives: 0 is dark, and 100 is full strength.",
+        agent:  "The change is smooth, with no steps.",
+        agent:  "The strength rises in a straight line, from dark at 0 to full at 100."
+    }
+
+    return lamp
+}
+
+// One line inside, so the webpart hands that line back. The line is a webpart of another library.
+webpart Caption(label: text) {
+    Design.Badge(label: label)
+}
+
+// The project that imports this library does not use Spare.
+// So nothing of it is reviewed there, and no code is built for it.
+webpart Spare() {
+    webpart("a spare bulb in its box")
+}

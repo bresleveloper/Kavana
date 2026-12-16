@@ -1,0 +1,35 @@
+// A lost-and-found board for a school.
+@vue @python @css
+website LostAndFound {
+
+    theme {
+        primary:    #2A9D8F
+        background: #FFFFFF
+        font:       "Assistant"
+        mood:       "friendly and clear, like a notice board"
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Heading(text: "Found something?", level: 1)
+        WebpartsCommon.Form(title: "I found something", collects: FoundItem, callbacks: [postItem], submitLabel: "Post it", thanks: "Thank you. It is on the board.")
+        WebpartsCommon.DataTable(title: "On the board now", rows: Board, columns: [what, place, posted], newestFirst: posted)
+    }
+}
+
+data FoundItem {
+    what:  text
+    place: text
+}
+
+@sqlite
+database SchoolData {
+    table Board "Things that were found." {
+        what:   text  "What was found."
+        place:  text  "Where it was found."
+        posted: date  "When it was posted."
+    }
+}
+
+function postItem(item: FoundItem) {
+    Board.add(item, posted: now)
+}

@@ -1,0 +1,82 @@
+// The contract between whoever sends arrow presses and whoever reacts to them.
+interface I_ArrowControl "Directional control, like the arrow keys on a keyboard." {
+    pressUp(duration: ms)     "Up was pressed and released. duration is how long it was held."
+    pressDown(duration: ms)
+    pressLeft(duration: ms)
+    pressRight(duration: ms)
+}
+
+// A webpart is a function: it builds one piece of the page and hands it back.
+// This one has more than one line, so it gives the banana a name and ends with return.
+// Every description is three lines: what the human said, what it means, what the agent added.
+webpart Banana() implements I_ArrowControl {
+    var banana = new webpart({
+        human:  "a cute banana standing on a little stage, moving a bit when idle",
+        intent: "A cheerful cartoon banana standing on a small round stage. It sways gently when nothing is happening.",
+        agent:  "One drawing with a smiling face, about a third as tall as the stage. The sway is a slow three second loop."
+    })
+
+    on pressUp(duration) => {
+        human:  "jump! longer press, higher jump",
+        intent: "The banana jumps. The longer the press, the higher the jump.",
+        agent:  "From a small hop up to almost the top of the stage."
+    }
+    on pressDown(duration) => {
+        human:  "duck",
+        intent: "The banana ducks down, then pops back up.",
+        agent:  "It squashes to half its height for a moment."
+    }
+    on pressLeft(duration) => {
+        human:  "step left",
+        intent: "The banana takes one dance step to the left.",
+        agent:  "It stops at the edge of the stage."
+    }
+    on pressRight(duration) => {
+        human:  "step right",
+        intent: "The banana takes one dance step to the right.",
+        agent:  "It stops at the edge of the stage."
+    }
+
+    on pressLeft + pressRight => {
+        human:  "do a full spin",
+        intent: "When left and right are pressed together, the banana does one full spin in place.",
+        agent:  "One full turn on the spot, lasting about 0.6 seconds.",
+        agent:  "It spins clockwise and ends facing front, where it was standing."
+    }
+
+    return banana
+}
+
+// The arrows do not know about bananas. They only know the contract.
+webpart Arrows(controls: I_ArrowControl) {
+    var pad = new webpart({
+        human:  "4 arrow buttons like on a keyboard, real keys should work too",
+        intent: "Four arrow buttons arranged like the arrow keys on a keyboard. The physical arrow keys work too.",
+        agent:  "Up sits above down, with left and right beside down, as on a keyboard.",
+        agent:  "Round buttons. A held button looks pressed.",
+        agent:  "The real arrow keys work anywhere on the page, and a pointer leaving a button counts as letting go."
+    })
+
+    when {
+        human:  "up arrow let go",
+        intent: "The up arrow is released. duration is how long it was held.",
+        agent:  "Counted from the moment the button or key goes down until it comes up."
+    } => controls.pressUp(duration)
+    when {
+        human:  "down arrow let go",
+        intent: "The down arrow is released. duration is how long it was held.",
+        agent:  "Counted the same way as for the up arrow."
+    } => controls.pressDown(duration)
+    when {
+        human:  "left arrow let go",
+        intent: "The left arrow is released. duration is how long it was held.",
+        agent:  "Counted the same way as for the up arrow."
+    } => controls.pressLeft(duration)
+    when {
+        human:  "right arrow let go",
+        intent: "The right arrow is released. duration is how long it was held.",
+        agent:  "Counted the same way as for the up arrow."
+    } => controls.pressRight(duration)
+
+    return pad
+}

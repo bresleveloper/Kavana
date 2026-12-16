@@ -1,0 +1,138 @@
+{
+ "how": "claude -p --plugin-dir <plugin> --model sonnet --no-session-persistence --setting-sources project --permission-mode acceptEdits, the sentence below on standard input, in the project folder, started without the variables that a session of Claude Code hands down (see README.md)",
+ "claudeCode": "2.1.346",
+ "userSaid": "I added one line to the banana. Build the site.",
+ "seconds": 111,
+ "turns": 12,
+ "listPriceUsd": 0.39,
+ "ended": "success",
+ "build": "recorded",
+ "models": {
+  "claude-sonnet-5-5": {
+   "outputTokens": 7454,
+   "inputTokens": 36,
+   "cacheReadTokens": 557306,
+   "cacheWriteTokens": 58402,
+   "listPriceUsd": 0.32
+  },
+  "claude-opus-5-5": {
+   "outputTokens": 1063,
+   "inputTokens": 6,
+   "cacheReadTokens": 29631,
+   "cacheWriteTokens": 7679,
+   "listPriceUsd": 0.07
+  }
+ },
+ "agents": [
+  {
+   "agent": "kavana:kavana-reviewer",
+   "task": "Review changed Kavana source",
+   "seconds": 14,
+   "tokens": 15349,
+   "toolUses": 2,
+   "files": [
+    "Read review-request.md",
+    "Write review-answer.json"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-3",
+   "task": "Build Banana webpart",
+   "seconds": 36,
+   "tokens": 30013,
+   "toolUses": 7,
+   "files": [
+    "Edit Banana.vue",
+    "Read Banana.vue",
+    "Read signals.ts",
+    "Read vue-python.md",
+    "Read webpart.Banana.md",
+    "Write webpart.Banana.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-checker",
+   "task": "Check banana code against source",
+   "seconds": 13,
+   "tokens": 11455,
+   "toolUses": 1,
+   "files": [
+    "Read sheet-1.md"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "at": 2,
+   "skill": "kavana:kavana"
+  },
+  {
+   "at": 5,
+   "run": "kavana next",
+   "seconds": 1,
+   "result": "STEP: REVIEW   (stage 2: only what changed since the last review) / Start the agent kavana-reviewer. Give it exactly these two lines and nothing else:"
+  },
+  {
+   "at": 9,
+   "agent": "kavana:kavana-reviewer",
+   "task": "Review changed Kavana source",
+   "seconds": 14,
+   "tokens": 15349,
+   "toolUses": 2
+  },
+  {
+   "at": 27,
+   "run": "kavana next",
+   "seconds": 1,
+   "result": "(the reviewer's answer was applied: 1 description(s) written into the source, 0 finding(s), about 1 place(s) that changed) / STEP: BUILD   (stage 4: 1 unit)"
+  },
+  {
+   "at": 30,
+   "agent": "kavana:kavana-builder-3",
+   "task": "Build Banana webpart",
+   "seconds": 36,
+   "tokens": 30013,
+   "toolUses": 7
+  },
+  {
+   "at": 71,
+   "say": "Building the banana change; the builder finished, so I'm running the next step."
+  },
+  {
+   "at": 72,
+   "run": "kavana next",
+   "seconds": 1,
+   "result": "STEP: THE BUILD OF THE TECHNOLOGY   (it proves that the units fit each other) / Run this command:"
+  },
+  {
+   "at": 75,
+   "run": "npm --prefix \"<project>/app/web\" run build",
+   "seconds": 7,
+   "result": "> web@0.0.0 build / > vue-tsc --build && vite build"
+  },
+  {
+   "at": 86,
+   "run": "kavana next --ok",
+   "seconds": 1,
+   "result": "STEP: CHECK   (stage 5: does the code do what the descriptions say; 1 place) / Start the agent kavana-checker. Give it exactly this line and nothing else:"
+  },
+  {
+   "at": 89,
+   "agent": "kavana:kavana-checker",
+   "task": "Check banana code against source",
+   "seconds": 13,
+   "tokens": 11455,
+   "toolUses": 1
+  },
+  {
+   "at": 105,
+   "run": "kavana next --ok",
+   "seconds": 1,
+   "result": "DONE: the build is recorded.   (source f0d5b595, 6 units) / What was built"
+  },
+  {
+   "at": 111,
+   "say": "The site is built, and the build passed the technology build and the code-versus-source check. / **What changed:** Your new line on the banana is the clause `on:pressLeft+pressRight`. It makes the banana spin for one second when the left and right presses happen together. The banana stays where it is while it spins. The idle sway pauses during the spin and comes back afterwards. Only `webpart:Bana …"
+  }
+ ]
+}

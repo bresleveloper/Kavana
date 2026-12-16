@@ -1,0 +1,46 @@
+// A photo wall that can be filtered by kind.
+@vue @static @tailwind
+website WallOfPhotos {
+
+    page Home at "/" {
+        WebpartsCommon.Heading(text: "The wall", level: 1)
+        var wall = PhotoWall()
+        FilterBar(wall: wall)
+    }
+}
+
+interface I_Filterable "Shows only one kind of thing, or everything." {
+    show(kind: text)  "Show only the things of this kind."
+    showAll()         "Show everything again."
+}
+
+webpart PhotoWall() implements I_Filterable {
+    var photoWall = webpart("a wall of all the photos in {photos}, four in a row, each with its title under it")
+
+    on show(kind) => "only the photos whose kind equals the given kind stay; the others fade out"
+    on showAll()  => "all the photos are shown again"
+
+    return photoWall
+}
+
+webpart FilterBar(wall: I_Filterable) {
+    var bar = webpart("a row of four buttons with the words All, Nature, City and People")
+
+    when "the All button is clicked" => wall.showAll()
+    when "the Nature, City or People button is clicked; kind is the word on that button, in lower case" => wall.show(kind)
+
+    return bar
+}
+
+data Photo {
+    title: text
+    kind:  text
+    file:  image
+}
+
+var photos: Photo[] = [
+    { title: "Morning fog",  kind: "nature", file: "img/fog.jpg" },
+    { title: "Night bus",    kind: "city",   file: "img/bus.jpg" },
+    { title: "Grandmother",  kind: "people", file: "img/grandmother.jpg" },
+    { title: "Low tide",     kind: "nature", file: "img/tide.jpg" }
+]

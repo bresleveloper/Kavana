@@ -1,0 +1,42 @@
+{
+  "functions": {
+    "signTheBook": [
+      {
+        "name": "entry",
+        "type": "Entry"
+      }
+    ],
+    "waitAWhile": [
+      {
+        "name": "seconds",
+        "type": "number"
+      }
+    ],
+    "explodeTheBook": [],
+    "TeamOne.tellTheBaker": [
+      {
+        "name": "bread",
+        "type": "number"
+      }
+    ]
+  },
+  "entries": {
+    "getTopScore": {
+      "rest": true
+    },
+    "getBestGame": {
+      "rest": false
+    },
+    "getScoreboard": {
+      "rest": true
+    }
+  },
+  "tables": {
+    "Ratings": {
+      "rest": "crud"
+    },
+    "Scores": {
+      "rest": "odata"
+    }
+  }
+}

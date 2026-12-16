@@ -1,0 +1,56 @@
+@vue @python @tailwind
+website LampRoom {
+
+    theme {
+        primary:    #FFB703
+        background: #10131A
+        text:       #F4F4F4
+        font:       "Inter"
+        radius:     12
+        mood:       "calm, a dark room with one warm light"
+    }
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Lamp Room", links: [Room, Help])
+        body
+        WebpartsCommon.Footer(text: "A test room.")
+    }
+
+    page Room at "/" {
+        WebpartsCommon.Heading(text: "One lamp", level: 1)
+        var lamp = Lamp()
+        Remote(controls: lamp)
+    }
+
+    page Help at "/help" {
+        WebpartsCommon.TextBlock(text: "Press the buttons.")
+        WebpartsCommon.Button(label: "Back", target: Room)
+    }
+}
+
+interface I_Switch "Turns something on and off." {
+    turnOn()
+    turnOff()
+    dim(level: number)  "level is from 0 to 100."
+}
+
+webpart Lamp() implements I_Switch {
+    var lamp = new webpart("a round lamp that glows")
+
+    on turnOn()   => "the lamp lights up"
+    on turnOff()  => "the lamp goes dark"
+    on dim(level) => "the lamp glows at that level"
+    on turnOn + turnOff => "the lamp blinks twice"
+
+    return lamp
+}
+
+webpart Remote(controls: I_Switch) {
+    var remote = new webpart("two buttons, On and Off, and a slider")
+
+    when "the On button is pressed"  => controls.turnOn()
+    when "the Off button is pressed" => controls.turnOff()
+    when "the slider moves; level is its value" => controls.dim(level)
+
+    return remote
+}

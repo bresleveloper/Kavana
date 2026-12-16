@@ -1,0 +1,84 @@
+// A small company site for an architecture studio.
+
+// Who may enter the Admin page. A role is declared once, by name.
+role Owner "The owner of the studio."
+
+@vue @python @tailwind
+@lang("en")
+website StudioNoa {
+
+    theme {
+        primary:     #2F5D50
+        accent:      #D9A441
+        background:  #FAF7F2
+        surface:     #FFFFFF
+        text:        #1F2A28
+        font:        "Inter"
+        headingFont: "Fraunces"
+        radius:      10
+        mood: {
+            human:  "calm and warm, like a gallery, lots of air",
+            intent: "Calm, warm and precise. Lots of white space, like a gallery.",
+            agent:  "Large margins, thin lines, photographs do the talking."
+        }
+    }
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Studio Noa", links: [Home, Projects, About, Contact])
+        body
+        WebpartsCommon.Footer(text: "Studio Noa Architects, Haifa", links: [Projects, Contact])
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(
+            title: "Homes that feel like you",
+            subtitle: "A small architecture studio in Haifa.",
+            image: {
+                human:  "a bright living room with a big window to the sea",
+                intent: "A bright living room with a large window facing the sea.",
+                agent:  "A wide photograph, daylight, no people."
+            },
+            cta: "See our work",
+            target: Projects
+        )
+        WebpartsCommon.Features(title: "What we do", items: services, columns: 3)
+        WebpartsCommon.Testimonials(title: "Clients say", items: quotes)
+        ClientLogos()
+        WebpartsCommon.CallToAction(title: "Planning a home?", button: "Talk to us", target: Contact)
+    }
+
+    page Projects at "/projects" {
+        WebpartsCommon.Heading(text: "Selected projects")
+        // rows x columns, a limit, and a reference to the list
+        WebpartsCommon.Cards(items: projects, rows: 2, columns: 3, limit: 6)
+    }
+
+    page About at "/about" {
+        WebpartsCommon.Section(title: "The studio") {
+            WebpartsCommon.TextBlock(text: "We are four architects who believe a good plan starts with a long conversation.")
+            WebpartsCommon.Stats(items: numbers)
+        }
+        WebpartsCommon.Team(title: "The team", members: team, columns: 4)
+    }
+
+    page Contact at "/contact" {
+        WebpartsCommon.Columns(count: 2) {
+            // The form can send exactly the fields of Lead, nothing else.
+            // Both callbacks get the filled form and run at the same time.
+            WebpartsCommon.Form(
+                title: "Tell us about your project",
+                collects: Lead,
+                callbacks: [emailTheOwner, saveTheLead],
+                thanks: "Thank you. We will write back within two days."
+            )
+            WebpartsCommon.Map(address: "12 HaNamal St, Haifa")
+        }
+    }
+
+    // The history of everything that came in through the form. Only the owner may open it.
+    @auth(Owner)
+    page Admin at "/admin" {
+        WebpartsCommon.Heading(text: "Leads")
+        WebpartsCommon.DataTable(rows: Leads, columns: [received, name, email, message], newestFirst: received)
+    }
+}

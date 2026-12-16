@@ -1,0 +1,69 @@
+// What the contact form collects.
+data Lead {
+    name:    text
+    email:   email
+    message: text?
+}
+
+// Where the leads are kept. Each column says what it is for.
+@sqlite
+@sqlParamsOnly
+@scanForInjects
+database StudioData {
+    table Leads "Everyone who filled in the contact form." {
+        @min(2) @max(60)
+        @secCol({
+            human:  "really a normal name of a person",
+            intent: "Only letters of any language, spaces, hyphens, apostrophes and dots, with at least two letters. No digits and no other signs.",
+            agent:  "A letter is whatever Unicode calls a letter. A combining mark counts with its letter."
+        })
+        @scanForInjects({
+            intent: "Only letters of any language with their combining marks, spaces, hyphens, apostrophes and dots are allowed, so no tag, no line break and no other sign can reach the page or the e-mail."
+        })
+        name:     text   "The visitor's full name."
+
+        @scanForInjects({
+            intent: "Only letters and digits of any language and the signs @ . _ % + - are allowed, so no space, quote, angle bracket or line break can reach the page or the e-mail."
+        })
+        email:    email  "Where to write back."
+
+        @max(2000)
+        @scanForInjects({
+            intent: "Refuse a message that holds an HTML tag or a javascript: address, because it is shown on the Admin page and sent in an e-mail; everything else passes, also quotes, dashes and words of SQL.",
+            agent:  "A tag is a < followed by a letter, a slash or an exclamation mark."
+        })
+        message:  text?  "What they asked for."
+
+        received: date   "When the form arrived."
+    }
+}
+
+// One shared connection to the e-mail provider. Use it with a dot: Email.send(...)
+@provider("Resend")
+service Email "Sends e-mail on behalf of the studio." {
+    setting apiKey: secret
+    setting sender: email = "hello@studionoa.example"
+
+    function send(to: email, subject: text, body: text) {
+        human:  "send one email",
+        intent: "Send one e-mail to {to} with this subject and body, from {sender}.",
+        agent:  "One request to the provider. If the provider refuses, the caller gets a clear error."
+    }
+}
+
+// The two callbacks of the contact form. Inside a function, lines run in order.
+function emailTheOwner(lead: Lead) {
+    Email.send(
+        to: "noa@studionoa.example",
+        subject: "New lead from the site",
+        body: {
+            human:  "short summary of the lead",
+            intent: "A short summary of the lead: name, e-mail and the message.",
+            agent:  "Plain text, three lines."
+        }
+    )
+}
+
+function saveTheLead(lead: Lead) {
+    Leads.add(lead, received: now)
+}

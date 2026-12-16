@@ -1,0 +1,40 @@
+// A product page for a note-taking app.
+@svelte @static @tailwind
+website Notably {
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Notably", links: [Home, Plans])
+        body
+        WebpartsCommon.Footer(text: "Notably. Notes that find you.")
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Notes that find you", subtitle: "Write once. Find it when you need it.", cta: "See the plans", target: Plans)
+        WebpartsCommon.Features(title: "Why Notably", items: reasons, columns: 3)
+        webpart("one row with the words 'Trusted by teams at' followed by the five names in {companies}, written in grey")
+        WebpartsCommon.FAQ(title: "Questions", items: questions)
+    }
+
+    page Plans at "/plans" {
+        WebpartsCommon.Pricing(title: "Simple pricing", plans: plans)
+        WebpartsCommon.CallToAction(title: "Not sure yet?", button: "Back to the start", target: Home)
+    }
+}
+
+var reasons: WebpartsCommon.Feature[] = [
+    { icon: "🔎", title: "Search that works", text: "Find a note by any word in it." },
+    { icon: "🗂", title: "No folders",        text: "Notes group themselves by topic." },
+    { icon: "📱", title: "Everywhere",        text: "Phone, tablet and computer." }
+]
+
+var companies: text[] = ["Acme", "Globex", "Initech", "Umbrella", "Hooli"]
+
+var questions: WebpartsCommon.Question[] = [
+    { question: "Is there a free plan?", answer: "Yes, up to 100 notes." },
+    { question: "Can I export my notes?", answer: "Yes, at any time, as plain text." }
+]
+
+var plans: WebpartsCommon.Plan[] = [
+    { name: "Free", price: "$0",         features: ["100 notes"] },
+    { name: "Pro",  price: "$6 / month", features: ["Unlimited notes", "Search inside pictures"], highlighted: true }
+]

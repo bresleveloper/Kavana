@@ -1,0 +1,168 @@
+{
+  "verdict": "ready",
+  "by": "agent",
+  "date": "2026-12-14",
+  "summary": "Pressing left and right together now makes the banana do one full spin instead of stepping. Nothing in the change blocks the build.",
+  "units": {
+    "site": {
+      "effort": 2
+    },
+    "page:Home": {
+      "effort": 1
+    },
+    "page:About": {
+      "effort": 1
+    },
+    "interface:I_ArrowControl": {
+      "effort": 1
+    },
+    "webpart:Banana": {
+      "effort": 3
+    },
+    "webpart:Arrows": {
+      "effort": 2
+    }
+  },
+  "findings": [],
+  "about": {
+    "what": "changes",
+    "places": [
+      "webpart:Banana/on:pressLeft+pressRight"
+    ],
+    "kept": 0,
+    "since": "2026-12-14"
+  },
+  "fixed": [],
+  "form": 1,
+  "source": "3026da5a",
+  "seen": {
+    "site": {
+      "hash": "7314f01c",
+      "clauses": {
+        "stack": "30a4fd43",
+        "theme": "2057d142",
+        "layout": "3996eb08",
+        "routes": "6208dfaa"
+      },
+      "words": {
+        "theme": {
+          "human": "d98c6e69",
+          "intent": "6716e1de",
+          "agent": "0ad421fd"
+        }
+      }
+    },
+    "page:Home": {
+      "hash": "b2ecd953",
+      "clauses": {
+        "route": "afd27b5a",
+        "composition": "bde342b3"
+      },
+      "words": {}
+    },
+    "page:About": {
+      "hash": "3dd7e17a",
+      "clauses": {
+        "route": "3b8c1975",
+        "composition": "0b7b0292"
+      },
+      "words": {}
+    },
+    "interface:I_ArrowControl": {
+      "hash": "d684ce40",
+      "clauses": {
+        "about": "be519650",
+        "signal:pressUp": "dcb242c5",
+        "signal:pressDown": "dc3865f9",
+        "signal:pressLeft": "48dd81e4",
+        "signal:pressRight": "77343643"
+      },
+      "words": {}
+    },
+    "webpart:Banana": {
+      "hash": "915e90ac",
+      "clauses": {
+        "signature": "ce1aa81b",
+        "composition": "c6bbc746",
+        "webpart:1": "fc7d2656",
+        "on:pressUp": "3918a0be",
+        "on:pressDown": "9b978efc",
+        "on:pressLeft": "dfc6f259",
+        "on:pressRight": "8c9eee63",
+        "on:pressLeft+pressRight": "69234a1d"
+      },
+      "words": {
+        "webpart:1": {
+          "human": "d7ed9834",
+          "intent": "a12f5666",
+          "agent": "353b43c6"
+        },
+        "on:pressUp": {
+          "human": "89e53653",
+          "intent": "f0e5f699",
+          "agent": "77a8cdc0"
+        },
+        "on:pressDown": {
+          "human": "bb323378",
+          "intent": "51729f60",
+          "agent": "e259e41a"
+        },
+        "on:pressLeft": {
+          "human": "ffb465f8",
+          "intent": "ac581fc7",
+          "agent": "c8473890"
+        },
+        "on:pressRight": {
+          "human": "5b439b4d",
+          "intent": "4b5f0df6",
+          "agent": "c8473890"
+        },
+        "on:pressLeft+pressRight": {
+          "human": "9d22cb94",
+          "intent": "96e9002f",
+          "agent": "b4d34f60"
+        }
+      }
+    },
+    "webpart:Arrows": {
+      "hash": "b7fccf15",
+      "clauses": {
+        "signature": "d8fe5b82",
+        "composition": "93b15cd4",
+        "webpart:1": "f4bccfda",
+        "when:controls.pressUp": "b29c85ac",
+        "when:controls.pressDown": "b4083782",
+        "when:controls.pressLeft": "0f2a67a5",
+        "when:controls.pressRight": "db49e3f0"
+      },
+      "words": {
+        "webpart:1": {
+          "human": "41517049",
+          "intent": "52b3c0f7",
+          "agent": "a35fb934"
+        },
+        "when:controls.pressUp": {
+          "human": "976f2482",
+          "intent": "dffa6170",
+          "agent": "876a1910"
+        },
+        "when:controls.pressDown": {
+          "human": "8ba0c2f1",
+          "intent": "231ce057",
+          "agent": "a18a06df"
+        },
+        "when:controls.pressLeft": {
+          "human": "eb9621b2",
+          "intent": "a621033c",
+          "agent": "a18a06df"
+        },
+        "when:controls.pressRight": {
+          "human": "a26e1ce1",
+          "intent": "f6584ac1",
+          "agent": "a18a06df"
+        }
+      }
+    }
+  },
+  "replies": {}
+}

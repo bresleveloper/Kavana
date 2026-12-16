@@ -1,0 +1,41 @@
+// A page for a conference, with a countdown that a button can pause.
+@react @static @css
+website DevDay {
+
+    theme {
+        primary:    #5B3DF5
+        background: #0E0E1A
+        text:       #FFFFFF
+        font:       "Space Grotesk"
+        mood:       "techy and bright, a bit like a neon sign"
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "DevDay 2027", subtitle: "March 14, Tel Aviv")
+        var clock = Countdown()
+        PauseButton(target: clock)
+    }
+}
+
+interface I_Pausable "Something that can be paused and resumed." {
+    pause()
+    resume()
+}
+
+webpart Countdown() implements I_Pausable {
+    var clock = webpart("big numbers counting down to March 14 2027 at 9:00 in the morning, showing days, hours, minutes and seconds")
+
+    on pause()  => "the numbers stop changing and turn grey"
+    on resume() => "the numbers jump to the correct remaining time and continue counting"
+
+    return clock
+}
+
+webpart PauseButton(target: I_Pausable) {
+    var button = webpart("one round button that shows a pause sign while the clock runs and a play sign while it is paused")
+
+    when "the button is clicked while the clock runs"      => target.pause()
+    when "the button is clicked while the clock is paused" => target.resume()
+
+    return button
+}

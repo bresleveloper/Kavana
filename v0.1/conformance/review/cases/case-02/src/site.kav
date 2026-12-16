@@ -1,0 +1,21 @@
+// A site for an independent bookstore.
+@vue @static @css
+website PaperTrail {
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Paper Trail", links: [Home])
+        body
+        WebpartsCommon.Footer(text: "Paper Trail Books, 14 Allenby St")
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Books chosen by people who read them", subtitle: "An independent bookstore.")
+        webpart("the five best selling books this week, each with its price and how many copies are left in the shop")
+        WebpartsCommon.Testimonials(title: "Readers say", items: quotes)
+    }
+}
+
+var quotes: WebpartsCommon.Testimonial[] = [
+    { quote: "They always know what I should read next.", author: "Tamar G." },
+    { quote: "The only shop where I leave with more than I planned.", author: "Eli R." }
+]

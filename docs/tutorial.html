@@ -1,0 +1,2027 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavana: חוברת ההדרכה</title>
+<meta name="description" content="חוברת ההדרכה של Kavana, שפת תכנות שנקראת כמו פסאודו־קוד: המבנה כתוב כקוד, התיאורים כתובים במילים, וסוכנים בונים ממנה אתר אמיתי. כל השפה של גרסה 0.1, שיעור אחרי שיעור.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@300;400;600;700&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* the three colors of the theme block taught in lesson 3 */
+  --banana: #FFD93D; --coral: #FF6B6B; --ink: #1B1B2F;
+  --ink-2: #26263F; --ink-3: #3A3A5C;
+  --page: #FBFAFF; --text: #1B1B2F; --muted: #5C5C7B; --rule: #E3E1F2; --mint: #7BE0AD;
+  --display: "Karantina", "Arial Hebrew", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans Hebrew", "Segoe UI", "Arial Hebrew", "Noto Sans Hebrew", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Cascadia Mono", Menlo, monospace;
+  --measure: 40rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 1.125rem/1.75 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { text-decoration-color: var(--ink); }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+code { font-family: var(--mono); font-size: .88em; direction: ltr; unicode-bidi: isolate; background: #EFEDFB; padding: .08em .35em; border-radius: 4px; white-space: nowrap; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+
+/* ------------------------------------------------ hero */
+.hero { background: var(--ink); color: #F7F7FF; }
+.hero-in { max-width: 74rem; margin: 0 auto; padding: 2.5rem 1.5rem 3.5rem; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+.wordmark { grid-column: 1 / -1; display: flex; align-items: baseline; gap: .8rem; font: 500 .95rem var(--mono); direction: ltr; justify-content: flex-end; color: #B9B9D6; }
+.wordmark b { font: 700 1.25rem var(--mono); color: var(--banana); letter-spacing: -1px; }
+.wordmark b i { color: #fff; font-style: normal; }
+.hero h1 { font: 700 clamp(4.2rem, 11.5vw, 9.5rem)/.82 var(--display); color: var(--banana); letter-spacing: .005em; margin-bottom: 1.6rem; }
+.hero h1 span { display: block; }
+.hero p { max-width: 31rem; color: #D9D9EE; font-weight: 300; font-size: 1.2rem; line-height: 1.7; }
+.hero-links { display: flex; flex-wrap: wrap; gap: .9rem 1.6rem; margin-top: 1.8rem; font-weight: 600; }
+.hero-links a { text-decoration-color: var(--banana); }
+.hero-links a:hover { text-decoration-color: #fff; }
+
+/* ------------------------------------------------ the banana demo */
+.demo { direction: ltr; border-radius: 22px; outline: 0; position: relative; }
+.demo:focus-visible { outline: 3px solid var(--coral); outline-offset: 6px; }
+.demo.live .stage { box-shadow: inset 0 0 0 2px var(--banana); }
+.builds { display: grid; gap: 1.2rem; }
+.builds.two { grid-template-columns: repeat(2, minmax(0, 1fr)); direction: rtl; }
+.build { min-width: 0; direction: ltr; }
+#twinDemo { max-width: 46rem; }
+.build-name { direction: rtl; font: 600 .95rem var(--body); margin-bottom: .45rem; color: var(--muted); }
+.hero .build-name { display: none; }
+.stage { position: relative; height: 15.5rem; border-radius: 16px; background: #1B1B2F; overflow: hidden; box-shadow: inset 0 0 0 1px var(--ink-3); transition: box-shadow .15s; }
+.hero .stage { background: var(--ink-2); height: 17rem; }
+.floor { position: absolute; left: 50%; bottom: 1.5rem; width: 62%; height: 1.5rem; transform: translateX(-50%); border-radius: 50%; background: var(--coral); opacity: .9; }
+.v-b .floor { width: 78%; height: .55rem; border-radius: 3px; background: var(--banana); bottom: 1.7rem; opacity: 1; }
+.v-b .stage::before { content: ""; position: absolute; left: 50%; top: -30%; width: 80%; height: 130%; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 100%, rgba(255, 217, 61, .16), transparent 62%); }
+.bn-pos { position: absolute; left: 50%; bottom: 2.1rem; transition: transform .28s cubic-bezier(.3, 1.4, .5, 1); will-change: transform; }
+.v-b .bn-pos { transition: transform .16s steps(4); bottom: 2.2rem; }
+.bn-act { transform-origin: 50% 100%; }
+.bn-idle { transform-origin: 50% 100%; animation: sway 3.2s ease-in-out infinite; }
+.v-b .bn-idle { animation: bob 1.1s steps(2) infinite; }
+.bn-idle svg { display: block; width: 7.4rem; height: auto; margin-left: -3.7rem; }
+.v-b .bn-idle svg { width: 4.9rem; margin-left: -2.45rem; }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.pad { display: grid; grid-template-columns: repeat(3, 3rem); grid-template-rows: repeat(2, 3rem); gap: .4rem; justify-content: center; margin-top: .9rem; }
+.pad button { font: 700 1.05rem var(--mono); color: var(--ink); background: var(--banana); border: 0; border-radius: 50%; cursor: pointer; touch-action: manipulation; user-select: none; transition: transform .06s, background .1s; }
+.pad button.down, .pad button:active { transform: scale(.9); background: var(--coral); }
+.pad [data-k="up"] { grid-column: 2; grid-row: 1; } .pad [data-k="left"] { grid-column: 1; grid-row: 2; } .pad [data-k="down"] { grid-column: 2; grid-row: 2; } .pad [data-k="right"] { grid-column: 3; grid-row: 2; }
+.v-b .pad button { border-radius: 7px; background: var(--ink-2); color: var(--banana); box-shadow: inset 0 0 0 2px var(--banana), 0 4px 0 #0f0f1c; }
+.v-b .pad button.down, .v-b .pad button:active { transform: translateY(3px); box-shadow: inset 0 0 0 2px var(--coral), 0 1px 0 #0f0f1c; color: var(--coral); background: var(--ink-2); }
+.siglog { font: 400 .82rem/1.5 var(--mono); color: #A8A8C8; text-align: center; margin-top: .7rem; min-height: 1.3em; }
+.page .siglog { color: var(--muted); }
+.siglog b { color: var(--coral); font-weight: 500; }
+.demo-hint { direction: rtl; text-align: center; font-size: .95rem; color: #B9B9D6; margin-top: .5rem; }
+.page .demo-hint { color: var(--muted); }
+.kbd { font: 500 .8em var(--mono); direction: ltr; unicode-bidi: isolate; border: 1px solid currentColor; border-bottom-width: 2px; border-radius: 5px; padding: 0 .35em; opacity: .9; }
+
+/* ------------------------------------------------ page layout */
+.page { max-width: 74rem; margin: 0 auto; padding: 0 1.5rem 6rem; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 4rem; }
+.toc { position: sticky; top: 1.5rem; align-self: start; padding-top: 4.2rem; font-size: 1rem; max-height: 100vh; overflow: auto; }
+.toc ol { list-style: none; padding: 0; counter-reset: l; border-inline-start: 2px solid var(--rule); }
+.toc li { counter-increment: l; }
+.toc a { display: block; padding: .28rem .9rem .28rem 0; margin-inline-start: -2px; border-inline-start: 2px solid transparent; text-decoration: none; color: var(--muted); line-height: 1.45; }
+.toc a::before { content: counter(l) "  "; font: 500 .85rem var(--mono); color: #A3A3BE; }
+.toc a:hover { color: var(--text); }
+.toc a.on { color: var(--text); font-weight: 600; border-inline-start-color: var(--coral); }
+.toc .extra { margin-top: 1.2rem; padding-inline-start: .9rem; display: grid; gap: .3rem; }
+.toc .extra a { padding: 0; border: 0; margin: 0; text-decoration: underline; text-decoration-color: var(--coral); }
+.toc .extra a::before { content: none; }
+main { min-width: 0; }
+main > section { padding-top: 4.2rem; }
+main > section > :not(pre):not(.full) { max-width: var(--measure); }
+.num { display: block; font: 400 5rem/.8 var(--display); color: var(--coral); margin-bottom: .5rem; direction: ltr; text-align: right; }
+h2 { font: 700 2.9rem/1 var(--display); letter-spacing: .01em; margin-bottom: 1.1rem; }
+h3 { font: 700 1.25rem/1.4 var(--body); margin: 2.2rem 0 .5rem; }
+main p { margin-bottom: 1.05rem; }
+main ul, main ol { padding-inline-start: 1.3rem; margin-bottom: 1.05rem; }
+main li { margin-bottom: .35rem; }
+.lead { font-size: 1.3rem; line-height: 1.65; font-weight: 300; }
+.rule { border-inline-start: 4px solid var(--banana); padding: .15rem 1rem .15rem 0; margin: 1.4rem 0; font-weight: 600; }
+.aside { color: var(--muted); font-size: 1rem; }
+mark { background: linear-gradient(transparent 55%, var(--banana) 55%); color: inherit; padding: 0 .1em; }
+
+/* ------------------------------------------------ code */
+pre { margin: 1.3rem 0 1.5rem; direction: ltr; text-align: left; background: var(--ink); color: #D8D8EC; border-radius: 12px; padding: 1.05rem 1.25rem 1.15rem; overflow-x: auto; font: 400 .86rem/1.7 var(--mono); tab-size: 4; width: fit-content; min-width: min(100%, var(--measure)); max-width: 100%; }
+pre code { background: none; padding: 0; font-size: inherit; white-space: pre; border-radius: 0; unicode-bidi: normal; }
+.kw { color: #8FB4FF; } .flow { color: #D9A6F5; } .type { color: #7BE0AD; } .fn { color: #F3E9A8; } .prop, .id { color: #A9D4FF; }
+.str { color: #F0A58C; } .intent { color: var(--banana); } .ph { color: #A9D4FF; font-style: normal; font-weight: 500; } .num-t { color: #C6E2A3; } .deco { color: #F7C77E; } .com { color: #7A7A9E; }
+.human { color: #E9C7A6; font-style: italic; } .agent { color: #8FD6CF; } .unclear { color: var(--coral); } .wkey { color: #8C8CAE; }
+pre .add { display: block; margin: 0 -1.25rem; padding: 0 1.25rem; background: rgba(123, 224, 173, .13); box-shadow: inset 3px 0 0 var(--mint); }
+pre.plain { color: #C9C9E2; white-space: pre-wrap; }
+pre.wrap code { white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.plain .h { color: var(--banana); font-weight: 500; } pre.plain .h2 { color: var(--mint); font-weight: 500; } pre.plain .c { color: #D9A6F5; } pre.plain .n { color: #7A7A9E; } pre.plain .ok { color: var(--mint); } pre.plain .w { color: var(--banana); } pre.plain .ag { color: #8FD6CF; } pre.plain .hu { color: #E9C7A6; font-style: italic; }
+.cap { direction: rtl; font-size: .95rem; color: var(--muted); margin: -1rem 0 1.5rem; }
+.err { direction: ltr; text-align: left; font: 400 .88rem/1.6 var(--mono); background: #FFF0F0; border-inline-start: 4px solid var(--coral); border-radius: 0 8px 8px 0; padding: .7rem 1rem; margin: 1.2rem 0; color: #7A1F1F; overflow-x: auto; }
+.err b { color: #C22; font-weight: 500; }
+
+/* ------------------------------------------------ pieces */
+.ladder { list-style: none; padding: 0; margin: 1.5rem 0; border-top: 1px solid var(--rule); }
+.ladder li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); margin: 0; align-items: baseline; }
+.ladder b { font: 500 .95rem var(--mono); direction: ltr; unicode-bidi: isolate; text-align: right; }
+.ladder b.he { font: 600 1rem var(--body); direction: rtl; }
+.ladder li:last-child { border-bottom: 3px solid var(--ink); } .ladder li:last-child b { color: var(--coral); }
+.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 1.6rem 0; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; }
+.levels div { padding: 1rem 1.1rem 1.1rem; border-inline-start: 2px solid var(--ink); font-size: 1rem; line-height: 1.6; }
+.levels div:first-child { border-inline-start: 0; }
+.levels b { display: block; font: 700 1.9rem/1.1 var(--display); margin-bottom: .35rem; }
+.levels .l1 { background: var(--ink); color: #F7F7FF; } .levels .l2 { background: var(--banana); } .levels .l3 { background: #fff; }
+.btn { font: 600 1rem var(--body); background: var(--ink); color: var(--banana); border: 0; border-radius: 999px; padding: .65rem 1.25rem; cursor: pointer; }
+.btn:hover { background: var(--ink-2); }
+.btn.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn[aria-pressed="true"] { background: var(--mint); color: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.2rem 0; }
+.steps { list-style: none; padding: 0; counter-reset: s; margin: 1.4rem 0; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.4rem 1fr; gap: .2rem .8rem; margin-bottom: 1rem; }
+.steps li::before { content: counter(s); font: 700 2rem/1 var(--display); color: var(--coral); }
+.steps b { display: block; }
+.same { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin: 1.6rem 0; }
+.same h3 { margin-top: 0; }
+.same ul { margin: 0; }
+.lines3 { display: grid; grid-template-columns: 6.2rem 1fr; gap: 0; margin: 1.4rem 0; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; }
+.lines3 dt, .lines3 dd { margin: 0; padding: .75rem 1rem; border-top: 2px solid var(--ink); font-size: 1rem; line-height: 1.6; }
+.lines3 dt:first-of-type, .lines3 dt:first-of-type + dd { border-top: 0; }
+.lines3 dt { font: 500 1rem var(--mono); direction: ltr; text-align: left; background: var(--ink); }
+.lines3 .t-human { color: #E9C7A6; font-style: italic; } .lines3 .t-intent { color: var(--banana); } .lines3 .t-agent { color: #8FD6CF; }
+.lines3 dd b { display: block; }
+.map { direction: ltr; background: var(--ink); border-radius: 12px; padding: 1rem 1rem .6rem; margin: 1.4rem 0 1rem; overflow-x: auto; width: fit-content; max-width: 100%; }
+.map svg { display: block; font-family: var(--body); max-width: none; }
+.mp-coltitle { fill: #8C8CAE; font-size: 11px; }
+.mp-node rect { fill: var(--ink-2); stroke-width: 1.4; }
+.mp-k-page rect { stroke: #A9D4FF; } .mp-k-webpart rect { stroke: var(--banana); } .mp-k-function rect { stroke: #F3E9A8; } .mp-k-service rect { stroke: #D9A6F5; } .mp-k-table rect { stroke: #8FD6CF; }
+.mp-label { fill: #F7F7FF; font-size: 12.5px; font-weight: 600; } .mp-sub { fill: #A8A8C8; font-size: 10.5px; }
+.mp-edge { fill: none; stroke-width: 1.5; stroke-linejoin: round; }
+.mp-edge.mp-shows { stroke: #8C8CAE; } .mp-edge.mp-calls { stroke: #F3E9A8; } .mp-edge.mp-writes { stroke: var(--coral); } .mp-edge.mp-reads { stroke: #8FD6CF; }
+.mp-head.mp-shows { fill: #8C8CAE; } .mp-head.mp-calls { fill: #F3E9A8; } .mp-head.mp-writes { fill: var(--coral); } .mp-head.mp-reads { fill: #8FD6CF; }
+.legend { direction: rtl; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; font-size: .95rem; color: var(--muted); margin: 0 0 1.4rem; padding: 0; list-style: none; }
+.legend li { margin: 0; display: flex; align-items: center; gap: .5rem; }
+.legend i { width: 1.6rem; height: 0; border-top: 3px solid; display: inline-block; }
+.legend .k-shows { border-color: #8C8CAE; } .legend .k-calls { border-color: #C9B94A; } .legend .k-writes { border-color: var(--coral); } .legend .k-reads { border-color: #4DB8AE; }
+table.sheet { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 1rem; }
+table.sheet td { padding: .55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.sheet td:first-child { width: 52%; padding-inline-end: 1rem; }
+table.sheet code { white-space: pre-wrap; display: inline-block; font-size: .82rem; line-height: 1.5; }
+.next { display: grid; gap: .6rem; margin-top: 1.2rem; padding: 0; list-style: none; }
+.next li { margin: 0; }
+footer { background: var(--ink); color: #B9B9D6; padding: 2rem 1.5rem; text-align: center; font-size: .95rem; }
+
+@media (max-width: 62rem) {
+  .hero-in { grid-template-columns: 1fr; gap: 2rem; padding-bottom: 2.5rem; }
+  .hero .demo { order: 3; max-width: 26rem; margin: 0 auto; width: 100%; }
+  .page { grid-template-columns: 1fr; padding: 0 1rem 4rem; }
+  .toc { display: none; }
+  body { font-size: 1.06rem; }
+  h2 { font-size: 2.4rem; }
+  .lines3 { grid-template-columns: 1fr; } .lines3 dd { border-top: 0; }
+  .levels { grid-template-columns: 1fr; } .levels div { border-inline-start: 0; border-top: 2px solid var(--ink); } .levels div:first-child { border-top: 0; }
+  .same { grid-template-columns: 1fr; }
+  .ladder li { grid-template-columns: 1fr; gap: .1rem; }
+  .ladder b { text-align: right; }
+}
+@media (max-width: 34rem) { .builds.two { grid-template-columns: 1fr; } .hero-in { padding-inline: 1rem; } pre { border-radius: 0; margin-inline: -1rem; padding-inline: 1rem; } pre .add { margin: 0 -1rem; padding: 0 1rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bn-idle { animation: none !important; } .bn-pos { transition: none !important; } }
+/* ------------------------------------------------ frames, tables and the table of contents */
+.toc li.part { counter-increment: none; font: 600 .78rem/1.3 var(--body); color: #A3A3BE; padding: .85rem .9rem .15rem 0; }
+.toc li.part:first-child { padding-top: 0; }
+pre[hidden] { display: none; }
+pre[data-frame]:not(.one)::before { content: "חלק מקובץ"; display: block; direction: rtl; text-align: left; font: 500 .72rem/1 var(--body); color: #8C8CAE; margin: -.3rem 0 .5rem; }
+pre.one { margin: .45rem 0; padding: .5rem 1.25rem .55rem; min-width: min(100%, 22rem); }
+.mp-elabel { font-size: 10px; paint-order: stroke; stroke: var(--ink); stroke-width: 4px; stroke-linejoin: round; }
+.mp-elabel.mp-shows { fill: #8C8CAE; } .mp-elabel.mp-calls { fill: #F3E9A8; } .mp-elabel.mp-writes { fill: var(--coral); } .mp-elabel.mp-reads { fill: #8FD6CF; }
+table.sheet th { text-align: start; font: 700 1.05rem/1.4 var(--body); padding: 1.5rem 0 .35rem; border-bottom: 2px solid var(--ink); }
+table.sheet tr.grp:first-child th { padding-top: 0; }
+table.sheet.narrow td:first-child { width: 26%; } table.sheet.mid td:first-child { width: 38%; }
+pre.one + p { margin-top: 1.3rem; }
+a.ln { display: inline-block; font: 500 .75rem/1.55 var(--mono); padding: 0 .45em; border-radius: 999px; background: #EFEDFB; color: var(--muted); text-decoration: none; margin-inline-start: .15rem; direction: ltr; }
+a.ln:hover { background: var(--banana); color: var(--ink); }
+.tablewrap { overflow-x: auto; margin: 1.4rem 0 1.2rem; }
+table.grid { width: 100%; border-collapse: collapse; font-size: .98rem; line-height: 1.55; }
+table.grid th { text-align: start; font-weight: 600; background: var(--ink); color: #F7F7FF; padding: .55rem .8rem; vertical-align: bottom; }
+table.grid td { padding: .6rem .8rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.grid .en { display: block; font: 400 .78rem/1.5 var(--mono); color: var(--muted); direction: ltr; unicode-bidi: isolate; text-align: right; }
+#stages { min-width: 46rem; } #stages td:first-child { white-space: nowrap; }
+#sections td:first-child { width: 42%; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="wordmark"><span>language v0.1</span><b>{<i>"</i>} Kavana</b></div>
+    <div>
+      <h1><span>כותבים מה.</span><span>לא איך.</span></h1>
+      <p>Kavana היא שפת תכנות שנקראת כמו פסאודו־קוד. המבנה כתוב כקוד, והתיאורים כתובים במילים. מי שלא יודע לתכנת יכול לקרוא אותה ולהבין מה המערכת עושה, וסוכן כמו Claude בונה ממנה אתר אמיתי. הבננה שלצדכם מתוארת בקובץ אחד, והחוברת הזאת מלמדת לקרוא ולכתוב אותו.</p>
+      <div class="hero-links"><a href="#l1">לשיעור הראשון</a><a href="ide.html">לפתוח את ה־IDE</a><a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/index.md">ה־docs</a></div>
+    </div>
+    <div class="demo" id="heroDemo" tabindex="0" role="group" aria-label="הדגמה: בננה שמגיבה למקשי החצים. אחרי מיקוד, מקשי החצים מפעילים אותה; Escape משחרר."></div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="תוכן החוברת">
+    <ol>
+      <li class="part">אתר</li>
+      <li><a href="#l1">אתר בחמש שורות</a></li>
+      <li><a href="#l2">הרכיבים המוכנים</a></li>
+      <li><a href="#l3">ערכת העיצוב</a></li>
+      <li><a href="#l4">מה שעוטף כל דף</a></li>
+      <li class="part">מילים</li>
+      <li><a href="#l5">מילים במקום קוד</a></li>
+      <li><a href="#l6">שלוש שורות</a></li>
+      <li class="part">רכיבים שמדברים</li>
+      <li><a href="#l7">רכיב של הפרויקט</a></li>
+      <li><a href="#l8">חוזה</a></li>
+      <li><a href="#l9">חיווט</a></li>
+      <li><a href="#l10">שורה אחת</a></li>
+      <li><a href="#l11">שתי בניות, אותה כוונה</a></li>
+      <li class="part">נתונים ושרת</li>
+      <li><a href="#l12">צורת נתונים ותוכן</a></li>
+      <li><a href="#l13">בסיס נתונים</a></li>
+      <li><a href="#l14">שירות</a></li>
+      <li><a href="#l15">פונקציות</a></li>
+      <li><a href="#l16">גבול השרת</a></li>
+      <li><a href="#l17">כללים של עמודה</a></li>
+      <li><a href="#l18">אחרי החץ</a></li>
+      <li><a href="#l19">מי רשאי לפתוח דף</a></li>
+      <li><a href="#l20">נתונים מהשרת</a></li>
+      <li><a href="#l21">REST API לטבלה</a></li>
+      <li class="part">כל השפה</li>
+      <li><a href="#l22">טיפוסים</a></li>
+      <li><a href="#l23">שורות שמתחילות ב־@</a></li>
+      <li><a href="#l24">היכן כותבים תיאור</a></li>
+      <li><a href="#l25">כללי הכתיבה</a></li>
+      <li><a href="#l26">ספריות</a></li>
+      <li><a href="#l27">יחידות, סעיפים וכתובות</a></li>
+      <li class="part">לבנות</li>
+      <li><a href="#l28">לקרוא מערכת</a></li>
+      <li><a href="#l29">לעבוד עם הכלי</a></li>
+      <li><a href="#l30">לעבוד עם סוכן</a></li>
+    </ol>
+    <div class="extra"><a href="#sheet">דף עזר</a><a href="#six">ששת השלבים</a><a href="#where">כל השפה, לפי שיעור</a><a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/index.md">ה־docs</a><a href="ide.html">ה־IDE</a></div>
+  </nav>
+
+  <main>
+    <section id="intro">
+      <p class="lead">כל שפה חדשה נתנה לנו רשות לא לומר משהו. ב־C אמרנו הכול, כולל זיכרון. ב־C#&lrm; הפסקנו לדבר על זיכרון. כאן מפסיקים לדבר על המימוש.</p>
+      <ul class="ladder">
+        <li><b>C</b><span>כותבים זיכרון, סוקטים ולולאת האזנה.</span></li>
+        <li><b>C#&lrm;, Node.js</b><span>כותבים "כשמגיעה בקשה, עשה כך". השרת כבר לא ענייננו.</span></li>
+        <li><b class="he">"תעשה לי אתר"</b><span>לא כותבים כלום, ולכן גם אין מבנה, אין שמות ואין מה לקרוא.</span></li>
+        <li><b>Kavana</b><span>כותבים מה יש במערכת, מה כל חלק מבטיח לשכניו, ומה קורה באיזה סדר. הקוד האמיתי נוצר מזה, ואין צורך לראות אותו.</span></li>
+      </ul>
+      <p>השפה נכתבה קודם כול בשביל מי שלא יודע לתכנת ורוצה להבין מערכת: לקרוא אותה שורה אחרי שורה, ולשאול על כל שורה "מה זה". כלל אחד מלווה את כל החוברת:</p>
+      <div class="levels">
+        <div class="l1"><b>מוצהר</b>מה שכתוב כמבנה מחייב בדיוק. כלי בודק אותו בלי שום מודל.</div>
+        <div class="l2"><b>מתואר</b>מה שכתוב במילים מחייב במשמעות. לפי הכוונה בונים.</div>
+        <div class="l3"><b>הוחלט</b>מה שלא אמרתם, סוכן מחליט. ההחלטה נכתבת במקור, ליד מה שאמרתם.</div>
+      </div>
+      <p>החוברת מלמדת את כל השפה של גרסה 0.1, שיעור אחרי שיעור. שני דברים היא משאירה ל־docs: את <code>@restApiOData</code>, ואת הכתיבה של בלוק <code>api</code> בעצמכם. הרשימות המלאות, כמו כל הרכיבים המוכנים וכל הפקודות של הכלי, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/index.md">docs</a>, וכל שיעור מפנה לדף שלו שם.</p>
+      <p class="aside">Kavana פירושה כוונה. קובצי Kavana מסתיימים ב־<code>.kav</code>. כלי בדק כל דוגמה שבחוברת. דוגמה שלמה אפשר להדביק ב־<a href="ide.html">IDE</a> ולראות מה הכלי אומר עליה. דוגמה שמסומנת "חלק מקובץ" מראה רק את השורות שהשיעור מדבר עליהן.</p>
+    </section>
+
+    <section id="l1">
+      <span class="num">1</span>
+      <h2>אתר בחמש שורות</h2>
+<pre><code>website MyStudio {
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Hello, world")
+    }
+}</code></pre>
+      <p>הפרויקט מתחיל במילה <code>website</code>. היא ממלאת את התפקיד של <code>main</code>: היא אומרת מה בונים, ובכל פרויקט יש אחת בדיוק. בתוכה <code>page</code> מצהיר על דף, והמילה <code>at</code> נותנת לו את כתובת הדף. בתוך הדף שמים רכיבים. הסדר שבו הם כתובים הוא הסדר על המסך, מלמעלה למטה.</p>
+      <p class="aside">אין נקודה־פסיק, וההזחה אינה משמעותית. הסוגריים המסולסלים קובעים מה שייך למה.</p>
+
+      <h3>ממה בונים</h3>
+<pre><code>@vue @python @tailwind
+website MyStudio {
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Hello, world")
+    }
+
+    page About at "/about" {
+        WebpartsCommon.Heading(text: "About us")
+    }
+}</code></pre>
+      <p>השורה שמעל <code>website</code> היא דקורייטורים. הם אינם אומרים מה לבנות אלא ממה: <code>@vue</code> לצד הדפדפן, <code>@python</code> לצד השרת, ו־<code>@tailwind</code> לסגנון, כלומר לדרך שבה הצבעים, הרווחים והגופנים נכתבים בקוד. זה המקום היחיד שבו מופיע שם של טכנולוגיה. מחליפים דקורייטור, ואותו אתר נבנה במשהו אחר.</p>
+      <p>לאתר שאין לו צד שרת כותבים <code>@static</code> במקום הדקורייטור של השרת. זה אתר בלי שרת: דפים בלבד, בלי פונקציות, בלי שירותים ובלי בסיס נתונים.</p>
+<pre><code>@vue @static @tailwind
+website Leaflet {
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Open every day", subtitle: "From six in the morning.")
+    }
+}</code></pre>
+      <p class="aside">מדריך טכנולוגיה יש לשורה אחת בלבד: <code>@vue @python @tailwind</code>. מדריך לשורה אחרת, גם לזו שיש בה <code>@static</code>, עוד לא נבנה. פרויקט עם שורה אחרת אפשר לבדוק ולסקור, ועדיין אי אפשר לבנות. את כל הדקורייטורים תפגשו ב<a href="#l23">שיעור 23</a>.</p>
+    </section>
+
+    <section id="l2">
+      <span class="num">2</span>
+      <h2>הרכיבים המוכנים</h2>
+<pre><code>website StudioNoa {
+    page Projects at "/projects" {
+        WebpartsCommon.Heading(text: "Selected projects", level: 1)
+        WebpartsCommon.Cards(items: projects, columns: 3, limit: 6)
+    }
+}
+
+var projects: WebpartsCommon.Card[] = [
+    { title: "House on the Carmel", image: "img/carmel.jpg" },
+    { title: "Port Loft",           image: "img/port-loft.jpg" }
+]</code></pre>
+      <p>חלק של דף נקרא רכיב, <code>webpart</code>. עם השפה באים 23 רכיבים מוכנים: <code>Hero</code>, <code>Cards</code>, <code>Testimonials</code>, <code>Form</code> ואחרים. רכיב מוכן נכתב תמיד עם <code>WebpartsCommon.</code> לפני השם, כדי שיהיה ברור מאיפה הוא בא. שכחתם? הכלי עוצר ואומר מה לכתוב:</p>
+      <div class="err"><b>K107</b>  'Hero' is a ready-made webpart. Write it with its library:  WebpartsCommon.Hero(...)</div>
+      <p>לכל רכיב מוכן יש ערכים, וכל ערך ניתן בשמו: <code>text: "…"</code>, <code>columns: 3</code>. לכל ערך יש טיפוס, והכלי בודק כל אחד. יש ערכים שהם חובה, כמו <code>text</code> של הכותרת, ויש ערכים שלא חובה לתת. לחלק מהם יש ברירת מחדל: בלי <code>columns</code>, הכרטיסים מסתדרים בשלוש עמודות.</p>
+      <p><code>var</code> נותן שם, כאן לפיסת תוכן. הטיפוס <code>WebpartsCommon.Card[]</code> אומר לכלי אילו שדות מותרים בכל פריט, ולכן טעות הקלדה בשם של שדה נתפסת מיד.</p>
+<pre data-frame="studio-pages"><code>WebpartsCommon.Hero(
+    title:  "Homes that feel like you",
+    cta:    "See our work",
+    target: Projects,
+    align:  left
+)
+
+WebpartsCommon.Section(title: "What we do") {
+    WebpartsCommon.Columns(count: 2) {
+        WebpartsCommon.TextBlock(text: "Private homes, from the first sketch to the keys.")
+        WebpartsCommon.Image(src: "img/studio.jpg", alt: "The studio")
+    }
+}</code></pre>
+      <p>שלושה דברים חדשים כאן. <code>target: Projects</code> הוא שם של דף: הכפתור "See our work" מוביל אליו, והכלי בודק שיש דף כזה. <code>align: left</code> הוא אפשרות: מילה אחת מתוך רשימה קבועה, בלי מירכאות. ושני רכיבים, <code>WebpartsCommon.Section</code> ו־<code>WebpartsCommon.Columns</code>, מחזיקים רכיבים אחרים בתוך סוגריים מסולסלים.</p>
+      <p>אף רכיב מוכן לא נכתב מראש כקוד. השם שלו עומד במקום תיאור במילים, וכל פרויקט בונה אותו מהתיאור הזה, בטכנולוגיה שבחר. לכן רכיב מוכן לוקח את הצבעים ואת הגופן מערכת העיצוב של האתר שלכם, ואינו מביא משלו.</p>
+      <p class="aside">הרשימה המלאה, כל רכיב עם כל הערכים שלו, נמצאת ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/webparts.md">הרכיבים המוכנים</a>.</p>
+    </section>
+
+    <section id="l3">
+      <span class="num">3</span>
+      <h2>ערכת העיצוב</h2>
+<pre><code>website BananaDisco {
+    theme {
+        primary:    #FFD93D
+        accent:     #FF6B6B
+        background: #1B1B2F
+        font:       "Rubik"
+        radius:     16
+        mood:       "fun and bouncy, old arcade at night"
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "The Dancing Banana")
+    }
+}</code></pre>
+      <p><code>theme</code> הוא ערכת העיצוב של האתר. צבעים, גופנים ורדיוס הפינות הם ערכים מדויקים. בכל בנייה, אצל כל סוכן, הם יוצאים זהים, ואחרי הבנייה הכלי בודק שהם אכן בקוד. <code>mood</code> הוא המפתח היחיד שכתוב במילים, והוא התיאור הראשון שפגשתם. עוד שלושה שיעורים תראו מה קורה לו.</p>
+      <p class="aside">שלושת הצבעים שבדוגמה הם הצבעים של הדף שאתם קוראים. כל המפתחות של ערכת העיצוב נמצאים ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/types.md">טיפוסים, דקורייטורים וערכת העיצוב</a>.</p>
+    </section>
+
+    <section id="l4">
+      <span class="num">4</span>
+      <h2>מה שעוטף כל דף</h2>
+<pre><code>website StudioNoa {
+    layout {
+        WebpartsCommon.Navbar(brand: "Studio Noa", links: [Home, About])
+        body
+        WebpartsCommon.Footer(text: "Studio Noa Architects")
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Homes that feel like you")
+    }
+
+    page About at "/about" {
+        WebpartsCommon.Heading(text: "About the studio")
+    }
+}</code></pre>
+      <p><code>layout</code> הוא מה שעוטף כל דף: מה שכתוב בו מופיע בכל הדפים של האתר. המילה <code>body</code> מסמנת את המקום שבו נכנס הדף עצמו. כאן יש סרגל ניווט מעל כל דף, ושורה תחתונה מתחתיו.</p>
+      <p><code>links: [Home, About]</code> היא רשימה, בסוגריים מרובעים, של שמות של דפים. הכלי בודק שכל שם ברשימה הוא דף שקיים. שיניתם שם של דף ושכחתם את הרשימה? תקבלו שגיאה, ולא קישור שבור.</p>
+      <p class="aside">לאתר יש <code>layout</code> אחד. ואם שכחתם בו את <code>body</code>, הכלי מזהיר שלדפים אין היכן להופיע (<code>K053</code>).</p>
+    </section>
+
+    <section id="l5">
+      <span class="num">5</span>
+      <h2>מילים במקום קוד</h2>
+<pre><code>website BananaDisco {
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "The Dancing Banana")
+
+        // no ready-made webpart does this, so we describe it
+        webpart("three tiny bananas that wave when the mouse passes over them")
+    }
+}</code></pre>
+      <p>כשאין רכיב מוכן, כותבים <code>webpart("…")</code> ומתארים במילים שלכם. זה רכיב לכל דבר, רק שהוא נבנה ממשפט.</p>
+      <p>לא צריך לנסח יפה. כותבים כמו שמדברים. את הניסוח המדויק עושה סוכן, בשיעור הבא.</p>
+      <div class="rule">מה שבתיאור מחייב. מה שבהערה, אחרי <code>//</code>, לא קיים מבחינת הבנייה.</div>
+      <p class="aside">בינתיים כותבים תיאורים באנגלית. תרגום משפות אחרות מתוכנן להמשך.</p>
+    </section>
+
+    <section id="l6">
+      <span class="num">6</span>
+      <h2>שלוש שורות</h2>
+      <p>כתבתם שורה אחת. לפני שבונים משהו, סוכן אחד קורא את כל המקור, וכל תיאור של שורה אחת הופך לשלוש שורות, בתוך המקור עצמו. לשלב הזה קוראים הסקירה.</p>
+<pre class="wrap" data-frame="page"><code>webpart({
+    human:  "a cute banana standing on a little stage, moving a bit when idle",
+    intent: "A cheerful cartoon banana standing on a small round stage. It sways gently when nothing is happening.",
+    agent:  "One drawing with a smiling face, about a third as tall as the stage.",
+    agent:  "The sway is a slow three second loop."
+})</code></pre>
+      <dl class="lines3">
+        <dt class="t-human">human</dt><dd><b>שורת האדם: מה שאמרתם.</b>במילים שלכם, בדיוק כמו שנכתב. סוכן אינו משנה אותה מעצמו. גם פרט שכתוב רק כאן מחייב.</dd>
+        <dt class="t-intent">intent</dt><dd><b>שורת הכוונה: מה שהובן.</b>עיקר מה ששורת האדם אומרת, בניסוח מדויק. הסקירה כותבת אותה, ואפשר גם לכתוב אותה ביד.</dd>
+        <dt class="t-agent">agent</dt><dd><b>שורת הסוכן: מה שהוחלט.</b>לא אמרתם כמה גדולה הבננה, אז סוכן החליט, וכתב את זה כאן. החלטה אחת בשורה, משפט קצר של עד 120 תווים, ולכל היותר שלוש שורות כאלה.</dd>
+      </dl>
+      <p>כך כל מי שקורא את המקור רואה במקום אחד מה ביקשו, מה הובן ומה הוחלט. בונים לפי שלוש השורות יחד: הבונה מקבל את שלושתן, וגם הסוכן שבודק את הקוד אחריו.</p>
+
+      <h3>מה עורכים, ומה קורה אז</h3>
+      <ul>
+        <li><b>רוצים משהו אחר?</b> עורכים את שורת האדם. עריכה שלה בונה מחדש את התיאור הזה, ורק אותו, גם כשהיא תיקון של מילה אחת. הסקירה מחליטה אם הכוונה השתנתה, וכותבת את שורת הכוונה מחדש רק אם כן.</li>
+        <li><b>לא מסכימים עם החלטה?</b> עורכים את שורת הסוכן, או מוחקים אותה.</li>
+        <li><b>שורת האדם ושורת הכוונה סותרות זו את זו?</b> הבנייה נעצרת. אף סוכן אינו מנחש: שואלים אתכם איזו מהשתיים נכונה.</li>
+        <li><b>שורת סוכן סותרת את השתיים שמעליה?</b> היא תמיד נכנעת. הסקירה מתקנת או מוחקת אותה, והבנייה ממשיכה. בסוף הבנייה אתם מקבלים רשימה של כל החלטה שתוקנה או נמחקה כך, עם הנוסח הקודם שלה.</li>
+      </ul>
+
+      <h3>כשאי אפשר להבין</h3>
+      <p>אם כתבתם משהו שאי אפשר לבנות ממנו, הסוכן אינו מנחש. במקום שורת כוונה הוא כותב שורת <code>unclear</code>, ואומר בה מה חסר לו:</p>
+<pre class="wrap" data-frame="page"><code>webpart({
+    human:   "make it pop",
+    unclear: "This does not say what should appear on the page or what it should do."
+})</code></pre>
+      <div class="err"><b>K310</b>  The agent could not find an intent here: This does not say what should appear on the page or what it should do. Rewrite the human line, then remove this line.</div>
+      <p>הבנייה נעצרת כאן, עד שתכתבו בשורת האדם מה באמת רציתם ותמחקו את שורת ה־<code>unclear</code>.</p>
+      <p class="aside">כל הכללים של שלוש השורות, ובהם מה קורה לתיאור אחרי מיזוג ב־git, נמצאים ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/descriptions.md">תיאורים</a>.</p>
+    </section>
+
+    <section id="l7">
+      <span class="num">7</span>
+      <h2>רכיב של הפרויקט</h2>
+<pre><code>website BananaDisco {
+    page Home at "/" {
+        Banana()
+    }
+}
+
+webpart Banana() {
+    webpart("a cute banana standing on a little stage, moving a bit when idle")
+}</code></pre>
+      <p>רכיב שרוצים להשתמש בו שוב, או שמשהו צריך לדבר איתו, מקבל שם. <code>webpart</code> ואחריו שם מצהירים על רכיב של הפרויקט. הוא פונקציה: יש לו שם, הוא יכול לקבל ערכים, והוא מחזיר חלק אחד של דף. משתמשים בו בשמו בלבד, <code>Banana()</code>, בלי שום דבר לפניו.</p>
+      <p>המילה <code>webpart</code> עושה שתי עבודות, והמקום מבדיל ביניהן. בראש קובץ, עם שם אחריה, היא מצהירה על רכיב. בתוך דף או בתוך רכיב, עם סוגריים אחריה, היא בונה רכיב ממילים.</p>
+      <div class="rule">שורה אחת בפנים? היא מה שהרכיב מחזיר, ואין צורך ב־<code>return</code>.</div>
+      <p>"שורה אחת" פירושה פקודה אחת. אחרי הסקירה התיאור של הבננה גדל לכמה שורות, והוא עדיין פקודה אחת. גם אז אין צורך ב־<code>return</code>:</p>
+<pre class="wrap" data-frame="banana-page"><code>webpart Banana() {
+    webpart({
+        human:  "a cute banana standing on a little stage, moving a bit when idle",
+        intent: "A cheerful cartoon banana standing on a small round stage. It sways gently when nothing is happening.",
+        agent:  "One drawing with a smiling face, about a third as tall as the stage."
+    })
+}</code></pre>
+
+      <h3>רכיב שמקבל ערכים</h3>
+<pre><code>website Demo {
+    page Home at "/" {
+        Greeting(name: "Noa")
+        Greeting(name: "Dan", loud: true)
+    }
+}
+
+webpart Greeting(name: text, loud: bool = false) {
+    webpart("a line that says hello to {name}, in capital letters when {loud} is true")
+}</code></pre>
+      <p>בסוגריים שאחרי השם מצהירים על הערכים שהרכיב מקבל: שם, נקודתיים וטיפוס. ערך שיש לו ברירת מחדל, כמו <code>loud</code>, לא חובה לתת. בתוך התיאור, <code>{name}</code> מצביע על ערך בשמו. כך ברור שהכוונה לערך שהרכיב קיבל, ולא למילה name.</p>
+      <p class="aside">ב־IDE אפשר להפוך תיאור שכתוב בתוך דף לרכיב בעל שם בפעולה אחת: מציבים את הסמן על התיאור, לוחצים <span class="kbd">Ctrl+.</span> ובוחרים Make this a webpart of its own.</p>
+    </section>
+
+    <section id="l8">
+      <span class="num">8</span>
+      <h2>חוזה</h2>
+<pre data-frame="banana-page"><code>interface I_ArrowControl "Directional control, like the arrow keys on a keyboard." {
+    pressUp(duration: ms)     "Up was pressed and released. duration is how long it was held."
+    pressDown(duration: ms)
+    pressLeft(duration: ms)
+    pressRight(duration: ms)
+}
+
+webpart Banana() implements I_ArrowControl {
+    var banana = new webpart("a cute banana standing on a little stage, moving a bit when idle")
+
+    on pressUp(duration)    => "jump! longer press, higher jump"
+    on pressDown(duration)  => "duck"
+    on pressLeft(duration)  => "step left"
+    on pressRight(duration) => "step right"
+
+    return banana
+}</code></pre>
+      <p>שם של ממשק מתחיל תמיד ב־<code>I_</code>, כמו <code>I_ArrowControl</code>, כדי שיהיה ברור בכל מקום שזה ממשק. הכלי מחייב את זה כבר בשלב 1. כתבתם <code>interface ArrowControl</code>, בלי <code>I_</code>? זו שגיאה, והכלי אומר מה לכתוב:</p>
+      <div class="err"><b>K023</b>  The name of an interface starts with I_: write I_ArrowControl instead of ArrowControl.</div>
+      <p>שם שמתחיל ב־<code>I_</code> שמור לממשקים בלבד: רכיב, טבלה, פונקציה או כל דבר אחר ששמו מתחיל כך הוא שגיאה (<code>K024</code>). ו־<code>I_</code> לבדו אינו שם: אחריו חייב לבוא שם של ממשק (גם זה <code>K023</code>).</p>
+      <p><code>interface</code> מצהיר על ממשק: חוזה בין רכיבים. הוא רשימה של אותות, ולכל אות יש שם וערכים עם טיפוסים. <code>ms</code> הוא משך זמן באלפיות שנייה. הממשק אומר מה אפשר לומר לרכיב, ולא מה יקרה.</p>
+      <p>המשפט שבמירכאות אחרי השם של הממשק, ואחרי האות <code>pressUp</code>, הוא משפט רגיל שאומר בשביל מה הדבר. הוא נכתב בשביל מי שקורא, והבונה מקבל אותו כמו שהוא. הוא אינו תיאור: הסקירה אינה הופכת אותו לשלוש שורות. משפט כזה לא חובה לכתוב.</p>
+      <p>רכיב שכותב <code>implements</code> מתחייב לטפל בכל אות של הממשק. כל שורת <code>on</code> מחברת אות אחד לתיאור: כשהאות מגיע, קורה מה שהתיאור אומר. מחקתם שורה? הבנייה נעצרת:</p>
+      <div class="err"><b>K201</b>  Banana implements I_ArrowControl but has no line for: pressRight.</div>
+      <p>זה בדיוק מה שקורה למחלקה ב־C#&lrm; שלא מימשה מתודה של interface. ההבדל היחיד הוא שגוף המתודה כתוב במילים.</p>
+      <div class="rule">יותר משורה אחת? נותנים למה שנבנה שם, עם <code>var</code>, ומסיימים ב־<code>return</code>.</div>
+      <p class="aside">המילה <code>new</code> אינה חובה ואינה משנה דבר. מי שרגיל ל־C#&lrm; יכול לכתוב אותה.</p>
+    </section>
+
+    <section id="l9">
+      <span class="num">9</span>
+      <h2>חיווט</h2>
+<pre data-frame="contract"><code>webpart Arrows(controls: I_ArrowControl) {
+    var pad = new webpart("4 arrow buttons like on a keyboard, real keys should work too")
+
+    when "up arrow let go"    => controls.pressUp(duration)
+    when "down arrow let go"  => controls.pressDown(duration)
+    when "left arrow let go"  => controls.pressLeft(duration)
+    when "right arrow let go" => controls.pressRight(duration)
+
+    return pad
+}
+
+website BananaDisco {
+    page Home at "/" {
+        var banana = Banana()
+        Arrows(controls: banana)
+    }
+}</code></pre>
+      <p>הצד השולח הוא תמונת ראי. אצל הבננה אות מפעיל מילים, ב־<code>on</code>. אצל החצים מילים מפעילות אות, ב־<code>when</code>: כשקורה מה שהתיאור אומר, האות נשלח.</p>
+      <p>ומה זה <code>duration</code> שבסוגריים? אף שורה ברכיב הזה לא הצהירה עליו. שם שעומד לבדו בשורת <code>when</code>, והוא השם של הערך שהאות מקבל, פירושו "הערך שהתיאור הזה מודד". התיאור אומר שחץ שוחרר, והאות <code>pressUp</code> מבקש משך זמן. לכן הבונה מודד כמה זמן החץ היה לחוץ, ושולח את זה.</p>
+      <p>החצים אינם יודעים שיש בננה. הם יודעים רק שקיבלו משהו שמממש את <code>I_ArrowControl</code>. את החיבור עושים בדף: <code>var</code> נותן לבננה שם, והשם עובר לחצים כערך. שורה עם <code>var</code> שמה את הרכיב בדף בדיוק כמו אותה שורה בלי <code>var</code>. היא רק מוסיפה שם.</p>
+      <p>הכלי בודק את החיבור. אם תעבירו רכיב שאינו מממש את הממשק, תקבלו שגיאה לפני שנבנה משהו:</p>
+      <div class="err"><b>K103</b>  'logo' is a Logo, which does not implement I_ArrowControl.</div>
+    </section>
+
+    <section id="l10" class="wide">
+      <span class="num">10</span>
+      <h2>שורה אחת</h2>
+      <p>בשביל השינוי הזה כל השאר קיים. רוצים שלחיצה על ימינה ועל שמאלה יחד תסובב את הבננה. זו שורה אחת בבננה:</p>
+<pre id="spinOff" data-frame="spin"><code>webpart Banana() implements I_ArrowControl {
+    var banana = new webpart("a cute banana standing on a little stage, moving a bit when idle")
+
+    on pressUp(duration)    => "jump! longer press, higher jump"
+    on pressDown(duration)  => "duck"
+    on pressLeft(duration)  => "step left"
+    on pressRight(duration) => "step right"
+
+    return banana
+}</code></pre>
+<pre id="spinOn" data-frame="spin" hidden><code>webpart Banana() implements I_ArrowControl {
+    var banana = new webpart("a cute banana standing on a little stage, moving a bit when idle")
+
+    on pressUp(duration)    => "jump! longer press, higher jump"
+    on pressDown(duration)  => "duck"
+    on pressLeft(duration)  => "step left"
+    on pressRight(duration) => "step right"
+    on pressLeft + pressRight => "do a full spin"
+
+    return banana
+}</code></pre>
+      <div class="btn-row"><button class="btn" id="spinToggle" aria-pressed="false">להוסיף את השורה</button></div>
+      <p><code>on a + b</code> מטפל בשני אותות שמגיעים יחד. בצורה הזאת כותבים את האותות בלי הערכים שלהם. "יחד" פירושו בתוך 150 אלפיות שנייה זה מזה. כשהשורה הזאת פועלת, השורות של כל אות לבדו אינן פועלות: הבננה מסתובבת, ואינה צועדת. לכן אות שיכול להיות חצי של זוג מחכה 150 אלפיות שנייה לפני שהשורה שלו פועלת. את זה קובעת השפה. תיאור אינו יכול לבקש זמן אחר או תנאי אחר.</p>
+      <p>הכלי משווה את המקור למה שנבנה בפעם הקודמת. זה מה שהוא מוצא:</p>
+<pre class="plain" id="planBox"></pre>
+      <p id="planText">אין שינוי במקור, ולכן אין מה לבנות. לחצו על הכפתור וראו מה משתנה.</p>
+    </section>
+
+    <section id="l11" class="wide">
+      <span class="num">11</span>
+      <h2>שתי בניות, אותה כוונה</h2>
+      <p>כל יחידה שצריך לבנות מקבלת תדריך: מסמך קצר באנגלית, שהכלי כותב מהמקור. זה כל מה שהבונה של היחידה מקבל. כך נראה התדריך של הבננה:</p>
+<pre class="plain" id="briefBox"></pre>
+      <p class="cap">התדריך מקוצר כאן. שורה של שלוש נקודות מסמנת שורות שהושמטו.</p>
+      <p>שימו לב מה יש בו: לכל תיאור, שלוש השורות שלו. שורת האדם, במילים שלכם, מגיעה אל הבונה יחד עם שורת הכוונה ועם שורות הסוכן, והוא בונה לפי שלושתן יחד. פרט שכתבתם רק בשורת האדם מחייב אותו.</p>
+      <p>הבונה רק קורא קבצים וכותב קבצים. הוא אינו מריץ שום פקודה במחשב, ואינו עורך את המקור. מה שהוא מחליט הוא מדווח, והכלי כותב את ההחלטה לשורת סוכן במקור.</p>
+
+      <h3>מה שלא נאמר, כל בונה מחליט בעצמו</h3>
+      <p>שני סוכנים קיבלו את אותה שורת אדם ואת אותה שורת כוונה, לפני שנכתבה שורת סוכן. לחצו על אחת הבמות ואז על מקשי החצים: שתי הבננות מקבלות את אותם אותות.</p>
+      <div class="demo full" id="twinDemo" tabindex="0" role="group" aria-label="שתי בניות של אותו מקור. אחרי מיקוד, מקשי החצים מפעילים את שתיהן; Escape משחרר."></div>
+      <div class="btn-row"><button class="btn alt" id="chordBtn" hidden>ימינה ושמאלה יחד</button></div>
+      <div class="same">
+        <div><h3>זהה בשתיהן</h3><ul><li>ארבעת האותות, בשמם ובטיפוסיהם</li><li>מה קורה בכל אות: קפיצה, התכופפות, צעד</li><li>שלושת צבעי הערכה</li><li>החיבור בין החצים לבננה</li></ul></div>
+        <div><h3>שונה, כי אף שורה לא אמרה</h3><ul><li>הציור של הבננה והגודל שלה</li><li>צורת הכפתורים והסידור שלהם</li><li>קצב התנועה</li><li>צורת הבמה</li></ul></div>
+      </div>
+      <p>בשביל זה קיימת שורת הסוכן. ברגע שסוכן כותב בה "ציור אחד עם פנים מחייכות, בגובה שליש מהבמה", גם זה מחייב: בכל בנייה, ואצל כל מי שעושה פול.</p>
+      <p class="aside">שתי הבניות שכאן נכתבו ביד בשביל ההדגמה. הן אינן פלט של סוכן.</p>
+    </section>
+
+    <section id="l12">
+      <span class="num">12</span>
+      <h2>צורת נתונים ותוכן</h2>
+<pre class="wrap"><code>website Bakery {
+    page Home at "/" {
+        Shelf(breads: breads)
+    }
+}
+
+data Bread {
+    name:   text
+    price:  money
+    photo:  image?
+    seeds:  text[]
+}
+
+var breads: Bread[] = [
+    { name: "Sourdough", price: 6, seeds: ["sesame"] },
+    { name: "Rye",       price: 5, seeds: [] }
+]
+
+webpart Shelf(breads: Bread[]) {
+    webpart("a shelf with one card for each bread of {breads}: the photo when there is one, the name, the price, and the seeds as small tags")
+}</code></pre>
+      <p><code>data</code> מצהיר על צורת נתונים: שדות, ולכל שדה טיפוס. הסימן <code>?</code> אחרי טיפוס אומר שאת השדה לא חובה למלא, ו־<code>[]</code> אומר רשימה. צורת נתונים היא בעצמה טיפוס: <code>Bread[]</code> היא רשימה של לחמים.</p>
+      <p><code>var</code> בראש קובץ, מחוץ לכל דף, הוא תוכן: ערך בעל שם, שכל הקבצים של הפרויקט מכירים. הכלי בודק כל פריט מול הצורה. שדה חובה שחסר, שדה שאין בצורה, או טקסט במקום מספר, הם שגיאות. עריכה של ערך בתוכן בונה מחדש רק את פיסת התוכן הזאת.</p>
+      <p class="aside">לרכיבים המוכנים יש צורות נתונים משלהם, כמו <code>WebpartsCommon.Card</code> מ<a href="#l2">שיעור 2</a>. הן נכתבות כמו הרכיבים עצמם, עם <code>WebpartsCommon.</code> לפני השם.</p>
+    </section>
+
+    <section id="l13">
+      <span class="num">13</span>
+      <h2>בסיס נתונים</h2>
+<pre data-frame="server"><code>@sqlite
+database StudioData {
+    table Leads "Everyone who filled in the contact form." {
+        name:     text   "The visitor's full name."
+        email:    email  "Where to write back."
+        message:  text?  "What they asked for."
+        received: date   "When the form arrived."
+    }
+}</code></pre>
+      <p><code>database</code> מצהיר על בסיס נתונים, ובתוכו טבלאות. <code>table</code> מצהיר על טבלה: עמודות, ולכל עמודה טיפוס. כל טבלה וכל עמודה אומרות במשפט אחד בשביל מה הן. מי שקורא את המקור מבין מה נשמר ולמה.</p>
+      <p>השמות אומרים בשביל מה הדבר, ולא איך הוא נשמר: <code>received</code>, ולא שם טכני. המנוע של בסיס הנתונים, כמו כל טכנולוגיה, הוא דקורייטור: <code>@sqlite</code> שומר את הטבלאות בקובץ של SQLite. מה מותר לכל עמודה לקבל כותבים מעליה: על כך ב<a href="#l17">שיעור 17</a>.</p>
+      <p class="aside">בסיס נתונים צריך שרת. באתר שאין מעליו דקורייטור של צד השרת, הכלי מזהיר (<code>K400</code>).</p>
+    </section>
+
+    <section id="l14">
+      <span class="num">14</span>
+      <h2>שירות</h2>
+<pre data-frame="server"><code>@provider("Resend")
+service Email "Sends e-mail on behalf of the studio." {
+    setting apiKey: secret
+    setting sender: email = "hello@studionoa.example"
+
+    function send(to: email, subject: text, body: text) {
+        "send one email from {sender}"
+    }
+}</code></pre>
+      <p><code>service</code> מצהיר על שירות: חיבור אחד למשהו שמחוץ למערכת, כמו דואר. מצהירים עליו פעם אחת, והוא יחיד בכל המערכת. הדקורייטור <code>@provider("Resend")</code> אומר מי הספק החיצוני שהשירות מדבר איתו. בשירות משתמשים עם נקודה: <code>Email.send(…)</code>.</p>
+      <p><code>setting</code> הוא הגדרה של השירות. הגדרה מהטיפוס <code>secret</code> היא סוד, כמו מפתח שהספק נותן. אין לה ערך במקור לעולם: הערך בא מהסביבה שבה האתר רץ. הגדרה אחרת יכולה לקבל ערך התחלתי, כמו <code>sender</code> כאן, ותיאור מצביע עליה בשמה: <code>{sender}</code>.</p>
+      <p>הגוף של פונקציה של שירות הוא תיאור אחד: במילים שלכם, מה היא עושה מול הספק. כמו כל תיאור, הוא הופך בסקירה לשלוש שורות.</p>
+    </section>
+
+    <section id="l15">
+      <span class="num">15</span>
+      <h2>פונקציות</h2>
+<pre data-frame="studio-top"><code>function handleTheLead(lead: Lead) {
+    "trim the spaces around the name and the email of the lead"
+    Leads.add(lead, received: now)
+    tellTheOwner(lead)
+}
+
+function tellTheOwner(lead: Lead) {
+    Email.send(
+        to: "noa@studionoa.example",
+        subject: "New lead",
+        body: { human: "short summary of the lead" }
+    )
+}</code></pre>
+      <p><code>function</code> מצהיר על פונקציה. פונקציה רצה בצד השרת, והשורות שבה רצות לפי הסדר, אחת אחרי השנייה. שורה של פונקציה היא אחד מארבעה דברים:</p>
+      <ul>
+        <li>קריאה לשירות: <code>Email.send(…)</code>.</li>
+        <li>שורה שנוספת לטבלה: <code>Leads.add(…)</code>.</li>
+        <li>קריאה לפונקציה אחרת: <code>tellTheOwner(lead)</code>.</li>
+        <li>שורה במילים: תיאור של מה שצריך לקרות במקום הזה, כמו השורה הראשונה של <code>handleTheLead</code>.</li>
+      </ul>
+
+      <h3>איך מתמלאות העמודות</h3>
+      <p><code>Leads.add(lead, received: now)</code> מוסיף שורה אחת לטבלה. השדות של <code>lead</code> ממלאים את העמודות שיש להן אותו שם: <code>name</code>, <code>email</code> ו־<code>message</code>. כל עמודה שנשארה ניתנת בשמה, וכאן זו <code>received</code>. <code>now</code> הוא ערך שבא עם השפה: הרגע שבו השורה רצה. עמודה שלא קיבלה ערך היא שגיאה:</p>
+      <div class="err"><b>K102</b>  Leads.add leaves this column without a value: received (date).</div>
+
+      <h3>תיאור במקום ערך</h3>
+      <p>ב־<code>body: { human: "short summary of the lead" }</code> לא כתבתם את הטקסט של ההודעה. תיארתם אותו, והוא נכתב בכל פעם מחדש, לפי הפנייה שהגיעה. תיאור במקום ערך נכתב תמיד בצורה המלאה, עם <code>human:</code>. טקסט רגיל במירכאות, כמו <code>subject: "New lead"</code>, הוא הטקסט עצמו.</p>
+    </section>
+
+    <section id="l16">
+      <span class="num">16</span>
+      <h2>גבול השרת</h2>
+<pre data-frame="studio-rest"><code>@vue @python @tailwind
+website StudioNoa {
+    page Contact at "/contact" {
+        WebpartsCommon.Heading(text: "Write to us")
+        WebpartsCommon.Form(
+            collects:  Lead,
+            callbacks: [emailTheOwner, saveTheLead],
+            thanks:    "Thank you."
+        )
+    }
+}</code></pre>
+      <p>שירותים וטבלאות נמצאים בצד השרת. רכיב מגיע אל השרת בשלוש דרכים:</p>
+      <ul>
+        <li>הוא קורא לפונקציה.</li>
+        <li>הוא מבקש נתון מנקודת קצה, כתובת בשרת שנותנת נתון: <a href="#l20">שיעור 20</a>.</li>
+        <li>הוא פונה ל־REST API של טבלה, דרך רגילה לתוכנה לדבר עם הטבלה ברשת: <a href="#l21">שיעור 21</a>.</li>
+      </ul>
+      <p>זה גבול השרת. רכיב שמנסה לדלג עליו נעצר בבדיקה:</p>
+      <div class="err"><b>K213</b>  Email is a service: it lives on the server. Use it from a function, and call that function here.</div>
+      <p>בזכות הגבול הזה רשימת נקודות הכניסה שלמה: כל מה שיכול להיכנס למערכת עובר דרך דף, טופס, פונקציה, נקודת קצה או REST API של טבלה, שהצהירו עליהם. על הרשימה הזאת ב<a href="#l28">שיעור 28</a>.</p>
+
+      <h3>טופס ופונקציות חוזרות</h3>
+      <p><code>WebpartsCommon.Form</code> מציג תיבת קלט אחת לכל שדה של <code>Lead</code>, ושום דבר אחר לא יכול להישלח דרכו. הפונקציות שברשימה <code>callbacks</code> הן הפונקציות החוזרות של הטופס, וכל אחת מהן מקבלת את הצורה כערך הראשון שלה. כשהטופס נשלח, כולן מקבלות אותו ורצות באותו זמן. אם אחת נכשלת, האחרות רצות בכל זאת: אם הדואר נכשל, הפנייה נשמרת.</p>
+      <p>רוצים סדר? כותבים פונקציה חוזרת אחת, ובתוכה השורות לפי הסדר, כמו <code>handleTheLead</code> מהשיעור הקודם.</p>
+    </section>
+
+    <section id="l17">
+      <span class="num">17</span>
+      <h2>כללים של עמודה</h2>
+<pre data-frame="server"><code>@sqlite
+@sqlParamsOnly
+@scanForInjects
+database StudioData {
+    table Leads "Everyone who filled in the contact form." {
+        @min(2) @max(60)
+        @secCol("really a normal name of a person")
+        name:     text   "The visitor's full name."
+
+        email:    email  "Where to write back."
+
+        @max(2000)
+        message:  text?  "What they asked for."
+
+        received: date   "When the form arrived."
+    }
+}</code></pre>
+      <p>כלל אומר מה מותר לעמודה לקבל. כותבים אותו פעם אחת, ליד העמודה, בבסיס הנתונים. <code>@min(2) @max(60)</code> אומרים שהשם הוא בין 2 ל־60 תווים. מעל עמודה של מספר, אותם שני דקורייטורים אומרים מה הערך הקטן ביותר ומה הגדול ביותר. <code>@regex("…")</code> הוא תבנית שכל הערך חייב להתאים לה. הטיפוסים <code>email</code> ו־<code>url</code> הם כלל בעצמם: עמודה מהטיפוס <code>email</code> מקבלת רק כתובת דואר.</p>
+<pre class="one" data-frame="column"><code>@regex("^[0-9-]{9,11}$") @max(11)</code></pre>
+      <p>זו תבנית למספר טלפון: ספרות ומקפים, בין 9 ל־11 תווים. ליד תבנית כותבים גם <code>@max</code>, כדי שטקסט ארוך מאוד יידחה עוד לפני שהתבנית נבדקת. עמודה שמותר להשאיר ריקה, כמו <code>message</code>, נבדקת רק כשיש בה ערך.</p>
+
+      <h3>שלושה מקומות ששומרים על הכלל</h3>
+      <p>כלל שנכתב פעם אחת נשמר בשלושה מקומות:</p>
+      <ul>
+        <li>הטופס בדפדפן בודק כל שדה לפני השליחה, ואומר ליד השדה מה לא בסדר.</li>
+        <li>השרת בודק שוב כשהטופס מגיע, לפני שפונקציה כלשהי רצה. הוא לא סומך על הדפדפן.</li>
+        <li>בסיס הנתונים מחזיק את הכלל בעצמו, בכל מקום שהמנוע שלו יודע לבטא אותו.</li>
+      </ul>
+      <p>כשערך לא עומד בכלל, שום פונקציה חוזרת לא רצה ושום שורה לא נכתבת: הפנייה לא נשמרת, וגם הדואר לא יוצא. גם ערך שפונקציה נותנת לעמודה בשמה נבדק לפני הכתיבה.</p>
+      <p>איך יודעים איזה שדה שייך לאיזו עמודה? מהמקור עצמו. הטופס אוסף <code>Lead</code>, הפונקציה החוזרת מקבלת אותו, ו־<code>Leads.add(lead, …)</code> ממלא את העמודות שיש להן אותו שם. את הדרך הזאת הכלי מוצא לבד, בלי מודל. כלל מדויק לא צריך מודל בכלל: הכלי עצמו נושא אותו אל הקוד שנוצר, ו־<code>kavana verify</code> בודק שהוא שם.</p>
+
+      <h3>כלל במילים</h3>
+      <p>יש כללים שקשה לכתוב כתבנית. <code>@secCol("…")</code> הוא כלל במילים: כאן, שהשם הוא באמת שם רגיל של אדם. זה תיאור כמו כל תיאור, ובסקירה הוא הופך לשלוש שורות:</p>
+<pre data-frame="column"><code>@secCol({
+    human:  "really a normal name of a person",
+    intent: "Only letters of any language, spaces, hyphens, apostrophes and dots, with at least two letters. No digits and no other signs.",
+    agent:  "A letter is whatever Unicode calls a letter. A combining mark counts with its letter."
+})</code></pre>
+      <p>הסקירה כותבת את שורת הכוונה ככלל מדויק, שקוד יכול לבדוק: אילו תווים מותרים, כמה, ומה אסור. כשהיא לא מצליחה לנסח כלל כזה, היא מסמנת את התיאור כלא ברור, והבנייה נעצרת עד שתענו. בונה הופך את הכוונה לקוד פעם אחת. כשהאתר רץ, שום מודל לא בודק ערכים: רץ רק הקוד הזה, בצד השרת, והטופס מציג את התשובה ליד השדה.</p>
+
+      <h3>הגנות של בסיס הנתונים</h3>
+      <p>שני דקורייטורים נכתבים מעל בסיס הנתונים כולו. <code>@sqlParamsOnly</code> אומר שערך מגיע אל שאילתה רק כפרמטר, ולעולם לא כחלק מהטקסט שלה. הכלי בודק את זה בקוד שנוצר, ובנייה שלא עומדת בזה לא עוברת את שלב 5.</p>
+      <p><code>@scanForInjects</code> נותן לכל עמודת טקסט של בסיס הנתונים סריקה נגד הזרקות: היא מסרבת לערך שיכול לתקוף את מה שהעמודה הזאת מזינה (שאילתה, דף, דואר או מודל), והפרטים מוסברים ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/language.md">השפה</a>.</p>
+
+      <h3>מה הכלי בודק במקור</h3>
+      <p>כלל שלא יכול לעבוד הוא שגיאה כבר בשלב 1: כלל שלא מתאים לטיפוס של העמודה, ערך לא תקין בכלל, אותו כלל פעמיים, כלל במקום שאין בו עמודה, וערך שכתוב במקור ולא עומד בכלל של העמודה שלו.</p>
+      <div class="err"><b>K130</b>  @regex does not fit the column 'received': it is for a column of type text, email or url, and this one is date.</div>
+      <div class="err"><b>K131</b>  @min(80) is greater than @max(60): no value can meet both.</div>
+      <div class="err"><b>K134</b>  Leads.add gives the column 'name' the value "X", which does not meet its rule: at least 2 characters.</div>
+      <p>כשמשנים כלל, נבנית מחדש רק הטבלה שלו. הטופס והשרת קוראים את הכללים מקובץ שהכלי עצמו כותב, ולכן הם מתעדכנים בלי בנייה.</p>
+      <p class="aside">כלל נכתב רק מעל עמודה של טבלה. כלל מעל שדה של צורת נתונים עוד לא נבנה, וגם <code>@min</code> ו־<code>@max</code> מעל תאריך עוד לא נבנו.</p>
+    </section>
+
+    <section id="l18">
+      <span class="num">18</span>
+      <h2>אחרי החץ</h2>
+      <p>עד עכשיו עמד אחרי <code>=&gt;</code> תיאור, בשורת <code>on</code>, או אות שנשלח, בשורת <code>when</code>. עוד שני דברים יכולים לעמוד שם: קריאה לפונקציה, ואחת משלוש הפעולות שבאות עם השפה.</p>
+<pre><code>@vue @python @tailwind
+website Bakery {
+    page Home at "/" {
+        Offer()
+        WebpartsCommon.Button(label: "Call me", onClick: askForACall)
+    }
+
+    page Contact at "/contact" {
+        WebpartsCommon.Heading(text: "Write to us")
+    }
+}
+
+webpart Offer() {
+    var offer = new webpart("a card with today's offer, a heart and four buttons")
+
+    when "the Order button is pressed"   => goto(Contact)
+    when "the Recipe button is pressed"  => open("https://example.com/sourdough")
+    when "the Close button is pressed"   => notify("See you tomorrow")
+    when "the Call me button is pressed" => askForACall()
+    when "the heart is pressed"          => { countALike() notify("Thank you") }
+
+    return offer
+}
+
+function askForACall() {
+    "write into the log of the server that a visitor asked for a call"
+}
+
+function countALike() {
+    "add one to the number of likes that the server keeps for today's offer"
+}</code></pre>
+      <table class="sheet mid">
+        <tr><td><code>goto(Contact)</code></td><td>עובר לדף של האתר. הכלי בודק שהדף קיים.</td></tr>
+        <tr><td><code>open("https://…")</code></td><td>פותח כתובת ברשת.</td></tr>
+        <tr><td><code>notify("…")</code></td><td>מציג למבקר הודעה קצרה.</td></tr>
+        <tr><td><code>askForACall()</code></td><td>קורא לפונקציה. כך רכיב מגיע אל השרת.</td></tr>
+        <tr><td><code>{ countALike() notify("…") }</code></td><td>כמה דברים אחרי חץ אחד, בסוגריים מסולסלים.</td></tr>
+      </table>
+      <p>יש עוד דרך לקרוא לפונקציה מתוך דף, בלי חץ: הערך <code>onClick</code> של רכיב מוכן, כמו הכפתור שבדוגמה. הכפתור מקבל שם של פונקציה, והיא רצה כשלוחצים עליו. אם נתתם לכפתור גם <code>target</code>, הפונקציה רצה קודם, והדף נפתח כשהיא הסתיימה בלי כישלון.</p>
+      <p class="aside">גם אחרי החץ של שורת <code>on</code> יכולה לעמוד פעולה: <code>on finish() =&gt; goto(Done)</code>.</p>
+    </section>
+
+    <section id="l19">
+      <span class="num">19</span>
+      <h2>מי רשאי לפתוח דף</h2>
+<pre data-frame="studio-rest"><code>role Owner "The owner of the studio."
+
+@vue @python @tailwind
+website StudioNoa {
+    page Contact at "/contact" {
+        WebpartsCommon.Form(collects: Lead, callbacks: [emailTheOwner, saveTheLead])
+    }
+
+    @auth
+    page Account at "/account" {
+        WebpartsCommon.Heading(text: "Your account")
+    }
+
+    @auth(Owner)
+    page Admin at "/admin" {
+        WebpartsCommon.DataTable(
+            rows:        Leads,
+            columns:     [received, name, email],
+            newestFirst: received
+        )
+    }
+}</code></pre>
+      <ul>
+        <li>דף שאין מעליו כלום פתוח לכולם.</li>
+        <li><code>@auth</code> לבדו: כל מבקר שנכנס לחשבון רשאי לפתוח את הדף.</li>
+        <li><code>@auth(Owner)</code>: רק מבקר שנכנס לחשבון ויש לו התפקיד הזה. כותבים תפקיד אחד.</li>
+      </ul>
+      <p><code>role</code> מצהיר על תפקיד, פעם אחת, בראש קובץ. המשפט אומר מי זה. תפקיד שדף נוקב בשמו ואף אחד לא הצהיר עליו הוא שגיאה (<code>K033</code>). שום דבר לא נבנה בשביל תפקיד: הוא נבדק ונסקר, והמפה ורשימת נקודות הכניסה מציגות אותו.</p>
+      <p>מי רשאי לפתוח דף כותבים פעם אחת. שתי שורות <code>@auth</code> מעל דף אחד הן שגיאה (<code>K031</code>).</p>
+      <p><code>WebpartsCommon.DataTable</code> מציג את השורות של טבלה, בדף עם <code>@auth</code>. דף כזה הוא ההיסטוריה של כל מה שנכנס, ואין בו שום דבר שלא למדתם.</p>
+      <div class="rule">כניסה לחשבון עוד לא נבנתה.</div>
+      <p>על כל דף שיש מעליו <code>@auth</code> הכלי נותן אזהרה, <code>K402</code>. פרויקט עם דף כזה אפשר לבדוק ולסקור, והמפה ורשימת נקודות הכניסה שלו עובדות. לבנות אותו עדיין אי אפשר: הבנייה נעצרת לפני הסקירה, נוקבת בשמות הדפים, ואומרת מה כן עובד.</p>
+    </section>
+
+    <section id="l20">
+      <span class="num">20</span>
+      <h2>נתונים מהשרת</h2>
+      <p>לפעמים דף צריך נתון שהשרת מחזיק: הציון הגבוה ביותר במשחק, ומי הגיע אליו. את זה מבקשים במילים, בשורת האדם של רכיב. רק במילים. אין מה לכתוב חוץ מהן.</p>
+<pre><code>@vue @python @tailwind
+website BananaRun {
+    page Play at "/" {
+        TopScorePopup()
+    }
+}
+
+webpart TopScorePopup() {
+    webpart("a popup that shows the highest score and who holds it")
+}
+
+@sqlite
+database GameData {
+    table Scores "Every game that was played." {
+        player: text   "Who played."
+        points: number "How many points the game ended with."
+    }
+}</code></pre>
+      <p>הרכיב מבקש את הציון הגבוה ביותר, והטבלה <code>Scores</code> מחזיקה את הציונים. הכלי בודק את הקובץ, והוא עובר. הרכיב רק מחכה לסקירה, כמו כל תיאור שאין לו עדיין שורת כוונה.</p>
+      <p>בסקירה הסוכן קורא את כל הפרויקט ורואה שהרכיב צריך נתון מהשרת. נתון כזה בא מנקודת קצה: כתובת בשרת שהדפדפן פונה אליה כדי לקבל נתון. הסוכן כותב שורת כוונה לרכיב, ונקודת קצה אחת לנתון הזה, בבלוק בשם <code>api</code>. כך נראה המקור אחרי הסקירה:</p>
+<pre data-frame="game" data-shows="K404"><code>webpart TopScorePopup() {
+    webpart({
+        human:  "a popup that shows the highest score and who holds it",
+        intent: "A popup that shows the player and the points that {getTopScore} gives, and says so when nobody has played yet."
+    })
+}
+
+api {
+    //review agent comment - written for webpart:TopScorePopup
+    getTopScore({
+        intent: "One row of {Scores}: the player and the points of the game with the most points. Nothing when no game was played."
+    })
+}</code></pre>
+      <p>ההערה שמעל נקודת הקצה אומרת בשביל איזה רכיב הסוכן כתב אותה. שורת הכוונה של הרכיב נוקבת בנקודת הקצה בסוגריים מסולסלים, <code>{getTopScore}</code>, כמו בכל שם אחר בתיאור: <a href="#l7">שיעור 7</a>. שורת הכוונה של נקודת הקצה נוקבת בטבלה שהיא קוראת. נקודת קצה רק קוראת נתון. היא לא מקבלת ערכים, ולא כותבת.</p>
+      <p>נקודת קצה שאין מעליה <code>@auth</code> פתוחה לכל מי שמגיע לשרת. הכלי מזהיר על זה כבר בשלב 1 (<code>K404</code>). על <code>@auth</code> קראתם ב<a href="#l19">שיעור 19</a>.</p>
+      <p class="aside">איך כותבים בלוק <code>api</code> בעצמכם, ומה עוד אפשר לכתוב בו, מוסבר ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/language.md">השפה</a>.</p>
+    </section>
+
+    <section id="l21">
+      <span class="num">21</span>
+      <h2>REST API לטבלה</h2>
+      <p>לפעמים תוכנה אחרת צריכה לקרוא את הנתונים של הפרויקט, או לכתוב אותם. בשביל זה כותבים <code>@restApi</code> מעל טבלה. השרת מפרסם אותה אז כ־REST API: דרך רגילה לתוכנה לדבר עם שרת ברשת.</p>
+<pre data-frame="game-tables" data-shows="K403"><code>@sqlite
+database GameData {
+    table Scores "Every game that was played." {
+        player: text   "Who played."
+        points: number "How many points the game ended with."
+    }
+
+    @restApi
+    table Ratings "How many stars each visitor gave the game." {
+        @min(1) @max(5)
+        stars: number "From 1 to 5 stars."
+    }
+}</code></pre>
+      <p>ל־REST API של טבלה יש חמש פעולות: לקרוא את כל השורות, לקרוא שורה אחת, להוסיף שורה, לשנות שורה ולמחוק שורה. כל שורה מקבלת מפתח בשם <code>id</code>, ולכן בטבלה עם <code>@restApi</code> הכלי לא מקבל עמודה בשם הזה (<code>K217</code>). בטבלה בלי <code>@restApi</code>, כמו <code>Scores</code>, מותרת עמודה בשם <code>id</code>.</p>
+      <p>הכללים של העמודות מחזיקים בכל כתיבה. דירוג של 6 כוכבים נדחה, כי <code>@max(5)</code> כתוב ליד העמודה: <a href="#l17">שיעור 17</a>.</p>
+      <p>טבלה עם <code>@restApi</code> ובלי <code>@auth</code> פתוחה לכל מי שמגיע לשרת: כל אחד יכול לקרוא, להוסיף, לשנות ולמחוק את השורות שלה. הכלי מזהיר על זה כבר בשלב 1 (<code>K403</code>).</p>
+      <p>את <code>@auth</code> כותבים מעל הטבלה, ליד <code>@restApi</code>. הוא אומר מי רשאי לפנות ל־REST API שלה, כמו שמעל דף הוא אומר מי רשאי לפתוח אותו: <a href="#l19">שיעור 19</a>. עם <code>@auth</code> אפשר לבדוק ולסקור את הפרויקט, ואי אפשר לבנות אותו עדיין, כמו דף עם <code>@auth</code>.</p>
+    </section>
+
+    <section id="l22">
+      <span class="num">22</span>
+      <h2>טיפוסים</h2>
+      <p>טיפוס אומר איזה ערך מתאים למקום. כותבים אותו אחרי נקודתיים: בערך שרכיב, פונקציה או אות מקבלים, בשדה של צורת נתונים, בעמודה של טבלה, בהגדרה של שירות, ובערך בעל שם שבראש קובץ. רובם כבר הופיעו בשיעורים הקודמים. כאן הם יחד.</p>
+<pre class="wrap"><code>@vue @python @tailwind
+website Bakery {
+    page Home at "/" {
+        PriceTag(label: "Sourdough", price: 6, photo: "img/sourdough.jpg")
+        PriceTag(
+            label:  "Rye",
+            price:  5,
+            onSale: true,
+            tint:   #7BE0AD,
+            more:   "https://example.com/rye"
+        )
+    }
+}
+
+webpart PriceTag(
+    label:  text,
+    price:  money,
+    onSale: bool  = false,
+    tint:   color = #FF6B6B,
+    photo:  image?,
+    more:   url?
+) {
+    webpart("a price tag: the picture {photo} when there is one, then {label} and {price}, a ribbon in the color {tint} when {onSale} is true, and a link to {more}")
+}</code></pre>
+      <table class="sheet narrow">
+        <tr><td><code>text</code></td><td>טקסט, במירכאות</td></tr>
+        <tr><td><code>number</code></td><td>מספר, כמו 3 או 1.5</td></tr>
+        <tr><td><code>bool</code></td><td><code>true</code> או <code>false</code></td></tr>
+        <tr><td><code>color</code></td><td>צבע, כמו <code>#FFD93D</code></td></tr>
+        <tr><td><code>image</code></td><td>הנתיב או הכתובת של תמונה, או תיאור של התמונה במילים</td></tr>
+        <tr><td><code>url</code></td><td>כתובת ברשת, במירכאות</td></tr>
+        <tr><td><code>email</code></td><td>כתובת דואר, במירכאות</td></tr>
+        <tr><td><code>date</code></td><td>תאריך ושעה</td></tr>
+        <tr><td><code>money</code></td><td>סכום כסף, כמספר</td></tr>
+        <tr><td><code>ms</code></td><td>משך זמן, באלפיות שנייה</td></tr>
+      </table>
+      <p>מעל עמודה של טבלה, <code>email</code> ו־<code>url</code> הם גם כלל: <a href="#l17">שיעור 17</a>.</p>
+      <p>שלושה סימנים באים אחרי טיפוס. <code>?</code> אומר שאת הערך לא חובה לתת: <code>photo: image?</code>. <code>[]</code> אומר רשימה: <code>text[]</code> היא רשימה של טקסטים, כמו <code>["sesame", "poppy"]</code>. ו־<code>= false</code> נותן ברירת מחדל: מי שלא נותן את <code>onSale</code> מקבל <code>false</code>.</p>
+      <p>גם שמות שהצהרתם עליהם הם טיפוסים. צורת נתונים: <code>lead: Lead</code>. ממשק: <code>controls: I_ArrowControl</code>, כלומר רכיב שמממש אותו. ויש ערכים שהם אפשרות, מילה אחת מתוך רשימה קבועה, כמו <code>align: left</code> מ<a href="#l2">שיעור 2</a>.</p>
+
+      <h3>ערך שהוא שם של דבר</h3>
+      <p>בשלושה טיפוסים הערך הוא שם של דבר שהצהירו עליו: <code>page</code> הוא שם של דף, <code>function</code> הוא שם של פונקציה, ו־<code>table</code> הוא שם של טבלה. הרכיבים המוכנים משתמשים בהם: <code>target: Projects</code>, <code>onClick: askForACall</code>, <code>rows: Leads</code>. הכלי בודק שהשם קיים, ושהוא אכן דף, פונקציה או טבלה. גם רכיב או פונקציה של הפרויקט יכולים לבקש שם כזה:</p>
+<pre data-shows="K405"><code>@vue @python @tailwind
+website Bakery {
+    page Home at "/" {
+        BackLink(to: Orders)
+        AskButton(run: askForACall)
+    }
+
+    page Orders at "/orders" {
+        WebpartsCommon.DataTable(rows: Calls)
+        WebpartsCommon.Button(label: "Clean up", onClick: cleanUp)
+    }
+}
+
+webpart BackLink(to: page, label: text = "Back") {
+    webpart("a small link that says {label} and leads to {to}")
+}
+
+webpart AskButton(run: function) {
+    WebpartsCommon.Button(label: "Call me", onClick: run)
+}
+
+function askForACall() {
+    Calls.add(asked: now)
+}
+
+function cleanUp() {
+    forget(rows: Calls)
+}
+
+function forget(rows: table) {
+    "delete every row of {rows} that is older than one year"
+}
+
+@sqlite
+database Shop {
+    table Calls "Every visitor who asked for a call." {
+        asked: date "When the button was pressed."
+    }
+}</code></pre>
+      <p>אל <code>WebpartsCommon.DataTable</code> בדף פתוח עוד לא מגיעות שורות: הוא מציג רק את העמודות של הטבלה, והכלי מזהיר על כך (<code>K405</code>). רכיב שמציג שורות מתארים במילים, כמו ב<a href="#l20">שיעור 20</a>.</p>
+      <p class="aside">עוד טיפוס אחד פגשתם ב<a href="#l14">שיעור 14</a>: <code>secret</code>, להגדרה של שירות בלבד. הרשימה המלאה נמצאת ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/types.md">טיפוסים, דקורייטורים וערכת העיצוב</a>.</p>
+    </section>
+
+    <section id="l23">
+      <span class="num">23</span>
+      <h2>שורות שמתחילות ב־@</h2>
+      <p>דקורייטור עומד מעל הצהרה ואומר עליה דבר אחד. ארבעה עשר כבר פגשתם. כאן כולם, וכל אחד עם המקום שלו.</p>
+
+      <h3>מעל website: ממה בונים</h3>
+      <table class="sheet">
+        <tr><td><code>@vue</code> <code>@react</code> <code>@svelte</code> <code>@angular</code> <code>@html</code></td><td>צד הדפדפן. <code>@html</code> פירושו בלי framework: HTML,&rlm; CSS ו־JavaScript רגילים.</td></tr>
+        <tr><td><code>@python</code> <code>@node</code> <code>@dotnet</code> <code>@static</code></td><td>צד השרת. <code>@dotnet</code> הוא C#&lrm;, ו־<code>@static</code> הוא אתר בלי שרת.</td></tr>
+        <tr><td><code>@tailwind</code> <code>@css</code> <code>@bootstrap</code></td><td>הסגנון. <code>@css</code> הוא CSS שנכתב ביד.</td></tr>
+      </table>
+      <p>בוחרים אחד מכל שורה של הטבלה, וכותבים אותם מעל <code>website</code>:</p>
+<pre class="one" data-frame="tech"><code>@react @node @bootstrap</code></pre>
+<pre class="one" data-frame="tech"><code>@svelte @dotnet @css</code></pre>
+<pre class="one" data-frame="tech"><code>@angular @python @tailwind</code></pre>
+<pre class="one" data-frame="tech"><code>@html @static @css</code></pre>
+      <p>כל שילוב כזה עובר את הבדיקה ואת הסקירה. לבנות אפשר רק שילוב שיש לו מדריך טכנולוגיה, ויש אחד בלבד: <code>@vue @python @tailwind</code>, עם <code>@sqlite</code>. מדריך לשילוב אחר עוד לא נבנה. לפרויקט עם שילוב אחר הבנייה נעצרת לפני הסקירה ואומרת זאת, כדי שאף אחד לא ישלם על סקירה של פרויקט שאי אפשר לבנות.</p>
+
+      <h3>כל השאר</h3>
+<pre><code>@vue @python @tailwind
+@rtl @lang("he") @darkmode @a11y("AA")
+website Hummus {
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Hummus, since 1961")
+    }
+
+    @title("Our story")
+    @hidden
+    page Story at "/story" {
+        WebpartsCommon.Heading(text: "Three generations of hummus")
+        Seating()
+    }
+}
+
+@effort(4)
+@note("The owner drew this plan by hand. Ask her before changing it.")
+webpart Seating() {
+    webpart("a plan of the restaurant, where a click on a free table reserves it")
+}
+
+@postgres
+database Orders {
+    table Sales "Every sale at the counter." {
+        item: text "What was sold."
+    }
+}
+
+@mongo
+database Logs {
+    table Visits "Every visit to the site." {
+        path: text "Which page was opened."
+    }
+}</code></pre>
+      <table class="sheet mid">
+        <tr><td><code>@rtl</code></td><td>מעל <code>website</code>. האתר נקרא מימין לשמאל.</td></tr>
+        <tr><td><code>@lang("he")</code></td><td>מעל <code>website</code>. השפה של האתר.</td></tr>
+        <tr><td><code>@darkmode</code></td><td>מעל <code>website</code>. האתר מקבל גם ערכת צבעים כהה.</td></tr>
+        <tr><td><code>@a11y("AA")</code></td><td>מעל <code>website</code>. רמת הנגישות שהאתר צריך לעמוד בה.</td></tr>
+        <tr><td><code>@title("Our story")</code></td><td>מעל דף. הכותרת שמופיעה בלשונית של הדפדפן.</td></tr>
+        <tr><td><code>@hidden</code></td><td>מעל דף. הדף קיים, ואינו מופיע בתפריטים.</td></tr>
+        <tr><td><code>@auth</code>, <code>@auth(Owner)</code></td><td>מעל דף, נקודת קצה או טבלה עם <code>@restApi</code>. מי רשאי להגיע אליהם: בשיעורים <a href="#l19">19</a>, <a href="#l20">20</a> ו־<a href="#l21">21</a>.</td></tr>
+        <tr><td><code>@sqlite</code> <code>@postgres</code> <code>@mongo</code></td><td>מעל <code>database</code>. המנוע שבו נשמרות הטבלאות.</td></tr>
+        <tr><td><code>@restApi</code></td><td>מעל טבלה. מפרסם אותה כ־REST API: <a href="#l21">שיעור 21</a>.</td></tr>
+        <tr><td><code>@restApiOData</code></td><td>מעל טבלה. סוג של REST API שמוסבר ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/types.md">טיפוסים, דקורייטורים וערכת העיצוב</a>.</td></tr>
+        <tr><td><code>@sqlParamsOnly</code>, <code>@scanForInjects</code></td><td>מעל <code>database</code>. ההגנות של בסיס הנתונים: <a href="#l17">שיעור 17</a>.</td></tr>
+        <tr><td><code>@min(n)</code>, <code>@max(n)</code>, <code>@regex("…")</code>, <code>@secCol("…")</code></td><td>מעל עמודה של טבלה. הכללים של העמודה: <a href="#l17">שיעור 17</a>.</td></tr>
+        <tr><td><code>@provider("Resend")</code></td><td>מעל <code>service</code>. הספק החיצוני שהשירות מדבר איתו.</td></tr>
+        <tr><td><code>@effort(4)</code></td><td>מעל יחידה, כמו רכיב, דף או פונקציה. רמת המאמץ של הבנייה שלה, מ־1 עד 5. הסקירה קובעת רמה לכל יחידה, והשורה הזאת גוברת על הסקירה.</td></tr>
+        <tr><td><code>@note("…")</code></td><td>מעל כל הצהרה. הערה לקוראים של המקור. היא אינה עוברת לשום סוכן, ואינה משנה דבר בבנייה.</td></tr>
+      </table>
+      <p>הכלי בודק גם את הדקורייטורים. שניים שקובעים אותו דבר, כמו <code>@vue</code> ו־<code>@react</code> יחד, הם שגיאה (<code>K031</code>). דקורייטור שעומד מעל דבר שאין לו מה לומר עליו, כמו <code>@sqlite</code> מעל דף, מקבל אזהרה (<code>K032</code>). ודקורייטור שהכלי אינו מכיר מקבל אזהרה (<code>K030</code>), ועובר לסוכן כמו שהוא.</p>
+      <p class="aside">הרשימה, כפי שהכלי עצמו נותן אותה, נמצאת ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/types.md">טיפוסים, דקורייטורים וערכת העיצוב</a>.</p>
+    </section>
+
+    <section id="l24">
+      <span class="num">24</span>
+      <h2>היכן כותבים תיאור</h2>
+      <p>תיאור כותבים רק במקום שהשפה מחכה בו למילים. יש שישה מקומות כאלה. חמישה מהם ממוספרים בדוגמה, והשישי הוא כלל במילים מעל עמודה של טבלה, <code>@secCol("…")</code>, מ<a href="#l17">שיעור 17</a>:</p>
+<pre><code>@vue @python @tailwind
+website Bakery {
+    theme {
+        primary: #B5651D
+        mood:    "warm and simple, like a paper bag"                    // 3
+    }
+
+    page Home at "/" {
+        webpart("today's breads in a row, each with its name under it") // 1
+        WebpartsCommon.Image(
+            src: { human: "the baker at the oven, early in the morning" },  // 5
+            alt: "The baker"
+        )
+        var sign = Sign()
+        Bell(target: sign)
+    }
+}
+
+interface I_Shows "Something that can show one line of text." {
+    say(line: text)    "line is what to show."
+}
+
+webpart Sign() implements I_Shows {
+    var sign = new webpart("a small chalk board")                       // 1
+
+    on say(line) => "the board shows {line} in chalk letters"           // 2
+
+    return sign
+}
+
+webpart Bell(target: I_Shows) {
+    var bell = new webpart("a brass bell on the counter")               // 1
+
+    when "the bell is rung"       => target.say(line: "Welcome")        // 2
+    when "the bell is rung twice" => target.say(line: {                 // 2
+        human: "a short friendly greeting for this time of day"         // 5
+    })
+    when "the bell is held down"  => logTheBell()                       // 2
+
+    return bell
+}
+
+function logTheBell() {
+    "write into the log of the server that the bell was held down"      // 4
+}</code></pre>
+      <ol>
+        <li>בתוך <code>webpart(…)</code>: רכיב שנבנה ממילים.</li>
+        <li>אחרי <code>=&gt;</code> בשורת <code>on</code>, וכתנאי של שורת <code>when</code>.</li>
+        <li>כ־<code>mood</code> של ערכת העיצוב.</li>
+        <li>כשורה של פונקציה, או כגוף כולו של פונקציה של שירות.</li>
+        <li>במקום ערך, ורק בצורה המלאה: <code>{ human: "…" }</code>.</li>
+      </ol>
+      <div class="rule">טקסט רגיל במירכאות, במקום של ערך, הוא טקסט ולא תיאור.</div>
+      <p><code>line: "Welcome"</code> מעביר את המילה Welcome בדיוק כמו שהיא. <code>line: { human: "…" }</code> מתאר את הטקסט, והוא נכתב כשהאתר רץ. הכלי מקבל תיאור במקום תמונה בכל מקום שמחכה לתמונה. במקום טקסט או מספר הוא מקבל תיאור בקריאה שרצה כשהאתר פועל: אות שנשלח, קריאה לפונקציה או לשירות, ושורה שנוספת לטבלה.</p>
+
+      <h3>שם בתוך תיאור</h3>
+      <p><code>{name}</code> בתוך תיאור מצביע על משהו שהצהירו עליו: ערך של הרכיב או של הפונקציה, הגדרה של שירות, ערך בעל שם שבראש קובץ, או טבלה. בדוגמה, <code>{line}</code> הוא הערך שהאות <code>say</code> מביא. בשורת הכוונה ובשורות הסוכן הכלי בודק שהשם קיים, ושם שאינו מתאים לשום דבר מקבל אזהרה (<code>K300</code>).</p>
+
+      <h3>משפט שאינו תיאור</h3>
+      <p>לממשק, לאות, לטבלה, לעמודה, לשירות, לתפקיד ולספרייה כותבים משפט רגיל אחד, שאומר בשביל מה הם. המשפט הזה נכתב בשביל הקורא. הוא אינו תיאור: אין לו שלוש שורות, והסקירה אינה כותבת לו שורת כוונה.</p>
+      <p class="aside">רק לרכיב גדול מאוד, עם הרבה החלטות נפרדות, שומרים את ההחלטות בקובץ החלטות: <code>agent: decisions("Seating.decisions.md")</code>. על כך, ועל שאר הכללים, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/descriptions.md">תיאורים</a> שב־docs.</p>
+    </section>
+
+    <section id="l25">
+      <span class="num">25</span>
+      <h2>כללי הכתיבה</h2>
+<pre><code>/* Bakery: the site of a small bakery.
+   A block comment can run over several lines. */
+website Bakery {
+    page Home at "/" {
+        // a comment up to the end of the line
+        OpeningHours()
+        WebpartsCommon.TextBlock(text: """
+            Fresh bread every morning.
+            Come early: the sourdough is gone by nine.
+        """)
+        WebpartsCommon.Team(members: team)
+    }
+}
+
+webpart OpeningHours() {
+    webpart("the opening hours for each day of the week, with today highlighted")
+}
+
+var team: WebpartsCommon.Person[] = [
+    { name: "Noa Levi", role: "Founder" },
+    { name: "Dan Katz", role: "Baker" }
+]</code></pre>
+      <ul>
+        <li><b>בלוקים.</b> סוגריים מסולסלים קובעים מה שייך למה. הזחה ושבירת שורות אינן משנות דבר. <code>;</code> ו־<code>,</code> בסוף שורה לא חובה.</li>
+        <li><b>הערות.</b> <code>//</code> עד סוף השורה, ו־<code>/* … */</code> לכמה שורות. ההערות שייכות לכם. הן אינן מגיעות לשום בונה, ושינוי בהן אינו בונה דבר. סוכן אינו כותב הערות למקור.</li>
+        <li><b>שמות.</b> אותיות, ספרות ו־<code>_</code>, והשם מתחיל באות או ב־<code>_</code>. לפי המוסכמה כותבים <code>PascalCase</code> לאתרים, דפים, רכיבים, צורות נתונים, בסיסי נתונים, טבלאות, שירותים, תפקידים וספריות, ו־<code>camelCase</code> לפונקציות, לערכים בעלי שם, לשדות ולעמודות. שם של ממשק הוא <code>I_</code> ואחריו <code>PascalCase</code>, וה־<code>I_</code> הוא כלל, לא מוסכמה.</li>
+        <li><b>שמות אומרים בשביל מה.</b> ולא איך הדבר נשמר: <code>received</code>, לא <code>created_at</code>.</li>
+        <li><b>מילים של השפה.</b> מילה של השפה, כמו <code>page</code> או <code>role</code>, אינה יכולה להיות שם של דבר שמצהירים עליו. היא יכולה להיות שם של שדה, של עמודה או של ערך שניתן בשמו, כמו <code>role: "Founder"</code> שבדוגמה. כל המילים נמצאות ב<a href="#sheet">דף העזר</a>.</li>
+        <li><b>טקסט.</b> בינתיים באנגלית, בין מירכאות כפולות. טקסט של כמה שורות כותבים בין שלוש מירכאות, <code>"""</code>. בין מירכאות כפולות, <code>\"</code> הוא מירכאה, <code>\\</code> הוא לוכסן הפוך, ו־<code>\n</code> הוא שורה חדשה.</li>
+        <li><b>קבצים.</b> נשמרים כ־UTF-8. קובץ בקידוד אחר הוא שגיאה של הבדיקה (<code>K003</code>).</li>
+        <li><b>כל הקבצים של פרויקט חולקים את אותם שמות.</b> רכיב שהצהירו עליו בקובץ אחד מוכר בכל קובץ אחר, בלי שום שורה נוספת. מה שבא מחוץ לפרויקט נושא את השם של המקום שממנו הוא בא: <code>WebpartsCommon.Hero</code>, <code>TeamOne.Cards</code>.</li>
+        <li><b>אותיות גדולות וקטנות.</b> הן לבדן אינן מבדילות בין שני דברים: שני רכיבים, <code>Cards</code> ו־<code>cards</code>, הם שגיאה (<code>K022</code>), כי בקוד כל אחד מהם הוא קובץ בשמו, באותה תיקייה.</li>
+      </ul>
+      <p class="aside">הדקדוק המלא, כלל אחרי כלל, נמצא ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/grammar.md">הדקדוק</a>.</p>
+    </section>
+
+    <section id="l26">
+      <span class="num">26</span>
+      <h2>ספריות</h2>
+      <p>ספרייה היא מקור רגיל של Kavana, בתיקייה משלה, עם שורה אחת של <code>library</code>: השם של הספרייה, משפט אחד עליה, והגרסה שלה. את המשפט ואת הגרסה לא חובה לכתוב.</p>
+<pre><code>library Lights "Lamps, and what switches them." version "1.0.0"
+
+interface I_Switch "Turns something on and off." {
+    turnOn()
+    turnOff()
+    dim(level: number)    "level is from 0 to 100."
+}
+
+webpart Lamp() implements I_Switch {
+    var lamp = new webpart("a round lamp that glows")
+
+    on turnOn()   => "the lamp lights up"
+    on turnOff()  => "the lamp goes dark"
+    on dim(level) => "the lamp glows at that level"
+
+    return lamp
+}
+
+webpart Caption(label: text) {
+    webpart("one line of small grey text that says {label}")
+}
+
+webpart Spare() {
+    webpart("a spare bulb in its box")
+}</code></pre>
+      <p>פרויקט שמשתמש בספרייה אומר זאת בשורת <code>import</code> אחת: השם שהספרייה מצהירה עליו, והתיקייה שבה היא נמצאת.</p>
+<pre><code>import Lights from "libraries/Lights" version "1.0.0"
+
+@vue @python @tailwind
+website LampRoom {
+    page Room at "/" {
+        var lamp = Lights.Lamp()
+        Lights.Caption(label: "The lamp on the table")
+        Remote(controls: lamp)
+    }
+}
+
+webpart Remote(controls: Lights.I_Switch) {
+    var remote = new webpart("two buttons, On and Off, and a slider")
+
+    when "the On button is pressed"             => controls.turnOn()
+    when "the Off button is pressed"            => controls.turnOff()
+    when "the slider moves; level is its value" => controls.dim(level)
+
+    return remote
+}</code></pre>
+      <div class="rule">מה שבא מספרייה נכתב תמיד עם השם שלה ונקודה.</div>
+      <p><code>Lights.Lamp()</code>, <code>Lights.I_Switch</code>. כך לשתי ספריות יכול להיות רכיב באותו שם. בתוך הספרייה עצמה הדברים שלה נכתבים בלי השם: <code>I_Switch</code>, ולא <code>Lights.I_Switch</code>. שכחתם את השם? הכלי מציע אותו:</p>
+      <div class="err"><b>K100</b>  Unknown webpart 'Lamp'. Did you mean 'Lights.Lamp'?</div>
+      <ul>
+        <li><b>ספרייה מחזיקה כל מה שפרויקט מחזיק.</b> רכיבים, צורות נתונים, ממשקים, שירותים, פונקציות, בסיסי נתונים, ערכים בעלי שם ותפקידים. היא יכולה לייבא ספרייה אחרת, בשורת <code>import</code> משלה. ספריות אינן מייבאות זו את זו במעגל.</li>
+        <li><b>התיקייה.</b> נספרת מתיקיית הפרויקט, כמו כאן, או מחוצה לה: <code>"../shared/Design"</code>. ספרייה מכתובת, כמו רפוזיטורי של git, עדיין אינה נתמכת: מורידים אותה לתיקייה, ומייבאים משם.</li>
+        <li><b>גרסה.</b> <code>version "1.0.0"</code> בשורת ה־<code>import</code> מבקש בדיוק את הגרסה שכתובה בו, ואם הספרייה שבתיקייה מצהירה על גרסה אחרת, זו שגיאה (<code>K075</code>). בלי גרסה, הפרויקט לוקח את מה שיש בתיקייה.</li>
+        <li><b>נסקר ונבנה רק מה שהפרויקט משתמש בו.</b> הרכיב <code>Spare</code> שבדוגמה אינו נבנה, כי האתר אינו משתמש בו. הקוד של ספרייה נבנה בתוך הפרויקט שמייבא אותה.</li>
+        <li><b>סוכנים כותבים לספרייה כמו למקור של הפרויקט.</b> הסקירה משלימה שם שורות כוונה, והחלטה של בונה נכתבת שם לשורת סוכן, גם כשהתיקייה מחוץ לפרויקט.</li>
+        <li><b>ספרייה לבדה.</b> בתיקייה של ספרייה, הכלי בודק אותה וסוקרים אותה. שום דבר אינו נבנה שם.</li>
+      </ul>
+      <p><code>WebpartsCommon</code>, שבו הרכיבים המוכנים, נמצא בכל פרויקט בלי שורת <code>import</code>.</p>
+      <p class="aside">הדוגמה המלאה נמצאת בתיקייה <code>examples/lamp</code>: <a href="examples/lamp/site/src/site.kav">האתר</a>, <a href="examples/lamp/site/libraries/Lights/lights.kav">הספרייה Lights</a>, וספרייה שנייה, <a href="examples/lamp/shared/Design/design.kav">Design</a>, שנמצאת מחוץ לתיקיית הפרויקט. כל הכללים נמצאים ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/libraries.md">ספריות</a>.</p>
+    </section>
+
+    <section id="l27">
+      <span class="num">27</span>
+      <h2>יחידות, סעיפים וכתובות</h2>
+      <p>הכלי מחלק פרויקט ליחידות, וכל יחידה לסעיפים. יחידה היא דבר שמצהירים עליו: האתר, דף, רכיב, ממשק, צורת נתונים, טבלה, שירות, פונקציה. סעיף הוא חלק אחד שלה: תיאור אחד, שורת <code>on</code> אחת, שורה אחת של פונקציה. כתובת היא יחידה, קו נטוי וסעיף:</p>
+<pre class="plain">webpart:Banana/on:pressUp
+function:saveTheLead/line:1
+site/theme</pre>
+      <p>השם של מקום עשוי מהמילים של השפה: יחידה נקראת לפי המילה שמצהירה עליה, וסעיף לפי המילה שפותחת את השורה שלו. הפקודה <code>kavana units</code> מדפיסה את כל היחידות של פרויקט. כך היא עונה על אתר הבננה:</p>
+<pre class="plain">site    effort 2 (agent)    stack, theme, layout, routes, WebpartsCommon.Button, WebpartsCommon.Footer, WebpartsCommon.Heading, WebpartsCommon.Hero, WebpartsCommon.Navbar, WebpartsCommon.TextBlock
+page:Home    effort 1 (agent)    route, composition
+page:About    effort 1 (agent)    route, composition
+interface:I_ArrowControl    effort 1 (agent)    about, signal:pressUp, signal:pressDown, signal:pressLeft, signal:pressRight
+webpart:Banana    effort 3 (agent)    signature, composition, webpart:1, on:pressUp, on:pressDown, on:pressLeft, on:pressRight, on:pressLeft+pressRight
+webpart:Arrows    effort 2 (agent)    signature, composition, webpart:1, when:controls.pressUp, when:controls.pressDown, when:controls.pressLeft, when:controls.pressRight</pre>
+      <p>בכל שורה: היחידה, רמת המאמץ שלה, והסעיפים שלה. אחרי הרמה כתוב מאיפה היא באה: <code>guess</code> הוא הניחוש הראשון של הכלי, <code>agent</code> הוא מה שהסקירה קבעה, ו־<code>you</code> הוא שורת <code>@effort</code> במקור.</p>
+      <ul>
+        <li><code>webpart:1</code> הוא ה־<code>webpart("…")</code> הראשון של היחידה, לפי סדר הכתיבה. <code>line:2</code> היא השורה השנייה של הפונקציה.</li>
+        <li>שורת <code>when</code> נקראת לפי מה שהיא קוראת לו אחרי החץ: <code>when:controls.pressUp</code>. לכן עריכה של המילים של שורת <code>when</code> היא עריכה של אותו סעיף.</li>
+        <li>כל רכיב מוכן שהפרויקט משתמש בו הוא סעיף של היחידה <code>site</code>.</li>
+      </ul>
+      <p>ומה הכתובת של שורה מסוימת? שואלים את <code>kavana explain</code>, עם שם הקובץ ומספר השורה. על שורה 3 של <code>banana.kav</code> היא עונה:</p>
+<pre class="plain">interface:I_ArrowControl/signal:pressUp    interface I_ArrowControl, signal
+
+A signal named pressUp that carries duration (ms). Up was pressed and released. duration is how long it was held. Handled by: Banana. Sent by: Arrows.</pre>
+      <p>כתובות הן הדרך שבה הזמנת העבודה, ההסברים, הממצאים של הסקירה והסימנים שבתוך הקוד שנוצר מצביעים על מקום. בגללן שינוי של שורה אחת במקור הוא שינוי של חתיכת קוד אחת.</p>
+    </section>
+
+    <section id="l28" class="wide">
+      <span class="num">28</span>
+      <h2>לקרוא מערכת</h2>
+      <p>מכיוון שהכול מבנה, הכלי יכול לצייר את המערכת בלי שום מודל. זו המפה של אתר הסטודיו, שחלקים ממנו פגשתם בשיעורים <a href="#l13">13</a> עד <a href="#l19">19</a>, כפי שה־IDE מצייר אותה:</p>
+      <div class="map full"><svg class="mp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 444" width="548" height="444" role="img" aria-label="המפה של אתר הסטודיו: חמישה דפים, רכיב אחד, שתי פונקציות, שירות וטבלה, והחצים שביניהם"><defs><marker id="tmA-shows" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mp-head mp-shows" d="M0 0L8 4L0 8z"/></marker><marker id="tmA-calls" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mp-head mp-calls" d="M0 0L8 4L0 8z"/></marker><marker id="tmA-writes" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mp-head mp-writes" d="M0 0L8 4L0 8z"/></marker><marker id="tmA-reads" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mp-head mp-reads" d="M0 0L8 4L0 8z"/></marker></defs><text class="mp-coltitle" x="12" y="18">Pages</text><text class="mp-coltitle" x="12" y="172">Webparts</text><text class="mp-coltitle" x="12" y="274">Functions</text><text class="mp-coltitle" x="12" y="376">Services and tables</text><path class="mp-edge mp-shows" d="M73 74 L73 80 L140 80 L140 182 L73 182 L73 183" marker-end="url(#tmA-shows)"/><path class="mp-edge mp-calls" d="M454.7 74 L454.7 83 L408 83 L408 284 L73 284 L73 285" marker-end="url(#tmA-calls)"/><path class="mp-edge mp-calls" d="M495.3 74 L495.3 77 L411 77 L411 281 L207 281 L207 285" marker-end="url(#tmA-calls)"/><path class="mp-edge mp-reads" d="M73 126 L73 132 L6 132 L6 386 L52.7 386 L52.7 387" marker-end="url(#tmA-reads)"/><path class="mp-edge mp-calls" d="M73 330 C73 358.5 207 358.5 207 387" marker-end="url(#tmA-calls)"/><path class="mp-edge mp-writes" d="M207 330 C207 358.5 93.3 358.5 93.3 387" marker-end="url(#tmA-writes)"/><text class="mp-elabel mp-calls" x="408" y="140.3" text-anchor="middle">form</text><text class="mp-elabel mp-calls" x="94.4" y="344.1" text-anchor="middle">send</text><text class="mp-elabel mp-writes" x="188.8" y="344.1" text-anchor="middle">add</text><g class="mp-node mp-k-page"><rect x="12" y="34" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="51">Home</text><text class="mp-sub" x="22" y="66">/</text></g><g class="mp-node mp-k-page"><rect x="146" y="34" width="122" height="40" rx="6"/><text class="mp-label" x="156" y="51">Projects</text><text class="mp-sub" x="156" y="66">/projects</text></g><g class="mp-node mp-k-page"><rect x="280" y="34" width="122" height="40" rx="6"/><text class="mp-label" x="290" y="51">About</text><text class="mp-sub" x="290" y="66">/about</text></g><g class="mp-node mp-k-page"><rect x="414" y="34" width="122" height="40" rx="6"/><text class="mp-label" x="424" y="51">Contact</text><text class="mp-sub" x="424" y="66">/contact</text></g><g class="mp-node mp-k-page"><rect x="12" y="86" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="103">Admin</text><text class="mp-sub" x="22" y="118">/admin · sign-in ·…</text></g><g class="mp-node mp-k-webpart"><rect x="12" y="188" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="214">ClientLogos</text></g><g class="mp-node mp-k-function"><rect x="12" y="290" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="307">emailTheOwner</text><text class="mp-sub" x="22" y="322">(Lead)</text></g><g class="mp-node mp-k-function"><rect x="146" y="290" width="122" height="40" rx="6"/><text class="mp-label" x="156" y="307">saveTheLead</text><text class="mp-sub" x="156" y="322">(Lead)</text></g><g class="mp-node mp-k-table"><rect x="12" y="392" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="409">Leads</text><text class="mp-sub" x="22" y="424">4 columns</text></g><g class="mp-node mp-k-service"><rect x="146" y="392" width="122" height="40" rx="6"/><text class="mp-label" x="156" y="409">Email</text><text class="mp-sub" x="156" y="424">Resend</text></g></svg></div>
+      <ul class="legend"><li><i class="k-shows"></i>דף מציג רכיב</li><li><i class="k-calls"></i>קריאה לפונקציה או לשירות</li><li><i class="k-writes"></i>שורה שנוספת לטבלה</li><li><i class="k-reads"></i>הצגה של טבלה</li></ul>
+      <p>קוראים אותה מלמעלה למטה. הדף Contact קורא לשתי פונקציות. אחת קוראת לשירות הדואר, והשנייה מוסיפה שורה לטבלה. הדף Admin מציג את הטבלה. המילה שעל חץ אומרת דרך מה הקשר עובר: <code>form</code>, <code>send</code>, <code>add</code>. אם חץ חסר, או שיש תיבה שאין לה סיבה, משהו במבנה שגוי, ורואים את זה לפני שנכתבה שורת קוד.</p>
+      <p>אותה מפה אפשר לקבל כטקסט, מהפקודה <code>kavana map</code>:</p>
+<pre class="plain">pages: Home (/), Projects (/projects), About (/about), Contact (/contact), Admin (/admin · sign-in · role Owner)
+webparts: ClientLogos
+functions: emailTheOwner(Lead), saveTheLead(Lead)
+services: Email (Resend)
+tables: Leads (4 columns)
+
+page:Home  shows  webpart:ClientLogos
+page:Contact  calls  function:emailTheOwner   [form]
+page:Contact  calls  function:saveTheLead   [form]
+page:Admin  shows the rows of  table:Leads
+function:emailTheOwner  calls  service:Email   [send]
+function:saveTheLead  adds rows to  table:Leads   [add]</pre>
+      <p class="cap">המקור המלא של האתר הזה נמצא בתיקייה <code>examples/studio</code>, בארבעה קבצים. הקובץ הראשי הוא <a href="examples/studio/src/site.kav">site.kav</a>.</p>
+
+      <h3>כל מה שיכול להיכנס</h3>
+      <p>מאותו מבנה הכלי מפיק רשימה סגורה של נקודות הכניסה: כל דף עם מי שרשאי לפתוח אותו, כל טופס עם מה שהוא יכול לשלוח ועם הפונקציות שמקבלות אותו, כל שירות עם הסודות שהוא לוקח מהסביבה, וכל טבלה עם מי שכותב אליה ומי שקורא ממנה. ליד כל טופס הרשימה אומרת גם אילו כללים חלים על כל שדה שלו. זה הסוף של מה ש־<code>kavana entry</code> מדפיסה על האתר הזה, אחרי ארבעת הדפים שפתוחים לכולם:</p>
+<pre class="plain">[page] /admin  (page:Admin)
+    Admin: only signed-in visitors with the role Owner
+    accepts: nothing: a page takes no values
+[form] Form collecting Lead  (page:Contact)
+    hands the filled form to: emailTheOwner, saveTheLead (at the same time)
+    accepts: name: text, email: email, message: text?
+    rules: name is written to Leads.name: at least 2 characters · at most 60 characters · a scan in words · a rule in words
+    rules: email is written to Leads.email: an e-mail address · a scan in words
+    rules: message is written to Leads.message: at most 2000 characters · a scan in words
+[service] Service Email  (service:Email)
+    talks to Resend: send
+    accepts: secrets from the environment: apiKey
+[table] Table Leads  (table:Leads)
+    written by: function:saveTheLead · read by: page:Admin
+    accepts: name: text, email: email, message: text?, received: date</pre>
+      <p>הרשימה כתובה במילים של השפה. נקודת קצה (<a href="#l20">שיעור 20</a>) ו־REST API של טבלה (<a href="#l21">שיעור 21</a>) נמצאים בה גם הם, כל אחד עם הכתובת שפונים אליה ועם מי שרשאי לפנות. מה שאינו ברשימה לא יכול להיכנס למערכת. מי שבודק אבטחה יודע בדיוק על מה להסתכל.</p>
+
+      <h3>"מה זה?"</h3>
+      <p>ב־IDE מציבים את הסמן על שורה ולוחצים <span class="kbd">Ctrl+I</span>. מקבלים את מה שהכלי יודע על המקום הזה: הכתובת שלו, למה הוא מחובר, ומי משתמש בו. מקבלים גם את ההסבר ששמור שם, אם יש כזה. הסבר במילים רגילות כותב סוכן, ועל כך ב<a href="#l30">שיעור 30</a>. ההסבר נשמר עם תאריך, והוא קשור למקום כפי שהיה ביום שבו נכתב. הפקודה <code>kavana notes</code> מפרטת את כל ההסברים:</p>
+<pre class="plain">fresh  2026-12-14  webpart:Banana/on:pressUp  When the up arrow is let go, the banana jumps. A longer press gives a higher jump.</pre>
+      <p>אם השורה השתנתה מאז, המילה הראשונה היא <code>STALE</code> במקום <code>fresh</code>: ההסבר התיישן, וכדאי לשאול שוב.</p>
+    </section>
+
+    <section id="l29">
+      <span class="num">29</span>
+      <h2>לעבוד עם הכלי</h2>
+      <p>הכלי הוא הפקודה <code>kavana</code>. הוא עושה את כל מה שבבנייה לא צריך מודל: בודק את קובצי Kavana, מכין את הסקירה, מוצא מה השתנה, כותב את התדריכים, כותב את ההחלטות של הבונים למקור, משווה את הקוד שנוצר למקור, ורושם מה נבנה.</p>
+      <p>הכלי אף פעם לא קורא למודל בעצמו, ולא פותח שום חיבור משלו. התוכנה האחת שהוא מריץ היא שורת הפקודה ש־<code>kavana.json</code>, קובץ ההגדרות של הפרויקט, נותן לסוכן, אחרי שהמחשב הזה אישר אותה. חוץ מזה הוא קורא קבצים וכותב קבצים, וכשהוא מקבל את אותם קבצים הוא נותן תמיד את אותה תשובה. פרויקט יכול לבחור מי עושה את העבודה של כל סוכן, וב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/tool.md">הכלי</a>, כתוב איך.</p>
+
+      <h3>איך מריצים אותו</h3>
+      <p>הכלי הוא קובץ אחד, בלי תלויות, והוא צריך את Node.js:</p>
+<pre class="plain">node plugin/tool/kavana.mjs &lt;command&gt; [--dir &lt;project folder&gt;]</pre>
+      <p>בחוברת הזאת וב־docs הפקודה נכתבת <code>kavana &lt;command&gt;</code>. בלי <code>--dir</code>, הפרויקט הוא התיקייה שבה מריצים את הפקודה. בבנייה עם התוסף אינכם מקלידים אף אחת מהפקודות: הסוכן הראשי מריץ אותן. הן נועדו גם כדי להסתכל על פרויקט ביד, ואת כל אחת מאלה שבטבלה אפשר להריץ בכל רגע.</p>
+
+      <h3>הפקודות שאדם משתמש בהן</h3>
+      <table class="sheet mid">
+        <tr><td><code>kavana init</code></td><td>הופכת תיקייה לפרויקט: כותבת את ההגדרות, <code>kavana.json</code>, ויוצרת את התיקייה <code>src/</code> בשביל קובצי Kavana. היא כותבת גם את הקובץ <code>.claude/settings.json</code>, שמבטל בפרויקט הזה הגדרה של Claude Code שמחליפה את רמת המאמץ של כל הסוכנים (המשתנה <code>CLAUDE_CODE_EFFORT_LEVEL</code>): כך כל סוכן של בנייה רץ ברמה שנקבעה לו. היא לא דורסת שום דבר שכבר נמצא שם.</td></tr>
+        <tr><td><code>kavana check</code></td><td>בודקת את כל קובצי Kavana של הפרויקט, ואת הספריות שהוא מייבא.</td></tr>
+        <tr><td><code>kavana units</code></td><td>כל היחידות, רמת המאמץ של כל אחת, והסעיפים שלה: <a href="#l27">שיעור 27</a>.</td></tr>
+        <tr><td><code>kavana explain site.kav:12</code></td><td>מה הכלי יודע על מקום אחד: הכתובת שלו, ומה השורה שלו אומרת.</td></tr>
+        <tr><td><code>kavana map</code></td><td>מה מדבר עם מה, ובסוף הקצוות הפתוחים: דברים שהצהירו עליהם, ושום דבר לא משתמש בהם.</td></tr>
+        <tr><td><code>kavana entry</code></td><td>כל מה שיכול להיכנס למערכת מבחוץ: <a href="#l28">שיעור 28</a>.</td></tr>
+        <tr><td><code>kavana plan</code></td><td>הזמנת העבודה: מה בנייה הייתה בונה עכשיו, לפי השוואה של המקור למה שנבנה: <a href="#l10">שיעור 10</a>.</td></tr>
+        <tr><td><code>kavana brief webpart:Banana</code></td><td>התדריך של יחידה אחת, בדיוק כפי שהבונה שלה מקבל אותו: <a href="#l11">שיעור 11</a>.</td></tr>
+        <tr><td><code>kavana review status</code></td><td>מה עדיין עומד בין המקור לבין בנייה: שגיאות, תיאור שמחכה לסקירה, ממצא חוסם, או שום דבר.</td></tr>
+        <tr><td><code>kavana notes</code></td><td>כל ההסברים השמורים, ועל כל אחד: האם המקום שלו השתנה מאז.</td></tr>
+        <tr><td><code>kavana next</code></td><td>בנייה שלמה, צעד אחד בכל פעם: <a href="#l30">שיעור 30</a>.</td></tr>
+        <tr><td><code>kavana help</code></td><td>הרשימה של כל הפקודות.</td></tr>
+      </table>
+
+      <h3>מה הבדיקה אומרת</h3>
+      <p>כל שורה ש־<code>kavana check</code> מדפיסה היא הודעה אחת. כך היא עונה על אתר הבננה, אחרי שמחקתם את השורה של <code>pressRight</code>:</p>
+<pre class="plain">banana.kav:12:29  error K201  Banana implements I_ArrowControl but has no line for: pressRight.
+6 units · 1 errors · 0 warnings · 0 waiting for review</pre>
+      <ul>
+        <li>הודעה מציינת את הקובץ, את השורה ואת העמודה. אחריהם באים הסוג שלה, המספר שלה, ומה לא בסדר.</li>
+        <li><b>שגיאה</b> עוצרת את הבנייה, ומתקנים אותה במקור. <b>אזהרה</b> אינה עוצרת דבר: היא מצביעה על משהו שעובד, ושהייתם רוצים לדעת עליו.</li>
+        <li>השורה האחרונה סופרת את היחידות, את השגיאות, את האזהרות, ואת התיאורים שמחכים לסקירה. תיאור שעדיין אין לו שורת כוונה אינו שגיאה.</li>
+      </ul>
+
+      <h3>מה הכלי בודק, ומה לא</h3>
+      <p>הכלי בודק את כל מה שהצהרתם עליו: שמות, טיפוסים, ערכים שחובה לתת, שלכל אות יש שורה, שמה שניתן לערך שהטיפוס שלו ממשק אכן מממש אותו, שפונקציה חוזרת מקבלת את הצורה של הטופס, שכל עמודה מקבלת ערך, שרכיב קורא לשירותים ולטבלאות רק דרך פונקציות, שהצהירו על תפקיד שדף נוקב בשמו, ושספרייה מיובאת נמצאת בתיקייה שלה ומצהירה על הגרסה שביקשו.</p>
+      <p>אחרי בנייה, הכלי מחפש בקוד את מה שהמקור קובע במדויק: הכתובת של כל דף, הערכים של ערכת העיצוב, הערכים ששורה נותנת לרכיב, האותות של ממשק, השדות של צורת נתונים. ערך שנמצא שגוי מחזיר את היחידה לבונה שלה. ערך שהכלי לא יכול לקרוא בוודאות אינו מכשיל דבר: הוא מופיע בסוף הבנייה, ברשימת הערכים שלא נבדקו.</p>
+      <div class="rule">משמעות, הכלי לא יכול לבדוק.</div>
+      <p>האם אפשר לבנות תיאור, האם הנתונים שהוא מניח קיימים, האם שני תיאורים סותרים זה את זה: על כך עונה הסקירה. האם הקוד של תיאור עושה את מה ששלוש השורות שלו אומרות: על כך עונה הסוכן שבודק את הקוד אחרי הבנייה.</p>
+      <p class="aside">כל הפקודות, עם כל האפשרויות שלהן, נמצאות ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/tool.md">הכלי</a>. כל המספרים של ההודעות, עם מה שכל אחת אומרת, נמצאים בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/messages.md">ההודעות</a>.</p>
+    </section>
+
+    <section id="l30">
+      <span class="num">30</span>
+      <h2>לעבוד עם סוכן</h2>
+      <p>עד כאן קראתם וכתבתם. מי בונה? סוכנים. התוסף ל־Claude Code מלמד סשן של Claude Code לעבוד עם פרויקט Kavana: לכתוב קובצי Kavana מתוך בקשה, לבנות מהם אתר, להסביר שורה, ולשנות דבר אחד בכל פעם. Claude Code היא תוכנה של Anthropic שבה אדם עובד עם סוכן, בטרמינל או באפליקציה.</p>
+
+      <h3>מתקינים</h3>
+      <p>הרפוזיטורי של Kavana הוא גם המקום שממנו מתקינים את התוסף. שתי שורות בטרמינל:</p>
+<pre class="plain">claude plugin marketplace add &lt;the folder of the repository&gt;
+claude plugin install kavana@kavana</pre>
+      <p>השורה הראשונה אומרת ל־Claude Code איפה הרפוזיטורי נמצא. השנייה מתקינה ממנו את התוסף. מכאן התוסף זמין בכל סשן, בטרמינל ובאפליקציה.</p>
+
+      <h3>אומרים מה רוצים</h3>
+      <p>פותחים סשן של Claude Code בתיקייה של הפרויקט, ואומרים מה רוצים, במילים שלכם. הסוכן שאתם מדברים איתו נקרא הסוכן הראשי.</p>
+      <ol class="steps">
+        <li><div><b>מבקשים, ומקבלים מקור.</b><span dir="ltr">"A site for my bakery, with today's breads, in Kavana."</span> הסוכן הראשי אינו כותב קוד. הוא כותב קובצי Kavana: האתר, הדפים שלו, רכיב לכל חלק של דף, ותיאורים במילים שלכם. הוא מריץ את הבדיקה ומציג לכם את המקור. שום דבר אינו נבנה לפני שקראתם אותו. קוראים, מוחקים, מוסיפים.</div></li>
+        <li><div><b>אומרים לבנות.</b><span dir="ltr">"Build this site."</span> הסוכן הראשי מריץ את הבנייה, צעד אחרי צעד. כשלסקירה יש שאלה שרק אתם יכולים לענות עליה, הוא עוצר ושואל. בסוף הוא אומר מה נבנה, אילו החלטות הסוכנים קיבלו, ואיך רואים את האתר.</div></li>
+        <li><div><b>מתקנים במקור.</b><span dir="ltr">"Not like that. The banana should be bigger."</span> הסוכן הראשי מוצא את העריכה הקטנה ביותר של המקור שאומרת את זה, במילים שלכם, ומציג אותה. אחר כך הוא בונה, ורק מה שהשתנה נסקר, נבנה ונבדק.</div></li>
+        <li><div><b>שואלים.</b><span dir="ltr">"What is this line?"</span> הסוכן הראשי מסביר את המקום בכמה משפטים, במילים רגילות, ושומר את ההסבר.</div></li>
+      </ol>
+      <p>שלושה כללים תקפים בכל סשן כזה:</p>
+      <ul>
+        <li><b>המקור קודם.</b> כל בקשה לשנות את האתר הופכת לעריכה של קובץ Kavana לפני שקוד כלשהו משתנה, והעריכה מוצגת לכם.</li>
+        <li><b>אתם לא רואים את הקוד שנוצר.</b> הסוכן הראשי מסביר את המקור ב־Kavana, ואף פעם לא את הקוד.</li>
+        <li><b>החלטה של סוכן נכתבת במקור.</b> בשורת סוכן של התיאור שהיא שייכת אליו, ולא בשום מקום אחר.</li>
+      </ul>
+
+      <h3>מה קורה בדרך</h3>
+      <p>בנייה מריצים בפקודה אחת, <code>kavana next</code>, שוב ושוב. את זה עושה הסוכן הראשי, ולא אתם. בכל פעם הכלי עושה את כל מה שלא צריך מודל, ואז מדפיס את הצעד האחד שצריך מישהו אחר: סוכן שצריך להפעיל, או פקודה שצריך להריץ. השורה הראשונה של כל צעד אומרת מהו:</p>
+      <table class="sheet">
+        <tr><td><code>STEP: REVIEW</code></td><td>להפעיל את הסוכן הסוקר. הוא קורא את המקור, כותב שורות כוונה ושורות סוכן, כותב נקודת קצה לרכיב שצריך נתון מהשרת (<a href="#l20">שיעור 20</a>), ומדווח על ממצאים. אחרי הסקירה הראשונה הוא קורא רק את מה שהשתנה.</td></tr>
+        <tr><td><code>STEP: BUILD</code></td><td>להפעיל את הבונים: סוכן אחד לכל יחידה שבהזמנת העבודה, וכולם עובדים באותו זמן. כל בונה מקבל את התדריך של היחידה שלו.</td></tr>
+        <tr><td><code>STEP: THE BUILD OF THE TECHNOLOGY</code></td><td>להריץ את הפקודות שהצעד מדפיס, כמו בדיקת הטיפוסים של הטכנולוגיה. הן מוכיחות שיחידות שבנו סוכנים שונים מתאימות זו לזו.</td></tr>
+        <tr><td><code>STEP: CHECK</code></td><td>להפעיל את הסוכן הבודק. על כל תיאור הוא עונה על שאלה אחת: האם הקוד שלו עושה את מה שהתיאור אומר, בשלוש השורות שלו יחד?</td></tr>
+        <tr><td><code>STOP: …</code></td><td>הבנייה מחכה לכם. הצעד אומר למה.</td></tr>
+        <tr><td><code>DONE: …</code></td><td>הבנייה נרשמה, או שלא היה מה לבנות.</td></tr>
+      </table>
+      <p>הסוכנים של בנייה רק קוראים קבצים וכותבים קבצים. הם אינם מריצים שום פקודה במחשב, ואינם מפעילים סוכנים אחרים. כשצריך להריץ פקודה, הכלי מדפיס אותה, והסוכן הראשי מריץ אותה. את השלבים של בנייה, מי עושה כל אחד מהם ומה עוצר אותו, תמצאו ב<a href="#six">טבלה שבסוף החוברת</a>.</p>
+
+      <h3>כשהסקירה שואלת</h3>
+      <p>לסקירה יש ממצאים משני סוגים. ממצא חוסם עוצר את הבנייה, והצעד הוא <code>STOP: THE USER HAS TO ANSWER</code>. שאלה אינה עוצרת אותה. כך או כך, הסוכן הראשי מציג לכם כל ממצא ליד המקום שלו במקור, עם השאלה. זו שאלה אמיתית, מבנייה של השורה מ<a href="#l10">שיעור 10</a>:</p>
+<pre class="plain">f1   webpart:Banana/on:pressLeft+pressRight   (banana.kav, line 40)   The arrows send pressLeft and pressRight when an arrow is let go, not when it is pressed. As written, the banana spins only if both arrows are released within 150 milliseconds of each other. If a visitor holds both and lets go one after the other, the banana takes a step left and a step right. Also, every single left or right step now starts 150 milliseconds late. If nobody answers, it gets built exactly like that. Is it fine that the spin needs both arrows let go at almost the same moment? If the spin should happen whenever both arrows are held down together, the arrows would need to send a signal when an arrow goes down, and that change has to be written into the source.</pre>
+      <p>עונים במילים שלכם, או עורכים את המקור. הסוכן הראשי שומר את התשובה, והסקירה הבאה מקבלת אותה. וכך זה חוזר, עד ששום דבר אינו חוסם. שני דברים כדאי לזכור:</p>
+      <ul>
+        <li><b>ממצא אינו נבנה.</b> הבונים מקבלים את המקור, ושום דבר מהסקירה. הצעה של הסקירה שקיבלתם נכתבת קודם במקור: כמבנה, כמילה שנוספת לשורת האדם, או כהחלטה בשורת סוכן.</li>
+        <li><b>שאלה שאף אחד לא ענה עליה אינה משנה דבר.</b> האתר נבנה בדיוק כפי שהמקור כתוב.</li>
+      </ul>
+
+      <h3>שינוי של שורה אחת</h3>
+      <p>חזרו לשורה מ<a href="#l10">שיעור 10</a>. ביקשתם שלחיצה על ימינה ועל שמאלה יחד תסובב את הבננה. הסוכן הראשי הוסיף למקור שורה אחת, והציג אותה. אחר כך הוא בנה: הסקירה קראה רק את מה שהשתנה, בהזמנת העבודה הייתה יחידה אחת, ובונה אחד הוסיף לה סעיף אחד. כך הבנייה הסתיימה:</p>
+<pre class="plain">DONE: the build is recorded.   (source a5adfcfc, 6 units)
+
+What was built
+  CHANGE       webpart:Banana    kavana-builder-3    + on:pressLeft+pressRight
+
+Declared values   (what the source states exactly: the addresses of the pages, the values given to webparts, the theme, the signals)
+  46 were checked against the code, and each is in the code of its clause.
+  None was left unchecked.
+
+Open questions of the review   (they did not stop the build; the user may still answer them)
+  f1   webpart:Banana/on:pressLeft+pressRight   (banana.kav, line 40)   ...
+
+Nobody has looked at the site in a browser.
+The command that shows the site:   npm --prefix "&lt;the folder of the project&gt;/app/web" run dev</pre>
+      <p class="cap">הרשימה מקוצרת כאן: השאלה <code>f1</code> היא זו שקראתם למעלה.</p>
+      <p>הסוכן הראשי מעביר לכם את הרשימה הזאת במילים רגילות, ובמונחים של המקור: מה נבנה ומי בנה אותו, כל החלטה שנכתבה לשורת סוכן, כל החלטה שתוקנה או נמחקה, עם הנוסח הקודם שלה, והשאלות הפתוחות. כשבנייה מסתיימת, אף אחד עוד לא הסתכל על האתר בדפדפן. הצעד האחרון אומר זאת, ומדפיס את הפקודה האחת שמציגה את האתר.</p>
+      <p>וכמה זה עולה? במדידה, הבנייה הראשונה של אתר הבננה נמשכה 211 שניות, ומחיר המחירון שלה היה 0.59 דולר. השורה האחת שנוספה נמשכה 86 שניות, ב־0.36 דולר. כל מספר כזה הוא מדידה אחת, וזמן של בנייה משתנה מפעם לפעם. כל המדידות, סוכן אחרי סוכן, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/v0.1/conformance/build/README.md">conformance/build</a>.</p>
+      <p>לפי ברירת המחדל, גם הקוד שנוצר נכנס לרפוזיטורי, יחד עם קובצי Kavana ועם הסקירה. מי שעושה פול מקבל אתר שרץ, ובנייה אצלו בונה רק את מה שהשתנה.</p>
+      <p class="aside">ה־<a href="ide.html">IDE</a> אינו קורא למודל, ואינו בונה אתר. הוא מראה בזמן ההקלדה את כל מה שהכלי יודע בלי מודל, ולסקירה, להסבר ולבנייה הוא נותן בקשה להעתקה. התוסף עדיין אינו מחובר אליו. על התוסף, על שבעת הסוכנים שלו ועל רמות המאמץ: הדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/plugin.md">התוסף ל־Claude Code</a> שב־docs. על ההגדרות של פרויקט ועל מה שנכנס לרפוזיטורי: הדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/project.md">הפרויקט</a>.</p>
+    </section>
+
+    <section id="sheet">
+      <h2>דף עזר</h2>
+      <p>כל השפה בדף אחד. המספר שבסוף כל שורה מוביל אל השיעור שלה. שורה בלי מספר מוסברת ב־docs.</p>
+      <table class="sheet">
+        <tr class="grp"><th colspan="2">אתר</th></tr>
+        <tr><td><code>@vue @python @tailwind</code></td><td>דקורייטורים: ממה בונים <a class="ln" href="#l1">1</a></td></tr>
+        <tr><td><code>website Name { … }</code></td><td>הפרויקט. אחד בלבד. <a class="ln" href="#l1">1</a></td></tr>
+        <tr><td><code>page Home at "/" { … }</code></td><td>דף, וכתובת הדף <a class="ln" href="#l1">1</a></td></tr>
+        <tr><td><code>WebpartsCommon.Hero(title: "…", align: left)</code></td><td>רכיב מוכן. הערכים ניתנים בשמם. <a class="ln" href="#l2">2</a></td></tr>
+        <tr><td><code>WebpartsCommon.Section(title: "…") { … }</code></td><td>רכיב מוכן שמחזיק רכיבים אחרים <a class="ln" href="#l2">2</a></td></tr>
+        <tr><td><code>theme { primary: #FFD93D  radius: 16  mood: "…" }</code></td><td>ערכת העיצוב: ערכים מדויקים, ותיאור אחד <a class="ln" href="#l3">3</a></td></tr>
+        <tr><td><code>layout { …  body  … }</code></td><td>מה שעוטף כל דף. <code>body</code> מסמן היכן הדף נכנס. <a class="ln" href="#l4">4</a></td></tr>
+
+        <tr class="grp"><th colspan="2">מילים</th></tr>
+        <tr><td><code>webpart("…")</code></td><td>רכיב שנבנה ממילים <a class="ln" href="#l5">5</a></td></tr>
+        <tr><td><code>{ human: "…", intent: "…", agent: "…" }</code></td><td>תיאור אחרי סקירה: מה אמרתם, מה הובן, מה הוחלט <a class="ln" href="#l6">6</a></td></tr>
+        <tr><td><code>{ human: "…", unclear: "…" }</code></td><td>תיאור שאי אפשר להבין. הבנייה נעצרת. <a class="ln" href="#l6">6</a></td></tr>
+        <tr><td><code>"… {name} …"</code></td><td>שם בתוך תיאור <a class="ln" href="#l7">7</a> <a class="ln" href="#l24">24</a></td></tr>
+        <tr><td><code>key: { human: "…" }</code></td><td>תיאור במקום ערך <a class="ln" href="#l15">15</a> <a class="ln" href="#l24">24</a></td></tr>
+
+        <tr class="grp"><th colspan="2">רכיבים שמדברים</th></tr>
+        <tr><td><code>webpart Name() { webpart("…") }</code></td><td>רכיב של הפרויקט, בפקודה אחת. בלי <code>return</code>. <a class="ln" href="#l7">7</a></td></tr>
+        <tr><td><code>webpart Name(v: type, w: bool = false) { var x = new webpart("…")  return x }</code></td><td>רכיב שמקבל ערכים. יותר מפקודה אחת: שם ו־<code>return</code>. <a class="ln" href="#l7">7</a> <a class="ln" href="#l8">8</a></td></tr>
+        <tr><td><code>interface I_Name "…" { signal(v: type) "…" }</code></td><td>ממשק: אילו אותות קיימים <a class="ln" href="#l8">8</a></td></tr>
+        <tr><td><code>webpart X() implements I_Name { on signal(v) =&gt; "…" }</code></td><td>אות מפעיל מילים <a class="ln" href="#l8">8</a></td></tr>
+        <tr><td><code>when "…" =&gt; target.signal(v)</code></td><td>מילים מפעילות אות <a class="ln" href="#l9">9</a></td></tr>
+        <tr><td><code>var x = Banana()   Arrows(controls: x)</code></td><td>חיווט: רכיב בעל שם שעובר כערך <a class="ln" href="#l9">9</a></td></tr>
+        <tr><td><code>on a + b =&gt; "…"</code></td><td>שני אותות שמגיעים יחד, בתוך 150 אלפיות שנייה <a class="ln" href="#l10">10</a></td></tr>
+
+        <tr class="grp"><th colspan="2">נתונים ושרת</th></tr>
+        <tr><td><code>data D { field: type  other: type? }</code></td><td>צורת נתונים <a class="ln" href="#l12">12</a></td></tr>
+        <tr><td><code>var name: D[] = [ { … } ]</code></td><td>תוכן: ערך בעל שם <a class="ln" href="#l12">12</a></td></tr>
+        <tr><td><code>@sqlite database DB { table T "…" { column: type "…" } }</code></td><td>טבלאות ועמודות, וכל אחת אומרת בשביל מה היא <a class="ln" href="#l13">13</a></td></tr>
+        <tr><td><code>api { entry() }</code></td><td>נקודת קצה לנתון מהשרת. הסקירה כותבת אותה. איך כותבים אחת בעצמכם: ב־docs. <a class="ln" href="#l20">20</a></td></tr>
+        <tr><td><code>@restApi</code></td><td>מעל טבלה: מפרסם אותה כ־REST API. הכללים של העמודות מחזיקים בכל כתיבה. <a class="ln" href="#l21">21</a></td></tr>
+        <tr><td><code>@provider("…") service S "…" { setting key: secret  function f(v: type) { "…" } }</code></td><td>שירות: חיבור אחד למשהו חיצוני <a class="ln" href="#l14">14</a></td></tr>
+        <tr><td><code>function f(v: D) { "…"  S.f(…)  T.add(v, column: now)  g(v) }</code></td><td>פונקציה. רצה בצד השרת, והשורות לפי הסדר. <a class="ln" href="#l15">15</a></td></tr>
+        <tr><td><code>WebpartsCommon.Form(collects: D, callbacks: [f, g])</code></td><td>טופס. הפונקציות החוזרות רצות באותו זמן. <a class="ln" href="#l16">16</a></td></tr>
+        <tr><td><code>when "…" =&gt; goto(Page)</code><br><code>… =&gt; open("https://…")</code><br><code>… =&gt; notify("…")</code><br><code>… =&gt; f()</code></td><td>אחרי החץ: מעבר לדף, פתיחה של כתובת, הודעה קצרה, קריאה לפונקציה <a class="ln" href="#l18">18</a></td></tr>
+        <tr><td><code>WebpartsCommon.Button(label: "…", onClick: f)</code></td><td>כפתור שקורא לפונקציה <a class="ln" href="#l18">18</a></td></tr>
+        <tr><td><code>role R "…"</code><br><code>@auth</code> או <code>@auth(R)</code> מעל דף, נקודת קצה או טבלה עם <code>@restApi</code></td><td>תפקיד, ומי רשאי להגיע אליהם <a class="ln" href="#l19">19</a> <a class="ln" href="#l20">20</a> <a class="ln" href="#l21">21</a></td></tr>
+        <tr><td><code>WebpartsCommon.DataTable(rows: T)</code></td><td>מציג את השורות של טבלה, בדף עם <code>@auth</code> <a class="ln" href="#l19">19</a>. בדף פתוח עוד לא מגיעות אליו שורות <a class="ln" href="#l22">22</a></td></tr>
+
+        <tr class="grp"><th colspan="2">כל השפה</th></tr>
+        <tr><td><code>text number bool color image url email date money ms</code></td><td>הטיפוסים הפשוטים <a class="ln" href="#l22">22</a></td></tr>
+        <tr><td><code>page function table secret</code></td><td>טיפוסים שהערך שלהם הוא שם של דף, של פונקציה או של טבלה, והטיפוס של סוד <a class="ln" href="#l22">22</a> <a class="ln" href="#l14">14</a></td></tr>
+        <tr><td><code>type?   type[]   v: type = value</code></td><td>לא חובה, רשימה, ברירת מחדל <a class="ln" href="#l22">22</a></td></tr>
+        <tr><td><code>true false</code></td><td>שני הערכים של <code>bool</code> <a class="ln" href="#l22">22</a></td></tr>
+        <tr><td><code>@vue @react @svelte @angular @html</code><br><code>@python @node @dotnet @static</code><br><code>@tailwind @css @bootstrap</code></td><td>מעל <code>website</code>: צד הדפדפן, צד השרת, הסגנון <a class="ln" href="#l23">23</a></td></tr>
+        <tr><td><code>@rtl @lang("he") @darkmode @a11y("AA")</code></td><td>מעל <code>website</code>: כיוון, שפה, ערכת צבעים כהה, נגישות <a class="ln" href="#l23">23</a></td></tr>
+        <tr><td><code>@title("…") @hidden</code></td><td>מעל דף: הכותרת בלשונית של הדפדפן, ודף שאינו בתפריטים <a class="ln" href="#l23">23</a></td></tr>
+        <tr><td><code>@sqlite @postgres @mongo</code></td><td>מעל <code>database</code>: המנוע <a class="ln" href="#l23">23</a></td></tr>
+        <tr><td><code>@restApiOData</code></td><td>מעל טבלה: סוג של REST API, שמוסבר ב־docs</td></tr>
+        <tr><td><code>@sqlParamsOnly @scanForInjects</code></td><td>מעל <code>database</code>: ערך מגיע לשאילתה רק כפרמטר, ולכל עמודת טקסט יש סריקה נגד הזרקות <a class="ln" href="#l17">17</a></td></tr>
+        <tr><td><code>@min(2) @max(60) @regex("…") @secCol("…")</code></td><td>מעל עמודה: מה מותר לה לקבל <a class="ln" href="#l17">17</a></td></tr>
+        <tr><td><code>@effort(4)   @note("…")</code></td><td>רמת המאמץ של יחידה, והערה לקוראים <a class="ln" href="#l23">23</a></td></tr>
+        <tr><td><code>// …</code><br><code>/* … */</code></td><td>הערות שלכם. אינן משפיעות על הבנייה. <a class="ln" href="#l25">25</a></td></tr>
+        <tr><td><code>library L "…" version "1.0.0"</code></td><td>ספרייה: מקור של Kavana בתיקייה משלו <a class="ln" href="#l26">26</a></td></tr>
+        <tr><td><code>import L from "libraries/L" version "1.0.0"</code><br><code>L.Lamp()</code></td><td>לייבא ספרייה, ולהשתמש במה שבא ממנה <a class="ln" href="#l26">26</a></td></tr>
+        <tr><td><code>webpart:Banana/on:pressUp</code></td><td>כתובת: יחידה, קו נטוי וסעיף <a class="ln" href="#l27">27</a></td></tr>
+
+        <tr class="grp"><th colspan="2">המילים של השפה</th></tr>
+        <tr><td><code>website page webpart role library import interface data database table service setting function var theme layout body new return implements at on when true false api</code></td><td>26 המילים של השפה. אף אחת מהן אינה יכולה להיות שם של דבר שמצהירים עליו. <a class="ln" href="#l25">25</a></td></tr>
+        <tr><td><code>human intent agent unclear</code></td><td>השורות של תיאור <a class="ln" href="#l6">6</a></td></tr>
+      </table>
+    </section>
+
+    <section id="six">
+      <h2>ששת השלבים</h2>
+      <p>בנייה הופכת את קובצי Kavana של פרויקט לקוד שנוצר. היא עוברת תמיד את אותם שישה שלבים, באותו סדר:</p>
+      <div class="tablewrap full">
+        <table class="grid" id="stages">
+          <thead><tr><th>השלב</th><th>מי עושה אותו</th><th>מה נכנס</th><th>מה יוצא</th><th>מה עוצר אותו</th></tr></thead>
+          <tbody>
+            <tr><td><b>1. בדיקה</b> (Check)</td><td>הכלי</td><td>קובצי Kavana</td><td>רשימה של הודעות</td><td>כל שגיאה</td></tr>
+            <tr><td><b>2. סקירה</b> (Review)</td><td>סוכן גדול אחד</td><td>המקור כולו</td><td>שורות כוונה ושורות סוכן במקור, נקודות קצה לנתונים מהשרת, וממצאים</td><td>תיאור לא ברור או תיאור שעדיין מחכה, ממצא חוסם</td></tr>
+            <tr><td><b>3. תדריך</b> (Brief)</td><td>הכלי</td><td>המקור, ומה שנבנה קודם</td><td>הזמנת עבודה, ותדריך אחד לכל יחידה שבה</td><td>שום דבר</td></tr>
+            <tr><td><b>4. בנייה</b> (Build)</td><td>סוכנים קטנים, אחד לכל יחידה</td><td>תדריך, ומדריך הטכנולוגיה</td><td>הקוד של היחידה, ודוח</td><td>בונה שאומר שאי אפשר לבנות את המקור כפי שהוא כתוב</td></tr>
+            <tr><td><b>5. אימות</b> (Verify)</td><td>הכלי, אחריו הבנייה של הטכנולוגיה, ואחריה סוכן אחד</td><td>הקוד, והמקור</td><td>עבר, או היחידות שחוזרות לבונים שלהן</td><td>סעיף בלי קוד, קוד בלי סעיף, ערך מוצהר שאינו בקוד, יחידות שלא מתאימות זו לזו, קוד שלא עושה את מה שהתיאור שלו אומר</td></tr>
+            <tr><td><b>6. רישום</b> (Record)</td><td>הכלי</td><td>הקוד שעבר</td><td>המיפוי, ליד הקוד</td><td>שום דבר</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>שלושה מששת השלבים אינם צריכים מודל בכלל: הכלי עושה אותם. הסקירה עוסקת רק במה שהשתנה מאז הסקירה הקודמת, ובבנייה כל יחידה מקבלת סוכן בגודל שמתאים לה. יחידה שלא עוברת את האימות חוזרת לבונה שלה, עם מה שנמצא. המיפוי הוא מה שמאפשר לבנייה הבאה לדעת מה השתנה: לכל סעיף של המקור הוא מחזיק את המקום של הקוד שלו, וטביעת אצבע של המקור שממנו הקוד נבנה.</p>
+      <p class="aside">כל שלב, כל צעד וכל עצירה של <code>kavana next</code> מפורטים ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/stages.md">ששת השלבים של בנייה</a>.</p>
+    </section>
+
+    <section id="where">
+      <h2>כל השפה, לפי שיעור</h2>
+      <p>מדריך השפה שהסוכנים קוראים, <a href="https://github.com/bresleveloper/Kavana/blob/master/claude-plugin/skills/kavana/reference/language.md">language.md</a>, מחולק לפרקים. הטבלה אומרת באיזה שיעור של החוברת לומדים כל פרק שלו. אותה שפה מפורטת לעיון ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/language.md">השפה</a>.</p>
+      <div class="tablewrap full">
+        <table class="grid" id="sections">
+          <thead><tr><th>הפרק במדריך השפה</th><th>כאן, בשיעור</th></tr></thead>
+          <tbody>
+            <tr data-section="Writing rules"><td><b>כללי הכתיבה</b> <span class="en">Writing rules</span></td><td><a href="#l25">25. כללי הכתיבה</a>, <a href="#l5">5. מילים במקום קוד</a></td></tr>
+            <tr data-section="The project"><td><b>הפרויקט</b> <span class="en">The project</span></td><td><a href="#l1">1. אתר בחמש שורות</a>, <a href="#l3">3. ערכת העיצוב</a>, <a href="#l4">4. מה שעוטף כל דף</a>, <a href="#l23">23. שורות שמתחילות ב־@</a></td></tr>
+            <tr data-section="Webparts"><td><b>רכיבים</b> <span class="en">Webparts</span></td><td><a href="#l2">2. הרכיבים המוכנים</a>, <a href="#l5">5. מילים במקום קוד</a>, <a href="#l7">7. רכיב של הפרויקט</a>, <a href="#l22">22. טיפוסים</a></td></tr>
+            <tr data-section="One line, or more than one"><td><b>שורה אחת, או יותר מאחת</b> <span class="en">One line, or more than one</span></td><td><a href="#l7">7. רכיב של הפרויקט</a>, <a href="#l8">8. חוזה</a></td></tr>
+            <tr data-section="Descriptions: always three lines"><td><b>תיאורים: תמיד שלוש שורות</b> <span class="en">Descriptions: always three lines</span></td><td><a href="#l6">6. שלוש שורות</a>, <a href="#l11">11. שתי בניות, אותה כוונה</a>, <a href="#l24">24. היכן כותבים תיאור</a></td></tr>
+            <tr data-section="Interfaces: how webparts talk"><td><b>ממשקים: איך רכיבים מדברים</b> <span class="en">Interfaces: how webparts talk</span></td><td><a href="#l8">8. חוזה</a>, <a href="#l9">9. חיווט</a>, <a href="#l10">10. שורה אחת</a>, <a href="#l18">18. אחרי החץ</a></td></tr>
+            <tr data-section="Data, a database, a service, functions"><td><b>נתונים, בסיס נתונים, שירות, פונקציות</b> <span class="en">Data, a database, a service, functions</span></td><td><a href="#l12">12. צורת נתונים ותוכן</a>, <a href="#l13">13. בסיס נתונים</a>, <a href="#l14">14. שירות</a>, <a href="#l15">15. פונקציות</a>, <a href="#l17">17. כללים של עמודה</a>, <a href="#l20">20. נתונים מהשרת</a>, <a href="#l21">21. REST API לטבלה</a></td></tr>
+            <tr data-section="The rules of a column"><td><b>הכללים של עמודה</b> <span class="en">The rules of a column</span></td><td><a href="#l17">17. כללים של עמודה</a></td></tr>
+            <tr data-section="The server boundary"><td><b>גבול השרת</b> <span class="en">The server boundary</span></td><td><a href="#l16">16. גבול השרת</a></td></tr>
+            <tr data-section="Forms and callbacks"><td><b>טפסים ופונקציות חוזרות</b> <span class="en">Forms and callbacks</span></td><td><a href="#l16">16. גבול השרת</a>, <a href="#l19">19. מי רשאי לפתוח דף</a></td></tr>
+            <tr data-section="Who may open a page"><td><b>מי רשאי לפתוח דף</b> <span class="en">Who may open a page</span></td><td><a href="#l19">19. מי רשאי לפתוח דף</a></td></tr>
+            <tr data-section="Libraries"><td><b>ספריות</b> <span class="en">Libraries</span></td><td><a href="#l26">26. ספריות</a></td></tr>
+            <tr data-section="Units, clauses and addresses"><td><b>יחידות, סעיפים וכתובות</b> <span class="en">Units, clauses and addresses</span></td><td><a href="#l27">27. יחידות, סעיפים וכתובות</a></td></tr>
+            <tr data-section="What the tool checks, and what it cannot"><td><b>מה הכלי בודק, ומה לא</b> <span class="en">What the tool checks, and what it cannot</span></td><td><a href="#l29">29. לעבוד עם הכלי</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="aside">שני שיעורים אינם בטבלה, כי אין להם פרק במדריך השפה: <a href="#l28">28. לקרוא מערכת</a> ו־<a href="#l30">30. לעבוד עם סוכן</a>. גם ל<a href="#six">ששת השלבים</a> אין שם פרק.</p>
+
+      <h3>מה הלאה</h3>
+      <ul class="next">
+        <li><a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/index.md">ה־docs</a>: כל מה שיש בשפה וכל מה שהכלי עושה, לעיון. החוברת מלמדת, וב־docs מחפשים.</li>
+        <li><a href="ide.html">ה־IDE</a>: הצעות בזמן ההקלדה, המפה, לוח הסקירה, הסבר לשורה, והזמנת העבודה.</li>
+        <li>הדוגמאות: <a href="examples/banana/src/banana.kav">הבננה</a>, <a href="examples/studio/src/site.kav">הסטודיו</a>, <a href="examples/lamp/site/src/site.kav">חדר המנורה</a>, שמייבא שתי ספריות, ו<a href="examples/bakery-draft/src/site.kav">טיוטה של מאפייה</a>, שעוד לא עברה סקירה.</li>
+        <li><a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/open.md">מה שעוד לא נבנה, מה שעוד לא נוסה, והמגבלות הידועות</a>.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>Kavana. שפה בגרסה 0.1.</footer>
+
+<!-- Frames. An example that is marked "חלק מקובץ" is a part of a Kavana file. Each frame below is the rest of such a file.
+     The check of the tutorial (ide-src/check-tutorial.mjs) puts the example in the place of the one line that holds only
+     the word example in angle brackets, and gives the whole file to the tool. No reader sees a frame. -->
+<script type="text/plain" class="kav-frame" id="frame-page">
+website Demo {
+    page Home at "/" {
+<example>
+    }
+}
+</script>
+<script type="text/plain" class="kav-frame" id="frame-studio-pages">
+website StudioNoa {
+    page Home at "/" {
+<example>
+    }
+
+    page Projects at "/projects" {
+        WebpartsCommon.Heading(text: "Selected projects")
+    }
+}
+</script>
+<script type="text/plain" class="kav-frame" id="frame-banana-page">
+website BananaDisco {
+    page Home at "/" {
+        Banana()
+    }
+}
+
+<example>
+</script>
+<script type="text/plain" class="kav-frame" id="frame-contract">
+interface I_ArrowControl "Directional control, like the arrow keys on a keyboard." {
+    pressUp(duration: ms)     "Up was pressed and released. duration is how long it was held."
+    pressDown(duration: ms)
+    pressLeft(duration: ms)
+    pressRight(duration: ms)
+}
+
+webpart Banana() implements I_ArrowControl {
+    var banana = new webpart("a cute banana standing on a little stage, moving a bit when idle")
+
+    on pressUp(duration)    => "jump! longer press, higher jump"
+    on pressDown(duration)  => "duck"
+    on pressLeft(duration)  => "step left"
+    on pressRight(duration) => "step right"
+
+    return banana
+}
+
+<example>
+</script>
+<script type="text/plain" class="kav-frame" id="frame-spin">
+website BananaDisco {
+    page Home at "/" {
+        Banana()
+    }
+}
+
+interface I_ArrowControl "Directional control, like the arrow keys on a keyboard." {
+    pressUp(duration: ms)     "Up was pressed and released. duration is how long it was held."
+    pressDown(duration: ms)
+    pressLeft(duration: ms)
+    pressRight(duration: ms)
+}
+
+<example>
+</script>
+<script type="text/plain" class="kav-frame" id="frame-server">
+@vue @python @tailwind
+website StudioNoa {
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Homes that feel like you")
+    }
+}
+
+<example>
+</script>
+<script type="text/plain" class="kav-frame" id="frame-studio-top">
+@vue @python @tailwind
+website StudioNoa {
+    page Contact at "/contact" {
+        WebpartsCommon.Form(collects: Lead, callbacks: [handleTheLead])
+    }
+}
+
+data Lead {
+    name:    text
+    email:   email
+    message: text?
+}
+
+@sqlite
+database StudioData {
+    table Leads "Everyone who filled in the contact form." {
+        name:     text   "The visitor's full name."
+        email:    email  "Where to write back."
+        message:  text?  "What they asked for."
+        received: date   "When the form arrived."
+    }
+}
+
+@provider("Resend")
+service Email "Sends e-mail on behalf of the studio." {
+    setting apiKey: secret
+    setting sender: email = "hello@studionoa.example"
+
+    function send(to: email, subject: text, body: text) {
+        "send one email from {sender}"
+    }
+}
+
+<example>
+</script>
+<script type="text/plain" class="kav-frame" id="frame-studio-rest">
+<example>
+
+data Lead {
+    name:    text
+    email:   email
+    message: text?
+}
+
+@sqlite
+database StudioData {
+    table Leads "Everyone who filled in the contact form." {
+        name:     text   "The visitor's full name."
+        email:    email  "Where to write back."
+        message:  text?  "What they asked for."
+        received: date   "When the form arrived."
+    }
+}
+
+@provider("Resend")
+service Email "Sends e-mail on behalf of the studio." {
+    setting apiKey: secret
+    setting sender: email = "hello@studionoa.example"
+
+    function send(to: email, subject: text, body: text) {
+        "send one email from {sender}"
+    }
+}
+
+function emailTheOwner(lead: Lead) {
+    Email.send(to: "noa@studionoa.example", subject: "New lead", body: { human: "short summary of the lead" })
+}
+
+function saveTheLead(lead: Lead) {
+    Leads.add(lead, received: now)
+}
+</script>
+<script type="text/plain" class="kav-frame" id="frame-column">
+@vue @python @tailwind
+website StudioNoa {
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Homes that feel like you")
+    }
+}
+
+@sqlite
+database StudioData {
+    table Leads "Everyone who filled in the contact form." {
+<example>
+        entry: text "The text that the rules above it are held to."
+    }
+}
+</script>
+<script type="text/plain" class="kav-frame" id="frame-game">
+@vue @python @tailwind
+website BananaRun {
+    page Play at "/" {
+        TopScorePopup()
+    }
+}
+
+@sqlite
+database GameData {
+    table Scores "Every game that was played." {
+        player: text   "Who played."
+        points: number "How many points the game ended with."
+    }
+}
+
+<example>
+</script>
+<script type="text/plain" class="kav-frame" id="frame-game-tables">
+@vue @python @tailwind
+website BananaRun {
+    page Play at "/" {
+        TopScorePopup()
+    }
+}
+
+webpart TopScorePopup() {
+    webpart("a popup that shows the highest score and who holds it")
+}
+
+<example>
+</script>
+<script type="text/plain" class="kav-frame" id="frame-tech">
+<example>
+website Demo {
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Hello, world")
+    }
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+
+  // ---------------------------------------------------------------- code highlighting
+  var DECL = { website: 1, page: 1, webpart: 1, role: 1, library: 1, 'import': 1, 'interface': 1, data: 1, database: 1, table: 1, service: 1, setting: 1, 'function': 1, 'var': 1, theme: 1, layout: 1 };
+  var FLOW = { on: 1, when: 1, 'implements': 1, at: 1, body: 1, 'new': 1, 'return': 1, from: 1, version: 1 };
+  var TYPES = { text: 1, number: 1, bool: 1, color: 1, image: 1, url: 1, email: 1, date: 1, money: 1, ms: 1, secret: 1, page: 1, 'function': 1, table: 1 };
+  // the lines of a description each get their own color
+  var WKEY = { human: 'human', intent: 'intent', agent: 'agent', unclear: 'unclear' };
+  function highlight(src) {
+    var re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*")|(@[A-Za-z_]\w*)|(#[0-9A-Fa-f]{3,8}\b)|(\b\d+(?:\.\d+)?\b)|(=>|->)|([A-Za-z_]\w*)|(\s+)|([\s\S])/g;
+    var out = '', prev = '', prev2 = '', fresh = true, m;
+    while ((m = re.exec(src))) {
+      var t = m[0], c = '';
+      if (m[8]) { out += t; if (t.indexOf('\n') >= 0) fresh = true; continue; }
+      if (m[1]) c = 'com';
+      else if (m[2]) {
+        // a text that stands alone on its line is a line in words: a description
+        var alone = fresh && /^[ \t]*(\n|\}|\/\/|$)/.test(src.slice(re.lastIndex)) && !/^[:,(\[=]$/.test(prev);
+        c = (prev === ':' && WKEY[prev2]) ? WKEY[prev2] : (prev === '=>' || prev === 'when' || (prev === '(' && prev2 === 'webpart') || (prev === ':' && prev2 === 'mood') || alone) ? 'human' : 'str';
+      }
+      else if (m[3]) c = 'deco';
+      else if (m[4] || m[5]) c = 'num-t';
+      else if (m[6]) c = 'flow';
+      else if (m[7]) {
+        var nx = (/^\s*(\S)/.exec(src.slice(re.lastIndex)) || [])[1];
+        if (nx === ':' && WKEY[t]) c = 'wkey';
+        else if (nx === ':' && t !== 'true' && t !== 'false') c = 'prop';
+        else if (TYPES[t] && (prev === ':' || prev === '->')) c = 'type';
+        else if (t === 'webpart' && nx === '(') c = 'flow';
+        else if (DECL[t] || t === 'true' || t === 'false') c = 'kw';
+        else if (FLOW[t]) c = 'flow';
+        else if (/^[A-Z]/.test(t)) c = 'type';
+        else if (nx === '(') c = 'fn';
+        else c = 'id';
+      }
+      var h = esc(t);
+      if (m[2]) h = h.replace(/\{[A-Za-z_][\w.]*\}/g, '<i class="ph">$&</i>');
+      out += c ? '<span class="' + c + '">' + h + '</span>' : h;
+      if (!m[1]) { prev2 = prev; prev = t; fresh = false; }
+    }
+    return out;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('pre > code'), function (el) { el.dataset.src = el.textContent; el.innerHTML = highlight(el.textContent); });
+
+  // ---------------------------------------------------------------- the dancing banana
+  // Two hand-written "builds" of the same source. They differ only where the source is silent.
+  var BANANA = {
+    a: '<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M72 18C34 46 28 100 90 128" fill="none" stroke="#C99A16" stroke-width="37" stroke-linecap="round"/><path d="M72 18C34 46 28 100 90 128" fill="none" stroke="#FFD93D" stroke-width="30" stroke-linecap="round"/><path d="M73 10l5-8" stroke="#6B4E0E" stroke-width="7" stroke-linecap="round"/><circle cx="39" cy="57" r="4.2" fill="#1B1B2F"/><circle cx="51" cy="52" r="4.2" fill="#1B1B2F"/><path d="M39 69q8 7 15-3" stroke="#1B1B2F" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="34" cy="66" r="3.4" fill="#FF6B6B" opacity=".75"/></svg>',
+    b: '<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M50 16C86 46 92 100 32 128" fill="none" stroke="#FFD93D" stroke-width="26" stroke-linecap="square"/><path d="M48 10l-4-8" stroke="#FF6B6B" stroke-width="7" stroke-linecap="square"/><rect x="58" y="50" width="30" height="11" rx="2" fill="#1B1B2F"/><rect x="71" y="53" width="3" height="2" fill="#FFD93D"/><path d="M70 74h14" stroke="#1B1B2F" stroke-width="4" stroke-linecap="square"/></svg>'
+  };
+  var STYLE = {
+    a: { step: 34, maxX: 96, jump: [44, 150], ease: 'cubic-bezier(.25,.9,.35,1)', spin: function (el) { return el.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)' }); } },
+    b: { step: 26, maxX: 78, jump: [34, 112], ease: 'steps(5)', spin: function (el) { return el.animate([{ transform: 'rotateY(0) translateY(0)' }, { transform: 'rotateY(180deg) translateY(-18px)' }, { transform: 'rotateY(360deg) translateY(0)' }], { duration: 480, easing: 'steps(8)' }); } }
+  };
+  var spinEnabled = false;
+  var builds = [];
+  function makeBuild(host, variant, label) {
+    var st = STYLE[variant];
+    host.className = 'build v-' + variant;
+    host.innerHTML = '<div class="build-name">' + label + '</div><div class="stage"><div class="floor"></div><div class="bn-pos"><div class="bn-act"><div class="bn-idle">' + BANANA[variant] + '</div></div></div></div>' +
+      '<div class="pad"><button data-k="up" aria-label="up">▲</button><button data-k="left" aria-label="left">◀</button><button data-k="down" aria-label="down">▼</button><button data-k="right" aria-label="right">▶</button></div><div class="siglog" aria-live="off"></div>';
+    var pos = host.querySelector('.bn-pos'), act = host.querySelector('.bn-act'), logEl = host.querySelector('.siglog');
+    var x = 0, pending = null, downAt = {};
+    var say = function (html) { logEl.innerHTML = html; };
+    // ---- the webpart "Banana": one function for each on line of the source
+    var handlers = {
+      pressUp: function (d) { var h = Math.max(st.jump[0], Math.min(st.jump[1], st.jump[0] + d * 0.24)); act.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-' + h + 'px)' }, { transform: 'translateY(0)' }], { duration: 360 + h * 2.2, easing: st.ease }); },
+      pressDown: function () { act.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.5) scaleX(1.12)' }, { transform: 'scaleY(1)' }], { duration: 420, easing: st.ease }); },
+      pressLeft: function () { step(-1); },
+      pressRight: function () { step(1); },
+      'pressLeft+pressRight': function () { st.spin(act); }
+    };
+    function step(dir) {
+      x = Math.max(-st.maxX, Math.min(st.maxX, x + dir * st.step));
+      pos.style.transform = 'translateX(' + x + 'px)';
+      act.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(' + (dir * 13) + 'deg)' }, { transform: 'rotate(0)' }], { duration: 260, easing: 'ease-out' });
+    }
+    // ---- the interface I_ArrowControl: the only way in. Two signals count as together when they come within 150 ms.
+    function signal(name, duration) {
+      var isSide = name === 'pressLeft' || name === 'pressRight';
+      if (spinEnabled && isSide) {
+        if (pending && pending.name !== name) { clearTimeout(pending.timer); pending = null; say('<b>pressLeft + pressRight</b>'); handlers['pressLeft+pressRight'](); return; }
+        if (pending) { clearTimeout(pending.timer); handlers[pending.name](pending.duration); }
+        pending = { name: name, duration: duration, timer: setTimeout(function () { var p = pending; pending = null; say(p.name + '(duration: <b>' + Math.round(p.duration) + '</b>)'); handlers[p.name](p.duration); }, 150) };
+        return;
+      }
+      say(name + '(duration: <b>' + Math.round(duration) + '</b>)');
+      handlers[name](duration);
+    }
+    // ---- the webpart "Arrows": measures a press, and sends the signal when the arrow is let go
+    var NAME = { up: 'pressUp', down: 'pressDown', left: 'pressLeft', right: 'pressRight' };
+    function press(k) { if (downAt[k]) return; downAt[k] = performance.now(); var b = host.querySelector('[data-k="' + k + '"]'); if (b) b.classList.add('down'); }
+    function release(k) { if (!downAt[k]) return; var d = performance.now() - downAt[k]; downAt[k] = 0; var b = host.querySelector('[data-k="' + k + '"]'); if (b) b.classList.remove('down'); signal(NAME[k], d); }
+    Array.prototype.forEach.call(host.querySelectorAll('.pad button'), function (b) {
+      var k = b.dataset.k;
+      b.addEventListener('pointerdown', function (e) { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } press(k); });
+      b.addEventListener('pointerup', function () { release(k); });
+      b.addEventListener('pointercancel', function () { release(k); });
+      b.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(k); } });
+      b.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(k); } });
+    });
+    var api = { press: press, release: release, signal: signal };
+    builds.push(api);
+    return api;
+  }
+  var KEY = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
+  function makeDemo(root, variants, hint) {
+    var wrap = document.createElement('div'); wrap.className = 'builds' + (variants.length > 1 ? ' two' : '');
+    root.appendChild(wrap);
+    var mine = variants.map(function (v) { var el = document.createElement('div'); wrap.appendChild(el); return makeBuild(el, v[0], v[1]); });
+    var h = document.createElement('div'); h.className = 'demo-hint'; h.innerHTML = hint; root.appendChild(h);
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { root.blur(); if (document.activeElement && root.contains(document.activeElement)) document.activeElement.blur(); return; }
+      var k = KEY[e.key]; if (!k) return;
+      e.preventDefault(); if (e.repeat) return;
+      mine.forEach(function (b) { b.press(k); });
+    });
+    root.addEventListener('keyup', function (e) { var k = KEY[e.key]; if (!k) return; e.preventDefault(); mine.forEach(function (b) { b.release(k); }); });
+    root.addEventListener('focusin', function () { root.classList.add('live'); });
+    root.addEventListener('focusout', function () { root.classList.remove('live'); ['up', 'down', 'left', 'right'].forEach(function (k) { mine.forEach(function (b) { b.release(k); }); }); });
+    root.addEventListener('pointerdown', function (e) { if (!e.target.closest('button')) root.focus(); });
+    return mine;
+  }
+  var HINT = 'לחצו על הבמה ואז על מקשי החצים. <span class="kbd">Esc</span> משחרר את המקלדת.';
+  makeDemo(document.getElementById('heroDemo'), [['a', 'בנייה א']], HINT);
+  var twins = makeDemo(document.getElementById('twinDemo'), [['a', 'בנייה א'], ['b', 'בנייה ב']], HINT);
+
+  // ---------------------------------------------------------------- lesson 10: the one-line change
+  // The two work orders are what the tool prints for this source: before the line, and after the review of the line.
+  var PLAN_OFF = '<span class="h"># WORK ORDER</span>\nPlan: 0 changed · 0 added · 0 removed · 0 to re-check · 6 untouched\n\n<span class="ok">Nothing to do. The build matches the source.</span>';
+  var PLAN_ON = '<span class="h"># WORK ORDER</span>\nPlan: <span class="w">1 changed</span> · 0 added · 0 removed · 0 to re-check · 5 untouched\n\n' +
+    '<span class="h2">## CHANGE webpart:Banana</span>    <span class="n">[effort 3 of 5: Sonnet, high]</span>\n<span class="ok">+ clause</span> <span class="c">[on:pressLeft+pressRight]</span>\n' +
+    '    when pressLeft and pressRight arrive together → When left and right come together, the banana does one full spin in place instead of stepping.\n' +
+    '        <span class="n">(human)</span> <span class="hu">do a full spin</span>\n' +
+    '        <span class="n">(agent)</span> <span class="ag">One twirl around its upright axis in about 0.6 seconds, ending facing the front again.</span>\n' +
+    '        <span class="n">(agent)</span> <span class="ag">The banana stays where it stands on the stage during the spin.</span>\n' +
+    'Contract unchanged: no other unit is affected.\n\nDo not touch any other clause or unit.\nAfter building: verify that every piece of code traces back to a clause, then record the build.';
+  var TEXT_OFF = 'אין שינוי במקור, ולכן אין מה לבנות. לחצו על הכפתור וראו מה משתנה.';
+  var TEXT_ON = 'כתבתם שורה אחת, במילים שלכם. בסקירה היא הופכת לשלוש שורות: שורת כוונה, ושתי החלטות של הסוכן הסוקר. אז הכלי משווה, ומוצא יחידה אחת שהשתנתה, ובה סעיף אחד חדש. הממשק לא השתנה, ולכן החצים והדף אינם מושפעים. בונה אחד מקבל את הזמנת העבודה הזאת, ומוסיף את ההתנהגות. חמש היחידות האחרות נשארות כמו שהן. לפי ברירת המחדל הקוד שנוצר נכנס לרפוזיטורי יחד עם המקור, ולכן מי שעושה פול מקבל את השורה ואת הקוד שלה יחד. <a href="#twinDemo">הבננות שבדף כבר מסתובבות</a>: לחצו ← ו־→ יחד.';
+  var spinOff = document.getElementById('spinOff'), spinOn = document.getElementById('spinOn');
+  var planBox = document.getElementById('planBox'), planText = document.getElementById('planText'), toggle = document.getElementById('spinToggle'), chordBtn = document.getElementById('chordBtn');
+  (function () {   // the added line is marked, once
+    var code = spinOn.querySelector('code'), lines = code.dataset.src.split('\n'), k = -1;
+    lines.forEach(function (l, i) { if (/^\s*on\s+\w+\s*\+/.test(l)) k = i; });
+    if (k >= 0) code.innerHTML = highlight(lines.slice(0, k).join('\n')) + '\n<span class="add">' + highlight(lines[k]) + '</span>' + highlight(lines.slice(k + 1).join('\n'));
+  })();
+  function renderSpin() {
+    spinOff.hidden = spinEnabled; spinOn.hidden = !spinEnabled;
+    planBox.innerHTML = spinEnabled ? PLAN_ON : PLAN_OFF;
+    planText.innerHTML = spinEnabled ? TEXT_ON : TEXT_OFF;
+    toggle.setAttribute('aria-pressed', String(spinEnabled));
+    toggle.textContent = spinEnabled ? 'השורה נוספה. להסיר אותה' : 'להוסיף את השורה';
+    chordBtn.hidden = !spinEnabled;
+  }
+  toggle.addEventListener('click', function () { spinEnabled = !spinEnabled; renderSpin(); });
+  chordBtn.addEventListener('click', function () { twins.forEach(function (b) { b.signal('pressLeft', 120); b.signal('pressRight', 120); }); });
+  renderSpin();
+
+  // ---------------------------------------------------------------- lesson 11: the brief
+  // What the tool prints for the banana of lesson 8, after its review. A line of three dots stands for lines left out.
+  var BRIEF = [
+    '# BRIEF · webpart:Banana',
+    'kind      webpart',
+    'source    banana.kav',
+    'built in  browser side: Vue · server side: Python · style: Tailwind CSS',
+    'builder   effort 3 of 5: Sonnet, high   (set in review)',
+    '',
+    '## How to read a description',
+    'Every description below is three lines. Build by the three lines together.',
+    'human   what the user wrote, in the user\'s own words. A detail that is written only in the human line binds you too.',
+    'intent  the gist that the review read from the human line.',
+    'agent   what agents decided earlier, one decision on each line. Keep each of them.',
+    '...',
+    '',
+    '## Contract                  (do not change)',
+    'implements I_ArrowControl',
+    '  pressUp(duration: ms)    Up was pressed and released. duration is how long it was held.',
+    '  pressDown(duration: ms)',
+    '  pressLeft(duration: ms)',
+    '  pressRight(duration: ms)',
+    '',
+    '## Composition               (what Banana is made of, in this order)',
+    '1. var banana = webpart#1                                  built from words, see [webpart:1]',
+    '2. return banana      <- this is all that Banana shows',
+    '',
+    '## Descriptions              (what was asked for, what it means, and what was decided)',
+    '[webpart:1]',
+    '    human   a cute banana standing on a little stage, moving a bit when idle',
+    '    intent  A cheerful cartoon banana standing on a small round stage. It sways gently when nothing is happening.',
+    '    agent   One drawing with a smiling face, about a third as tall as the stage.',
+    '    agent   The sway is a slow three second loop.',
+    '',
+    '## Behavior                  (one clause = one tagged piece of code)',
+    '[on:pressUp]',
+    '    when pressUp arrives:',
+    '    human   jump! longer press, higher jump',
+    '    intent  The banana jumps. The longer the press, the higher the jump.',
+    '    agent   From a small hop up to almost the top of the stage.',
+    '[on:pressDown]',
+    '    when pressDown arrives:',
+    '    human   duck',
+    '    intent  The banana ducks down, then pops back up.',
+    '    agent   It squashes to half its height for a moment.',
+    '...',
+    '',
+    '## Freedom',
+    'Build by the three lines of each description together. Keep the agent lines exactly: they are earlier decisions, and they already settle what they speak of.',
+    'Whatever is still open is yours to decide. Report a decision only when a person reading the source would want to know it; most choices of size, shade and timing need none.'
+  ];
+  document.getElementById('briefBox').innerHTML = BRIEF.map(function (l) {
+    if (l === '...') return '<span class="n">...</span>';
+    if (l.indexOf('# ') === 0) return '<span class="h">' + esc(l) + '</span>';
+    if (l.indexOf('## ') === 0) { var m = /^(## .*?)(\s{2,}\(.*)?$/.exec(l); return '<span class="h2">' + esc(m[1]) + '</span>' + (m[2] ? '<span class="n">' + esc(m[2]) + '</span>' : ''); }
+    if (l[0] === '[') return '<span class="c">' + esc(l) + '</span>';
+    var w = /^( *)(intent|agent|human)(  +)(.*)$/.exec(l);
+    if (w) return w[1] + '<span class="n">' + w[2] + '</span>' + w[3] + '<span class="' + (w[2] === 'intent' ? 'w' : w[2] === 'agent' ? 'ag' : 'hu') + '">' + esc(w[4]) + '</span>';
+    return esc(l);
+  }).join('\n');
+
+  // ---------------------------------------------------------------- table of contents
+  var toc = document.querySelector('.toc');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc ol a'));
+  if ('IntersectionObserver' in window && links.length) {
+    var byId = {}; links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting || !byId[en.target.id]) return;
+        links.forEach(function (a) { a.classList.remove('on'); });
+        var on = byId[en.target.id]; on.classList.add('on');
+        // the list is longer than the window: keep the lesson that is being read in sight
+        if (toc.scrollHeight > toc.clientHeight) toc.scrollTop = on.offsetTop - toc.clientHeight / 2;
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

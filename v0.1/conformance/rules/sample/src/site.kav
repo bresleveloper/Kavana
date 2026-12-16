@@ -1,0 +1,28 @@
+@vue @python @tailwind
+website LeadDesk {
+
+    theme {
+        primary:    #2F5D50
+        background: #FAF7F2
+        text:       #1F2A28
+        font:       "Inter"
+        radius:     10
+        mood:       "calm and plain, a desk with one form on it"
+    }
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Lead Desk", links: [Contact])
+        body
+        WebpartsCommon.Footer(text: "A test desk.")
+    }
+
+    page Contact at "/" {
+        WebpartsCommon.Heading(text: "Write to us", level: 1)
+        WebpartsCommon.Form(
+            title: "Tell us what you need",
+            collects: Lead,
+            callbacks: [emailTheOwner, saveTheLead],
+            thanks: "Thank you."
+        )
+    }
+}

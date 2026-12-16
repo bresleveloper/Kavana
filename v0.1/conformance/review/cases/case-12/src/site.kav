@@ -1,0 +1,54 @@
+// A page where people ask for a table at a restaurant.
+@react @node @tailwind
+website TableFor {
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "A table for tonight?", subtitle: "Tell us when, and we will write back within the hour.")
+        WebpartsCommon.Form(collects: TableRequest, callbacks: [tellTheHost, keepTheRequest], thanks: "Got it. We will write back soon.")
+    }
+
+    @auth
+    page RequestList at "/requests" {
+        WebpartsCommon.DataTable(rows: Requests, newestFirst: asked)
+    }
+}
+
+data TableRequest {
+    name:   text
+    email:  email
+    people: number
+    day:    date
+}
+
+@sqlite
+database HostBook {
+    table Requests "Every request for a table." {
+        name:   text    "Who asked."
+        email:  email   "Where to answer."
+        people: number  "How many guests."
+        day:    date    "The evening they want."
+        asked:  date    "When the request came in."
+    }
+}
+
+@provider("Postmark")
+service Mail "Sends e-mail from the restaurant." {
+    setting apiKey: secret
+    setting host: email = "host@tablefor.example"
+
+    function send(to: email, subject: text, body: text) {
+        human: "send one email from the host address"
+    }
+}
+
+function tellTheHost(request: TableRequest) {
+    Mail.send(
+        to: "host@tablefor.example",
+        subject: "New table request",
+        body: { human: "who asked, for how many people, for which evening, and their e-mail address" }
+    )
+}
+
+function keepTheRequest(request: TableRequest) {
+    Requests.add(request, asked: now)
+}

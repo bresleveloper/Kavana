@@ -1,0 +1,19 @@
+/* kavana:unit site */
+/* kavana:clause theme */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FFB703;
+  --color-background: #10131A;
+  --color-ink: #F4F4F4;
+  --font-site: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius-site: 12px;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-site);
+}
+/* kavana:end */

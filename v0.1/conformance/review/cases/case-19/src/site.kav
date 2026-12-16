@@ -1,0 +1,36 @@
+// A one-page site for a small accounting firm.
+@html @static @bootstrap
+website LedgerAndCo {
+
+    theme {
+        primary:    #1D3557
+        accent:     #E63946
+        background: #FFFFFF
+        font:       "IBM Plex Sans"
+        mood:       "trustworthy and calm, like a good bank, nothing flashy"
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Your books, in order", subtitle: "Accounting for small businesses since 2009.")
+        WebpartsCommon.Stats(items: numbers)
+        WebpartsCommon.Team(title: "The people", members: people, columns: 3)
+        WebpartsCommon.Testimonials(title: "Clients say", items: quotes, layout: grid)
+        webpart("a thin line that says 'Call 03-555-0147, Sunday to Thursday, 9:00 to 17:00', always visible at the bottom of the screen")
+    }
+}
+
+var numbers: WebpartsCommon.Stat[] = [
+    { value: "310", label: "clients" },
+    { value: "17",  label: "years" }
+]
+
+var people: WebpartsCommon.Person[] = [
+    { name: "Hila Mor",    role: "Accountant" },
+    { name: "Yoav Peled",  role: "Accountant" },
+    { name: "Nitzan Gal",  role: "Bookkeeper" }
+]
+
+var quotes: WebpartsCommon.Testimonial[] = [
+    { quote: "For the first time I understand my own numbers.", author: "Shira, bakery owner" },
+    { quote: "They answer the phone. That alone is worth it.", author: "Gadi, electrician" }
+]

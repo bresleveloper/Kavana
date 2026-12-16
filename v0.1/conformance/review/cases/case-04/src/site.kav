@@ -1,0 +1,40 @@
+// A site for a small physiotherapy clinic.
+@react @python @css
+website StepClinic {
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Step Clinic", links: [Home, PatientList])
+        body
+        WebpartsCommon.Footer(text: "Step Clinic, by appointment only")
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Move without pain", subtitle: "Physiotherapy for backs, knees and shoulders.")
+        WebpartsCommon.Form(title: "Ask for an appointment", collects: Patient, callbacks: [savePatient], thanks: "Thank you. We will call you.")
+    }
+
+    page PatientList at "/patients" {
+        WebpartsCommon.Heading(text: "Patients")
+        WebpartsCommon.DataTable(rows: Patients, newestFirst: asked)
+    }
+}
+
+data Patient {
+    name:      text
+    phone:     text
+    complaint: text
+}
+
+@postgres
+database ClinicData {
+    table Patients "Everyone who asked for an appointment." {
+        name:      text  "Full name."
+        phone:     text  "Phone number."
+        complaint: text  "What hurts, in their own words."
+        asked:     date  "When they asked."
+    }
+}
+
+function savePatient(patient: Patient) {
+    Patients.add(patient, asked: now)
+}

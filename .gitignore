@@ -1,0 +1,14 @@
+# Dependencies and build output of the sites that were built in the experiments
+node_modules/
+dist/
+
+# Caches of the Kavana tool: safe to delete, rebuilt on demand
+.kavana/briefs/
+
+# Local settings of Claude Code on one machine
+.claude/settings.local.json
+
+# Operating system and editors
+Thumbs.db
+.DS_Store
+*.log

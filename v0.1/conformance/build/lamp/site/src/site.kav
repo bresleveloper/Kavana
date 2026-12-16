@@ -1,0 +1,70 @@
+// Lamp Room: a small site that takes its lamp from a library.
+// A library is Kavana source in a folder of its own. An import line names the folder,
+// and the name after "import" is the name that the library declares.
+import Lights from "libraries/Lights" version "1.0.0"
+import Design from "../shared/Design"
+
+@vue @python @tailwind
+website LampRoom {
+
+    theme {
+        primary:    #FFB703
+        background: #10131A
+        text:       #F4F4F4
+        font:       "Inter"
+        radius:     12
+        mood: {
+            human:  "calm, a dark room with one warm light",
+            intent: "Calm and quiet: a dark room lit by one warm light.",
+            agent:  "Large dark areas, and one warm color for everything that glows."
+        }
+    }
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Lamp Room", links: [Room, Help])
+        body
+        WebpartsCommon.Footer(text: "A small room with one lamp.")
+    }
+
+    // What comes from a library is written with the name of the library in front.
+    page Room at "/" {
+        WebpartsCommon.Heading(text: "One lamp", level: 1)
+        var lamp = Lights.Lamp()
+        Lights.Caption(label: "The lamp on the table")
+        Remote(controls: lamp)
+    }
+
+    page Help at "/help" {
+        Design.Badge(label: "Help")
+        WebpartsCommon.TextBlock(text: "Press On or Off, or move the slider.")
+        WebpartsCommon.Button(label: "Back", target: Room)
+    }
+}
+
+// A webpart of the project itself. It knows the lamp only through the interface that the library declares.
+webpart Remote(controls: Lights.I_Switch) {
+    var remote = new webpart({
+        human:  "two buttons, On and Off, and a slider",
+        intent: "Two buttons, On and Off, and a slider under them.",
+        agent:  "The buttons stand side by side. The slider is as wide as both together.",
+        agent:  "The slider starts at the middle, 50."
+    })
+
+    when {
+        human:  "the On button is pressed",
+        intent: "The On button is pressed.",
+        agent:  "A press counts when the button is let go."
+    } => controls.turnOn()
+    when {
+        human:  "the Off button is pressed",
+        intent: "The Off button is pressed.",
+        agent:  "A press counts when the button is let go."
+    } => controls.turnOff()
+    when {
+        human:  "the slider moves; level is its value",
+        intent: "The slider moves. level is where the slider stands, from 0 to 100.",
+        agent:  "Sent while the slider is dragged, and not only when it is let go."
+    } => controls.dim(level)
+
+    return remote
+}

@@ -1,0 +1,55 @@
+// A first draft, written right after the request:
+// "a site for my bakery, today's breads, and people can order for tomorrow".
+// Stage 2 has not passed: some descriptions are still one line, and one cannot be built.
+@html @node @css
+website CornerBakery {
+
+    theme {
+        primary:    #B5532A
+        background: #FFF8EE
+        text:       #3B2A20
+        font:       "Nunito"
+        mood:       "warm, smells like bread"
+    }
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Corner Bakery", links: [Home, Order])
+        body
+        WebpartsCommon.Footer(text: "Open every day from 6:00")
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Bread, every morning", subtitle: "Baked two streets from here.")
+        webpart("today's bread list with prices, the sold out ones look crossed out")
+        webpart({
+            human:   "make it pop",
+            unclear: "This does not say what should appear on the page or what it should do. What is it, and what should a visitor see?"
+        })
+    }
+
+    page Order at "/order" {
+        WebpartsCommon.Form(collects: BreadOrder, callbacks: [saveTheOrder], thanks: "See you tomorrow morning.")
+    }
+}
+
+data BreadOrder {
+    name:   text
+    phone:  text
+    bread:  text
+    pickup: date
+}
+
+@sqlite
+database BakeryData {
+    table Orders "Every order that came in from the site." {
+        name:   text  "Who ordered."
+        phone:  text  "How to reach them."
+        bread:  text  "What they want."
+        pickup: date  "When they come to take it."
+    }
+}
+
+function saveTheOrder(order: BreadOrder) {
+    Orders.add(order)
+    "tell the baker somehow"
+}

@@ -1,0 +1,29 @@
+// An order page for a flower shop.
+@svelte @node @css
+website Petal {
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Flowers for tomorrow", subtitle: "Order today, pick up tomorrow morning.")
+        WebpartsCommon.Form(collects: FlowerOrder, callbacks: [handleOrder], thanks: "Thank you. See you tomorrow.")
+    }
+}
+
+data FlowerOrder {
+    name:    text
+    phone:   text
+    bouquet: text
+}
+
+@sqlite
+database PetalData {
+    table Orders "Every order that came in." {
+        name:    text  "Who ordered."
+        phone:   text  "How to reach them."
+        bouquet: text  "What they want."
+        asked:   date  "When they ordered."
+    }
+}
+
+function handleOrder(order: FlowerOrder) {
+    "do whatever is needed with the order"
+}

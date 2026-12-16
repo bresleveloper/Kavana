@@ -1,0 +1,52 @@
+// A tiny quiz game about capital cities.
+@html @static @css
+website CapitalQuiz {
+
+    theme {
+        primary:    #1F7A8C
+        background: #F4F9FA
+        font:       "Nunito"
+        mood:       "cheerful, like a classroom game"
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Heading(text: "Do you know your capitals?", level: 1)
+        var board = ScoreBoard()
+        QuizCard(score: board)
+    }
+}
+
+interface I_Scoring "Keeps the score of the current game." {
+    right()
+    wrong()
+}
+
+webpart ScoreBoard() implements I_Scoring {
+    var board = webpart("a small box that shows how many answers were right and how many were wrong, both starting at zero")
+
+    on right() => "the count of right answers goes up by one, with a short green flash"
+    on wrong() => "the count of wrong answers goes up by one, with a short red flash"
+
+    return board
+}
+
+webpart QuizCard(score: I_Scoring) {
+    var card = webpart("a card that shows the name of one country from {countries} and four city buttons in a random order: its capital and its three others; after an answer it moves to the next country, and after the last country it starts again from the first")
+
+    when "the button with the capital is clicked" => score.right()
+    when "one of the other three buttons is clicked" => score.wrong()
+
+    return card
+}
+
+data Country {
+    name:    text
+    capital: text
+    others:  text[]
+}
+
+var countries: Country[] = [
+    { name: "France", capital: "Paris",   others: ["Lyon", "Nice", "Lille"] },
+    { name: "Japan",  capital: "Tokyo",   others: ["Osaka", "Kyoto", "Nagoya"] },
+    { name: "Kenya",  capital: "Nairobi", others: ["Mombasa", "Kisumu", "Nakuru"] }
+]

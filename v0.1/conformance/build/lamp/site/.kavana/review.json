@@ -1,0 +1,170 @@
+{
+  "verdict": "ready",
+  "by": "agent",
+  "date": "2026-12-14",
+  "summary": "The project is clear and consistent: a static room page with one lamp from the Lights library, a remote that switches and dims it through the I_Switch interface, and a help page. Nothing is missing, and there are no findings.",
+  "units": {
+    "site": {
+      "effort": 2
+    },
+    "page:Room": {
+      "effort": 1
+    },
+    "page:Help": {
+      "effort": 1
+    },
+    "webpart:Remote": {
+      "effort": 2
+    },
+    "interface:Lights.I_Switch": {
+      "effort": 1
+    },
+    "webpart:Lights.Lamp": {
+      "effort": 2
+    },
+    "webpart:Lights.Caption": {
+      "effort": 1
+    },
+    "webpart:Design.Badge": {
+      "effort": 1
+    }
+  },
+  "findings": [],
+  "fixed": [],
+  "form": 1,
+  "source": "9bb02833",
+  "seen": {
+    "site": {
+      "hash": "0854dda1",
+      "clauses": {
+        "stack": "30a4fd43",
+        "theme": "4a473e30",
+        "layout": "e988f59d",
+        "routes": "f0bc157a"
+      },
+      "words": {
+        "theme": {
+          "human": "079aca63",
+          "intent": "df24933a",
+          "agent": "1af23cce"
+        }
+      }
+    },
+    "page:Room": {
+      "hash": "a4549cad",
+      "clauses": {
+        "route": "afd27b5a",
+        "composition": "726ce2b5"
+      },
+      "words": {}
+    },
+    "page:Help": {
+      "hash": "b01b056e",
+      "clauses": {
+        "route": "a6e131f3",
+        "composition": "f3e7044c"
+      },
+      "words": {}
+    },
+    "webpart:Remote": {
+      "hash": "8df1b633",
+      "clauses": {
+        "signature": "3643d5a9",
+        "composition": "8a8fb86e",
+        "webpart:1": "58a07975",
+        "when:controls.turnOn": "e7afdca3",
+        "when:controls.turnOff": "ab7e29ed",
+        "when:controls.dim": "854e5c00"
+      },
+      "words": {
+        "webpart:1": {
+          "human": "906c9486",
+          "intent": "d25fccc8",
+          "agent": "5a7e6e07"
+        },
+        "when:controls.turnOn": {
+          "human": "60d2f297",
+          "intent": "6de6731b",
+          "agent": "3fdbfbf1"
+        },
+        "when:controls.turnOff": {
+          "human": "fe4ff913",
+          "intent": "51e05067",
+          "agent": "3fdbfbf1"
+        },
+        "when:controls.dim": {
+          "human": "234004c5",
+          "intent": "f9f3f2d5",
+          "agent": "1c073d14"
+        }
+      }
+    },
+    "interface:Lights.I_Switch": {
+      "hash": "28ab7d05",
+      "clauses": {
+        "about": "c024bcba",
+        "signal:turnOn": "d021ef58",
+        "signal:turnOff": "42682aec",
+        "signal:dim": "0295943d"
+      },
+      "words": {}
+    },
+    "webpart:Lights.Lamp": {
+      "hash": "c52cbb92",
+      "clauses": {
+        "signature": "f1129b5a",
+        "composition": "98732aee",
+        "webpart:1": "d61664d5",
+        "on:turnOn": "384ff945",
+        "on:turnOff": "e1301dc8",
+        "on:dim": "9be02471"
+      },
+      "words": {
+        "webpart:1": {
+          "human": "efed5b39",
+          "intent": "07f6ee2f",
+          "agent": "b8ca94a3"
+        },
+        "on:turnOn": {
+          "human": "a4c1e248",
+          "intent": "c45db173",
+          "agent": "76027af6"
+        },
+        "on:turnOff": {
+          "human": "16f66d20",
+          "intent": "1e6006aa",
+          "agent": "213a11bc"
+        },
+        "on:dim": {
+          "human": "c5e033fc",
+          "intent": "373607f4",
+          "agent": "136dfd9f"
+        }
+      }
+    },
+    "webpart:Lights.Caption": {
+      "hash": "e432e123",
+      "clauses": {
+        "signature": "2788bcae",
+        "composition": "afca8f07"
+      },
+      "words": {}
+    },
+    "webpart:Design.Badge": {
+      "hash": "46a9c55c",
+      "clauses": {
+        "signature": "eac591fc",
+        "composition": "0c1b5040",
+        "webpart:1": "790f2776"
+      },
+      "words": {
+        "webpart:1": {
+          "human": "9a06e4e0",
+          "intent": "3a35a41a",
+          "agent": "48deb4e8"
+        }
+      }
+    }
+  },
+  "replies": {}
+}

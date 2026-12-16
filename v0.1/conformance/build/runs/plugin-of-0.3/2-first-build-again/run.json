@@ -1,0 +1,252 @@
+{
+ "how": "claude -p --plugin-dir <plugin> --model sonnet --no-session-persistence --setting-sources project --permission-mode acceptEdits, the sentence below on standard input, in the project folder, started without the variables that a session of Claude Code hands down (see README.md)",
+ "claudeCode": "2.1.346",
+ "userSaid": "Build this site.",
+ "seconds": 336,
+ "turns": 20,
+ "listPriceUsd": 0.51,
+ "ended": "success",
+ "build": "stopped by the tool: STOP: A UNIT COULD NOT BE BUILT AS THE SOURCE DESCRIBES IT. Nothing was recorded.",
+ "models": {
+  "claude-sonnet-5-5": {
+   "outputTokens": 10186,
+   "inputTokens": 44,
+   "cacheReadTokens": 616249,
+   "cacheWriteTokens": 58382,
+   "listPriceUsd": 0.36
+  },
+  "claude-opus-5-5": {
+   "outputTokens": 1055,
+   "inputTokens": 6,
+   "cacheReadTokens": 16543,
+   "cacheWriteTokens": 12012,
+   "listPriceUsd": 0.08
+  },
+  "claude-haiku-5-5": {
+   "outputTokens": 77632,
+   "inputTokens": 36,
+   "cacheReadTokens": 328600,
+   "cacheWriteTokens": 135795,
+   "listPriceUsd": 0.06
+  }
+ },
+ "agents": [
+  {
+   "agent": "kavana:kavana-reviewer",
+   "task": "Review Kavana project",
+   "seconds": 13,
+   "tokens": 12017,
+   "toolUses": 2,
+   "files": [
+    "Read review-request.md",
+    "Write review-answer.json"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build site unit",
+   "seconds": 9,
+   "tokens": 18610,
+   "toolUses": 3,
+   "files": [
+    "Read site.md",
+    "Read vue-python.md",
+    "Write site.md"
+   ],
+   "inTheBackground": true
+  },
+  {
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build Home page",
+   "seconds": 9,
+   "tokens": 18293,
+   "toolUses": 4,
+   "files": [
+    "Read page.Home.md",
+    "Read vue-python.md",
+    "Write Home.vue",
+    "Write page.Home.md"
+   ],
+   "inTheBackground": true
+  },
+  {
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build About page",
+   "seconds": 8,
+   "tokens": 17686,
+   "toolUses": 4,
+   "files": [
+    "Read page.About.md",
+    "Read vue-python.md",
+    "Write About.vue",
+    "Write page.About.md"
+   ],
+   "inTheBackground": true
+  },
+  {
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build ArrowControl interface",
+   "seconds": 8,
+   "tokens": 18150,
+   "toolUses": 4,
+   "files": [
+    "Read interface.ArrowControl.md",
+    "Read vue-python.md",
+    "Write ArrowControl.ts",
+    "Write interface.ArrowControl.md"
+   ],
+   "inTheBackground": true
+  },
+  {
+   "agent": "kavana:kavana-builder-3",
+   "task": "Build Banana webpart",
+   "seconds": 44,
+   "tokens": 23189,
+   "toolUses": 4,
+   "files": [
+    "Read vue-python.md",
+    "Read webpart.Banana.md",
+    "Write Banana.vue",
+    "Write webpart.Banana.md"
+   ],
+   "inTheBackground": true
+  },
+  {
+   "agent": "kavana:kavana-builder-2",
+   "task": "Build Arrows webpart",
+   "seconds": 292,
+   "tokens": 88580,
+   "toolUses": 5,
+   "files": [
+    "Glob banana",
+    "Read vue-python.md",
+    "Read webpart.Arrows.md",
+    "Write Arrows.vue",
+    "Write webpart.Arrows.md"
+   ],
+   "inTheBackground": true
+  }
+ ],
+ "steps": [
+  {
+   "at": 1,
+   "tool": "Glob",
+   "on": "**/*"
+  },
+  {
+   "at": 3,
+   "skill": "kavana:kavana"
+  },
+  {
+   "at": 5,
+   "run": "kavana next",
+   "seconds": 1,
+   "result": "STEP: REVIEW   (stage 2: the whole project, before anything is built) / Start the agent kavana-reviewer. Give it exactly these two lines and nothing else:"
+  },
+  {
+   "at": 8,
+   "agent": "kavana:kavana-reviewer",
+   "task": "Review Kavana project",
+   "seconds": 13,
+   "tokens": 12017,
+   "toolUses": 2
+  },
+  {
+   "at": 23,
+   "run": "kavana next",
+   "seconds": 1,
+   "result": "(the reviewer's answer was applied: 0 description(s) written into the source, 0 finding(s)) / STEP: BUILD   (stage 4: 6 units)"
+  },
+  {
+   "at": 25,
+   "say": "Building the site now: the review passed with no findings, so I'm starting the six builders in parallel."
+  },
+  {
+   "at": 27,
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build site unit",
+   "seconds": 9,
+   "tokens": 18610,
+   "toolUses": 3
+  },
+  {
+   "at": 28,
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build Home page",
+   "seconds": 9,
+   "tokens": 18293,
+   "toolUses": 4
+  },
+  {
+   "at": 30,
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build About page",
+   "seconds": 8,
+   "tokens": 17686,
+   "toolUses": 4
+  },
+  {
+   "at": 31,
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build ArrowControl interface",
+   "seconds": 8,
+   "tokens": 18150,
+   "toolUses": 4
+  },
+  {
+   "at": 33,
+   "agent": "kavana:kavana-builder-3",
+   "task": "Build Banana webpart",
+   "seconds": 44,
+   "tokens": 23189,
+   "toolUses": 4
+  },
+  {
+   "at": 34,
+   "agent": "kavana:kavana-builder-2",
+   "task": "Build Arrows webpart",
+   "seconds": 292,
+   "tokens": 88580,
+   "toolUses": 5
+  },
+  {
+   "at": 37,
+   "say": "All six builders are running in the background. I'll run the next step when they've all reported."
+  },
+  {
+   "at": 38,
+   "say": "One builder (site) has reported a problem. The other five are still running, so I'll wait for them before running the next step. The tool reads the reports and decides what goes back to which builder."
+  },
+  {
+   "at": 40,
+   "say": "Home and About are built. Site reported a problem, and three builders are still running: ArrowControl, Banana and Arrows. I'll wait for them."
+  },
+  {
+   "at": 41,
+   "say": "ArrowControl is built. Banana and Arrows are still running, so I'm waiting for them."
+  },
+  {
+   "at": 78,
+   "say": "Banana is built. Only Arrows is still running, so I'm waiting for it."
+  },
+  {
+   "at": 328,
+   "say": "All six builders have reported. Next I'll run the next step."
+  },
+  {
+   "at": 329,
+   "run": "kavana next",
+   "seconds": 0,
+   "result": "STOP: A UNIT COULD NOT BE BUILT AS THE SOURCE DESCRIBES IT. Nothing was recorded. / site: library:Button declares the prop `onClick: function?`, and the type `function` has no row in the guide's value table (Kavana type to code). The guide  …"
+  },
+  {
+   "at": 331,
+   "tool": "Grep",
+   "on": "<project>/src"
+  },
+  {
+   "at": 336,
+   "say": "The build has stopped, and the site isn't finished. Home, About, the arrow control, Banana and Arrows are built. The site unit itself wasn't, and the tool recorded nothing. / **What doesn't fit:** `src/site.kav:35` uses the library `Button(label: \"Back to the dance floor\", target: Home)`. The library's Button has an optional `onClick` of type `function`. The build guide has no way to turn a functi …"
+  }
+ ]
+}

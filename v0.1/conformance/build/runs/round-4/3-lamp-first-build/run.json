@@ -1,0 +1,303 @@
+{
+ "how": "claude -p --plugin-dir <plugin> --model sonnet --no-session-persistence --setting-sources project --permission-mode acceptEdits, the sentence below on standard input, in the project folder, started without the variables that a session of Claude Code hands down (see README.md)",
+ "claudeCode": "2.1.346",
+ "userSaid": "Build this site.",
+ "seconds": 185,
+ "turns": 20,
+ "listPriceUsd": 0.45,
+ "ended": "success",
+ "build": "recorded",
+ "models": {
+  "claude-sonnet-5-5": {
+   "outputTokens": 7653,
+   "inputTokens": 28,
+   "cacheReadTokens": 565302,
+   "cacheWriteTokens": 54219,
+   "listPriceUsd": 0.33
+  },
+  "claude-opus-5-5": {
+   "outputTokens": 1005,
+   "inputTokens": 6,
+   "cacheReadTokens": 29631,
+   "cacheWriteTokens": 9807,
+   "listPriceUsd": 0.08
+  },
+  "claude-haiku-5-5": {
+   "outputTokens": 49759,
+   "inputTokens": 52,
+   "cacheReadTokens": 341307,
+   "cacheWriteTokens": 171857,
+   "listPriceUsd": 0.05
+  }
+ },
+ "agents": [
+  {
+   "agent": "kavana:kavana-reviewer",
+   "task": "Review Kavana project",
+   "seconds": 12,
+   "tokens": 16378,
+   "toolUses": 2,
+   "files": [
+    "Read review-request.md",
+    "Write review-answer.json"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-2",
+   "task": "Build site",
+   "seconds": 98,
+   "tokens": 48910,
+   "toolUses": 11,
+   "files": [
+    "Read site.md",
+    "Read vue-python.md",
+    "Write AppLayout.vue",
+    "Write Button.vue",
+    "Write Footer.vue",
+    "Write Heading.vue",
+    "Write Navbar.vue",
+    "Write TextBlock.vue",
+    "Write router.ts",
+    "Write site.md",
+    "Write theme.css"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build page Room",
+   "seconds": 10,
+   "tokens": 23096,
+   "toolUses": 4,
+   "files": [
+    "Read page.Room.md",
+    "Read vue-python.md",
+    "Write Room.vue",
+    "Write page.Room.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build page Help",
+   "seconds": 9,
+   "tokens": 22694,
+   "toolUses": 4,
+   "files": [
+    "Read page.Help.md",
+    "Read vue-python.md",
+    "Write Help.vue",
+    "Write page.Help.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-2",
+   "task": "Build webpart Remote",
+   "seconds": 39,
+   "tokens": 30391,
+   "toolUses": 4,
+   "files": [
+    "Read vue-python.md",
+    "Read webpart.Remote.md",
+    "Write Remote.vue",
+    "Write webpart.Remote.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build interface Switch",
+   "seconds": 8,
+   "tokens": 22623,
+   "toolUses": 4,
+   "files": [
+    "Read interface.Lights.Switch.md",
+    "Read vue-python.md",
+    "Write Switch.ts",
+    "Write interface.Lights.Switch.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-2",
+   "task": "Build webpart Lamp",
+   "seconds": 30,
+   "tokens": 28797,
+   "toolUses": 4,
+   "files": [
+    "Read vue-python.md",
+    "Read webpart.Lights.Lamp.md",
+    "Write Lamp.vue",
+    "Write webpart.Lights.Lamp.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build webpart Caption",
+   "seconds": 11,
+   "tokens": 23666,
+   "toolUses": 4,
+   "files": [
+    "Read vue-python.md",
+    "Read webpart.Lights.Caption.md",
+    "Write Caption.vue",
+    "Write webpart.Lights.Caption.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build webpart Badge",
+   "seconds": 12,
+   "tokens": 24147,
+   "toolUses": 4,
+   "files": [
+    "Read vue-python.md",
+    "Read webpart.Design.Badge.md",
+    "Write Badge.vue",
+    "Write webpart.Design.Badge.md"
+   ]
+  },
+  {
+   "agent": "kavana:kavana-checker",
+   "task": "Check built code",
+   "seconds": 21,
+   "tokens": 18017,
+   "toolUses": 1,
+   "files": [
+    "Read sheet-1.md"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "at": 3,
+   "skill": "kavana:kavana"
+  },
+  {
+   "at": 7,
+   "run": "kavana next; ls -la",
+   "seconds": 2,
+   "result": "STEP: REVIEW   (stage 2: the whole project, before anything is built) / Start the agent kavana-reviewer. Give it exactly these two lines and nothing else:"
+  },
+  {
+   "at": 12,
+   "agent": "kavana:kavana-reviewer",
+   "task": "Review Kavana project",
+   "seconds": 12,
+   "tokens": 16378,
+   "toolUses": 2
+  },
+  {
+   "at": 26,
+   "run": "kavana next",
+   "seconds": 1,
+   "result": "(the reviewer's answer was applied: 0 description(s) written into the source, 0 finding(s)) / STEP: BUILD   (stage 4: 8 units)"
+  },
+  {
+   "at": 29,
+   "agent": "kavana:kavana-builder-2",
+   "task": "Build site",
+   "seconds": 98,
+   "tokens": 48910,
+   "toolUses": 11
+  },
+  {
+   "at": 31,
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build page Room",
+   "seconds": 10,
+   "tokens": 23096,
+   "toolUses": 4
+  },
+  {
+   "at": 33,
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build page Help",
+   "seconds": 9,
+   "tokens": 22694,
+   "toolUses": 4
+  },
+  {
+   "at": 34,
+   "agent": "kavana:kavana-builder-2",
+   "task": "Build webpart Remote",
+   "seconds": 39,
+   "tokens": 30391,
+   "toolUses": 4
+  },
+  {
+   "at": 36,
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build interface Switch",
+   "seconds": 8,
+   "tokens": 22623,
+   "toolUses": 4
+  },
+  {
+   "at": 38,
+   "agent": "kavana:kavana-builder-2",
+   "task": "Build webpart Lamp",
+   "seconds": 30,
+   "tokens": 28797,
+   "toolUses": 4
+  },
+  {
+   "at": 39,
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build webpart Caption",
+   "seconds": 11,
+   "tokens": 23666,
+   "toolUses": 4
+  },
+  {
+   "at": 41,
+   "agent": "kavana:kavana-builder-1",
+   "task": "Build webpart Badge",
+   "seconds": 12,
+   "tokens": 24147,
+   "toolUses": 4
+  },
+  {
+   "at": 130,
+   "say": "Building the site: all 8 units are built, so I'm running the next step."
+  },
+  {
+   "at": 131,
+   "run": "kavana next",
+   "seconds": 1,
+   "result": "STEP: THE BUILD OF THE TECHNOLOGY   (it proves that the units fit each other) / Run these two commands, one after the other:"
+  },
+  {
+   "at": 133,
+   "run": "npm --prefix \"<project>/app/web\" ci",
+   "seconds": 7,
+   "result": "added 110 packages, and audited 117 packages in 5s / 25 packages are looking for funding"
+  },
+  {
+   "at": 141,
+   "run": "npm --prefix \"<project>/app/web\" run build",
+   "seconds": 10,
+   "result": "> web@0.0.0 build / > vue-tsc --build && vite build"
+  },
+  {
+   "at": 152,
+   "run": "kavana next --ok",
+   "seconds": 0,
+   "result": "STEP: CHECK   (stage 5: does the code do what the descriptions say; 15 places) / Start the agent kavana-checker. Give it exactly this line and nothing else:"
+  },
+  {
+   "at": 155,
+   "agent": "kavana:kavana-checker",
+   "task": "Check built code",
+   "seconds": 21,
+   "tokens": 18017,
+   "toolUses": 1
+  },
+  {
+   "at": 178,
+   "run": "kavana next --ok",
+   "seconds": 2,
+   "result": "DONE: the build is recorded.   (source 3398df87, 8 units) / What was built"
+  },
+  {
+   "at": 185,
+   "say": "The site is built, and the build passed the tool's checks. Nobody has looked at it in a browser yet. / **What was built (8 units):** / - The site itself: theme, page routes, layout, and the ready-made Button, Footer, Heading, Navbar and TextBlock. / - Two pages: `Room` and `Help`. / - The `Remote` webpart. / - The `Lights.Switch` interface. / - The `Lights.Lamp` and `Lights.Caption` webparts. / -  …"
+  }
+ ]
+}

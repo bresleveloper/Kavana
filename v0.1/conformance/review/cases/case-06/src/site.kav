@@ -1,0 +1,39 @@
+// A one-page site for a neighborhood cafe, with a sign-up for the weekly menu.
+@vue @node @tailwind
+website CafeAlma {
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Cafe Alma", links: [Home])
+        body
+        WebpartsCommon.Footer(text: "Open every day, 7:00 to 19:00")
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Coffee, cake, and a quiet corner", subtitle: "On the corner of Herzl and Sokolov.")
+        WebpartsCommon.Form(title: "Get the weekly menu by e-mail", collects: Subscriber, callbacks: [saveSubscriber], thanks: "Thanks. See you on Sunday.")
+        WebpartsCommon.Map(address: "1 Herzl St, Rehovot")
+    }
+
+    @auth
+    page SubscriberList at "/subscribers" {
+        WebpartsCommon.DataTable(rows: Subscribers, newestFirst: joined)
+    }
+}
+
+data Subscriber {
+    name:  text
+    email: email
+}
+
+@sqlite
+database CafeData {
+    table Subscribers "Everyone who asked for the weekly menu." {
+        name:   text   "First name, for the greeting."
+        email:  email  "Where the menu is sent."
+        joined: date   "When they signed up."
+    }
+}
+
+function saveSubscriber(person: Subscriber) {
+    Subscribers.add(person, joined: now)
+}

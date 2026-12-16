@@ -1,0 +1,35 @@
+// A site for a neighborhood gym.
+@react @static @tailwind
+website IronCorner {
+
+    theme {
+        primary:    #E63946
+        background: #111111
+        text:       #FFFFFF
+        font:       "Inter"
+        mood:       "strong and energetic, dark with one red accent"
+    }
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Iron Corner", links: [Home, Classes])
+        body
+        WebpartsCommon.Footer(text: "Iron Corner Gym, open 6:00 to 23:00")
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Stronger every week", subtitle: "A small gym with real coaches.", cta: "See the classes", target: Classes)
+        webpart("you know, the thing, make it awesome")
+        webpart("the three photos img/gym1.jpg, img/gym2.jpg and img/gym3.jpg in a row, each with a one-word caption under it: Weights, Ring, Studio")
+    }
+
+    page Classes at "/classes" {
+        WebpartsCommon.Heading(text: "This week's classes")
+        WebpartsCommon.Cards(items: classes, columns: 3)
+    }
+}
+
+var classes: WebpartsCommon.Card[] = [
+    { title: "Morning strength", text: "Sunday and Wednesday, 7:00" },
+    { title: "Boxing basics",    text: "Monday, 19:00" },
+    { title: "Stretch and breathe", text: "Thursday, 20:00" }
+]

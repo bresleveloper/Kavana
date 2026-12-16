@@ -1,0 +1,35 @@
+// A shared shopping list for a family.
+@vue @node @css
+website FamilyList {
+
+    theme {
+        primary:    #2B9348
+        background: #FFFFFF
+        font:       "Heebo"
+        mood:       "friendly and simple, big text, easy to use on a phone"
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Heading(text: "Shopping list", level: 1)
+        WebpartsCommon.Form(title: "Add an item", collects: Item, callbacks: [addItem], submitLabel: "Add")
+        WebpartsCommon.DataTable(rows: Items, columns: [name, amount, added], newestFirst: added)
+    }
+}
+
+data Item {
+    name:   text
+    amount: number
+}
+
+@sqlite
+database ListData {
+    table Items "Things to buy." {
+        name:   text    "What to buy."
+        amount: number  "How many."
+        added:  date    "When it was added."
+    }
+}
+
+function addItem(item: Item) {
+    Items.add(item, added: now)
+}

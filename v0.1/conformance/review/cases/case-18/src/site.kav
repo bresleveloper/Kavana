@@ -1,0 +1,23 @@
+// A landing page for a running club.
+@html @static @css
+website RunTogether {
+
+    theme {
+        primary:    #06A77D
+        background: #FFFFFF
+        font:       "Rubik"
+        mood:       "fresh and sporty, lots of green"
+    }
+
+    page Home at "/" {
+        webpart("the top bar with the logo, and under it the sign-up form that saves people to the database, and every night it emails the coach a summary of who joined, and also the map of this week's route")
+        WebpartsCommon.Heading(text: "Why run with us")
+        WebpartsCommon.Features(items: reasons, columns: 3)
+    }
+}
+
+var reasons: WebpartsCommon.Feature[] = [
+    { icon: "👟", title: "Every pace",  text: "From a first kilometer to a marathon." },
+    { icon: "🌅", title: "Mornings",    text: "Tuesday and Friday at 6:00." },
+    { icon: "☕", title: "Coffee after", text: "Always." }
+]

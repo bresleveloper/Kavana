@@ -1,0 +1,160 @@
+{
+  "verdict": "ready",
+  "by": "agent",
+  "date": "2026-12-09",
+  "summary": "Ready to build: nothing is waiting and no question is open. The spin's agent line now matches the language's own pairing rule, so a lone left or right step waits 0.15 seconds, and the pad is built as its agent line spells out: Up above, with Left, Down and Right in one row.",
+  "units": {
+    "site": {
+      "effort": 2
+    },
+    "page:Home": {
+      "effort": 1
+    },
+    "page:About": {
+      "effort": 1
+    },
+    "interface:I_ArrowControl": {
+      "effort": 1
+    },
+    "webpart:Banana": {
+      "effort": 3
+    },
+    "webpart:Arrows": {
+      "effort": 3
+    }
+  },
+  "findings": [],
+  "fixed": [],
+  "form": 1,
+  "source": "b78af67a",
+  "seen": {
+    "site": {
+      "hash": "7314f01c",
+      "clauses": {
+        "stack": "30a4fd43",
+        "theme": "2057d142",
+        "layout": "3996eb08",
+        "routes": "6208dfaa"
+      },
+      "words": {
+        "theme": {
+          "human": "d98c6e69",
+          "intent": "6716e1de",
+          "agent": "0ad421fd"
+        }
+      }
+    },
+    "page:Home": {
+      "hash": "b2ecd953",
+      "clauses": {
+        "route": "afd27b5a",
+        "composition": "bde342b3"
+      },
+      "words": {}
+    },
+    "page:About": {
+      "hash": "3dd7e17a",
+      "clauses": {
+        "route": "3b8c1975",
+        "composition": "0b7b0292"
+      },
+      "words": {}
+    },
+    "interface:I_ArrowControl": {
+      "hash": "d684ce40",
+      "clauses": {
+        "about": "be519650",
+        "signal:pressUp": "dcb242c5",
+        "signal:pressDown": "dc3865f9",
+        "signal:pressLeft": "48dd81e4",
+        "signal:pressRight": "77343643"
+      },
+      "words": {}
+    },
+    "webpart:Banana": {
+      "hash": "a1b527c1",
+      "clauses": {
+        "signature": "ce1aa81b",
+        "composition": "c6bbc746",
+        "webpart:1": "2ed99dae",
+        "on:pressUp": "692fe90c",
+        "on:pressDown": "9b978efc",
+        "on:pressLeft": "004ffde8",
+        "on:pressRight": "d5649745",
+        "on:pressLeft+pressRight": "19119ea1"
+      },
+      "words": {
+        "webpart:1": {
+          "human": "d7ed9834",
+          "intent": "a12f5666",
+          "agent": "a186fce6"
+        },
+        "on:pressUp": {
+          "human": "89e53653",
+          "intent": "f0e5f699",
+          "agent": "50954b76"
+        },
+        "on:pressDown": {
+          "human": "bb323378",
+          "intent": "51729f60",
+          "agent": "e259e41a"
+        },
+        "on:pressLeft": {
+          "human": "ffb465f8",
+          "intent": "ac581fc7",
+          "agent": "ba381b9f"
+        },
+        "on:pressRight": {
+          "human": "5b439b4d",
+          "intent": "4b5f0df6",
+          "agent": "8b1ddbc2"
+        },
+        "on:pressLeft+pressRight": {
+          "human": "9d22cb94",
+          "intent": "d2d786b4",
+          "agent": "d7d796f7"
+        }
+      }
+    },
+    "webpart:Arrows": {
+      "hash": "5e1fd3f8",
+      "clauses": {
+        "signature": "d8fe5b82",
+        "composition": "93b15cd4",
+        "webpart:1": "670fa674",
+        "when:controls.pressUp": "49ec65a1",
+        "when:controls.pressDown": "b4083782",
+        "when:controls.pressLeft": "0f2a67a5",
+        "when:controls.pressRight": "db49e3f0"
+      },
+      "words": {
+        "webpart:1": {
+          "human": "41517049",
+          "intent": "52b3c0f7",
+          "agent": "79e1ac4e"
+        },
+        "when:controls.pressUp": {
+          "human": "976f2482",
+          "intent": "dffa6170",
+          "agent": "481c034f"
+        },
+        "when:controls.pressDown": {
+          "human": "8ba0c2f1",
+          "intent": "231ce057",
+          "agent": "a18a06df"
+        },
+        "when:controls.pressLeft": {
+          "human": "eb9621b2",
+          "intent": "a621033c",
+          "agent": "a18a06df"
+        },
+        "when:controls.pressRight": {
+          "human": "a26e1ce1",
+          "intent": "f6584ac1",
+          "agent": "a18a06df"
+        }
+      }
+    }
+  },
+  "replies": {}
+}

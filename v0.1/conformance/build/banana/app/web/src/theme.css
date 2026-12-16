@@ -1,0 +1,20 @@
+/* kavana:unit site */
+/* kavana:clause theme */
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FFD93D;
+  --color-accent: #FF6B6B;
+  --color-background: #1B1B2F;
+  --color-ink: #F7F7FF;
+  --font-site: "Rubik", ui-sans-serif, system-ui, sans-serif;
+  --radius-site: 16px;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-site);
+}
+/* kavana:end */

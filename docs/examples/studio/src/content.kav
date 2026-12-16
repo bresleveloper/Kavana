@@ -1,0 +1,31 @@
+// Content lives apart from structure. Editing a value here rebuilds this one piece and nothing else.
+var services: WebpartsCommon.Feature[] = [
+    { icon: "🏠", title: "Private homes", text: "From the first sketch to the keys." },
+    { icon: "🏢", title: "Offices",       text: "Workspaces people want to come back to." },
+    { icon: "🌿", title: "Renovations",   text: "New life for old walls." }
+]
+
+var quotes: WebpartsCommon.Testimonial[] = [
+    { quote: "They listened more than they talked.", author: "Dana L.", role: "Homeowner" },
+    { quote: "On time, on budget, and beautiful.",   author: "Yossi M." }
+]
+
+var projects: WebpartsCommon.Card[] = [
+    { title: "House on the Carmel", text: "Four levels on a steep slope.", image: "img/carmel.jpg" },
+    { title: "Port Loft",           text: "An old warehouse, reborn.",     image: "img/port-loft.jpg" },
+    { title: "Garden Office",       text: "A studio between the trees.",   image: "img/garden-office.jpg" },
+    { title: "Stone Courtyard",     text: "A house around an olive tree.", image: "img/courtyard.jpg" }
+]
+
+var numbers: WebpartsCommon.Stat[] = [
+    { value: "48", label: "projects" },
+    { value: "12", label: "years" },
+    { value: "4",  label: "architects" }
+]
+
+var team: WebpartsCommon.Person[] = [
+    { name: "Noa Shalev",   role: "Founder" },
+    { name: "Amir Katz",    role: "Senior architect" },
+    { name: "Lior Ben-Ami", role: "Architect" },
+    { name: "Maya Peretz",  role: "Interior design" }
+]

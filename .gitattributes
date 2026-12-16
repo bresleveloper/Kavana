@@ -1,0 +1,3 @@
+# Keep every file byte for byte. The Kavana tool takes fingerprints of the
+# text of source files, so a changed line ending would look like a changed source.
+* -text

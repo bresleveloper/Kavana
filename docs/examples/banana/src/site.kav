@@ -1,0 +1,37 @@
+// Banana Disco: the first program in every Kavana tutorial.
+// The lines that start with @ pick the technology. Everything else describes the site.
+@vue @python @tailwind
+website BananaDisco {
+
+    theme {
+        primary:    #FFD93D
+        accent:     #FF6B6B
+        background: #1B1B2F
+        text:       #F7F7FF
+        font:       "Rubik"
+        radius:     16
+        mood: {
+            human:  "fun and bouncy, old arcade at night",
+            intent: "Playful and bouncy, like a retro arcade at midnight.",
+            agent:  "Rounded shapes, chunky buttons, short springy motion."
+        }
+    }
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Banana Disco", links: [Home, About])
+        body
+        WebpartsCommon.Footer(text: "Built from one page of Kavana.")
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "The Dancing Banana", subtitle: "Press the arrows. Watch it move.")
+        var banana = Banana()
+        Arrows(controls: banana)
+    }
+
+    page About at "/about" {
+        WebpartsCommon.Heading(text: "Why a banana?")
+        WebpartsCommon.TextBlock(text: "Because every new language needs a silly first program.")
+        WebpartsCommon.Button(label: "Back to the dance floor", target: Home)
+    }
+}

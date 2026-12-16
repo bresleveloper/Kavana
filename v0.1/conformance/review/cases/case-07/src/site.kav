@@ -1,0 +1,39 @@
+// A photo slideshow for a travel blog.
+@vue @static @tailwind
+website FarAway {
+
+    page Home at "/" {
+        WebpartsCommon.Heading(text: "Six weeks in Patagonia", level: 1)
+        var show = Slides()
+        SlideButtons(control: show)
+    }
+}
+
+interface I_SlideControl "Moves a slideshow forward and back." {
+    next()      "Go forward to the next slide."
+    previous()  "Go back to the slide before this one."
+}
+
+webpart Slides() implements I_SlideControl {
+    var slides = webpart("one large photo from {photos} at a time, with its title under it, starting with the first")
+
+    on next()     => "go back one slide"
+    on previous() => "show the slide before this one; on the first slide nothing happens"
+
+    return slides
+}
+
+webpart SlideButtons(control: I_SlideControl) {
+    var buttons = webpart("two arrow buttons, one on the left side of the photo and one on the right side")
+
+    when "the right arrow is clicked" => control.next()
+    when "the left arrow is clicked"  => control.previous()
+
+    return buttons
+}
+
+var photos: WebpartsCommon.Card[] = [
+    { title: "Torres del Paine", image: "img/torres.jpg" },
+    { title: "Perito Moreno",    image: "img/glacier.jpg" },
+    { title: "Fitz Roy",         image: "img/fitzroy.jpg" }
+]

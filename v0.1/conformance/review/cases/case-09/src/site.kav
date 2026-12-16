@@ -1,0 +1,35 @@
+// A booking page for a barber shop.
+@vue @node @tailwind
+website SharpCut {
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Book a haircut", subtitle: "Pick a day. We confirm by message.")
+        WebpartsCommon.Form(collects: Booking, callbacks: [confirmBooking], thanks: "Thanks. A confirmation is on its way.")
+    }
+
+    @auth
+    page Diary at "/diary" {
+        WebpartsCommon.DataTable(rows: Bookings, newestFirst: asked)
+    }
+}
+
+data Booking {
+    name:  text
+    phone: text
+    day:   date
+}
+
+@sqlite
+database ShopData {
+    table Bookings "Every booking that came in." {
+        name:  text  "Who is coming."
+        phone: text  "Their phone number."
+        day:   date  "The day they want."
+        asked: date  "When they asked."
+    }
+}
+
+function confirmBooking(booking: Booking) {
+    Bookings.add(booking, asked: now)
+    "send the customer a text message to their phone that the booking is confirmed"
+}

@@ -1,0 +1,83 @@
+// The second stage of the banana: a small game, and a server that keeps the scores and the ratings.
+// Data reaches the browser in two ways here. The strip above the game asks the entries of the api block.
+// The popup after a game only says in words what it shows, and the review writes an entry for it.
+
+data Score {
+    name:   text
+    points: number
+}
+
+@sqlite
+@sqlParamsOnly
+database BananaData {
+    table Scores "Every finished game: who played, and how many points." {
+        @min(2) @max(20)
+        @scanForInjects
+        name:   text    "The name the player chose before the game."
+
+        @min(0) @max(100000)
+        points: number  "The points of that game."
+
+        played: date    "When the game ended."
+    }
+
+    // A table with @restApi can be read and written from the browser, row by row.
+    @restApi
+    table Ratings "What players thought of the game: one row for every rating." {
+        @min(1) @max(5)
+        stars: number  "How many stars the player gave, from one to five."
+
+        given: date    "When the rating was given."
+    }
+}
+
+function saveTheScore(score: Score) {
+    Scores.add(score, played: now)
+}
+
+// What the browser may ask about the scores and the ratings. An entry only reads.
+@restApi
+api {
+    getTopScore()
+    getAvgRating()
+    getWeeklyScore("the highest score since last Sunday")
+}
+
+interface I_GameEnd "What a game says when it is over." {
+    gameOver(points: number, name: text)  "A game ended and its score was saved. points is its score, name is who played."
+}
+
+interface I_Board "Something that shows numbers of the scores and the ratings." {
+    changed()  "A score or a rating was saved, so the numbers on show are old."
+}
+
+webpart ScoreBoard() implements I_Board {
+    var strip = new webpart("a thin strip with three numbers and a small label under each: the highest score ever {getTopScore}, the highest of this week {getWeeklyScore}, and the average rating in stars {getAvgRating}")
+
+    on changed() => "ask the three numbers again"
+
+    return strip
+}
+
+webpart BananaWalk(after: I_GameEnd, board: I_Board) {
+    var game = new webpart("a side view game: the banana walks along a road that scrolls by itself, jumps over crates and puddles, and gets points for landing on the heads of monkeys that walk toward it. Before a game it asks for the name of the player and offers a random funny one. Three hits end the game, and after it a key or a tap starts a new one")
+
+    when "a game ended; score is the name of the player and the points of that game" => saveTheScore(score)
+
+    when "the server answered that the score was saved; points and name are of that game" => {
+        after.gameOver(points, name)
+        board.changed()
+    }
+
+    return game
+}
+
+webpart GameOver(board: I_Board) implements I_GameEnd {
+    var popup = new webpart("a popup that stays hidden until a game ends, with five stars to rate the game and a button that closes it")
+
+    on gameOver(points, name) => "open the popup: the points of this game, and the highest score ever with the name of who holds it"
+
+    when "a star was clicked, and that many stars were saved as a new row of {Ratings}" => board.changed()
+
+    return popup
+}
