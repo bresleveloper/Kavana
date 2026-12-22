@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# Kavana (כוונה)
+<h1 dir="rtl">Kavana (כוונה)</h1>
 
 שפת תכנות שכבה אחת מעל הקוד: את המבנה כותבים כקוד, את ההתנהגות במילים, וסוכני AI בונים מזה אתר. גרסה 0.1, לניסיון ולפידבק.
 
@@ -12,18 +12,18 @@
 
 ## מאיפה מתחילים
 
-- **[Tutorial](https://bresleveloper.github.io/Kavana/tutorial.html)**: ללמוד את השפה צעד אחר צעד
+- **[ה־Tutorial](https://bresleveloper.github.io/Kavana/tutorial.html)**: ללמוד את השפה צעד אחר צעד
 - **[הבננה ב־IDE, לפני הסקירה](https://bresleveloper.github.io/Kavana/ide.html?sample=banana-pre-review)**: הקוד כמו שאדם כתב אותו, רק במילים שלו
 - **[הבננה ב־IDE, אחרי הסקירה](https://bresleveloper.github.io/Kavana/ide.html?sample=banana-post-review)**: אותו קוד אחרי שסוכן הוסיף מה הבין (`intent`) ומה החליט (`agent`)
 - **[קוד המקור של הבננה](examples/banana-2/src)**: קובצי Kavana של המשחק, כמו שהם ברפוזיטורי
 - **[Docs בעברית](he/index.md)**: השפה, הכלי וה־plugin
-- **[Docs in English](index.md)**: the language, the tool and the plugin
+- **[Docs באנגלית (English)](index.md)**: אותם דפים, באנגלית
 
 ## מה יש ברפוזיטורי
 
-- [`claude-plugin/`](../claude-plugin): ה־plugin ל־Claude Code. זה מה שמתקינים
-- [`docs/`](.): ה־docs, ה־tutorial, ה־IDE והדוגמאות
-- [`v0.1/`](../v0.1): קוד המקור של הכלי ושל ה־IDE, והבדיקות
+- התיקייה [`claude-plugin`](../claude-plugin): ה־plugin ל־Claude Code. זה מה שמתקינים
+- התיקייה [`docs`](.): ה־docs, ה־tutorial, ה־IDE והדוגמאות
+- התיקייה [`v0.1`](../v0.1): קוד המקור של הכלי ושל ה־IDE, והבדיקות
 
 ## התקנה
 
