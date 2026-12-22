@@ -2,38 +2,22 @@
 
 # Kavana (כוונה)
 
-שפת תכנות שנמצאת שכבה אחת מעל הקוד. את המבנה של האתר כותבים כקוד, את מה שכל חלק עושה כותבים במילים, וסוכני AI בונים מזה אתר אמיתי ב־Vue וב־Python.
-
-גרסה 0.1, לניסיון ולפידבק.
-
-*Kavana is a programming language one layer above the code: you write the structure as code and the behavior in words, and AI agents build a real Vue + Python site from it. [Docs in English](index.md), [installation](#התקנה) at the bottom.*
-
-## איך זה נראה
+שפת תכנות שכבה אחת מעל הקוד: את המבנה כותבים כקוד, את ההתנהגות במילים, וסוכני AI בונים מזה אתר. גרסה 0.1, לניסיון ולפידבק.
 
 </div>
 
-```
-@vue @python @tailwind
-website Jokes {
-    page Home at "/" {
-        WebpartsCommon.Heading(text: "Jokes")
-        TellMe()
-    }
-}
-
-webpart TellMe() {
-    webpart("a big button that shows a random joke about programmers")
-}
-```
+*A programming language one layer above the code: AI agents build a real Vue + Python site from your structure and words.*
 
 <div dir="rtl">
 
 ## מאיפה מתחילים
 
-- **[Tutorial](https://bresleveloper.github.io/Kavana/tutorial.html)**: ללמוד את השפה צעד אחר צעד, בעברית
-- **[Docs בעברית](he/index.md)** או **[Docs in English](index.md)**: השפה, הכלי, ה־plugin
-- **[דוגמה: משחק הבננה](examples/banana-2/src)**: אתר עם משחק, טבלת שיאים, `api` ודירוג בכוכבים. הקוד הראשי נמצא ב־[site.kav](examples/banana-2/src/site.kav) וב־[game.kav](examples/banana-2/src/game.kav)
-- **[IDE בדפדפן](https://bresleveloper.github.io/Kavana/ide.html)**: לכתוב Kavana ולראות את המבנה, בלי להתקין כלום
+- **[Tutorial](https://bresleveloper.github.io/Kavana/tutorial.html)**: ללמוד את השפה צעד אחר צעד
+- **[הבננה ב־IDE, לפני הסקירה](https://bresleveloper.github.io/Kavana/ide.html?sample=banana-pre-review)**: הקוד כמו שאדם כתב אותו, רק במילים שלו
+- **[הבננה ב־IDE, אחרי הסקירה](https://bresleveloper.github.io/Kavana/ide.html?sample=banana-post-review)**: אותו קוד אחרי שסוכן הוסיף מה הבין (`intent`) ומה החליט (`agent`)
+- **[קוד המקור של הבננה](examples/banana-2/src)**: קובצי Kavana של המשחק, כמו שהם ברפוזיטורי
+- **[Docs בעברית](he/index.md)**: השפה, הכלי וה־plugin
+- **[Docs in English](index.md)**: the language, the tool and the plugin
 
 ## מה יש ברפוזיטורי
 

@@ -38,6 +38,15 @@ for (const id of ['banana', 'studio', 'blank']) {
   ok(A.words.every(w => w.state === 'ok'), 'every description has an intent (' + A.words.length + ' descriptions)');
 }
 
+console.log('\n=== samples: the banana game, before and after its review');
+{
+  const before = K.analyze(K.SAMPLES['banana-pre-review'].files), after = K.analyze(K.SAMPLES['banana-post-review'].files);
+  ok(count(before, 'error') === 0 && before.words.every(w => w.state === 'pending') && before.words.length === 23, 'before the review: no errors, and all 23 descriptions wait for it');
+  ok(!Object.values(K.SAMPLES['banana-pre-review'].files).some(t => /\b(intent|agent):\s*"/.test(t)), 'before the review: no line that a review or an agent writes');
+  ok(K.SAMPLES['banana-pre-review'].files['game.kav'] === fs.readFileSync(path.join(dir, '../../docs/examples/banana-2/src/game.kav'), 'utf8'), 'before the review: game.kav is the published example, byte for byte');
+  ok(count(after, 'error') + count(after, 'info') === 0 && after.words.every(w => w.state === 'ok'), 'after the review: no errors, and every description has its intent');
+}
+
 console.log('\n=== sample: draft (stage 2 has not passed)');
 {
   const A = K.analyze(K.SAMPLES.draft.files);
@@ -48,7 +57,7 @@ console.log('\n=== sample: draft (stage 2 has not passed)');
   const rev = K.SAMPLES.draft.review;
   ok(rev.findings.every(f => K.addressAt && A.units.some(u => f.at === u.id || f.at.indexOf(u.id + '/') === 0 && u.clauses.some(c => f.at === u.id + '/' + c.key))), 'every sample finding points at a real place: ' + rev.findings.map(f => f.at).join(', '));
 }
-for (const id of ['banana', 'studio']) {
+for (const id of ['banana', 'banana-post-review', 'studio']) {
   const A = K.analyze(K.SAMPLES[id].files);
   const s = K.SAMPLES[id];
   const real = (at) => A.units.some(u => at === u.id || (at.indexOf(u.id + '/') === 0 && u.clauses.some(c => at === u.id + '/' + c.key)));
@@ -4934,7 +4943,9 @@ console.log('\n=== decision 38: a source with no @scanForInjects gives the units
   const SAMPLES = { banana: 'site=15100800 page:Home=b2ecd953 page:About=3dd7e17a interface:I_ArrowControl=d684ce40 webpart:Banana=04333c78 webpart:Arrows=40852565',
     draft: 'site=6237bea5 page:Home=2f7494b6 page:Order=9ac7370b data:BreadOrder=bd041433 database:BakeryData=eb3c3f03 table:Orders=079db924 function:saveTheOrder=e71eb5f5',
     lamp: 'site=d1222506 page:Room=a4549cad page:Help=b01b056e webpart:Remote=82528082 interface:I_Switch=28ab7d05 webpart:Lamp=bbcf95a3 webpart:Caption=9e85fdc7 webpart:Spare=d1462efe webpart:Badge=4752f726',
-    blank: 'site=91beeda7 page:Home=563ba8b9' };
+    blank: 'site=91beeda7 page:Home=563ba8b9',
+    'banana-pre-review': 'site=9e8b95e4 page:Home=b2ecd953 page:Play=982fb0fb page:About=3dd7e17a data:Score=5dbd87c0 database:BananaData=f3c71161 table:Scores=02ea2295 table:Ratings=07f03c49 function:saveTheScore=4c197dfc api:getTopScore=89e0cc19 api:getAvgRating=ff78a059 api:getWeeklyScore=0d94b8c9 interface:I_GameEnd=f9af85af interface:I_Board=f9db1828 webpart:ScoreBoard=cb6236db webpart:BananaWalk=13ed0cdb webpart:GameOver=5eb9df12 interface:I_ArrowControl=d684ce40 webpart:Banana=77cd9da4 webpart:Arrows=9f0f9e79',
+    'banana-post-review': 'site=b0639686 page:Home=b2ecd953 page:Play=982fb0fb page:About=3dd7e17a data:Score=5dbd87c0 database:BananaData=f3c71161 table:Scores=15081d3f table:Ratings=07f03c49 function:saveTheScore=4c197dfc api:getTopScore=7d4cfbd9 api:getAvgRating=35f0b345 api:getWeeklyScore=276e41cf interface:I_GameEnd=f9af85af interface:I_Board=f9db1828 webpart:ScoreBoard=ef92cb31 webpart:BananaWalk=58b7e937 webpart:GameOver=e4e857e0 api:getBestGame=73a5a032 interface:I_ArrowControl=d684ce40 webpart:Banana=04333c78 webpart:Arrows=40852565' };
   for (const id of Object.keys(SAMPLES)) { const got = K.analyze(K.SAMPLES[id].files).units.map(u => u.id + '=' + u.hash).join(' '); ok(got === SAMPLES[id], 'the sample ' + id + ' has the units that it had: ' + got); }
 }
 

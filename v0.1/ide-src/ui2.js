@@ -861,6 +861,9 @@ function start(h, note) {
   };
   const saved = loadSaved();
   if (saved) { state.projects = saved.projects; state.sample = saved.sample; }
+  // a link may name the sample to open, as in ide.html?sample=banana-pre-review
+  const asked = new URLSearchParams(location.search).get('sample');
+  if (asked && Object.prototype.hasOwnProperty.call(SAMPLES, asked)) state.sample = asked;
   loadProject(state.sample, !state.projects[state.sample]);
   showAux('preview'); showPanel('problems');
   log('Editor: ' + host.label + '.' + (note ? ' ' + note : ''));

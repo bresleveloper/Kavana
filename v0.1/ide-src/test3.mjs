@@ -6030,7 +6030,7 @@ console.log('\n=== 0.1: the docs: their lists are made by the tool, and they say
     const titles = [...srcOf('samples.js').matchAll(/^\s+title: '([^']+)'/mg)].map((m) => m[1]).filter((n) => n !== 'Empty project');
     const lost = [];
     titles.forEach((n) => { if (pageOf('ide').indexOf('\n| ' + n + ' | ') < 0) lost.push(n); if (pageOf('ide', true).indexOf('\n| ' + n + ' | ') < 0) lost.push('he: ' + n); });
-    ok(titles.length === 4 && !lost.length, 'the IDE page lists the ' + titles.length + ' sample projects under the titles that the IDE shows, in both languages' + (lost.length ? ' (not so: ' + lost.join(', ') + ')' : ''));
+    ok(titles.length === 6 && !lost.length, 'the IDE page lists the ' + titles.length + ' sample projects under the titles that the IDE shows, in both languages' + (lost.length ? ' (not so: ' + lost.join(', ') + ')' : ''));
   }
   // ---- what was measured. The numbers that the pages give are the numbers of the files of the measured sessions,
   // and what the pages say of a unit that goes back is what the measurement saw

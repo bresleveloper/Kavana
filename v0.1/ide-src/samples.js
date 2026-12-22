@@ -133,6 +133,527 @@ webpart Arrows(controls: I_ArrowControl) {
     }
   },
 
+  'banana-pre-review': {
+    title: 'Banana Game (before review)',
+    blurb: 'A game with a server, as a person wrote it: every description is the human words only.',
+    active: 'game.kav',
+    files: {
+      'site.kav': `// Banana Disco: the first program in every Kavana tutorial, and its second stage: a game with a server.
+// The lines that start with @ pick the technology. Everything else describes the site.
+@vue @python @tailwind
+website BananaDisco {
+
+    theme {
+        primary:    #FFD93D
+        accent:     #FF6B6B
+        background: #1B1B2F
+        text:       #F7F7FF
+        font:       "Rubik"
+        radius:     16
+        mood: "fun and bouncy, old arcade at night"
+    }
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Banana Disco", links: [Home, Play, About])
+        body
+        WebpartsCommon.Footer(text: "Built from one page of Kavana.")
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "The Dancing Banana", subtitle: "Press the arrows. Watch it move.")
+        var banana = Banana()
+        Arrows(controls: banana)
+    }
+
+    // The game. The three webparts talk through two interfaces: the game tells the popup that it ended,
+    // and both tell the strip that its numbers are old.
+    page Play at "/play" {
+        WebpartsCommon.Heading(text: "The Banana Walks Home")
+        var board = ScoreBoard()
+        var popup = GameOver(board: board)
+        BananaWalk(after: popup, board: board)
+    }
+
+    page About at "/about" {
+        WebpartsCommon.Heading(text: "Why a banana?")
+        WebpartsCommon.TextBlock(text: "Because every new language needs a silly first program.")
+        WebpartsCommon.Button(label: "Back to the dance floor", target: Home)
+    }
+}
+`,
+      'game.kav': `// The second stage of the banana: a small game, and a server that keeps the scores and the ratings.
+// Data reaches the browser in two ways here. The strip above the game asks the entries of the api block.
+// The popup after a game only says in words what it shows, and the review writes an entry for it.
+
+data Score {
+    name:   text
+    points: number
+}
+
+@sqlite
+@sqlParamsOnly
+database BananaData {
+    table Scores "Every finished game: who played, and how many points." {
+        @min(2) @max(20)
+        @scanForInjects
+        name:   text    "The name the player chose before the game."
+
+        @min(0) @max(100000)
+        points: number  "The points of that game."
+
+        played: date    "When the game ended."
+    }
+
+    // A table with @restApi can be read and written from the browser, row by row.
+    @restApi
+    table Ratings "What players thought of the game: one row for every rating." {
+        @min(1) @max(5)
+        stars: number  "How many stars the player gave, from one to five."
+
+        given: date    "When the rating was given."
+    }
+}
+
+function saveTheScore(score: Score) {
+    Scores.add(score, played: now)
+}
+
+// What the browser may ask about the scores and the ratings. An entry only reads.
+@restApi
+api {
+    getTopScore()
+    getAvgRating()
+    getWeeklyScore("the highest score since last Sunday")
+}
+
+interface I_GameEnd "What a game says when it is over." {
+    gameOver(points: number, name: text)  "A game ended and its score was saved. points is its score, name is who played."
+}
+
+interface I_Board "Something that shows numbers of the scores and the ratings." {
+    changed()  "A score or a rating was saved, so the numbers on show are old."
+}
+
+webpart ScoreBoard() implements I_Board {
+    var strip = new webpart("a thin strip with three numbers and a small label under each: the highest score ever {getTopScore}, the highest of this week {getWeeklyScore}, and the average rating in stars {getAvgRating}")
+
+    on changed() => "ask the three numbers again"
+
+    return strip
+}
+
+webpart BananaWalk(after: I_GameEnd, board: I_Board) {
+    var game = new webpart("a side view game: the banana walks along a road that scrolls by itself, jumps over crates and puddles, and gets points for landing on the heads of monkeys that walk toward it. Before a game it asks for the name of the player and offers a random funny one. Three hits end the game, and after it a key or a tap starts a new one")
+
+    when "a game ended; score is the name of the player and the points of that game" => saveTheScore(score)
+
+    when "the server answered that the score was saved; points and name are of that game" => {
+        after.gameOver(points, name)
+        board.changed()
+    }
+
+    return game
+}
+
+webpart GameOver(board: I_Board) implements I_GameEnd {
+    var popup = new webpart("a popup that stays hidden until a game ends, with five stars to rate the game and a button that closes it")
+
+    on gameOver(points, name) => "open the popup: the points of this game, and the highest score ever with the name of who holds it"
+
+    when "a star was clicked, and that many stars were saved as a new row of {Ratings}" => board.changed()
+
+    return popup
+}
+`,
+      'banana.kav': `// The contract between whoever sends arrow presses and whoever reacts to them.
+interface I_ArrowControl "Directional control, like the arrow keys on a keyboard." {
+    pressUp(duration: ms)     "Up was pressed and released. duration is how long it was held."
+    pressDown(duration: ms)
+    pressLeft(duration: ms)
+    pressRight(duration: ms)
+}
+
+// A webpart is a function: it builds one piece of the page and hands it back.
+// This one has more than one line, so it gives the banana a name and ends with return.
+// Every description starts as plain words. The review adds what they mean and what was decided.
+webpart Banana() implements I_ArrowControl {
+    var banana = new webpart("a cute banana standing on a little stage, moving a bit when idle")
+
+    on pressUp(duration) => "jump! longer press, higher jump"
+    on pressDown(duration) => "duck"
+    on pressLeft(duration) => "step left"
+    on pressRight(duration) => "step right"
+
+    return banana
+}
+
+// The arrows do not know about bananas. They only know the contract.
+webpart Arrows(controls: I_ArrowControl) {
+    var pad = new webpart("4 arrow buttons like on a keyboard, real keys should work too")
+
+    when "up arrow let go" => controls.pressUp(duration)
+    when "down arrow let go" => controls.pressDown(duration)
+    when "left arrow let go" => controls.pressLeft(duration)
+    when "right arrow let go" => controls.pressRight(duration)
+
+    return pad
+}
+`
+    },
+    notes: {},
+    review: null
+  },
+
+  'banana-post-review': {
+    title: 'Banana Game (after review)',
+    blurb: 'The same game after a real review wrote intent and agent lines into game.kav.',
+    active: 'game.kav',
+    files: {
+      'site.kav': `// Banana Disco: the first program in every Kavana tutorial, and its second stage: a game with a server.
+// The lines that start with @ pick the technology. Everything else describes the site.
+@vue @python @tailwind
+website BananaDisco {
+
+    theme {
+        primary:    #FFD93D
+        accent:     #FF6B6B
+        background: #1B1B2F
+        text:       #F7F7FF
+        font:       "Rubik"
+        radius:     16
+        mood: {
+            human:  "fun and bouncy, old arcade at night",
+            intent: "Playful and bouncy, like a retro arcade at midnight.",
+            agent:  "Rounded shapes, chunky buttons, short springy motion."
+        }
+    }
+
+    layout {
+        WebpartsCommon.Navbar(brand: "Banana Disco", links: [Home, Play, About])
+        body
+        WebpartsCommon.Footer(text: "Built from one page of Kavana.")
+    }
+
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "The Dancing Banana", subtitle: "Press the arrows. Watch it move.")
+        var banana = Banana()
+        Arrows(controls: banana)
+    }
+
+    // The game. The three webparts talk through two interfaces: the game tells the popup that it ended,
+    // and both tell the strip that its numbers are old.
+    page Play at "/play" {
+        WebpartsCommon.Heading(text: "The Banana Walks Home")
+        var board = ScoreBoard()
+        var popup = GameOver(board: board)
+        BananaWalk(after: popup, board: board)
+    }
+
+    page About at "/about" {
+        WebpartsCommon.Heading(text: "Why a banana?")
+        WebpartsCommon.TextBlock(text: "Because every new language needs a silly first program.")
+        WebpartsCommon.Button(label: "Back to the dance floor", target: Home)
+    }
+}
+`,
+      'game.kav': `// The second stage of the banana: a small game, and a server that keeps the scores and the ratings.
+// Data reaches the browser in two ways here. The strip above the game asks the entries of the api block.
+// The popup after a game only says in words what it shows, and the review writes an entry for it.
+
+data Score {
+    name:   text
+    points: number
+}
+
+@sqlite
+@sqlParamsOnly
+database BananaData {
+    table Scores "Every finished game: who played, and how many points." {
+        @min(2) @max(20)
+        @scanForInjects({
+            intent: "A player name of 2 to 20 characters is allowed only when every character is a letter of any alphabet, a digit, a space, or one of . ' - _; any other value is refused."
+        })
+        name:   text    "The name the player chose before the game."
+
+        @min(0) @max(100000)
+        points: number  "The points of that game."
+
+        played: date    "When the game ended."
+    }
+
+    // A table with @restApi can be read and written from the browser, row by row.
+    @restApi
+    table Ratings "What players thought of the game: one row for every rating." {
+        @min(1) @max(5)
+        stars: number  "How many stars the player gave, from one to five."
+
+        given: date    "When the rating was given."
+    }
+}
+
+function saveTheScore(score: Score) {
+    Scores.add(score, played: now)
+}
+
+// What the browser may ask about the scores and the ratings. An entry only reads.
+@restApi
+api {
+    getTopScore({
+        intent: "One number: the largest value of {Scores.points} over all rows of {Scores}, or 0 when {Scores} has no rows."
+    })
+    getAvgRating({
+        intent: "One number: the average of the values of {Ratings.stars} over all rows of {Ratings}, or 0 when {Ratings} has no rows.",
+        agent:  "Given with one digit after the decimal point, such as 4.3."
+    })
+    getWeeklyScore({
+        human:  "the highest score since last Sunday",
+        intent: "One number: the largest value of {Scores.points} over the rows of {Scores} whose {Scores.played} is on or after last Sunday, or 0 when there is no such row.",
+        agent:  "Last Sunday is the most recent Sunday, today included, at 00:00 of the server's clock."
+    })
+}
+
+interface I_GameEnd "What a game says when it is over." {
+    gameOver(points: number, name: text)  "A game ended and its score was saved. points is its score, name is who played."
+}
+
+interface I_Board "Something that shows numbers of the scores and the ratings." {
+    changed()  "A score or a rating was saved, so the numbers on show are old."
+}
+
+webpart ScoreBoard() implements I_Board {
+    var strip = new webpart({
+        human:  "a thin strip with three numbers and a small label under each: the highest score ever {getTopScore}, the highest of this week {getWeeklyScore}, and the average rating in stars {getAvgRating}",
+        intent: "A thin strip with three numbers, each with a small label under it: the highest score ever from {getTopScore}, the highest score of this week from {getWeeklyScore}, and the average rating in stars from {getAvgRating}.",
+        agent:  "Labels: Best ever, Best this week, Average stars."
+    })
+
+    on changed() => {
+        human:  "ask the three numbers again",
+        intent: "When the board is told that its numbers are old, it asks {getTopScore}, {getWeeklyScore} and {getAvgRating} again and shows the new numbers.",
+        agent:  ""
+    }
+
+    return strip
+}
+
+webpart BananaWalk(after: I_GameEnd, board: I_Board) {
+    var game = new webpart({
+        human:  "a side view game: the banana walks along a road that scrolls by itself, jumps over crates and puddles, and gets points for landing on the heads of monkeys that walk toward it. Before a game it asks for the name of the player and offers a random funny one. Three hits end the game, and after it a key or a tap starts a new one",
+        intent: "A side-view game: the banana runs along a road that scrolls by itself, jumps over crates and puddles, and gets points for landing on the heads of monkeys walking toward it. Before a game the player types a name, or takes a random funny one; three hits end the game, and a key or a tap starts a new one.",
+        agent:  "The up arrow or the space bar jumps; a tap on the screen jumps too.",
+        agent:  "Each monkey landed on gives 10 points; a crate, a puddle or a monkey that touches the banana is a hit.",
+        agent:  "The name box starts with one random funny name from a list of ten fixed names."
+    })
+
+    when {
+        human:  "a game ended; score is the name of the player and the points of that game",
+        intent: "When a game ends, its score, the name of the player and the points of that game, is sent to the server with {saveTheScore} to be saved.",
+        agent:  ""
+    } => saveTheScore(score)
+
+    when {
+        human:  "the server answered that the score was saved; points and name are of that game",
+        intent: "When the server answers that the score was saved, the game tells the popup the points and the name of that game, and tells the board that its numbers are old.",
+        agent:  ""
+    } => {
+        after.gameOver(points, name)
+        board.changed()
+    }
+
+    return game
+}
+
+webpart GameOver(board: I_Board) implements I_GameEnd {
+    var popup = new webpart({
+        human:  "a popup that stays hidden until a game ends, with five stars to rate the game and a button that closes it",
+        intent: "A popup that stays hidden until a game ends. It shows five stars for rating the game, and a button that closes the popup.",
+        agent:  "Clicking a star fills it and every star to its left.",
+        agent:  "The button is labelled Close."
+    })
+
+    on gameOver(points, name) => {
+        human:  "open the popup: the points of this game, and the highest score ever with the name of who holds it",
+        intent: "Opens the popup, which shows the points of this game and the highest score ever with the name of the player who holds it, from {getBestGame}.",
+        agent:  ""
+    }
+
+    when {
+        human:  "a star was clicked, and that many stars were saved as a new row of {Ratings}",
+        intent: "When a star is clicked, a row with that many stars and today's date is added to {Ratings}, and the board is told that its numbers are old once the row is saved.",
+        agent:  ""
+    } => board.changed()
+
+    return popup
+}
+
+api {
+    //review agent comment - written for webpart:GameOver
+    getBestGame({
+        intent: "One row of {Scores} with the highest {Scores.points}, giving its {Scores.name} and {Scores.points}; nothing comes back when {Scores} has no rows.",
+        agent:  "When two rows have the same points, the one saved first comes back."
+    })
+}
+`,
+      'banana.kav': `// The contract between whoever sends arrow presses and whoever reacts to them.
+interface I_ArrowControl "Directional control, like the arrow keys on a keyboard." {
+    pressUp(duration: ms)     "Up was pressed and released. duration is how long it was held."
+    pressDown(duration: ms)
+    pressLeft(duration: ms)
+    pressRight(duration: ms)
+}
+
+// A webpart is a function: it builds one piece of the page and hands it back.
+// This one has more than one line, so it gives the banana a name and ends with return.
+// Every description is three lines: what the human said, what it means, what the agent added.
+webpart Banana() implements I_ArrowControl {
+    var banana = new webpart({
+        human:  "a cute banana standing on a little stage, moving a bit when idle",
+        intent: "A cheerful cartoon banana standing on a small round stage. It sways gently when nothing is happening.",
+        agent:  "One drawing with a smiling face, about a third as tall as the stage. The sway is a slow three second loop."
+    })
+
+    on pressUp(duration) => {
+        human:  "jump! longer press, higher jump",
+        intent: "The banana jumps. The longer the press, the higher the jump.",
+        agent:  "From a small hop up to almost the top of the stage."
+    }
+    on pressDown(duration) => {
+        human:  "duck",
+        intent: "The banana ducks down, then pops back up.",
+        agent:  "It squashes to half its height for a moment."
+    }
+    on pressLeft(duration) => {
+        human:  "step left",
+        intent: "The banana takes one dance step to the left.",
+        agent:  "It stops at the edge of the stage."
+    }
+    on pressRight(duration) => {
+        human:  "step right",
+        intent: "The banana takes one dance step to the right.",
+        agent:  "It stops at the edge of the stage."
+    }
+
+    return banana
+}
+
+// The arrows do not know about bananas. They only know the contract.
+webpart Arrows(controls: I_ArrowControl) {
+    var pad = new webpart({
+        human:  "4 arrow buttons like on a keyboard, real keys should work too",
+        intent: "Four arrow buttons arranged like the arrow keys on a keyboard. The physical arrow keys work too.",
+        agent:  "Up sits above down, with left and right beside down, as on a keyboard.",
+        agent:  "Round buttons. A held button looks pressed."
+    })
+
+    when {
+        human:  "up arrow let go",
+        intent: "The up arrow is released. duration is how long it was held.",
+        agent:  "Counted from the moment the button or key goes down until it comes up."
+    } => controls.pressUp(duration)
+    when {
+        human:  "down arrow let go",
+        intent: "The down arrow is released. duration is how long it was held.",
+        agent:  "Counted the same way as for the up arrow."
+    } => controls.pressDown(duration)
+    when {
+        human:  "left arrow let go",
+        intent: "The left arrow is released. duration is how long it was held.",
+        agent:  "Counted the same way as for the up arrow."
+    } => controls.pressLeft(duration)
+    when {
+        human:  "right arrow let go",
+        intent: "The right arrow is released. duration is how long it was held.",
+        agent:  "Counted the same way as for the up arrow."
+    } => controls.pressRight(duration)
+
+    return pad
+}
+`
+    },
+    notes: {},
+    review: {
+      "verdict": "ready",
+      "by": "agent",
+      "date": "2026-12-16",
+      "summary": "The site, the game and the server are clear. Every waiting description has its intent line, and the popup gets one new entry, getBestGame, for the best game with its name. One question is open: who may change or delete a rating.",
+      "units": {
+        "site": {
+          "effort": 3
+        },
+        "page:Home": {
+          "effort": 1
+        },
+        "page:Play": {
+          "effort": 1
+        },
+        "page:About": {
+          "effort": 1
+        },
+        "interface:I_ArrowControl": {
+          "effort": 1
+        },
+        "webpart:Banana": {
+          "effort": 3
+        },
+        "webpart:Arrows": {
+          "effort": 3
+        },
+        "data:Score": {
+          "effort": 1
+        },
+        "database:BananaData": {
+          "effort": 1
+        },
+        "table:Scores": {
+          "effort": 3
+        },
+        "table:Ratings": {
+          "effort": 1
+        },
+        "function:saveTheScore": {
+          "effort": 1
+        },
+        "api:getTopScore": {
+          "effort": 2
+        },
+        "api:getAvgRating": {
+          "effort": 2
+        },
+        "api:getWeeklyScore": {
+          "effort": 2
+        },
+        "api:getBestGame": {
+          "effort": 2
+        },
+        "interface:I_GameEnd": {
+          "effort": 1
+        },
+        "interface:I_Board": {
+          "effort": 1
+        },
+        "webpart:ScoreBoard": {
+          "effort": 3
+        },
+        "webpart:BananaWalk": {
+          "effort": 3
+        },
+        "webpart:GameOver": {
+          "effort": 3
+        }
+      },
+      "findings": [
+        {
+          "id": "f1",
+          "at": "table:Ratings/about",
+          "kind": "mismatch",
+          "level": "question",
+          "message": "The Ratings table has a REST API with no @auth, so anyone who reaches the server can add, change and delete every rating, and the average follows them.",
+          "question": "Should anyone be able to change or delete a rating, or should a rating only be added? If nobody answers, it stays open as written."
+        }
+      ]
+    }
+  },
+
   studio: {
     title: 'Studio Noa (company site)',
     blurb: 'A form with two callbacks, a service, a database and an admin page.',

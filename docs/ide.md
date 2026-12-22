@@ -72,11 +72,15 @@ The editor is Monaco, the editor of VS Code, when the browser is online. Without
 | Sample | What it shows |
 |---|---|
 | Banana Disco | Two webparts that talk through an interface. |
+| Banana Game (before review) | A game with a server, as a person wrote it: every description is the human words only. |
+| Banana Game (after review) | The same game after a real review wrote intent and agent lines into `game.kav`. |
 | Studio Noa (company site) | A site of a company, with a form, a function, a service, a database and a role. |
 | Corner Bakery (first draft) | A first draft that has not passed the review, with one description that cannot be built yet. |
 | Lamp Room (with libraries) | A site that imports two libraries. |
 
-The reviews and the notes of the samples are sample data that was written by hand. No agent runs in the IDE.
+A link can open a sample directly: add `?sample=banana-pre-review` or `?sample=banana-post-review` to the address of the IDE.
+
+The review of Banana Game (after review) is the record of a real review. The other reviews and the notes of the samples are sample data that was written by hand. No agent runs in the IDE.
 
 ## The button "Copy prompt"
 
