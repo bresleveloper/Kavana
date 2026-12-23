@@ -143,12 +143,10 @@ A decorator is a line that starts with `@`, above a declaration. It says one thi
 | `@title("...")` | a page | title | The title shown in the browser tab, e.g. @title("About us"). |
 | `@effort(1..5)` | a page, a webpart, a function, a service | effort | How hard this is to build, from 1 to 5. The agent sets it during review; write it here to overrule the agent. |
 | `@note("...")` | anything |  | A note for the people who read the source. The tool passes it to no agent, and it changes nothing in a build. |
-| `@regex("...")` | a column |  | The whole value has to match this pattern. For a column of type text, email or url. |
+| `@regex("...")` | a column |  | The whole value has to match this pattern. For a column of type text, email or url. The review writes one for every text column that has none. |
 | `@min(n)` | a column |  | The smallest value: for a text the number of characters, for a number the number itself. |
 | `@max(n)` | a column |  | The largest value: for a text the number of characters, for a number the number itself. |
 | `@secCol("...")` | a column |  | A rule in words. The review turns it into an exact rule, and a builder into code, once. |
-| `@scanForInjects` | a database or a column |  | A scan for injections: a rule in words whose sentence is built into the language. The review writes what is allowed or refused for this column, and a builder builds that check, once. Above a database it covers every text column. |
-| `@sqlParamsOnly` | a database |  | A value reaches a query only as a parameter. The tool checks it in the generated code. |
 <!-- end generated -->
 
 - **"Fills the role"** means that only one decorator of that role may stand above the same declaration. A website has one decorator for the browser side, one for the server side and one for style. A database has one engine.

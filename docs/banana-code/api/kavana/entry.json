@@ -1,0 +1,29 @@
+{
+  "functions": {
+    "saveTheScore": [
+      {
+        "name": "score",
+        "type": "Score"
+      }
+    ]
+  },
+  "entries": {
+    "getTopScore": {
+      "rest": true
+    },
+    "getAvgRating": {
+      "rest": true
+    },
+    "getWeeklyScore": {
+      "rest": true
+    },
+    "getTopScoreHolder": {
+      "rest": false
+    }
+  },
+  "tables": {
+    "Ratings": {
+      "rest": "crud"
+    }
+  }
+}

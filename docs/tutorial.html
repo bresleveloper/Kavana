@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kavana: חוברת ההדרכה</title>
-<meta name="description" content="חוברת ההדרכה של Kavana, שפת תכנות שנקראת כמו פסאודו־קוד: המבנה כתוב כקוד, התיאורים כתובים במילים, וסוכנים בונים ממנה אתר אמיתי. כל השפה של גרסה 0.1, שיעור אחרי שיעור.">
+<meta name="description" content="חוברת ההדרכה של Kavana, שפת תכנות שנקראת כמו פסאודו־קוד: המבנה כתוב כקוד, התיאורים כתובים במילים, וסוכנים בונים ממנה אתר אמיתי. כל השפה של גרסה 0.2, שיעור אחרי שיעור.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@300;400;600;700&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
@@ -210,7 +210,7 @@ table.grid .en { display: block; font: 400 .78rem/1.5 var(--mono); color: var(--
 
 <header class="hero">
   <div class="hero-in">
-    <div class="wordmark"><span>language v0.1</span><b>{<i>"</i>} Kavana</b></div>
+    <div class="wordmark"><span>language v0.2</span><b>{<i>"</i>} Kavana</b></div>
     <div>
       <h1><span>כותבים מה.</span><span>לא איך.</span></h1>
       <p>Kavana היא שפת תכנות שנקראת כמו פסאודו־קוד. המבנה כתוב כקוד, והתיאורים כתובים במילים. מי שלא יודע לתכנת יכול לקרוא אותה ולהבין מה המערכת עושה, וסוכן כמו Claude בונה ממנה אתר אמיתי. הבננה שלצדכם מתוארת בקובץ אחד, והחוברת הזאת מלמדת לקרוא ולכתוב אותו.</p>
@@ -278,7 +278,7 @@ table.grid .en { display: block; font: 400 .78rem/1.5 var(--mono); color: var(--
         <div class="l2"><b>מתואר</b>מה שכתוב במילים מחייב במשמעות. לפי הכוונה בונים.</div>
         <div class="l3"><b>הוחלט</b>מה שלא אמרתם, סוכן מחליט. ההחלטה נכתבת במקור, ליד מה שאמרתם.</div>
       </div>
-      <p>החוברת מלמדת את כל השפה של גרסה 0.1, שיעור אחרי שיעור. שני דברים היא משאירה ל־docs: את <code>@restApiOData</code>, ואת הכתיבה של בלוק <code>api</code> בעצמכם. הרשימות המלאות, כמו כל הרכיבים המוכנים וכל הפקודות של הכלי, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/index.md">docs</a>, וכל שיעור מפנה לדף שלו שם.</p>
+      <p>החוברת מלמדת את כל השפה של גרסה 0.2, שיעור אחרי שיעור. שני דברים היא משאירה ל־docs: את <code>@restApiOData</code>, ואת הכתיבה של בלוק <code>api</code> בעצמכם. הרשימות המלאות, כמו כל הרכיבים המוכנים וכל הפקודות של הכלי, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/index.md">docs</a>, וכל שיעור מפנה לדף שלו שם.</p>
       <p class="aside">Kavana פירושה כוונה. קובצי Kavana מסתיימים ב־<code>.kav</code>. כלי בדק כל דוגמה שבחוברת. דוגמה שלמה אפשר להדביק ב־<a href="ide.html">IDE</a> ולראות מה הכלי אומר עליה. דוגמה שמסומנת "חלק מקובץ" מראה רק את השורות שהשיעור מדבר עליהן.</p>
     </section>
 
@@ -727,8 +727,6 @@ website StudioNoa {
       <span class="num">17</span>
       <h2>כללים של עמודה</h2>
 <pre data-frame="server"><code>@sqlite
-@sqlParamsOnly
-@scanForInjects
 database StudioData {
     table Leads "Everyone who filled in the contact form." {
         @min(2) @max(60)
@@ -752,7 +750,7 @@ database StudioData {
       <ul>
         <li>הטופס בדפדפן בודק כל שדה לפני השליחה, ואומר ליד השדה מה לא בסדר.</li>
         <li>השרת בודק שוב כשהטופס מגיע, לפני שפונקציה כלשהי רצה. הוא לא סומך על הדפדפן.</li>
-        <li>בסיס הנתונים מחזיק את הכלל בעצמו, בכל מקום שהמנוע שלו יודע לבטא אותו.</li>
+        <li>בסיס הנתונים מחזיק את הכלל בעצמו, בכל מקום שהמנוע שלו יודע לבטא אותו. ובעמודות של טקסט, קוד קבוע של Kavana, שכל כתיבה עוברת דרכו, לא נותן לשמור ערך שלא עומד באורך, בתבנית, בצורה של כתובת או בסריקה, גם אם הקוד שנוצר שכח לבדוק אותו.</li>
       </ul>
       <p>כשערך לא עומד בכלל, שום פונקציה חוזרת לא רצה ושום שורה לא נכתבת: הפנייה לא נשמרת, וגם הדואר לא יוצא. גם ערך שפונקציה נותנת לעמודה בשמה נבדק לפני הכתיבה.</p>
       <p>איך יודעים איזה שדה שייך לאיזו עמודה? מהמקור עצמו. הטופס אוסף <code>Lead</code>, הפונקציה החוזרת מקבלת אותו, ו־<code>Leads.add(lead, …)</code> ממלא את העמודות שיש להן אותו שם. את הדרך הזאת הכלי מוצא לבד, בלי מודל. כלל מדויק לא צריך מודל בכלל: הכלי עצמו נושא אותו אל הקוד שנוצר, ו־<code>kavana verify</code> בודק שהוא שם.</p>
@@ -767,8 +765,13 @@ database StudioData {
       <p>הסקירה כותבת את שורת הכוונה ככלל מדויק, שקוד יכול לבדוק: אילו תווים מותרים, כמה, ומה אסור. כשהיא לא מצליחה לנסח כלל כזה, היא מסמנת את התיאור כלא ברור, והבנייה נעצרת עד שתענו. בונה הופך את הכוונה לקוד פעם אחת. כשהאתר רץ, שום מודל לא בודק ערכים: רץ רק הקוד הזה, בצד השרת, והטופס מציג את התשובה ליד השדה.</p>
 
       <h3>הגנות של בסיס הנתונים</h3>
-      <p>שני דקורייטורים נכתבים מעל בסיס הנתונים כולו. <code>@sqlParamsOnly</code> אומר שערך מגיע אל שאילתה רק כפרמטר, ולעולם לא כחלק מהטקסט שלה. הכלי בודק את זה בקוד שנוצר, ובנייה שלא עומדת בזה לא עוברת את שלב 5.</p>
-      <p><code>@scanForInjects</code> נותן לכל עמודת טקסט של בסיס הנתונים סריקה נגד הזרקות: היא מסרבת לערך שיכול לתקוף את מה שהעמודה הזאת מזינה (שאילתה, דף, דואר או מודל), והפרטים מוסברים ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/language.md">השפה</a>.</p>
+      <p>שתי הגנות חלות על כל בסיס נתונים, ואתם לא כותבים בשבילן דבר. ערך מגיע אל שאילתה רק כפרמטר, ולעולם לא כחלק מהטקסט שלה: זו דרישה קבועה בתדריך של כל בסיס נתונים, הכלי בודק אותה בקוד שנוצר, ובנייה שלא עומדת בה לא עוברת את שלב 5.</p>
+      <p>וכל ערך של עמודה מהטיפוס <code>text</code>, <code>email</code> או <code>url</code> נסרק נגד הזרקות לפני שהוא נכתב, בשתי בדיקות. הראשונה היא תבנית קבועה אחת, זהה בכל פרויקט: השרת דוחה ערך שנראה כמו הזרקה. השנייה היא תבנית שמתאימה לעמודה. בעמודה מהטיפוס <code>email</code> או <code>url</code> הטיפוס עצמו הוא התבנית הזאת. ואם לעמודה מהטיפוס <code>text</code> אין תבנית, כותבת אותה הסקירה מעל העמודה, ב־<code>@regex</code>, לפי מה שהמקור אומר עליה. כך נראית העמודה <code>message</code> אחרי הסקירה:</p>
+<pre data-frame="column"><code>//review agent comment - Any text that holds no HTML tag.
+@regex("[^&lt;]*(?:&lt;(?![A-Za-z/!?])[^&lt;]*)*")
+@max(2000)
+message:  text?  "What they asked for."</code></pre>
+      <p>ההערה שמעל התבנית אומרת במילים אילו ערכים היא מקבלת. אתם יכולים לתקן את התבנית, והסקירה אינה משנה תבנית שכבר עומדת מעל עמודה. רוצים שהסקירה תכתוב תבנית חדשה? מוחקים את התבנית ואת ההערה שמעליה. הסריקה היא רשת נוספת, ולא תחליף לפרמטרים. מה היא לא תופסת, כתוב ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/language.md">השפה</a>.</p>
 
       <h3>מה הכלי בודק במקור</h3>
       <p>כלל שלא יכול לעבוד הוא שגיאה כבר בשלב 1: כלל שלא מתאים לטיפוס של העמודה, ערך לא תקין בכלל, אותו כלל פעמיים, כלל במקום שאין בו עמודה, וערך שכתוב במקור ולא עומד בכלל של העמודה שלו.</p>
@@ -884,8 +887,8 @@ database GameData {
         points: number "How many points the game ended with."
     }
 }</code></pre>
-      <p>הרכיב מבקש את הציון הגבוה ביותר, והטבלה <code>Scores</code> מחזיקה את הציונים. הכלי בודק את הקובץ, והוא עובר. הרכיב רק מחכה לסקירה, כמו כל תיאור שאין לו עדיין שורת כוונה.</p>
-      <p>בסקירה הסוכן קורא את כל הפרויקט ורואה שהרכיב צריך נתון מהשרת. נתון כזה בא מנקודת קצה: כתובת בשרת שהדפדפן פונה אליה כדי לקבל נתון. הסוכן כותב שורת כוונה לרכיב, ונקודת קצה אחת לנתון הזה, בבלוק בשם <code>api</code>. כך נראה המקור אחרי הסקירה:</p>
+      <p>הרכיב מבקש את הציון הגבוה ביותר, והטבלה <code>Scores</code> מחזיקה את הציונים. הכלי בודק את הקובץ, והוא עובר. הרכיב מחכה לסקירה, כמו כל תיאור שאין לו עדיין שורת כוונה, וגם העמודה <code>player</code> מחכה לה, כדי לקבל תבנית (<a href="#l17">שיעור 17</a>).</p>
+      <p>בסקירה הסוכן קורא את כל הפרויקט ורואה שהרכיב צריך נתון מהשרת. נתון כזה בא מנקודת קצה: כתובת בשרת שהדפדפן פונה אליה כדי לקבל נתון. הסוכן כותב שורת כוונה לרכיב, ונקודת קצה אחת לנתון הזה, בבלוק בשם <code>api</code>. הנה הרכיב ונקודת הקצה אחרי הסקירה:</p>
 <pre data-frame="game" data-shows="K404"><code>webpart TopScorePopup() {
     webpart({
         human:  "a popup that shows the highest score and who holds it",
@@ -1019,7 +1022,7 @@ database Shop {
     <section id="l23">
       <span class="num">23</span>
       <h2>שורות שמתחילות ב־@</h2>
-      <p>דקורייטור עומד מעל הצהרה ואומר עליה דבר אחד. ארבעה עשר כבר פגשתם. כאן כולם, וכל אחד עם המקום שלו.</p>
+      <p>דקורייטור עומד מעל הצהרה ואומר עליה דבר אחד. שנים עשר כבר פגשתם. כאן כולם, וכל אחד עם המקום שלו.</p>
 
       <h3>מעל website: ממה בונים</h3>
       <table class="sheet">
@@ -1080,7 +1083,6 @@ database Logs {
         <tr><td><code>@sqlite</code> <code>@postgres</code> <code>@mongo</code></td><td>מעל <code>database</code>. המנוע שבו נשמרות הטבלאות.</td></tr>
         <tr><td><code>@restApi</code></td><td>מעל טבלה. מפרסם אותה כ־REST API: <a href="#l21">שיעור 21</a>.</td></tr>
         <tr><td><code>@restApiOData</code></td><td>מעל טבלה. סוג של REST API שמוסבר ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/types.md">טיפוסים, דקורייטורים וערכת העיצוב</a>.</td></tr>
-        <tr><td><code>@sqlParamsOnly</code>, <code>@scanForInjects</code></td><td>מעל <code>database</code>. ההגנות של בסיס הנתונים: <a href="#l17">שיעור 17</a>.</td></tr>
         <tr><td><code>@min(n)</code>, <code>@max(n)</code>, <code>@regex("…")</code>, <code>@secCol("…")</code></td><td>מעל עמודה של טבלה. הכללים של העמודה: <a href="#l17">שיעור 17</a>.</td></tr>
         <tr><td><code>@provider("Resend")</code></td><td>מעל <code>service</code>. הספק החיצוני שהשירות מדבר איתו.</td></tr>
         <tr><td><code>@effort(4)</code></td><td>מעל יחידה, כמו רכיב, דף או פונקציה. רמת המאמץ של הבנייה שלה, מ־1 עד 5. הסקירה קובעת רמה לכל יחידה, והשורה הזאת גוברת על הסקירה.</td></tr>
@@ -1184,7 +1186,7 @@ var team: WebpartsCommon.Person[] = [
 ]</code></pre>
       <ul>
         <li><b>בלוקים.</b> סוגריים מסולסלים קובעים מה שייך למה. הזחה ושבירת שורות אינן משנות דבר. <code>;</code> ו־<code>,</code> בסוף שורה לא חובה.</li>
-        <li><b>הערות.</b> <code>//</code> עד סוף השורה, ו־<code>/* … */</code> לכמה שורות. ההערות שייכות לכם. הן אינן מגיעות לשום בונה, ושינוי בהן אינו בונה דבר. סוכן אינו כותב הערות למקור.</li>
+        <li><b>הערות.</b> <code>//</code> עד סוף השורה, ו־<code>/* … */</code> לכמה שורות. הן אינן מגיעות לשום בונה, ושינוי בהן אינו בונה דבר. חוץ מההערות שלכם יש הערות של הסקירה, שנפתחות ב־<code>//review agent comment</code>: מעל תבנית שכתבה לעמודה, מעל נקודת קצה שכתבה, ומסביב לנקודת קצה שהוציאה כי ה־REST API של טבלה כבר נותן את אותו הדבר.</li>
         <li><b>שמות.</b> אותיות, ספרות ו־<code>_</code>, והשם מתחיל באות או ב־<code>_</code>. לפי המוסכמה כותבים <code>PascalCase</code> לאתרים, דפים, רכיבים, צורות נתונים, בסיסי נתונים, טבלאות, שירותים, תפקידים וספריות, ו־<code>camelCase</code> לפונקציות, לערכים בעלי שם, לשדות ולעמודות. שם של ממשק הוא <code>I_</code> ואחריו <code>PascalCase</code>, וה־<code>I_</code> הוא כלל, לא מוסכמה.</li>
         <li><b>שמות אומרים בשביל מה.</b> ולא איך הדבר נשמר: <code>received</code>, לא <code>created_at</code>.</li>
         <li><b>מילים של השפה.</b> מילה של השפה, כמו <code>page</code> או <code>role</code>, אינה יכולה להיות שם של דבר שמצהירים עליו. היא יכולה להיות שם של שדה, של עמודה או של ערך שניתן בשמו, כמו <code>role: "Founder"</code> שבדוגמה. כל המילים נמצאות ב<a href="#sheet">דף העזר</a>.</li>
@@ -1318,9 +1320,9 @@ function:saveTheLead  adds rows to  table:Leads   [add]</pre>
 [form] Form collecting Lead  (page:Contact)
     hands the filled form to: emailTheOwner, saveTheLead (at the same time)
     accepts: name: text, email: email, message: text?
-    rules: name is written to Leads.name: at least 2 characters · at most 60 characters · a scan in words · a rule in words
-    rules: email is written to Leads.email: an e-mail address · a scan in words
-    rules: message is written to Leads.message: at most 2000 characters · a scan in words
+    rules: name is written to Leads.name: at least 2 characters · at most 60 characters · the pattern [^\x00-\x1F!-&amp;(-,/-@\[-\x60{-\x7F]+ · a scan for injections · a rule in words
+    rules: email is written to Leads.email: an e-mail address · a scan for injections
+    rules: message is written to Leads.message: at most 2000 characters · the pattern [^&lt;]*(?:&lt;(?![A-Za-z/!?])[^&lt;]*)* · a scan for injections
 [service] Service Email  (service:Email)
     talks to Resend: send
     accepts: secrets from the environment: apiKey
@@ -1356,7 +1358,7 @@ function:saveTheLead  adds rows to  table:Leads   [add]</pre>
         <tr><td><code>kavana entry</code></td><td>כל מה שיכול להיכנס למערכת מבחוץ: <a href="#l28">שיעור 28</a>.</td></tr>
         <tr><td><code>kavana plan</code></td><td>הזמנת העבודה: מה בנייה הייתה בונה עכשיו, לפי השוואה של המקור למה שנבנה: <a href="#l10">שיעור 10</a>.</td></tr>
         <tr><td><code>kavana brief webpart:Banana</code></td><td>התדריך של יחידה אחת, בדיוק כפי שהבונה שלה מקבל אותו: <a href="#l11">שיעור 11</a>.</td></tr>
-        <tr><td><code>kavana review status</code></td><td>מה עדיין עומד בין המקור לבין בנייה: שגיאות, תיאור שמחכה לסקירה, ממצא חוסם, או שום דבר.</td></tr>
+        <tr><td><code>kavana review status</code></td><td>מה עדיין עומד בין המקור לבין בנייה: שגיאות, תיאור שמחכה לסקירה, עמודה שמחכה לתבנית, ממצא חוסם, או שום דבר.</td></tr>
         <tr><td><code>kavana notes</code></td><td>כל ההסברים השמורים, ועל כל אחד: האם המקום שלו השתנה מאז.</td></tr>
         <tr><td><code>kavana next</code></td><td>בנייה שלמה, צעד אחד בכל פעם: <a href="#l30">שיעור 30</a>.</td></tr>
         <tr><td><code>kavana help</code></td><td>הרשימה של כל הפקודות.</td></tr>
@@ -1369,12 +1371,12 @@ function:saveTheLead  adds rows to  table:Leads   [add]</pre>
       <ul>
         <li>הודעה מציינת את הקובץ, את השורה ואת העמודה. אחריהם באים הסוג שלה, המספר שלה, ומה לא בסדר.</li>
         <li><b>שגיאה</b> עוצרת את הבנייה, ומתקנים אותה במקור. <b>אזהרה</b> אינה עוצרת דבר: היא מצביעה על משהו שעובד, ושהייתם רוצים לדעת עליו.</li>
-        <li>השורה האחרונה סופרת את היחידות, את השגיאות, את האזהרות, ואת התיאורים שמחכים לסקירה. תיאור שעדיין אין לו שורת כוונה אינו שגיאה.</li>
+        <li>השורה האחרונה סופרת את היחידות, את השגיאות, את האזהרות, ואת מה שמחכה לסקירה: תיאורים, ועמודות <code>text</code> שאין להן תבנית (<a href="#l17">שיעור 17</a>). תיאור שעדיין אין לו שורת כוונה אינו שגיאה, וגם לא עמודה בלי תבנית.</li>
       </ul>
 
       <h3>מה הכלי בודק, ומה לא</h3>
       <p>הכלי בודק את כל מה שהצהרתם עליו: שמות, טיפוסים, ערכים שחובה לתת, שלכל אות יש שורה, שמה שניתן לערך שהטיפוס שלו ממשק אכן מממש אותו, שפונקציה חוזרת מקבלת את הצורה של הטופס, שכל עמודה מקבלת ערך, שרכיב קורא לשירותים ולטבלאות רק דרך פונקציות, שהצהירו על תפקיד שדף נוקב בשמו, ושספרייה מיובאת נמצאת בתיקייה שלה ומצהירה על הגרסה שביקשו.</p>
-      <p>אחרי בנייה, הכלי מחפש בקוד את מה שהמקור קובע במדויק: הכתובת של כל דף, הערכים של ערכת העיצוב, הערכים ששורה נותנת לרכיב, האותות של ממשק, השדות של צורת נתונים. ערך שנמצא שגוי מחזיר את היחידה לבונה שלה. ערך שהכלי לא יכול לקרוא בוודאות אינו מכשיל דבר: הוא מופיע בסוף הבנייה, ברשימת הערכים שלא נבדקו.</p>
+      <p>אחרי בנייה, הכלי מחפש בקוד את מה שהמקור קובע במדויק: הכתובת של כל דף, הערכים של ערכת העיצוב, הערכים ששורה נותנת לרכיב, האותות של ממשק, השדות של צורת נתונים. ובפרויקט עם בסיס נתונים הוא בודק גם שכל ערך מגיע אל שאילתה כפרמטר. ערך שנמצא שגוי מחזיר את היחידה לבונה שלה. ערך שהכלי לא יכול לקרוא בוודאות אינו מכשיל דבר: הוא מופיע בסוף הבנייה, ברשימת הערכים שלא נבדקו.</p>
       <div class="rule">משמעות, הכלי לא יכול לבדוק.</div>
       <p>האם אפשר לבנות תיאור, האם הנתונים שהוא מניח קיימים, האם שני תיאורים סותרים זה את זה: על כך עונה הסקירה. האם הקוד של תיאור עושה את מה ששלוש השורות שלו אומרות: על כך עונה הסוכן שבודק את הקוד אחרי הבנייה.</p>
       <p class="aside">כל הפקודות, עם כל האפשרויות שלהן, נמצאות ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/tool.md">הכלי</a>. כל המספרים של ההודעות, עם מה שכל אחת אומרת, נמצאים בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/messages.md">ההודעות</a>.</p>
@@ -1403,13 +1405,13 @@ claude plugin install kavana@kavana</pre>
       <ul>
         <li><b>המקור קודם.</b> כל בקשה לשנות את האתר הופכת לעריכה של קובץ Kavana לפני שקוד כלשהו משתנה, והעריכה מוצגת לכם.</li>
         <li><b>אתם לא רואים את הקוד שנוצר.</b> הסוכן הראשי מסביר את המקור ב־Kavana, ואף פעם לא את הקוד.</li>
-        <li><b>החלטה של סוכן נכתבת במקור.</b> בשורת סוכן של התיאור שהיא שייכת אליו, ולא בשום מקום אחר.</li>
+        <li><b>החלטה של סוכן נכתבת במקור.</b> בשורת סוכן של התיאור שהיא שייכת אליו, ותבנית של עמודה ב־<code>@regex</code> מעל העמודה, ולא בשום מקום אחר.</li>
       </ul>
 
       <h3>מה קורה בדרך</h3>
       <p>בנייה מריצים בפקודה אחת, <code>kavana next</code>, שוב ושוב. את זה עושה הסוכן הראשי, ולא אתם. בכל פעם הכלי עושה את כל מה שלא צריך מודל, ואז מדפיס את הצעד האחד שצריך מישהו אחר: סוכן שצריך להפעיל, או פקודה שצריך להריץ. השורה הראשונה של כל צעד אומרת מהו:</p>
       <table class="sheet">
-        <tr><td><code>STEP: REVIEW</code></td><td>להפעיל את הסוכן הסוקר. הוא קורא את המקור, כותב שורות כוונה ושורות סוכן, כותב נקודת קצה לרכיב שצריך נתון מהשרת (<a href="#l20">שיעור 20</a>), ומדווח על ממצאים. אחרי הסקירה הראשונה הוא קורא רק את מה שהשתנה.</td></tr>
+        <tr><td><code>STEP: REVIEW</code></td><td>להפעיל את הסוכן הסוקר. הוא קורא את המקור, כותב שורות כוונה ושורות סוכן, כותב תבנית לעמודת <code>text</code> שאין לה (<a href="#l17">שיעור 17</a>), כותב נקודת קצה לרכיב שצריך נתון מהשרת (<a href="#l20">שיעור 20</a>), ומדווח על ממצאים. אחרי הסקירה הראשונה הוא קורא רק את מה שהשתנה.</td></tr>
         <tr><td><code>STEP: BUILD</code></td><td>להפעיל את הבונים: סוכן אחד לכל יחידה שבהזמנת העבודה, וכולם עובדים באותו זמן. כל בונה מקבל את התדריך של היחידה שלו.</td></tr>
         <tr><td><code>STEP: THE BUILD OF THE TECHNOLOGY</code></td><td>להריץ את הפקודות שהצעד מדפיס, כמו בדיקת הטיפוסים של הטכנולוגיה. הן מוכיחות שיחידות שבנו סוכנים שונים מתאימות זו לזו.</td></tr>
         <tr><td><code>STEP: CHECK</code></td><td>להפעיל את הסוכן הבודק. על כל תיאור הוא עונה על שאלה אחת: האם הקוד שלו עושה את מה שהתיאור אומר, בשלוש השורות שלו יחד?</td></tr>
@@ -1445,7 +1447,7 @@ Nobody has looked at the site in a browser.
 The command that shows the site:   npm --prefix "&lt;the folder of the project&gt;/app/web" run dev</pre>
       <p class="cap">הרשימה מקוצרת כאן: השאלה <code>f1</code> היא זו שקראתם למעלה.</p>
       <p>הסוכן הראשי מעביר לכם את הרשימה הזאת במילים רגילות, ובמונחים של המקור: מה נבנה ומי בנה אותו, כל החלטה שנכתבה לשורת סוכן, כל החלטה שתוקנה או נמחקה, עם הנוסח הקודם שלה, והשאלות הפתוחות. כשבנייה מסתיימת, אף אחד עוד לא הסתכל על האתר בדפדפן. הצעד האחרון אומר זאת, ומדפיס את הפקודה האחת שמציגה את האתר.</p>
-      <p>וכמה זה עולה? במדידה, הבנייה הראשונה של אתר הבננה נמשכה 211 שניות, ומחיר המחירון שלה היה 0.59 דולר. השורה האחת שנוספה נמשכה 86 שניות, ב־0.36 דולר. כל מספר כזה הוא מדידה אחת, וזמן של בנייה משתנה מפעם לפעם. כל המדידות, סוכן אחרי סוכן, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/v0.1/conformance/build/README.md">conformance/build</a>.</p>
+      <p>וכמה זה עולה? במדידה, הבנייה הראשונה של אתר הבננה נמשכה 211 שניות, ומחיר המחירון שלה היה 0.59 דולר. השורה האחת שנוספה נמשכה 86 שניות, ב־0.36 דולר. כל מספר כזה הוא מדידה אחת, וזמן של בנייה משתנה מפעם לפעם. כל המדידות, סוכן אחרי סוכן, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/v0.2/conformance/build/README.md">conformance/build</a>.</p>
       <p>לפי ברירת המחדל, גם הקוד שנוצר נכנס לרפוזיטורי, יחד עם קובצי Kavana ועם הסקירה. מי שעושה פול מקבל אתר שרץ, ובנייה אצלו בונה רק את מה שהשתנה.</p>
       <p class="aside">ה־<a href="ide.html">IDE</a> אינו קורא למודל, ואינו בונה אתר. הוא מראה בזמן ההקלדה את כל מה שהכלי יודע בלי מודל, ולסקירה, להסבר ולבנייה הוא נותן בקשה להעתקה. התוסף עדיין אינו מחובר אליו. על התוסף, על שבעת הסוכנים שלו ועל רמות המאמץ: הדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/plugin.md">התוסף ל־Claude Code</a> שב־docs. על ההגדרות של פרויקט ועל מה שנכנס לרפוזיטורי: הדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/project.md">הפרויקט</a>.</p>
     </section>
@@ -1483,6 +1485,7 @@ The command that shows the site:   npm --prefix "&lt;the folder of the project&g
         <tr><td><code>data D { field: type  other: type? }</code></td><td>צורת נתונים <a class="ln" href="#l12">12</a></td></tr>
         <tr><td><code>var name: D[] = [ { … } ]</code></td><td>תוכן: ערך בעל שם <a class="ln" href="#l12">12</a></td></tr>
         <tr><td><code>@sqlite database DB { table T "…" { column: type "…" } }</code></td><td>טבלאות ועמודות, וכל אחת אומרת בשביל מה היא <a class="ln" href="#l13">13</a></td></tr>
+        <tr><td><code>database DB { … }</code></td><td>שתי הגנות אוטומטיות, בלי לכתוב דבר: ערך מגיע לשאילתה רק כפרמטר, וכל ערך טקסט נסרק נגד הזרקות <a class="ln" href="#l17">17</a></td></tr>
         <tr><td><code>api { entry() }</code></td><td>נקודת קצה לנתון מהשרת. הסקירה כותבת אותה. איך כותבים אחת בעצמכם: ב־docs. <a class="ln" href="#l20">20</a></td></tr>
         <tr><td><code>@restApi</code></td><td>מעל טבלה: מפרסם אותה כ־REST API. הכללים של העמודות מחזיקים בכל כתיבה. <a class="ln" href="#l21">21</a></td></tr>
         <tr><td><code>@provider("…") service S "…" { setting key: secret  function f(v: type) { "…" } }</code></td><td>שירות: חיבור אחד למשהו חיצוני <a class="ln" href="#l14">14</a></td></tr>
@@ -1503,7 +1506,6 @@ The command that shows the site:   npm --prefix "&lt;the folder of the project&g
         <tr><td><code>@title("…") @hidden</code></td><td>מעל דף: הכותרת בלשונית של הדפדפן, ודף שאינו בתפריטים <a class="ln" href="#l23">23</a></td></tr>
         <tr><td><code>@sqlite @postgres @mongo</code></td><td>מעל <code>database</code>: המנוע <a class="ln" href="#l23">23</a></td></tr>
         <tr><td><code>@restApiOData</code></td><td>מעל טבלה: סוג של REST API, שמוסבר ב־docs</td></tr>
-        <tr><td><code>@sqlParamsOnly @scanForInjects</code></td><td>מעל <code>database</code>: ערך מגיע לשאילתה רק כפרמטר, ולכל עמודת טקסט יש סריקה נגד הזרקות <a class="ln" href="#l17">17</a></td></tr>
         <tr><td><code>@min(2) @max(60) @regex("…") @secCol("…")</code></td><td>מעל עמודה: מה מותר לה לקבל <a class="ln" href="#l17">17</a></td></tr>
         <tr><td><code>@effort(4)   @note("…")</code></td><td>רמת המאמץ של יחידה, והערה לקוראים <a class="ln" href="#l23">23</a></td></tr>
         <tr><td><code>// …</code><br><code>/* … */</code></td><td>הערות שלכם. אינן משפיעות על הבנייה. <a class="ln" href="#l25">25</a></td></tr>
@@ -1525,10 +1527,10 @@ The command that shows the site:   npm --prefix "&lt;the folder of the project&g
           <thead><tr><th>השלב</th><th>מי עושה אותו</th><th>מה נכנס</th><th>מה יוצא</th><th>מה עוצר אותו</th></tr></thead>
           <tbody>
             <tr><td><b>1. בדיקה</b> (Check)</td><td>הכלי</td><td>קובצי Kavana</td><td>רשימה של הודעות</td><td>כל שגיאה</td></tr>
-            <tr><td><b>2. סקירה</b> (Review)</td><td>סוכן גדול אחד</td><td>המקור כולו</td><td>שורות כוונה ושורות סוכן במקור, נקודות קצה לנתונים מהשרת, וממצאים</td><td>תיאור לא ברור או תיאור שעדיין מחכה, ממצא חוסם</td></tr>
+            <tr><td><b>2. סקירה</b> (Review)</td><td>סוכן גדול אחד</td><td>המקור כולו</td><td>שורות כוונה ושורות סוכן במקור, תבניות לעמודות טקסט, נקודות קצה לנתונים מהשרת, וממצאים</td><td>תיאור לא ברור, תיאור או עמודה שעדיין מחכים, ממצא חוסם</td></tr>
             <tr><td><b>3. תדריך</b> (Brief)</td><td>הכלי</td><td>המקור, ומה שנבנה קודם</td><td>הזמנת עבודה, ותדריך אחד לכל יחידה שבה</td><td>שום דבר</td></tr>
             <tr><td><b>4. בנייה</b> (Build)</td><td>סוכנים קטנים, אחד לכל יחידה</td><td>תדריך, ומדריך הטכנולוגיה</td><td>הקוד של היחידה, ודוח</td><td>בונה שאומר שאי אפשר לבנות את המקור כפי שהוא כתוב</td></tr>
-            <tr><td><b>5. אימות</b> (Verify)</td><td>הכלי, אחריו הבנייה של הטכנולוגיה, ואחריה סוכן אחד</td><td>הקוד, והמקור</td><td>עבר, או היחידות שחוזרות לבונים שלהן</td><td>סעיף בלי קוד, קוד בלי סעיף, ערך מוצהר שאינו בקוד, יחידות שלא מתאימות זו לזו, קוד שלא עושה את מה שהתיאור שלו אומר</td></tr>
+            <tr><td><b>5. אימות</b> (Verify)</td><td>הכלי, אחריו הבנייה של הטכנולוגיה, ואחריה סוכן אחד</td><td>הקוד, והמקור</td><td>עבר, או היחידות שחוזרות לבונים שלהן</td><td>סעיף בלי קוד, קוד בלי סעיף, ערך מוצהר שאינו בקוד, יחידות שלא מתאימות זו לזו, קוד שלא עושה את מה שהתיאור שלו אומר, ובפרויקט עם בסיס נתונים גם ערך שמגיע לשאילתה שלא כפרמטר</td></tr>
             <tr><td><b>6. רישום</b> (Record)</td><td>הכלי</td><td>הקוד שעבר</td><td>המיפוי, ליד הקוד</td><td>שום דבר</td></tr>
           </tbody>
         </table>
@@ -1574,7 +1576,7 @@ The command that shows the site:   npm --prefix "&lt;the folder of the project&g
   </main>
 </div>
 
-<footer>Kavana. שפה בגרסה 0.1.</footer>
+<footer>Kavana. שפה בגרסה 0.2.</footer>
 
 <!-- Frames. An example that is marked "חלק מקובץ" is a part of a Kavana file. Each frame below is the rest of such a file.
      The check of the tutorial (ide-src/check-tutorial.mjs) puts the example in the place of the one line that holds only

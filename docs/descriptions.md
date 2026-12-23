@@ -70,8 +70,6 @@ The source does not say who wrote an intent line. When the last review ran, and 
 - As the value of `@secCol(...)` above a column of a table: a rule in words.
 - In place of a value, in the full form only: `body: { human: "short summary of the lead" }`. A picture may be described wherever a picture is expected. A text or a number may be described only in a line that runs while the site works: a signal that is sent, `notify(...)`, a call to a function or to a service, and a row added to a table. Everywhere else a text or a number is given exactly, and a description there is an error (`K103`). A plain `"text"` where a value is expected is the text itself, and not a description.
 
-**A description whose human line is not yours.** `@scanForInjects` above a column is a description too. Its human line is a sentence of the language, the same for every column. The review writes its intent line, and the tool keeps it in a block above the column: `@scanForInjects({ intent: "..." })`. See the section The rules of a column on the page [The language](language.md).
-
 Inside a description, `{name}` refers to something declared: a value of the webpart or of the function, a setting, a named value at the top of a file, a table. The tool checks that the name exists. What belongs to a library is named with the library: `{TeamOne.products}`.
 
 A label is not a description. The sentence after the name of an interface, a signal, a table, a column, a service, a role or a library is one ordinary sentence for the reader. Nothing is built from it alone, and it has no three lines.

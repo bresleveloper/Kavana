@@ -8,11 +8,9 @@ data Score {
 }
 
 @sqlite
-@sqlParamsOnly
 database BananaData {
     table Scores "Every finished game: who played, and how many points." {
         @min(2) @max(20)
-        @scanForInjects
         name:   text    "The name the player chose before the game."
 
         @min(0) @max(100000)

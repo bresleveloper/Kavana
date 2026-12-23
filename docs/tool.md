@@ -6,10 +6,10 @@ The tool never calls a model, runs no other program, and opens no connection of 
 
 ## How it is run
 
-The tool is one file with no dependencies: `plugin/tool/kavana.mjs`. It needs Node.js.
+The tool is one file with no dependencies: `claude-plugin/tool/kavana.mjs`. It needs Node.js.
 
 ```text
-node plugin/tool/kavana.mjs <command> [--dir <project folder>]
+node claude-plugin/tool/kavana.mjs <command> [--dir <project folder>]
 ```
 
 On these pages the command is written `kavana <command>`. Without `--dir`, the project is the folder that the command is run in.
@@ -23,10 +23,12 @@ The list says which stage of a build each command belongs to. A build has six st
 <!-- generated: commands (by ide-src/build-docs.mjs, from the tool: do not edit by hand) -->
 | Command | What it does |
 |---|---|
-| `kavana init` | A new project: its settings (kavana.json), the folder of the Kavana files, the .gitignore, and .claude/settings.json (it turns CLAUDE_CODE_EFFORT_LEVEL off for the project) |
-| `kavana next [--ok \| --failed \| --retry]` | The whole build, one step at a time: does what needs no agent, and prints the one step that does |
+| `kavana init [--existing]` | A new project: its settings (kavana.json), the folder of the Kavana files, the .gitignore, and .claude/settings.json (it turns CLAUDE_CODE_EFFORT_LEVEL off for the project). --existing: for code that is there already, which Kavana describes |
+| `kavana next [--ok \| --failed \| --retry]` | The whole build, one step at a time: does what needs no agent, and prints the one step that does. --code or --source: existing code, the side that is right, when a STOP asks for it |
 | `kavana agents` | Who does the work of each kind of agent: an agent of the plugin, a Claude agent with its own model and effort, or a command line |
 | `kavana agents approve` | Approve the command lines of this project on this computer. Run it only after the user said yes to exactly those lines |
+| `kavana commands` | The checks of a project of existing code, "commands" in kavana.json, and whether this computer approved them |
+| `kavana commands approve <code>` | Approve exactly the list that was shown, for this folder on this computer. Run it only after the user said yes to it |
 | `kavana check [--json] [--all]` | Stage 1: parse and check every .kav file |
 | `kavana review request [--all]` | Stage 2: print the review request for the agent. After the first review it is about what changed; --all asks for all of it |
 | `kavana review apply <answer.json \| ->` | Stage 2: write the agent's lines into the source, save the review. --all: the answer is about the whole project |
@@ -37,7 +39,8 @@ The list says which stage of a build each command belongs to. A build has six st
 | `kavana scaffold <template folder>` | Stage 4: copy the fixed part of a project into the output folder; never overwrites |
 | `kavana decide <address> "<text>"` | Stage 4: write a builder's decision into an agent line of its own, in a description |
 | `kavana decide <address> --set "<line>"…` | The agent lines of that description, given anew: one to three lines |
-| `kavana verify [--json]` | Stage 5: every clause has code, all code has a clause, and a change stayed inside the clauses of its work order |
+| `kavana places <answer.json>…` | Existing code: turn the ranges that the mappers answered into places in the code, keep them in .kavana/places.json, and check them |
+| `kavana verify [--json \| --sheets]` | Stage 5: every clause has code, all code has a clause, and a change stayed inside the clauses of its work order. --sheets: existing code whose mapping passes, write the check sheets of every place |
 | `kavana record [--force \| --accept-touched]` | Stage 6: write the mapping next to the code, and the local record of this machine. --accept-touched: see verify |
 | `kavana map [--json]` | What talks to what, and the loose ends |
 | `kavana entry` | Everything that can come in from outside |
@@ -45,9 +48,13 @@ The list says which stage of a build each command belongs to. A build has six st
 | `kavana note <address> "<text>"` | Save an explanation, dated today, tied to the place as it is written now |
 | `kavana notes` | All notes, and whether each is still up to date |
 | `kavana units` | All units, their effort level and their clauses |
+| `kavana ide` | Two pages of the IDE in .kavana/ide/, the project before and after its review, and the line that serves them |
+| `kavana hebrew [apply [file] \| ide]` | A project written in Hebrew: what waits for its English; apply writes it; ide: the Hebrew IDE with the project |
 <!-- end generated -->
 
 `kavana help` prints the same list, and `kavana help --json` gives it as data.
+
+**An agent run by a command line does not work yet.** `kavana.json` may name a command line for a kind of agent. Then `kavana next` stops: first for an approval, which `kavana agents approve` writes outside the project, in `~/.kavana/approved.json` (or in the folder that the variable `KAVANA_HOME` names), and after the approval because the run of a command line is not built yet.
 
 ## A new project: `kavana init`
 

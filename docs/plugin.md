@@ -11,7 +11,7 @@ Claude Code is a program of Anthropic in which a person works with an agent, in 
 | The skill | The instructions of the main agent: how a build is run, the rules of working with a Kavana project, and the language. |
 | The tool | The command `kavana`. See the page [The tool](tool.md). |
 | The technology guides | How the code is laid out in each technology, with a template for the fixed part of a project. There is one guide so far: `@vue @python @tailwind`, with `@sqlite`. |
-| Seven agents | The reviewer, three builders, two planners and the checker. |
+| Eleven agents | The reviewer, three builders, two planners, the checker, and four for existing code. |
 
 ## Installing it
 
@@ -55,6 +55,8 @@ Three rules hold in every such session:
 | `kavana-builder-1`, `-2`, `-3` | 4 | Builds one unit from its brief. Which of the three is chosen by the effort level of the unit. |
 | `kavana-planner-4`, `-5` | 4 | For the hardest units: writes a short plan, which a builder then follows. It builds nothing. |
 | `kavana-checker` | 5 | Answers one question about each description: does its code do what the description says, in its three lines together? |
+
+A site that was not built with Kavana has a second skill, `reverse` (`/kavana:reverse`), with four agents of its own: `kavana-outliner`, `kavana-mapper` and `kavana-map-checker` describe its code in Kavana files, and `kavana-builder-existing` changes the code after a Kavana file changed. See [Kavana for existing code](reverse.md).
 
 The agents of a build only read files and write files. They run no command on the computer, and they do not start other agents. A builder does not edit the source: what it decides it reports, and the tool writes it into the source.
 

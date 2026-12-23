@@ -9,7 +9,7 @@ Every example on this page is a whole file. It can be saved as it is and checked
 ## Writing rules
 
 - **Blocks** are closed in `{ }`. Indentation and line breaks do not matter. A `;` or a `,` after a line is allowed and changes nothing.
-- **Comments** are `// to the end of the line` and `/* a block */`. Comments belong to the user. They never reach a builder, and a change in a comment builds nothing. An agent does not write comments into the source.
+- **Comments** are `// to the end of the line` and `/* a block */`. Comments belong to the user. They never reach a builder, and a change in a comment builds nothing. An agent does not write comments into the source, with one exception: the review marks each pattern and each `api` entry that it adds, and each entry that it takes out, with a comment that opens with `//review agent comment`.
 - **Names** are made of letters, digits and `_`, and start with a letter or `_`. By habit, a website, a page, a webpart, a data shape, a database, a table, a service, a role and a library are written `LikeThis`, and a function, a named value, a field and a column are written `likeThis`. An interface is written `I_LikeThis`, and its `I_` is a rule, not a habit.
 - **Names say what things are for,** and not how they are kept: `received`, and not `created_at`.
 - **Text** is written between double quotes, in English for now. Text over several lines is written between triple quotes: `"""first line`, and so on, up to the closing `"""`. Between double quotes, `\"` is a quote, `\\` is a backslash and `\n` is a new line. A backslash before any other character stays a backslash, so `C:\temp` is read as it is written.
@@ -329,8 +329,6 @@ website StudioNoa {
 }
 
 @sqlite
-@sqlParamsOnly
-@scanForInjects
 database StudioData {
     table Leads "Everyone who filled in the contact form." {
         @min(2) @max(60)
@@ -354,7 +352,6 @@ A rule says what a column may take. It is written once, above the column.
 | `@regex("pattern")` | one text: a pattern that the whole value must match | `text`, `email`, `url` |
 | `@min(n)`, `@max(n)` | one number | `text`, `email`, `url`: the number of characters. `number`, `money`, `ms`: the value |
 | `@secCol("...")` | a description: a rule in words | every type |
-| `@scanForInjects` | none, or the block that the review writes | `text`, `email`, `url` |
 
 The types `email` and `url` are a rule by themselves: a column of type `email` takes only an e-mail address, and a column of type `url` only a web address. A column that may stay empty (`text?`) is checked only when it has a value. A column that must have a value does not take an empty text.
 
@@ -362,11 +359,11 @@ The types `email` and `url` are a rule by themselves: a column of type `email` t
 
 - The form in the browser checks every field before it sends, and says next to the field what is wrong.
 - The server checks again when the form arrives, before any function runs. It does not trust the browser. A value that a function gives a column by its name is checked too, before the row is written.
-- The database holds the rule itself, as a constraint, wherever its engine can express it. SQLite holds `@min` and `@max`.
+- The database holds the rule itself, as a constraint, wherever its engine can express it. SQLite holds `@min` and `@max`. The fixed database code of Kavana also stands above every write: a text, an e-mail address or a web address that breaks the length, the pattern, the form of the address or the scan of its column is not saved, also when the generated code forgot to check it.
 
 When a value does not meet a rule, no callback runs and no row is written.
 
-**Which field is held to which rule.** The tool finds it from the source, with no model. A form collects a data shape, its callbacks receive it, and `Table.add(shape, ...)` fills the columns that have the same names. A value that is given to a column by its name (`owner: lead.name`) counts, and so does a shape or a field that a function hands on to another function. So does a function that is handed on as a value. A field that reaches two columns must meet the rules of both. When no value can meet both, it is an error (`K136`). A value in words (`{ ... }`) is a new value that a builder computes, so no field of the form carries its rule: the rule of its column is held when the row is written. That is so also when the words name a field of the form, as in `{ name: lead.name }`: to have the rule held at the form too, give the field itself (`name: lead.name`). A form checks the fields of the shape that it collects, and no deeper. So when a field of a shape inside that shape (`order.customer.mail`) is written to a column that has rules, it is an error (`K137`): make the value a field of the collected shape itself. `kavana entry` shows, next to every form, the rules of each field.
+**Which field is held to which rule.** The tool finds it from the source, with no model. A form collects a data shape, its callbacks receive it, and `Table.add(shape, ...)` fills the columns that have the same names. A value that is given to a column by its name (`owner: lead.name`) counts, and so does a shape or a field that a function hands on to another function. So does a function that is handed on as a value. A field that reaches two columns must meet the rules of both. When no value can meet both, it is an error (`K136`). A value in words (`{ ... }`) is a new value that a builder computes, so no field of the form carries its rule: the rule of its column is held when the row is written. That is so also when the words name a field of the form, as in `{ name: lead.name }`: to have the rule held at the form too, give the field itself (`name: lead.name`). A form checks the fields of the shape that it collects, and no deeper. So when a field of a shape inside that shape (`order.customer.mail`) is written to a column that has rules of its own, it is an error (`K137`): make the value a field of the collected shape itself. A rule of its own is one that you wrote above the column, or the type `email` or `url`. The scan and a pattern that the review wrote do not count: the server checks them before the row is written, whatever road the value took. `kavana entry` shows, next to every form, the rules of each field.
 
 **A rule in words.** `@secCol` is a description like every other, with three lines. The review writes its intent line as an exact rule that code can check: which characters, how many, and what is never allowed. When it cannot word such a rule, it marks the description unclear, and the build stops until you answer. A builder turns the intent into code once. No model checks a value while the site runs. The rule is checked on the server, and the form shows the answer next to the field. A column carries at most one `@secCol`.
 
@@ -378,28 +375,45 @@ When a value does not meet a rule, no callback runs and no row is written.
 })
 ```
 
-**The protections of a database.** Two decorators stand above a database. `@sqlParamsOnly`: a value reaches a query only as a parameter, never as a part of its text. The tool checks this in the generated code, and a build that does not hold it does not pass stage 5 (Verify). `@scanForInjects`: every text column of the database gets a scan for injections. It may also stand above one text column. The scan is one more net, not a replacement for parameters.
+**Every database is protected.** Two protections hold in every project with a database, and you write nothing for them. First, a value reaches a query only as a parameter, never as a part of its text. This is a fixed part of the brief of every database, the tool checks it in the generated code, and a build that breaks it does not pass stage 5 (Verify). Second, every column of type `text`, `email` or `url` is scanned for injections. A value has to pass two patterns: one fixed pattern, the same in every project, that refuses what looks like an injection into a query (`' or 1=1`, `; drop table users`) or into a page (a script, a tag with an `on...=` handler, a `javascript:` address that runs code), and one pattern that is adapted to the column. The browser and the server hold the pattern of the column, like every `@regex`. Only the server holds the fixed one: it scans when a form arrives and again before a row is written, and the form shows the refusal next to the field.
 
-**A scan for injections.** An injection is a value that tries to become a part of what reads it: a part of a query, of a page, or of the instructions of a model. `@scanForInjects` is a rule in words too, with one difference: you do not write its human line. The sentence is built into the language:
-
-> Refuse a value that could attack what this column feeds: a query, a page, an e-mail, a model. For example SQL injection and prompt injection.
-
-What that means for one column depends on the column and on where its value goes, so the review decides it. It reads the whole project, sees where the value of the column goes, and writes the intent line of the column above it, as one sentence that can be checked. For a column with a narrow shape, such as a name or a phone number, the sentence says what is allowed. For free text it says what is refused, and only for the places that the value really reaches. A normal value of the column always passes.
+**The pattern of a column.** The review writes it above every `text` column that has none, as `@regex`. It goes by what the source says about the column: its sentence, its rule in words, the name of its table, and what the project writes into it. The pattern is meant to let through every value that a person could honestly write there, in every language. A comment line above it says in words what it lets through. Until a column has a pattern, it waits for the review, like a description with no intent line (`K311`). For `email` and `url` the type is the pattern, and the review writes nothing. After a review, a table of a contact form can look like this:
 
 ```kavana
-@scanForInjects({
-    intent: "Refuse a message that holds an HTML tag or a javascript: address, because it is shown on the Admin page and sent in an e-mail; everything else passes, also quotes, dashes and words of SQL.",
-    agent:  "A tag is a < followed by a letter, a slash or an exclamation mark."
-})
+@vue @python @tailwind
+website StudioNoa {
+    page Home at "/" { }
+}
+
+@sqlite
+database StudioData {
+    table Leads "Everyone who filled in the contact form." {
+        //review agent comment - Letters of any language, spaces, hyphens, apostrophes and dots.
+        @regex("[^\x00-\x1F!-&(-,/-@\[-\x60{-\x7F]+")
+        @min(2) @max(60)
+        name:     text   "The visitor's full name."
+
+        email:    email  "Where to write back."
+
+        //review agent comment - Any text that holds no HTML tag.
+        @regex("[^<]*(?:<(?![A-Za-z/!?])[^<]*)*")
+        @max(2000)
+        message:  text?  "What they asked for."
+
+        received: date   "When the form arrived."
+    }
+}
 ```
 
-The tool writes this block above the column, also when only the database carries `@scanForInjects`. So after a review every scanned column shows its own line in the source. A builder turns the line into one function, on the server, and adds no check of its own. The form shows the answer of the server next to the field. A column may carry `@secCol` and a scan together. To get a new intent line, delete the block: the scan then waits for the review again. A text of your own inside `@scanForInjects` is an error (`K131`): a rule in your own words is `@secCol`. Give a column that takes text from strangers a `@max`: the function of the scan reads the whole text.
+The pattern is an ordinary `@regex`. You can change it, and a pattern that you wrote is kept as it is: the review never changes a pattern that stands. When a pattern no longer fits what the source says, the review asks you, with a new pattern in its question. For a new pattern, delete the old one with its comment line. The tool knows a pattern of the review by that line: it gives no `K135` for it, and does not count it for `K137`. So when you change such a pattern, delete its comment too, and the tool treats it as yours.
 
-**A pattern.** A pattern is written only with what the browser and the server read in the same way. The tool refuses the rest (`K131`) and says what to write instead: `\s`, `\p`, a backreference, a named group, a look behind, and a few more. A pattern has at most 1000 characters, and its groups stand at most 20 deep. It also refuses a group that repeats and that one text can fit in more than one way, as in `(a+)+`: such a pattern can take minutes on a short value. A group like `(-[a-z]+)*`, where every round starts with a character that the rest cannot hold, passes. So does a group with a largest count that can be read in a few ways only, such as the parts of an IPv4 address. The tool does not find every slow pattern: several repeats in a row that can take the same text pass, and six of them, as in `a*a*a*a*a*a*b`, take more than a second on 60 characters. Write `@max` next to `@regex`, so that a very long text is refused before the pattern is tried (`K135` warns when the pattern can repeat without a limit and `@max` is missing).
+**The scan is one more net,** and not a replacement for parameters. What protects a query is that every value is a parameter, and what protects a page is that Vue escapes the text. The fixed pattern does not catch an attack that is encoded or split up by comments, one that is written in another way, such as `' or 2>1`, a tag that holds no code, prompt injection, template, shell or path injection, or a kind of attack that it does not know. It can also refuse an honest text that quotes a whole attack, and it cannot be switched off for one column. Give a column that takes text from strangers a `@max`: a longer text is refused, and neither pattern is run on it.
 
-**What the tool checks.** In stage 1: a rule that does not fit the type of its column (`K130`), a value of a rule that is not valid, such as a pattern that is no pattern or a smallest that is greater than the largest (`K131`), the same rule twice (`K132`), a rule that stands where there is no column (`K133`), a value written in an `add` line that does not meet the rule of its column (`K134`), a field that no value can pass (`K136`), and a value of a form that is written to a column with rules by a road on which the form cannot hold them (`K137`). In stage 5: that the constraints and the ready-made checks are in the code, and that the file of rules is what the source gives.
+**A pattern.** A pattern is written only with what the browser and the server read in the same way. The tool refuses the rest (`K131`) and says what to write instead: `\s`, `\p`, a backreference, a named group, a look behind, and a few more. A pattern has at most 1000 characters, and its groups stand at most 20 deep. It also refuses a group that repeats and that one text can fit in more than one way, as in `(a+)+`: such a pattern can take minutes on a short value. A group like `(-[a-z]+)*`, where every round starts with a character that the rest cannot hold, passes. So does a group with a largest count that can be read in a few ways only, such as the parts of an IPv4 address. The tool does not find every slow pattern: several repeats in a row that can take the same text pass, and six of them, as in `a*a*a*a*a*a*b`, take more than a second on 60 characters. A pattern from the review is held to more: the tool tries it on values that are made to be hard for it, as long as the column lets in (its `@max`, or 100,000 characters with none), and refuses one that would take very long. Write `@max` next to `@regex`, so that a very long text is refused before the pattern is tried (`K135` warns when a pattern of yours can repeat without a limit and `@max` is missing).
 
-**What a changed rule rebuilds.** Only the table of the column, or the database when it is a protection. The form and the server read the rules from a file that the tool itself writes, so they follow with no build.
+**What the tool checks.** In stage 1: a rule that does not fit the type of its column (`K130`), a value of a rule that is not valid, such as a pattern that is no pattern or a smallest that is greater than the largest (`K131`), the same rule twice (`K132`), a rule that stands where there is no column (`K133`), a value written in an `add` line that does not meet the rule of its column (`K134`), a field that no value can pass (`K136`), a value of a form that is written to a column with rules of its own by a road on which the form cannot hold them (`K137`), and a decorator that Kavana no longer has (`K138`). In stage 5: that the constraints and the ready-made checks are in the code, that the file of rules is what the source gives, and, in every project with a database, that a value reaches a query only as a parameter.
+
+**What a changed rule rebuilds.** Only the table of the column. The form and the server read the rules from a file that the tool itself writes, so they follow with no build.
 
 **Not built yet.** A rule above a field of a data shape. `@min` and `@max` above a date. Your own message to the visitor when a value is refused: the builder words it. A rule that changes when the table already holds rows that break it. A model that checks a value while the site runs. A security agent that checks the whole project at the end, from the list of entry points.
 
@@ -540,8 +554,8 @@ An address is a unit, a slash, and a clause: `webpart:Banana/on:pressUp`. Addres
 | `webpart:Arrows` | `signature`, `composition`, `webpart:1`, `when:controls.pressUp`, `when:controls.pressDown` |
 | `interface:I_ArrowControl` | `about`, `signal:pressUp`, ... |
 | `data:Lead` | `field:name`, ... |
-| `database:StudioData` | `engine`, `tables`, and `protection` when the database carries `@sqlParamsOnly` or `@scanForInjects` |
-| `table:Leads` | `about`, `column:name`, ..., and `scan:name` for each column that is scanned |
+| `database:StudioData` | `engine`, `tables` |
+| `table:Leads` | `about`, `column:name`, ... |
 | `service:Email` | `about`, `setting:apiKey`, `send/signature`, `send/body` |
 | `function:saveTheLead` | `signature`, and `line:1`, `line:2`, ... or `body` |
 | `var:services` | `value` |

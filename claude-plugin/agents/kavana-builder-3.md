@@ -59,6 +59,7 @@ Every description in the brief is three lines, and you build by the three togeth
 
 - Do not edit the Kavana files. If you had to decide something that the brief leaves open, and a person reading the source would want to know it, report it as a decision. The tool writes it into the source, as an agent line of the description it belongs to. A size, a shade or a spacing needs no decision.
 - A decision is one short sentence of at most 120 characters. It says what was decided. It gives no reasons, and it does not tell what was considered.
+- When the brief has the section A site in Hebrew, give a decision as that section says.
 - A description holds at most three agent lines. When the description of your decision already has three, give all its agent lines anew with `LINES`: replace a line, or join two into one. Keep what the earlier lines decided.
 - A very large webpart keeps the decisions of a description in a file. The brief then says so in a line above those decisions, and names the file. Report a new decision for such a description with `DECISION`: the tool adds it to that file. `LINES` is not used for it, and the limit of three lines does not hold there.
 - In a unit that already exists, a decision may be about a clause that the work order names, and about no other: nothing else was open.

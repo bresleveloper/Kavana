@@ -3,8 +3,9 @@
 # The rules of a field or a column, checked on the server. The tool writes the rules of the project into
 # rules.json, in this folder, and this file checks a value against them. The browser checks the same rules in
 # web/src/kavana/rules.ts, and the two give the same answer to the same value, except for two rules that only
-# the server holds: a scan and a rule in words. Each of those is the function that a builder wrote for one
-# column, recorded under its key by scan(key) or in_words(key); this file calls it and never judges the value itself.
+# the server holds: the scan for injections and a rule in words. The scan is the patterns of _INJECTION, the same for
+# every column of every project. A rule in words is the function that a builder wrote for one column, recorded under
+# its key by in_words(key); this file calls it and never judges the value itself.
 import json
 import math
 import os
@@ -21,11 +22,38 @@ _ORDER = ('email', 'url', 'min', 'max', 'regex', 'scan', 'words')
 
 _EMAIL = r'''^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$'''
 _WEB_ADDRESS = r'''^https?://[^ \t\r\n"<>]+$'''
+# What looks like an attempt to attack a query or a page. A text is refused when one of these patterns is found anywhere in
+# it, in small or in capital letters. A single word such as select, drop or script is never found: an ordinary sentence passes.
+# This is one more net. What protects a query is that every value is a parameter.
+_INJECTION = re.compile('|'.join('(?:' + pattern + ')' for pattern in (
+    # union select
+    r'''union[ \t\r\n]+(?:all[ \t\r\n]+)?select(?:\(|(?![a-z0-9_])[ \t\r\n]*(?:\*[ \t\r\n]*from[ \t\r\n]|@@|\([ \t\r\n]*select[ \t\r\n]|(?:[0-9]+|null|'[^']*'|"[^"]*")(?:[ \t\r\n]*,[ \t\r\n]*(?:[0-9]+|null|'[^']*'|"[^"]*"))*[ \t\r\n]*(?:(?:--[ \t\r\n+-]*|#[ \t\r\n]*|/\*[ \t\r\n]*)(?![\d\D])|(?![\d\D]))|(?:'[^']*'|"[^"]*"|[a-z0-9_.@]+(?:\([^()]*\))?)(?:[ \t\r\n]*,[ \t\r\n]*(?:'[^']*'|"[^"]*"|[a-z0-9_.@]+(?:\([^()]*\))?))*(?:[ \t\r\n]+from[ \t\r\n]+[a-z0-9_".\[\]\x60]+)?[ \t\r\n]*(?:(?:--[ \t\r\n+-]*|#[ \t\r\n]*|/\*[ \t\r\n]*)(?![\d\D])|where[ \t\r\n]+[a-z0-9_.'"]+[ \t\r\n]*[=<>])))''',
+    # a second statement
+    r''';[ \t\r\n]*(?:drop[ \t\r\n]+(?:table|database)[ \t\r\n]+(?:if[ \t\r\n]+exists[ \t\r\n]+)?[0-9_".\[\x60]*[a-z][a-z0-9_".\[\]\x60]*[ \t\r\n]*(?:;|(?:--|#|/\*)|\)|(?![\d\D]))|delete[ \t\r\n]+from[ \t\r\n]+[a-z0-9_".\[\]\x60]+[ \t\r\n]*(?:(?:;[ \t\r\n]*)?(?:--|#|/\*)|;[ \t\r\n]*(?![\d\D])|where[ \t\r\n]+[a-z0-9_.'"]+[ \t\r\n]*[=<>])|insert[ \t\r\n]+into[ \t\r\n]+[a-z0-9_".\[\]\x60]+[ \t\r\n]*(?:\(|values[ \t\r\n(]|select[ \t\r\n])|update[ \t\r\n]+[a-z0-9_".\[\]\x60]+[ \t\r\n]+set[ \t\r\n]+[a-z0-9_".\[\]\x60]+[ \t\r\n]*=|(?:alter|create|truncate)[ \t\r\n]+(?:table|database)[ \t\r\n]+[a-z0-9_".\[\]\x60]+[ \t\r\n]*(?:;|(?:--|#|/\*)|\(|add[ \t\r\n]|drop[ \t\r\n]|rename[ \t\r\n]|(?![\d\D]))|select[ \t\r\n]*\*[ \t\r\n]*from[ \t\r\n])''',
+    # a condition that is always true
+    r'''['"]\)*[ \t\r\n]*(?:or|and)[ \t\r\n]+\(*(?:['"][^'"]*['"][ \t\r\n]*=[ \t\r\n]*['"]|[0-9]+[ \t\r\n]*=[ \t\r\n]*[0-9])|[ \t\r\n'")](?:or|and)[ \t\r\n]+1[ \t\r\n]*=[ \t\r\n]*1(?![0-9])''',
+    # a quote and a comment that ends the text
+    r'''['"]\)*[ \t\r\n]*(?:;[ \t\r\n]*)?(?:--[ \t\r\n+-]*|#[ \t\r\n]*|/\*[ \t\r\n]*)(?![\d\D])''',
+    # a script tag with code or a source, or a tag with a handler
+    r'''<script(?:[^<>]*>[ \t\r\n]*[a-z0-9_$.]+[(=]|[ \t\r\n/][^<>]*src[ \t\r\n]*=)|<[a-z][a-z0-9]*[ \t\r\n/](?:[^<>]*[ \t\r\n/"'])?on[a-z]+=''',
+    # a query after the end of the value
+    r'''^[^a-z]*[0-9'")](?:[ \t\r\n]+union[ \t\r\n]+(?:all[ \t\r\n]+)?select[ \t\r\n]+[^ \t\r\n;,]+(?:[ \t\r\n]*,[ \t\r\n]*[^ \t\r\n;,]+)*[ \t\r\n]+from|[ \t\r\n]*;[ \t\r\n]*delete[ \t\r\n]+from)[ \t\r\n]+[a-z0-9_".\[\]\x60]+[ \t\r\n]*(?:(?![\d\D])|;|--|#|/\*|where[ \t\r\n]|limit[ \t\r\n])''',
+    # The quote that the next pattern starts at must stand open, as in a value that breaks out of a query: the quotes of its kind
+    # before it make pairs. So the second quote of a quoted word does not count, and I know "Python" and C# passes. An apostrophe
+    # inside a word and the mark of a Hebrew short form, before its last letter, are left out of the pairs. The pattern starts at
+    # any quote, with no pairing, in two kinds of text: one of 10000 characters or more, since pairing takes memory for every
+    # quote, and one where and or or is typed straight onto a quote inside a word, as in admin'and.
+    # a quote, a word of a query, and a comment that ends the text
+    r'''^(?:(?![\d\D]{10000})(?:(?:(?:[^']*(?:(?<=[a-z\u05d0-\u05ea])'(?=[a-z\u05d0-\u05ea])[^']*)*'(?!(?<=[a-z\u05d0-\u05ea]')[a-z\u05d0-\u05ea])){2})*[^']*(?:(?<=[a-z\u05d0-\u05ea])'(?=[a-z\u05d0-\u05ea])[^']*)*'|(?:(?:[^"]*(?:(?<=[\u05d0-\u05ea])"(?=[\u05d0-\u05ea](?![\u05d0-\u05ea]))[^"]*)*"(?!(?<=[\u05d0-\u05ea]")[\u05d0-\u05ea](?![\u05d0-\u05ea]))){2})*[^"]*(?:(?<=[\u05d0-\u05ea])"(?=[\u05d0-\u05ea](?![\u05d0-\u05ea]))[^"]*)*")|(?=[\d\D]{10000}|[\d\D]*?[a-z\u05d0-\u05ea]'(?:and|or)(?![a-z]))[\d\D]*['"])\)*[ \t\r\n]*(?:;|(?:or|and|order|group|having|limit|union)[ \t\r\n])[^'"]*[^'" \t\r\n+-][ \t\r\n]*(?:--[ \t\r\n+-]*|#[ \t\r\n]*|/\*[ \t\r\n]*)(?![\d\D])''',
+    # a script tag with code and its end
+    r'''<script[^<>]*>[^<(=]*[(=][^<]*</script''',
+    # an address that runs code
+    r'''(?:java|vb)script:[^ \t\r\n:(=]*[(=]''',
+)), re.IGNORECASE | _FLAGS)
 
 _data = None
-# The functions that builders wrote: a rule in words and a scan, each under the key of its column, like "Leads.name".
+# The functions that builders wrote for rules in words, each under the key of its column, like "Leads.name".
 _words = {}
-_scans = {}
 
 
 class Refused(Exception):
@@ -64,21 +92,47 @@ def in_words(key):
     return record
 
 
-def scan(key):
-    """Records the function under it as the scan of the column `key`, like "Leads.name".
-
-    The function takes the value and gives back True when the value is allowed."""
-
-    def record(function):
-        _scans[key] = function
-        return function
-
-    return record
-
-
 def recorded():
-    """The functions that builders wrote, by the rule that they check and then by the key of their column: {'scan': {...}, 'words': {...}}."""
-    return {'scan': dict(_scans), 'words': dict(_words)}
+    """The functions that builders wrote, by the rule that they check and then by the key of their column: {'words': {...}}."""
+    return {'words': dict(_words)}
+
+
+def scan_finds(value):
+    """True when the scan finds an attempt in the value: a text, or bytes, which are read as UTF-8."""
+    if isinstance(value, bytes):
+        value = value.decode('utf-8', 'replace')
+    return isinstance(value, str) and _INJECTION.search(value) is not None
+
+
+def stored_refusal(table, column, value):
+    """The first rule of a column that a text breaks which is written into it, or None: its length, the form of an address, its
+    pattern and the scan. db.py asks this above every write, whatever code makes it. A missing value and a rule in words are for
+    written()."""
+    if isinstance(value, bytes):
+        value = value.decode('utf-8', 'replace')
+    if not isinstance(value, str) or value == '':
+        return None
+    for entry in _rules_file().get('tables', {}).get(table, []):
+        if entry['column'] == column:
+            rules = [rule for rule in entry.get('rules') or [] if rule.get('rule') in ('email', 'url', 'min', 'max', 'regex', 'scan')]
+            found = check_value({'type': entry.get('type'), 'rules': rules}, value, table)
+            return found[0] if found else None
+    return None
+
+
+def scanned_columns():
+    """The columns that the scan guards: the name of each table of the file of rules that has one, with the names of those columns.
+    With no file of rules there is none. db.py guards these above every write."""
+    try:
+        tables = _rules_file().get('tables', {})
+    except FileNotFoundError:
+        return {}
+    found = {}
+    for table, columns in tables.items():
+        names = [column['column'] for column in columns if any(rule.get('rule') == 'scan' for rule in column.get('rules') or [])]
+        if names:
+            found[table] = names
+    return found
 
 
 def _whole(pattern, text):
@@ -143,15 +197,6 @@ def _words_allow(rule, entry, value, table):
     return function(value) is True
 
 
-def _scan_allows(rule, entry, value, table):
-    key = _function_key(rule, entry, table)
-    function = _scans.get(key)
-    if function is None:
-        # a scan with no code is a mistake of the code, not a refusal: no value goes through an unbuilt scan
-        raise RuntimeError('the scan of ' + str(key) + ' has no code: no function stands under @scan("' + str(key) + '")')
-    return function(value) is True
-
-
 def _breaks(rule, entry, value, table, skip_text):
     name = rule.get('rule')
     if name == 'email':
@@ -166,8 +211,8 @@ def _breaks(rule, entry, value, table, skip_text):
         # a rule with no pattern, or with a pattern that is no text, refuses every text
         return not skip_text and isinstance(value, str) and (not isinstance(rule.get('value'), str) or not _whole(rule['value'], value))
     if name == 'scan':
-        # a value that is too long, or is no address, is not given to the function of the scan either
-        return not skip_text and not _scan_allows(rule, entry, value, table)
+        # a value that is too long, or is no address, is not scanned either
+        return not skip_text and isinstance(value, str) and scan_finds(value)
     if name == 'words':
         return not skip_text and not _words_allow(rule, entry, value, table)
     return False
@@ -185,7 +230,7 @@ def _refusal_of(rule):
 def check_value(entry, value, table=None):
     """The rules that a value breaks, in the order of the rules. An empty list means that the value passes.
 
-    `table` is the name of the table of a column. It tells which function checks the scan and the rule in words."""
+    `table` is the name of the table of a column. It tells which function checks the rule in words."""
     if _missing(value):
         # an entry with no key required is not required
         return [{'rule': 'required'}] if entry.get('required') is True else []
@@ -195,7 +240,7 @@ def check_value(entry, value, table=None):
     rules = entry.get('rules')
     if not isinstance(rules, list):
         rules = []
-    # a value that is too long, or is no address, is not run through a pattern and not given to the function of a scan or of a rule in words: the kind and the length come first
+    # a value that is too long, or is no address, is not run through a pattern and not given to the function of a rule in words: the kind and the length come first
     skip_text = any(rule.get('rule') in ('max', 'email', 'url') and _breaks(rule, entry, value, table, False) for rule in rules)
     refused = []
     for name in _ORDER:

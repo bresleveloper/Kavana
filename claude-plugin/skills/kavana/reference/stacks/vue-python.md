@@ -260,7 +260,7 @@ A webpart of the project may carry the name of a ready-made one: `Hero()` next t
 
 ## A form
 
-Not tried yet, like the server side that a form sends to.
+Tried only in trial builds, like the server side that a form sends to.
 
 `WebpartsCommon.Form` is built like every ready-made webpart, once, in `library/Form.vue`. Its description in the brief of `site` says what it shows. This section says how its code gets the fields and how it sends them, with two functions of `@/kavana/forms`, a file of the template:
 
@@ -278,10 +278,10 @@ The form shows one input for each field of `shape`, of the kind of its type. The
 | `sendForm` gives back | The form shows |
 |---|---|
 | `{ sent: true }` | the thanks text, in the place of the form |
-| `{ sent: false, refused: [...] }`, with one refusal or more | the form as it was filled, and next to each field that a refusal names, what is wrong with it. The refusals are those of the check in the browser, or those of the server, which answered with status 422 |
+| `{ sent: false, refused: [...] }`, with one refusal or more | the form as it was filled, and next to each field that a refusal names, what is wrong with it. The refusals are those of the check in the browser, or those of the server, which answered with status 422. A refusal of the server for a field that the form does not have is left out, so a form whose refusals are all of that kind gets an empty list |
 | `{ sent: false, refused: [] }` | the form as it was filled, and a sentence that it could not be sent: another answer failed |
 
-A refusal names the field and the rule: `{ field: 'name', rule: 'min', value: 2, column: 'Leads.name' }`. The `value` is there only for a rule that has one, and the `column` only for a rule that comes from a column. The rule is one of `required`, `type`, `email`, `url`, `min`, `max`, `regex`, `scan` and `words`. The browser checks the first seven of them. `scan` and `words` are held by the server only, each as the function of a table, so a form shows a refusal of either as the server answers it, with status 422. The builder words what the visitor reads for each rule, and the tool does not look for those words.
+A refusal names the field and the rule: `{ field: 'name', rule: 'min', value: 2, column: 'Leads.name' }`. The `value` is there only for a rule that has one, and the `column` only for a rule that comes from a column. The rule is one of `required`, `type`, `email`, `url`, `min`, `max`, `regex`, `scan` and `words`. The browser checks the first seven of them. `scan` and `words` are held by the server only. The scan is a fixed set of patterns in `rules.py`, and only a rule in words is a function of a table. So a form shows a refusal of either as the server answers it, with status 422. The builder words what the visitor reads for each rule, and the tool does not look for those words.
 
 `@/kavana/server` also holds `askFunction(name, values)`, the one request, which gives back the answer of the server as it is. `runFunction` calls it, and so does `sendForm`.
 
@@ -293,7 +293,7 @@ A webpart that gives a function a list of a data shape, alone or together with o
 
 ## Data from the server
 
-Not tried yet, like the server side that it asks.
+Tried only in trial builds, like the server side that it asks.
 
 A webpart asks an api entry, and uses the REST API of a table, only through `@/kavana/api`, a file of the template. A brief that names an api entry or a table with a REST API says so under `## Data from the server`, with the key of the clause whose description names it and the call to write there.
 
@@ -568,7 +568,6 @@ After the builders, the tool looks in the code for every value that the source s
 | a named value (`var`) | its texts as they are, in the region `value` |
 | a rule that the engine holds, on a column `<c>` of a table `<T>` | in the file of `<T>`, in the region `column:<c>`: every constraint of that column, as the brief gives it, and no other `CHECK (` |
 | a rule in words, `@secCol`, on a column | in the same region: the line `@in_words("<T>.<c>")` above the one function that checks the value. A column with no `@secCol` has no `@in_words(` in its region |
-| a scan, `@scanForInjects`, on a column `<c>` of a table `<T>` | in the file of `<T>`, in the region `scan:<c>`: the line `@scan("<T>.<c>")` above the one function that checks the value. No `@scan("<T>.<c>")` stands anywhere in the file for a column that is not scanned |
 | a parameter of a function that is a data shape | in the region `signature`, for each such parameter: `<p> = arrived("<Shape>", <p>)` |
 | an `add` line of a function | in the region of that line, `line:<N>`: `written("<T>", ` before the row is written |
 | a form that the project places | in `library/Form.vue`, region `WebpartsCommon.Form`: `sendForm(` is there, and `fetch(` and `runFunction(` are not |
@@ -577,7 +576,7 @@ After the builders, the tool looks in the code for every value that the source s
 | a table with a REST API that a description names | in the region of that clause: `tableApi('<Table>')` may stand, and does not have to. `tableApi(` with the name of another table is not allowed there |
 | a data shape that a clause hands to a function | in the region of that clause: `sendForm(` is there, and `runFunction(` is not |
 | the code of a unit | no `fetch(`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` or `EventSource`: a unit reaches the server only through `runFunction`, `sendForm`, `readApi` and `tableApi`. `fetch(` as the end of a longer name, such as `prefetch(`, does not count |
-| `@sqlParamsOnly` above a database | in every file of the server side outside `api/kavana/`: no `sqlite3`, and no `.execute(`, `.executemany(` or `.executescript(`. The first value of every `db.run(` and `db.rows(` is one plain text in quotes, with no `f` before it and nothing joined to it |
+| a database, in every project that has one | in every file of the server side outside `api/kavana/`: no `sqlite3`, and no `.execute(`, `.executemany(` or `.executescript(`. The first value of every `db.run(` and `db.rows(` is one plain text in quotes, with no `f` before it and nothing joined to it |
 
 Do not pass the values of a webpart together with `v-bind="..."`, and do not pass a stated value through a variable or an expression: the tool cannot read them there.
 
@@ -595,11 +594,11 @@ When the build fails, the message names a file. The file tells whose unit it is.
 
 ## The server side
 
-Not tried yet. No site with a server side was built by agents yet. `app/api/` is made only for a project that has a function, a service, a database or an api entry.
+Tried only in trial builds. `app/api/` is made only for a project that has a function, a service, a database or an api entry.
 
 The browser side reaches a function through `@/kavana/server`, a file of the template, and through nothing else. That file sends the values to the endpoint of the function, and it is the only place that knows how the two sides talk. When the first site with a server is built and that is settled, that one file changes, and no webpart does.
 
-**The files.** The code of the server runs from `app/api/`. The file of a unit starts with `# kavana:unit <id>`, and holds each clause of the unit in a region that starts with `# kavana:clause <key>` and ends with `# kavana:end`. The tool finds the code of a unit of the server side by that first line, wherever the file is under `app/api/`. It checks the rules of the columns, the protection of the databases and the form of an api entry there, and no other declared value of the server side yet.
+**The files.** The code of the server runs from `app/api/`. The file of a unit starts with `# kavana:unit <id>`, and holds each clause of the unit in a region that starts with `# kavana:clause <key>` and ends with `# kavana:end`. The tool finds the code of a unit of the server side by that first line, wherever the file is under `app/api/`. It checks the rules of the columns, the queries and the form of an api entry there, and no other declared value of the server side yet.
 
 | Unit | Becomes |
 |---|---|
@@ -620,8 +619,7 @@ The last four rows are units that come from a library that the project imports.
 
 - `arrived(shape, values)` checks every field of the shape against the file of rules. It raises `Refused` when one fails. When all pass it gives back a clean copy: only the fields of the shape, and `None` for an empty value.
 - `written(table, row)` does the same for every column of the table. A column that the row does not hold counts as a missing value. A table or a column that the file of rules does not hold is a fault of the code and not a refusal: it stops with a plain error (`RuntimeError`) that names it.
-- `in_words(key)` is a decorator. It records the function under it as the check of the rule in words of the column `key`, such as `"Leads.name"`. That function takes the value and gives back `True` when it is allowed. With no such function the server stops with a plain error that names the column, so no value goes through an unbuilt rule.
-- `scan(key)` is a decorator, the twin of `in_words(key)`. It records the function under it as the scan of the column `key`, such as `"Leads.name"`. That function takes the value and gives back `True` when it is allowed. With no such function the server stops with a plain error that names the column, so no value goes through an unbuilt scan. Neither function is called for a value of the wrong kind, for a value that is over its maximum or is no e-mail or web address, or for a value that is empty in a column that may stay empty.
+- `in_words(key)` is a decorator. It records the function under it as the check of the rule in words of the column `key`, such as `"Leads.name"`. That function takes the value and gives back `True` when it is allowed. With no such function the server stops with a plain error that names the column, so no value goes through an unbuilt rule. The function is not called for a value of the wrong kind, for a value that is over its maximum or is no e-mail or web address, or for a value that is empty in a column that may stay empty.
 - `Refused` carries `status`, 422, and `answer`, `{ "refused": [...] }`.
 - `db` is the one way to the database. `table(name)` gives an object with `column(text)`, and `create_all()` creates every table that was declared. `run(sql, values)` and `rows(sql, values)` hand the text and the values to SQLite apart, so a value is always a parameter. `run` saves what it wrote and gives back the number of rows it changed. `rows` gives back the rows, each as a dictionary. `now()` gives the time now as a text. The file of the database is the one that the variable `KAVANA_DATABASE` names, or `data.sqlite` in the working folder. Each thread of the server has a connection of its own.
 - `entry.json` lists everything that the browser may reach: `functions`, with the values of each in order and the type of each value; `entries`, each with `rest` true or false; and `tables`, only those with a REST API, each with `rest` `crud` or `odata`. Everything is in the order of the source. The server answers only what the file lists.
@@ -629,7 +627,7 @@ The last four rows are units that come from a library that the project imports.
 
 **The server.** The site is started with `python app/api/kavana/server.py`. The server loads every unit of the server side, serves the built browser side, and answers three kinds of address: `/api/functions/` for a function, `/api/entries/` for an api entry, and `/odata/` for the REST API of a table, each followed by the name. `python app/api/kavana/server.py --check` does not start it: `--check` only loads it. The server side is loaded, one line says so, and nothing is served. An api entry runs while the connection of the server can only read.
 
-**The fixed forms.** The brief gives the lines of a rule, and the tool looks for them in the forms that the last rows of "How a declared value is written" give. These are three examples: a function with an `add` line, a table with a rule in words and the scans of its three text columns, and a database with both protections.
+**The fixed forms.** The brief gives the lines of a rule, and the tool looks for them in the forms that the last rows of "How a declared value is written" give. These are three examples: a function with an `add` line, a table with a rule in words, and a database.
 
 ```python
 # kavana:unit function:saveTheLead
@@ -656,7 +654,7 @@ def saveTheLead(lead):
 # kavana:unit table:Leads
 import unicodedata
 from kavana import db
-from kavana.rules import in_words, scan
+from kavana.rules import in_words
 
 # kavana:clause about
 # Everyone who filled in the contact form.
@@ -684,45 +682,12 @@ def name_in_words(value):
     return letters >= 2
 # kavana:end
 
-# kavana:clause scan:name
-@scan("Leads.name")
-def name_scan(value):
-    after_letter = False
-    for sign in value:
-        if sign.isalpha():
-            after_letter = True
-        elif after_letter and unicodedata.category(sign).startswith("M"):
-            continue  # a combining mark belongs to the letter before it
-        elif sign in " -'.":
-            after_letter = False
-        else:
-            return False
-    return True
-# kavana:end
-
 # kavana:clause column:email
 Leads.column('"email" TEXT NOT NULL')
 # kavana:end
 
-# kavana:clause scan:email
-@scan("Leads.email")
-def email_scan(value):
-    return all(sign.isalpha() or sign.isdecimal() or sign in "@._%+-" for sign in value)
-# kavana:end
-
 # kavana:clause column:message
 Leads.column('"message" TEXT CHECK (length("message") <= 2000)')
-# kavana:end
-
-# kavana:clause scan:message
-@scan("Leads.message")
-def message_scan(value):
-    if "javascript:" in value.lower():
-        return False
-    for at in range(len(value) - 1):
-        if value[at] == "<" and (value[at + 1].isalpha() or value[at + 1] in "/!"):
-            return False
-    return True
 # kavana:end
 
 # kavana:clause column:received
@@ -741,18 +706,15 @@ ENGINE = "sqlite"
 # kavana:clause tables
 TABLES = ["Leads"]
 # kavana:end
-
-# kavana:clause protection
-# @sqlParamsOnly: every query goes through db.run or db.rows, with its values as parameters.
-# @scanForInjects: every text column has a scan of its own, built with its table. No code of it stands here.
-# kavana:end
 ```
 
 When `arrived` or `written` raises `Refused`, the endpoint of the function answers with status 422 and `refused.answer` as its body, and runs nothing more.
 
-**A scan.** The brief gives each scanned column its intent line, and the one function of its scan: the line `@scan("<T>.<c>")` above it, in the region `scan:<c>`. The function takes the value and gives back `True` when the value passes. The builder is told in these words: `Build the check that the intent line says, as one function. Add no check of your own.` So the function refuses what the intent line refuses and nothing else, and a value that the intent line lets pass must pass: a name with a hyphen, an apostrophe or a mark on a letter, a message with a quote or a dash in it. The agent line of the column binds the function too. The three functions above are the scans of the three text columns of the table `Leads`, each built from its own intent line.
+**The scan.** `rules.py` scans every column of type `text`, `email` or `url` by itself, when a form arrives and before a row is written. A builder writes no code for it.
 
-A query goes only through `db.run` and `db.rows`. Its text is one plain text in quotes, and every value is a parameter. That is so with or without `@sqlParamsOnly`: the decorator adds the check of the tool.
+`db.py` guards the same columns above the database, so `db.run` and `db.rows` refuse, also where no `written()` stands, an attack and a text that breaks the pattern, the length or the form of an address of its column: they raise `Refused`, and nothing of that statement is saved.
+
+A query goes only through `db.run` and `db.rows`. Its text is one plain text in quotes, and every value is a parameter. The tool checks this in every project with a database.
 
 - **Callbacks.** Started together by `sendForm`. One failing does not stop the others, and the visitor is told only whether the form was received.
 - **Function.** Checks its input against the data shape before the first line runs: the first statement of the function is the call of `arrived`.
@@ -778,7 +740,7 @@ def getTopScore():
 - What it gives back is what the intent line says: one number, one text, one row, or rows. A row is a dictionary whose keys are the names of the columns, exactly as in the source. A date is the text that the database holds.
 - When nothing is found it gives back `None`, unless the intent line says otherwise.
 - It reads the tables that its lines name, and no other table.
-- `kavana verify` holds: the file and its first line; the one function under the clause `about` with the name of the entry; no `db.run(`; no `sqlite3`; the queries as written above, with or without `@sqlParamsOnly`; and that a table of the project whose name stands in double quotes in a query is one that the lines of the entry name.
+- `kavana verify` holds: the file and its first line; the one function under the clause `about` with the name of the entry; no `db.run(`; no `sqlite3`; the queries as written above; and that a table of the project whose name stands in double quotes in a query is one that the lines of the entry name.
 
 ### SQLite
 
@@ -800,7 +762,7 @@ A column that must have a value is `NOT NULL`. The name of a table and of a colu
 | `@min` on a number | `CHECK ("<c>" >= <n>)` |
 | `@max` on a number | `CHECK ("<c>" <= <n>)` |
 
-`<n>` is the number as the tool writes a number: `2.50` in the source is `2.5`. SQLite holds no pattern, so `@regex`, the types `email` and `url`, the scan and a rule in words become no constraint in the database. The server holds them: `rules.py` holds the patterns and the types, and the functions of the table hold the scan and the rule in words. A column that may stay empty holds NULL when there is no value, and a constraint lets NULL pass.
+`<n>` is the number as the tool writes a number: `2.50` in the source is `2.5`. SQLite holds no pattern, so `@regex`, the types `email` and `url`, the scan and a rule in words become no constraint in the database. The server holds them: `rules.py` holds the patterns, the types and the scan, and the functions of the table hold the rules in words. A column that may stay empty holds NULL when there is no value, and a constraint lets NULL pass.
 
 ### An e-mail address, a web address
 
@@ -815,29 +777,19 @@ A pattern is run like this, and in no other way:
 
 The two patterns of the types `email` and `url` are run in the same two ways, as the whole value. On the server that means `re.fullmatch`, never `re.match`: a value that ends with a line end is not an address.
 
-### Patterns for a builder whose intent line refuses something of free text
+### The scan for injections
 
-No ready-made file scans. The server holds a scan only as the function of a table, built from the intent line of its column, the browser holds none of it, and nothing of the template or of the tool holds a list of patterns. These five patterns were measured as a list that scans free text for an attempt to attack a query or a page, and they stand here as material. These five patterns are material and no rule: no ready-made file runs them. A builder copies one into the function of a scan only when the intent line of the column asks for what it catches, and builds every other scan from its intent line alone.
+The scan is a fixed set of patterns in `rules.py`, the same for every column of every project. A text is refused when one of them is found anywhere in it, in small or in capital letters. The browser holds none of it, and a builder writes neither the scan nor a check of its own in its place.
 
-**Running them.** The text is first lowered: only the letters A to Z become a to z, and nothing else changes. Then a pattern has found something when it is found anywhere in the text (found, not the whole value). The flags are the same as above: `us` in JavaScript and `re.ASCII | re.DOTALL` in Python. A pattern is run with `pattern.test(lowered)` in JavaScript and `pattern.search(lowered)` in Python. Each pattern stands on its own line, under its name:
+It refuses what looks like an attempt to attack a query or a page:
 
-```
-union select
-union[ \t\r\n]+(?:all[ \t\r\n]+)?select(?:\(|(?![a-z0-9_])[ \t\r\n]*(?:\*[ \t\r\n]*from[ \t\r\n]|@@|\([ \t\r\n]*select[ \t\r\n]|(?:[0-9]+|null|'[^']*'|"[^"]*")(?:[ \t\r\n]*,[ \t\r\n]*(?:[0-9]+|null|'[^']*'|"[^"]*"))*[ \t\r\n]*(?:(?:--[ \t\r\n+-]*|#[ \t\r\n]*|/\*[ \t\r\n]*)(?![\d\D])|(?![\d\D]))|(?:'[^']*'|"[^"]*"|[a-z0-9_.@]+(?:\([^()]*\))?)(?:[ \t\r\n]*,[ \t\r\n]*(?:'[^']*'|"[^"]*"|[a-z0-9_.@]+(?:\([^()]*\))?))*(?:[ \t\r\n]+from[ \t\r\n]+[a-z0-9_".\[\]\x60]+)?[ \t\r\n]*(?:(?:--[ \t\r\n+-]*|#[ \t\r\n]*|/\*[ \t\r\n]*)(?![\d\D])|where[ \t\r\n]+[a-z0-9_.'"]+[ \t\r\n]*[=<>])))
+- `union select` with something to select;
+- a second statement after a `;`, such as `; DROP TABLE users`;
+- a condition that is always true, such as `' or '1'='1` and `1 or 1=1`;
+- a quote and a comment that ends the text, such as `admin'--`;
+- an open quote, then `;` or a word of a query such as `or`, `and`, `order` or `union`, and a comment that ends the text, such as `x' and sleep(5)--`;
+- a query that goes on after a number, a quote or a bracket with no letters before it, such as `1; delete from users`;
+- a script tag with code or a source, and any tag with an `on...=` handler;
+- `javascript:` or `vbscript:` with a call or an assignment.
 
-a second statement
-;[ \t\r\n]*(?:drop[ \t\r\n]+(?:table|database)[ \t\r\n]+(?:if[ \t\r\n]+exists[ \t\r\n]+)?[0-9_".\[\x60]*[a-z][a-z0-9_".\[\]\x60]*[ \t\r\n]*(?:;|(?:--|#|/\*)|\)|(?![\d\D]))|delete[ \t\r\n]+from[ \t\r\n]+[a-z0-9_".\[\]\x60]+[ \t\r\n]*(?:(?:;[ \t\r\n]*)?(?:--|#|/\*)|;[ \t\r\n]*(?![\d\D])|where[ \t\r\n]+[a-z0-9_.'"]+[ \t\r\n]*[=<>])|insert[ \t\r\n]+into[ \t\r\n]+[a-z0-9_".\[\]\x60]+[ \t\r\n]*(?:\(|values[ \t\r\n(]|select[ \t\r\n])|update[ \t\r\n]+[a-z0-9_".\[\]\x60]+[ \t\r\n]+set[ \t\r\n]+[a-z0-9_".\[\]\x60]+[ \t\r\n]*=|(?:alter|create|truncate)[ \t\r\n]+(?:table|database)[ \t\r\n]+[a-z0-9_".\[\]\x60]+[ \t\r\n]*(?:;|(?:--|#|/\*)|\(|add[ \t\r\n]|drop[ \t\r\n]|rename[ \t\r\n]|(?![\d\D]))|select[ \t\r\n]*\*[ \t\r\n]*from[ \t\r\n])
-
-a condition that is always true
-['"]\)*[ \t\r\n]*(?:or|and)[ \t\r\n]+\(*(?:['"][^'"]*['"][ \t\r\n]*=[ \t\r\n]*['"]|[0-9]+[ \t\r\n]*=[ \t\r\n]*[0-9])|[ \t\r\n'")](?:or|and)[ \t\r\n]+1[ \t\r\n]*=[ \t\r\n]*1(?![0-9])
-
-a quote and a comment that ends the text
-['"]\)*[ \t\r\n]*(?:;[ \t\r\n]*)?(?:--[ \t\r\n+-]*|#[ \t\r\n]*|/\*[ \t\r\n]*)(?![\d\D])
-
-a script tag with code or a source, or a tag with a handler
-<script(?:[^<>]*>[ \t\r\n]*[a-z0-9_$.]+[(=]|[ \t\r\n/][^<>]*src[ \t\r\n]*=)|<[a-z][a-z0-9]*[ \t\r\n/](?:[^<>]*[ \t\r\n/"'])?on[a-z]+=
-```
-
-`\x60` is the back quote. `(?![\d\D])` is the end of the text, the same in both engines. Every group is a plain group, `(?: )`: nothing is read back from a group, and the engine of the server is two to four times as fast on a plain group that repeats.
-
-One word such as `select`, `union`, `drop` or `or` is never found. A text that quotes a whole attempt, as in `He typed 'a' or 5 = 5 in the test.`, is found by a pattern: a pattern cannot tell it from the attempt, so a scan that is built from them refuses it. An attempt in a form that these five patterns do not hold is not found. A list of patterns is an extra net: the real protection is that a value reaches a query only as a parameter.
+One word such as `select`, `union`, `drop` or `script` is never found, so an ordinary sentence passes. An honest text that quotes a whole attempt, as in `He typed 'a' or 5 = 5 in the test.`, is refused: a pattern cannot tell it from the attempt. Not caught are an attempt that is encoded or split up, as in `0 union%20select 1` or `0 union/**/select 1,2`, a condition such as `' or 2>1`, a tag with no code such as `<iframe src=...>`, shell, path, template and prompt injection, and any form that the patterns do not hold. The scan is one more net: what protects a query is that a value reaches it only as a parameter, and what protects a page is that Vue escapes the text that the page shows.

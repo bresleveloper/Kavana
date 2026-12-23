@@ -3,7 +3,7 @@
 // The rules of a field, checked in the browser. The tool writes the rules of the project into rules.json, and this
 // file checks a value against them. It has no import. The server checks the same rules in api/kavana/rules.py, and
 // the two give the same answer to the same value, except for the scan and the rule in words: only the server holds
-// those two, each as the function of a column, so this file passes over them and shows the refusal that the server gives.
+// those two, so this file passes over them and shows the refusal that the server gives.
 
 export type Rule = { rule: string; value?: number | string; counts?: string; column?: string }
 export type Entry = { type: string; required?: boolean; rules: Rule[] }
@@ -185,7 +185,9 @@ export function formsOver(data: Data, ask: Ask) {
         refusedByServer.push(refusal)
       }
     }
-    return failed ? { sent: false, refused: refusedByServer } : { sent: true }
+    // The server can refuse a column that this form has no field for (a field that is written to a column of another name). No
+    // input can hold that refusal, so it is left out: with none left, the form says that it could not be sent.
+    return failed ? { sent: false, refused: refusedByServer.filter((one) => shape.some((field) => field.field === one.field)) } : { sent: true }
   }
 
   return { shapeOf, checkForm, sendForm }

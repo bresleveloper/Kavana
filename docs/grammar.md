@@ -1,4 +1,4 @@
-# The grammar of Kavana 0.1
+# The grammar of Kavana 0.2
 
 The grammar is the core of the language. It says what can be written in a Kavana file, and nothing else. The ready-made webparts, such as `WebpartsCommon.Hero`, are outside the core: they are a library, and a library can be replaced or joined by another one.
 
@@ -99,7 +99,7 @@ The smallest pieces:
 | `STRING` | `"one line"` or `"""several lines"""`. |
 | `NUMBER` | `12`, `1.5` |
 | `COLOR` | `#RGB`, `#RRGGBB` or `#RRGGBBAA` |
-| Comments | `// to the end of the line` and `/* a block */`. They belong to the user. They never reach a builder. |
+| Comments | `// to the end of the line` and `/* a block */`. They belong to the user, except those of the review, which open with `//review agent comment`. They never reach a builder. |
 | Spaces, line breaks | Not significant. `;` and `,` after a line are allowed and ignored. |
 | Reserved words | `website library import page webpart interface data database table service setting function var role api theme layout body new return implements at on when true false` |
 
@@ -138,7 +138,7 @@ Three words are reserved: `library`, `import` and `role`. A reserved word can st
 | `act` | What comes after `=>`: a description, a call, or several of them in `{ }`. | |
 | `call`, `ref`, `args`, `arg` | A call to a function, to a signal, to a function of a service, or to a built-in action. | `Email.send(to: "a@b.example")`, `goto(Home)` |
 | `words` | A description. Short: one text, what the user said. Full: the lines below. | `"duck"` |
-| `wordlines`, `wordline` | The lines of a full description: `human`, `intent`, and up to three `agent`. Or `human` and `unclear`, except in the block of `@scanForInjects`, see below. | see below |
+| `wordlines`, `wordline` | The lines of a full description: `human`, `intent`, and up to three `agent`. Or `human` and `unclear`. | see below |
 | `value` | A text, a number, a color, `true` or `false`, a name, a list, an object, or a full description in place of a value. | `[Home, About]`, `{ icon: "🏠", title: "Homes" }` |
 
 A full description, with everything it can hold:
@@ -162,7 +162,7 @@ The tool applies these rules with no model.
 
 ### Descriptions
 
-- A description has exactly one `human` line. The block of `@scanForInjects` is the one description with no `human` line of its own: its human line is a sentence of the language.
+- A description has exactly one `human` line. The description of an entry of an `api` block may have none: the name of the entry is then its human line.
 - It has an `intent` line or an `unclear` line, never both. A short description, `"..."`, has neither yet: it waits for review.
 - It has at most three `agent` lines, and each is at most 120 characters long. The length is counted in characters as a person counts them: an emoji is one character, and so is a letter with its accent. An agent line is a decision: one short sentence about what was decided. It holds no reasons and no account of what was weighed.
 - The tool itself never writes a fourth agent line, or a longer one. When there is no room for a new decision, the agent replaces a line or joins two.
@@ -336,7 +336,7 @@ website StudioNoa {
 - Who may open a page is written once. Two `@auth` lines above one page are an error of the check, `K031`: nobody can say which of the two was meant.
 - Nothing is built for a role. It is a unit of the check and of the review, and the entry points and the map show it.
 - Sign-in is not built yet. The check gives a warning, `K402`, on every page that has `@auth`: a project with such a page can be checked and reviewed, and it cannot be built. `kavana next` stops before the review, names the pages, and says what still works.
-- How a visitor signs in, and how a person gets a role, are not built yet. They are set when the first site with a server is built.
+- How a visitor signs in, and how a person gets a role, are not built yet, and are not settled yet.
 - Open: putting `@auth` above a page, or taking it away, builds that page again and not the router. The list of the pages that need sign-in is not part of the clause `site/routes`. It stays so, because sign-in is not built yet, and it is settled with the first site that has a server.
 
 ### The rules of a column
@@ -357,8 +357,8 @@ The tool splits a project into units, and every unit into clauses. An address is
 | `webpart:Arrows` | `signature`, `composition`, `webpart:1`, `when:controls.pressUp`, `when:controls.pressDown` |
 | `interface:I_ArrowControl` | `about`, `signal:pressUp`, ... |
 | `data:Lead` | `field:name`, ... |
-| `database:StudioData` | `engine`, `tables`, and `protection` when the database carries `@sqlParamsOnly` or `@scanForInjects` |
-| `table:Leads` | `about`, `column:name`, ..., and `scan:name` for each column that is scanned |
+| `database:StudioData` | `engine`, `tables` |
+| `table:Leads` | `about`, `column:name`, ... |
 | `service:Email` | `about`, `setting:apiKey`, `send/signature`, `send/body` |
 | `function:saveTheLead` | `signature`, and `line:1`, `line:2`, ... or `body` |
 | `var:services` | `value` |
@@ -413,4 +413,4 @@ The code of a unit that comes from a library carries the name of the library in 
 // kavana:end
 ```
 
-There is no conversion of a project from an earlier draft. A project of draft 2 or draft 3 is reviewed and built whole once with 0.1, and the tool says why.
+There is no conversion of a project from an earlier draft. A project of draft 2 or draft 3 is reviewed and built whole once with 0.2, and the tool says why. A project of 0.1 needs no conversion.

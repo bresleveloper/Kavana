@@ -1,0 +1,30 @@
+// What the contact form collects.
+data Lead {
+    name:    text
+    email:   email
+    message: text?
+}
+
+// Where the leads are kept. A rule stands above the column that it is for.
+@sqlite
+database DeskData {
+    table Leads "Everyone who filled in the form." {
+        @min(2) @max(60) @regex("^[A-Za-z ]+$")
+        @secCol("really a normal name of a person")
+        name:     text   "The visitor's full name."
+
+        email:    email  "Where to write back."
+
+        //review agent comment - Free text: no HTML tag, which is a < with a letter or one of / ! ? right after it.
+        @regex("[^<]*(?:<(?![A-Za-z/!?])[^<]*)*")
+        @max(2000)
+        message:  text?  "What they asked for."
+
+        received: date   "When the form arrived."
+    }
+}
+
+// The one callback of the form. It gets the filled form.
+function saveTheLead(lead: Lead) {
+    Leads.add(lead, received: now)
+}

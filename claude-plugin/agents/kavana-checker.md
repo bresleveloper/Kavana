@@ -26,7 +26,6 @@ Under the places of a unit comes the code of that unit, whole, with line numbers
 
 For each place, answer one question: **does its code do what its description says, in its three lines together?**
 A rule in words is a description like every other: its code is one function that answers yes or no. Ask whether it allows what the intent line allows and refuses what it refuses.
-A scan (@scanForInjects) is a rule in words whose human line is a sentence of the language itself. Read its function in the same way, against its intent line, and ask one thing more: does a normal value of the column pass?
 For an api entry, also check that the code gives out nothing of a table beyond what the intent line says.
 
 - Judge what the code does, not how it is written. Another way of doing the same thing is not a failure, and neither is style or naming.

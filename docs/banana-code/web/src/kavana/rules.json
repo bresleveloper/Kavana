@@ -1,0 +1,132 @@
+{
+  "shapes": {
+    "Score": [
+      {
+        "field": "name",
+        "type": "text",
+        "required": true,
+        "rules": [
+          {
+            "rule": "min",
+            "value": 2,
+            "counts": "characters",
+            "column": "Scores.name"
+          },
+          {
+            "rule": "max",
+            "value": 20,
+            "counts": "characters",
+            "column": "Scores.name"
+          },
+          {
+            "rule": "regex",
+            "value": "[^\\x00-\\x1F<>]+",
+            "column": "Scores.name"
+          },
+          {
+            "rule": "scan",
+            "column": "Scores.name"
+          }
+        ]
+      },
+      {
+        "field": "points",
+        "type": "number",
+        "required": true,
+        "rules": [
+          {
+            "rule": "min",
+            "value": 0,
+            "counts": "value",
+            "column": "Scores.points"
+          },
+          {
+            "rule": "max",
+            "value": 100000,
+            "counts": "value",
+            "column": "Scores.points"
+          }
+        ]
+      }
+    ]
+  },
+  "tables": {
+    "Scores": [
+      {
+        "column": "name",
+        "type": "text",
+        "required": true,
+        "rules": [
+          {
+            "rule": "min",
+            "value": 2,
+            "counts": "characters"
+          },
+          {
+            "rule": "max",
+            "value": 20,
+            "counts": "characters"
+          },
+          {
+            "rule": "regex",
+            "value": "[^\\x00-\\x1F<>]+"
+          },
+          {
+            "rule": "scan"
+          }
+        ]
+      },
+      {
+        "column": "points",
+        "type": "number",
+        "required": true,
+        "rules": [
+          {
+            "rule": "min",
+            "value": 0,
+            "counts": "value"
+          },
+          {
+            "rule": "max",
+            "value": 100000,
+            "counts": "value"
+          }
+        ]
+      },
+      {
+        "column": "played",
+        "type": "date",
+        "required": true,
+        "rules": []
+      }
+    ],
+    "Ratings": [
+      {
+        "column": "stars",
+        "type": "number",
+        "required": true,
+        "rules": [
+          {
+            "rule": "min",
+            "value": 1,
+            "counts": "value"
+          },
+          {
+            "rule": "max",
+            "value": 5,
+            "counts": "value"
+          }
+        ]
+      },
+      {
+        "column": "given",
+        "type": "date",
+        "required": true,
+        "rules": []
+      }
+    ]
+  },
+  "callbacks": {
+    "saveTheScore": "score"
+  }
+}

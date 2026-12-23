@@ -28,7 +28,7 @@ There are two kinds of content here, and each has one name on these pages:
 
 ```text
 {
-  "kavana": "0.1",
+  "kavana": "0.2",
   "source": "src",
   "output": "app",
   "repository": "everything",
@@ -43,6 +43,14 @@ There are two kinds of content here, and each has one name on these pages:
 | `"output"` | The folder of the generated code. |
 | `"repository"` | What goes into the repository: `"everything"` or `"kavana"`. |
 | `"compare"` | How the tool finds what changed: `"content"` or `"git"`. |
+
+A project of [existing code](reverse.md), made by `kavana init --existing`, has these too. There `"output"` is `"."`, the folder of the project itself.
+
+| Setting | Meaning |
+|---|---|
+| `"code"` | `"existing"`: the Kavana files describe code that was there before. |
+| `"leave"` | The folders and files of the code that are not described, as a list. |
+| `"commands"` | The checks of the project, as a list, such as `["python -m pytest"]`. They run after an agent changed the code, and only after you approved exactly this list on this computer. |
 
 ### The two folders
 
@@ -140,6 +148,11 @@ A computer that has just pulled the project has none of these files, and nothing
 # What installing and bundling make is not part of the project.
 node_modules/
 dist/
+# The database of the site holds what its visitors sent. It stays on the machine that runs the site.
+/data.sqlite
+/data.sqlite-journal
+/data.sqlite-shm
+/data.sqlite-wal
 # <<< kavana
 ```
 

@@ -1,11 +1,13 @@
 ---
 name: kavana
-description: Build, review, explain and change projects written in the Kavana language (*.kav files). Use when the working folder contains .kav files or a kavana.json, when asked to create a site or a system "in Kavana", when asked what a Kavana project does, or when asked to change something in one.
+description: Build, review, explain and change projects written in the Kavana language (*.kav files). Use when the working folder contains .kav files or a kavana.json, when asked to create a site or a system "in Kavana", in English or in Hebrew (כוונה, קובצי kav בעברית), when asked what a Kavana project does, or when asked to change something in one.
 ---
 
 # Kavana
 
 A Kavana project is described by its `*.kav` files: the Kavana files. They are the source of truth, and they are what the user reads. **The user may not know how to program.** What a build makes from them is the generated code. It is a build product: do not show it, do not point at it, and do not explain it. Explain the Kavana source.
+
+**Existing code.** With `"code": "existing"` in `kavana.json`, the Kavana files describe code that exists already: use the skill `reverse` (`/kavana:reverse`). The code is then the source of truth, it may be shown to the user, and the build steps of this page do not apply.
 
 The tool is one file, and it is run with Node: `node "${CLAUDE_PLUGIN_ROOT}/tool/kavana.mjs" <command>`. Below this is written `kavana <command>` for short. It is deterministic: it never calls a model, it runs no other program, and it opens no connection of its own. It reads only files, and an import line can name a folder on another computer. Run it from the project folder, or pass `--dir <project folder>`.
 
@@ -24,6 +26,8 @@ The tool knows the whole procedure and keeps the state of the build in the proje
 | The step starts with | What you do |
 |---|---|
 | `STEP: LOOK AT WHAT ARRIVED` | Only in a project that set `"compare": "git"`, after a pull. Run the three git commands it prints, and decide as the step says. See "After a pull". |
+| `STEP: ENGLISH NAMES` | Only in a project written in Hebrew. Translate, write the file it names, run the commands it prints. Do this yourself. This is the one place where you write English for a Hebrew project. |
+| `STEP: ENGLISH SENTENCES` | Only in a project written in Hebrew. Translate, write the file it names, run the commands it prints. Do this yourself. This is the one place where you write English for a Hebrew project. |
 | `STEP: REVIEW`, `STEP: BUILD`, `STEP: CHECK` | Start the agents it names, all in one message, and wait for them there: start none in the background (`run_in_background: false`). You then go on once, when all of them have ended, and you are not woken for each one. Give each agent exactly the lines printed for it, and nothing else: no summary, no source, no advice. |
 | `STEP: THE BUILD OF THE TECHNOLOGY` | Run the commands it prints, exactly as they are: add no pipe, no `tail` and no redirection, because a pipe hides whether a command failed, and a cut output loses the names of the files that failed. The tool prints the commands and you run them, because the tool itself runs no program. |
 | `STOP` | The build waits for the user. Tell the user what the step says, in terms of the Kavana source, and take the answer. |
@@ -109,9 +113,16 @@ Read `reference/language.md` before writing or editing Kavana. The ready-made we
 A project may bring in a library: Kavana source in a folder of its own, taken in with one line, `import TeamOne from "libraries/TeamOne"`. Everything that comes from it is written with its name: `TeamOne.Cards(...)`.
 
 - Only what the project uses of a library is reviewed and built, and its code is built inside the project.
-- A build writes into a library exactly as into the source of the project: the review completes intent lines there, and a decision of a builder becomes an agent line there. This is so also when the folder of the library is outside the project. Tell the user when a build changed a file of a library, because another project may use the same folder.
+- A build writes into a library exactly as into the source of the project: the review completes intent lines there and writes the pattern of a text column there, and a decision of a builder becomes an agent line there. This is so also when the folder of the library is outside the project. Tell the user when a build changed a file of a library, because another project may use the same folder.
 - A file that cannot be written stops the command before anything is changed. This happens with a library in a shared folder that may only be read, or with a file that is marked read-only. The tool prints one line that starts with `kavana:` and names the file. Tell the user which file it is and why a build writes into it, and run `kavana next` again once writing into it is allowed.
 - In the folder of a library itself, `kavana next` checks and reviews the library. There is nothing to build there.
+
+## A project in Hebrew
+
+- When the user writes in Hebrew and does not ask for English files, write the `.kav` files in Hebrew. Read `reference/hebrew.md` first. One language in one file; Latin file names such as `site.kav` are fine.
+- Talk Hebrew with the user, in terms of the Hebrew source. Never write an English translation into a `.kav` file: the English goes only into the file that a step of `kavana next` names. The tool keeps it in `kavana-hebrew.json`, which goes into the repository.
+- After the source is written, and at `DONE`, run `kavana hebrew ide` and give the user the path of the page it prints. Changes made in that page stay in the browser.
+- An existing English project stays English, even when the user writes in Hebrew.
 
 ## When a build stops for the user
 
@@ -169,5 +180,6 @@ After a merge, the agent lines of a description may differ from what one of the 
 
 - `reference/language.md` — the language
 - `reference/stdlib-web.md` — what comes with the language: the ready-made webparts, types, decorators
+- `reference/hebrew.md` — Kavana in Hebrew: the rules, an example and the words
 - `reference/stages.md` — the six stages in detail, and what the tool keeps
 - `reference/stacks/` — how to build in each technology. For builders and for the tool. Not for you, and not for the user.

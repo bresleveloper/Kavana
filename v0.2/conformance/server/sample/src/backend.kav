@@ -1,0 +1,49 @@
+// What the form collects.
+data Entry {
+    name:    text
+    rating:  number
+    comment: text?
+}
+
+// Where the entries are kept.
+@sqlite
+database GuestData {
+    table Entries "Everyone who signed the guest book." {
+        @min(2) @max(30)
+        name:    text    "The visitor's name."
+
+        @min(1) @max(5)
+        rating:  number  "Stars, from 1 to 5."
+
+        //review agent comment - Free text: no HTML tag, which is a < with a letter or one of / ! ? right after it.
+        @regex("[^<]*(?:<(?![A-Za-z/!?])[^<]*)*")
+        @max(200)
+        comment: text?   "What they wrote."
+
+        added:   date    "When the entry arrived."
+    }
+
+    table Signatures "One row for every signing, in the order that they came." {
+        name:   text  "Who signed."
+        signed: date  "When."
+    }
+}
+
+// The callback of the form. It adds the entry, and then calls the function that counts the signing.
+function signTheBook(entry: Entry) {
+    Entries.add(entry, added: now)
+    countTheSignature(name: entry.name)
+}
+
+// Only signTheBook calls this one.
+function countTheSignature(name: text) {
+    Signatures.add(name: name, signed: now)
+}
+
+function waitAWhile(seconds: number) {
+    "wait for {seconds} seconds, and do nothing else"
+}
+
+function explodeTheBook() {
+    "stop with an error, every time"
+}

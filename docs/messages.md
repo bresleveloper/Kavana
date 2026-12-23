@@ -35,7 +35,7 @@ The number of a message says what it is about:
 | `K010` to `K063` | The structure of a project: the website, names, decorators, the theme, the pages, the layout, the lines of a webpart. |
 | `K070` to `K079` | Libraries and `import` lines. |
 | `K100` to `K123` | Webparts and their values, names, types and data shapes. |
-| `K130` to `K137` | The rules of a column. |
+| `K130` to `K138` | The rules of a column. |
 | `K200` to `K213` | Interfaces and signals, functions, services and tables, and the boundary between the browser side and the server side. |
 | `K300` to `K340` | Descriptions and their lines, and secrets. |
 | `K400` to `K402` | What the website needs: a server side, an engine for a database, sign-in. |
@@ -104,13 +104,14 @@ The list says what each message is about. The message itself says more: it names
 | `K122` | error | A value of a data shape leaves out fields that the shape requires. |
 | `K123` | error | A ready-made data shape is written without `WebpartsCommon.` in front. |
 | `K130` | error | A rule above a column does not fit the type of the column. |
-| `K131` | error | A rule has a value that cannot be used: a pattern that is not a pattern, that browser and server read differently, or is too long, too deep or can be slow; a count that is not a whole number; a minimum above the maximum; a value @scanForInjects does not take. |
-| `K132` | error | The same rule is written twice above one column or one database. |
-| `K133` | error | A rule of a column, or a protection of a database, is written above something else. |
+| `K131` | error | A rule has a value that cannot be used: a pattern that is not a pattern, that browser and server read differently, or is too long, too deep or can be slow; a count that is not a whole number; a minimum above the maximum. |
+| `K132` | error | The same rule is written twice above one column. |
+| `K133` | error | A rule of a column is written above something else. |
 | `K134` | error | A value that the source writes in an add line does not meet a rule of its column. |
 | `K135` | warning | A column has a pattern that can repeat without a limit, and no largest length. |
 | `K136` | error | A field of a form is written to two columns whose rules no value can meet together. |
 | `K137` | error | A value of a form is written to a column with rules by a road on which the form cannot hold them. |
+| `K138` | error | A decorator that Kavana no longer has: what it asked for is now always done. |
 | `K200` | error | An interface that is not declared anywhere. |
 | `K201` | error | A webpart implements an interface and has no `on` line for one of its signals. |
 | `K202` | error | An `on` line names a signal that no interface of the webpart has. |
@@ -130,7 +131,7 @@ The list says what each message is about. The message itself says more: it names
 | `K300` | warning | A name between `{ }` inside a description matches nothing that the place can see. |
 | `K301` | warning | Something is empty: a description with no words, a form that nothing happens after, or a function that does nothing yet. |
 | `K310` | unclear | The review could not read an intent from a human line. The line `unclear:` says why. A build stops here until the human line is written anew. |
-| `K311` | info | A description has no intent line yet. The review writes it in stage 2. |
+| `K311` | info | A description has no intent line yet, or a text column has no pattern yet. The review writes it in stage 2. |
 | `K320` | error | A description has no human line. |
 | `K321` | error | A description has both an intent line and an `unclear` line. |
 | `K322` | info | A description has more agent lines than the limit. The review joins lines or drops one. |

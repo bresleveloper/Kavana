@@ -338,7 +338,7 @@ button.sb-item:hover { background: rgba(255, 255, 255, .14); }
 
 
 /* ---------- narrow screens */
-@media (max-width: 1100px) { :root { --aux-w: 360px; --sidebar-w: 210px; } .brand-tag { display: none; } }
+@media (max-width: 1100px) { :root { --aux-w: 360px; --sidebar-w: 210px; } .brand-tag { display: none; } .brand-tag.of-project { display: inline; } }
 @media (max-width: 860px) {
   .workbench, .workbench.no-sidebar { grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); }
   .sidebar { position: absolute; left: 48px; top: 35px; bottom: 22px; width: min(280px, calc(100vw - 48px)); z-index: 20; box-shadow: 6px 0 18px rgba(0, 0, 0, .5); }
@@ -587,6 +587,70 @@ button.sb-item:hover { background: rgba(255, 255, 255, .14); }
 .pv-table span { height: 20px; border-bottom: 1px solid var(--pv-line); }
 .pv-video { background: var(--pv-surface); }
 
+/* ---------- hebrew: the link to the page in the other language, and the Hebrew page, which reads right to left */
+.tb-lang, .he-guide { color: #9d9d9d; text-decoration: none; white-space: nowrap; font-size: 12px; border-radius: 4px; padding: 3px 8px; }
+.tb-lang:hover, .he-guide:hover { color: #e7e7e7; background: rgba(255, 255, 255, .08); }
+.he-guide { align-self: center; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
+[dir=rtl] .ab-btn.active { border-left-color: transparent; border-right-color: #fff; }
+[dir=rtl] .view-title { padding: 0 20px 0 8px; }
+[dir=rtl] .row { padding: 0 20px 0 8px; text-align: right; }
+[dir=rtl] .folder { padding-left: 0; padding-right: 8px; }
+[dir=rtl] .row-input { margin: 2px 20px 2px 8px; }
+[dir=rtl] .search { margin: 0 20px 8px 12px; }
+[dir=rtl] .cat-group { padding: 6px 20px 2px 12px; }
+[dir=rtl] .cat-item { text-align: right; padding: 3px 20px 4px 12px; }
+[dir=rtl] .tree .row { padding-left: 8px; padding-right: calc(20px + var(--d, 0) * 14px); }
+[dir=rtl] .tab { padding: 0 12px 0 6px; border-right: 0; border-left: 1px solid var(--side); }
+[dir=rtl] .prow { padding: 2px 28px 2px 12px; text-align: right; }
+[dir=rtl] .nt-row { padding-left: 0; padding-right: 14px; }
+[dir=rtl] .nt-note { border-left: 0; border-right: 2px solid var(--info); padding: 1px 10px 1px 0; }
+[dir=rtl] .nt-note.nt-stale, [dir=rtl] .nt-note.nt-gone { border-right-color: var(--warn); }
+[dir=rtl] .nt-col h4 i { margin-left: 0; margin-right: 6px; }
+[dir=rtl] .aux { border-left: 0; border-right: 1px solid var(--edge); }
+[dir=rtl] .plan-head, [dir=rtl] .mp-loose, [dir=rtl] .ep { text-align: right; }
+[dir=rtl] .plan-head .path { text-align: left; }
+[dir=rtl] .plan-warn, [dir=rtl] .plan-err { border-left: 0; border-right: 3px solid var(--warn); }
+[dir=rtl] .plan-err { border-right-color: var(--err); }
+[dir=rtl] .rv-sum { border-left: 0; border-right: 3px solid var(--ok); }
+[dir=rtl] .rv-sum.rv-wait { border-right-color: var(--warn); }
+[dir=rtl] .rv-sum.rv-bad { border-right-color: var(--err); }
+[dir=rtl] .rv-card { border-left: 1px solid #333; border-right: 3px solid #555; }
+[dir=rtl] .rv-card.rv-c-bad { border-right-color: var(--err); }
+[dir=rtl] .rv-card.rv-c-wait { border-right-color: var(--warn); }
+[dir=rtl] .rv-card.rv-c-ask { border-right-color: var(--info); }
+[dir=rtl] .rv-id { margin-left: 0; margin-right: auto; }
+[dir=rtl] .rv-hint { margin-left: 0; margin-right: 8px; }
+[dir=rtl] .cfile .cstat { margin-left: 0; margin-right: auto; direction: ltr; }
+[dir=rtl] .crow.c-fold { padding: 1px 106px 1px 16px; }
+[dir=rtl] .crow .ct { padding-right: 0; padding-left: 16px; }
+[dir=rtl] .ch-note { left: auto; right: 0; }
+[dir=rtl] .toast { right: auto; left: 16px; }
+[dir=rtl] .toast.err { border-left-color: #454545; border-right-color: var(--err); }
+[dir=rtl] .dialog .close { float: left; }
+/* what stays left to right: texts for agents, addresses, keys, the drawn map */
+[dir=rtl] .brief, [dir=rtl] details.wo pre, [dir=rtl] #panelOutput, [dir=rtl] .plan-clause, [dir=rtl] #reviewAnswer { direction: ltr; text-align: left; }
+[dir=rtl] .kbd, [dir=rtl] kbd, [dir=rtl] .pv-url { direction: ltr; unicode-bidi: isolate; }
+[dir=rtl] .mp-wrap svg { direction: ltr; }
+/* the editor of a Hebrew file (dir is set on .le by the file that is open) */
+.le[dir=rtl] .le-gutter { left: auto; right: 0; text-align: left; padding: 8px 8px 0 14px; }
+.le[dir=rtl] .le-gutter .nt { left: auto; right: 7px; }
+.le[dir=rtl] .le-hl, .le[dir=rtl] .le-ta { font-family: 'Cousine', 'Courier New', monospace; padding: 8px 6px 45vh 40px; direction: rtl; text-align: right; }
+.le[dir=rtl] .le-hl span { unicode-bidi: normal; }
+[dir=rtl] .he-en, [dir=rtl] .aux-note { unicode-bidi: plaintext; text-align: start; }
+/* messages and the cards of the editor are English sentences with Hebrew names in them */
+[dir=rtl] .msg, [dir=rtl] .le-tip, [dir=rtl] .le-doc, [dir=rtl] .le-sig-d { direction: ltr; text-align: left; }
+[dir=rtl] .le-pop code { unicode-bidi: isolate; }
+[dir=rtl] .le-pop pre, [dir=rtl] .le-sig-l { unicode-bidi: plaintext; text-align: start; }
+.le[dir=rtl] .le-det { margin-left: 0; margin-right: auto; padding-left: 0; padding-right: 14px; }
+.le[dir=rtl] .le-doc { border-left: 1px solid #454545; border-right: 0; }
+.le[dir=rtl] .le-pop ul { padding-left: 0; padding-right: 16px; }
+.le[dir=rtl] .le-pop blockquote { padding-left: 0; padding-right: 8px; border-left: 0; border-right: 2px solid #555; }
+@media (max-width: 860px) {
+  [dir=rtl] .sidebar { left: auto; right: 48px; box-shadow: -6px 0 18px rgba(0, 0, 0, .5); }
+  [dir=rtl] .aux { border-right: 0; }
+}
+.he-note { color: #e8d9a8; }
+
 </style>
 </head>
 <body>
@@ -596,13 +660,14 @@ button.sb-item:hover { background: rgba(255, 255, 255, .14); }
     <div class="brand">
       <span class="logo" aria-hidden="true">{<b>"</b>}</span>
       <span class="brand-name">Kavana IDE</span>
-      <span class="brand-tag">language v0.1</span>
+      <span class="brand-tag">language v0.2</span>
     </div>
     <button class="cmdcenter" id="cmdCenter" title="Show all commands (F1)">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
       <span id="cmdCenterText">banana-disco</span>
     </button>
     <div class="tb-actions">
+      <a class="tb-lang" href="he/ide.html" lang="he" dir="rtl">עברית</a><!-- hebrew -->
       <button class="tb-btn tb-agent" id="btnAgent" title="How this page talks to an agent"><i></i>Agent: not connected</button>
       <select class="tb-select" id="sampleSelect" title="Open a sample project" aria-label="Sample project"></select>
       <button class="tb-btn" id="btnFormat" title="Format document (Shift+Alt+F)">Format</button>
@@ -708,10 +773,11 @@ button.sb-item:hover { background: rgba(255, 255, 255, .14); }
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="overlay" id="overlay" hidden></div>
 
+<script type="application/json" id="kavanaProject">null</script>
 <script>
 (function () {
 /* =====================================================================
-   Kavana language core, 0.1.
+   Kavana language core, 0.2.
    Everything in this section is deterministic: no model, and no connection of its own.
    1. catalog   2. lexer   3. parser
    ===================================================================== */
@@ -876,10 +942,6 @@ function tooLongForAgent(s) { return String(s).length > AGENT_CHARS && charCount
 const WORD_KEYS = { human: 'What the human said, in their own words. Kept as written. A detail that is written only here still binds the build.', intent: 'The gist of what was understood from the human line. Written by the human, or by the agent from the human line. The build follows the three lines together.',
   agent: 'What an agent decided because the lines above left it open: one to three short lines, one decision each. Edit a line to change the choice.', unclear: 'Written by the agent when the human line is not something that can be built. The build stops until it is fixed.' };
 
-// The human line of every scan (decision 38): @scanForInjects is a rule in words, and its sentence is built into the language. No person
-// writes it, and no source holds it; the review writes the intent line of each scanned column, and a builder builds that one sentence.
-const SCAN_SENTENCE = 'Refuse a value that could attack what this column feeds: a query, a page, an e-mail, a model. For example SQL injection and prompt injection.';
-
 // Technology lives only in decorators. Everything else describes the product.
 const DECORATORS = {
   vue: { target: 'website', role: 'frontend', label: 'Vue', doc: 'Build the browser side with Vue.' },
@@ -909,14 +971,16 @@ const DECORATORS = {
   title: { target: 'page', role: 'title', label: 'browser title', doc: 'The title shown in the browser tab, e.g. @title("About us").', arg: 'text' },
   effort: { target: 'unit', role: 'effort', label: 'build effort', doc: 'How hard this is to build, from 1 to 5. The agent sets it during review; write it here to overrule the agent.', arg: 'number' },
   note: { target: 'any', role: null, label: 'a note for readers', doc: 'A note for the people who read the source. The tool passes it to no agent, and it changes nothing in a build.', arg: 'text' },
-  // The rules of a column (decision 37). They stand above a column of a table. A database may hold two of them: @sqlParamsOnly, and @scanForInjects (the field `also`).
-  regex: { target: 'column', role: null, rule: true, label: 'pattern', doc: 'The whole value has to match this pattern. For a column of type text, email or url.', arg: 'text' },
+  // The rules of a column (decision 37). They stand above a column of a table.
+  regex: { target: 'column', role: null, rule: true, label: 'pattern', doc: 'The whole value has to match this pattern. For a column of type text, email or url. The review writes one for every text column that has none.', arg: 'text' },
   min: { target: 'column', role: null, rule: true, label: 'smallest value', doc: 'The smallest value: for a text the number of characters, for a number the number itself.', arg: 'bound' },
   max: { target: 'column', role: null, rule: true, label: 'largest value', doc: 'The largest value: for a text the number of characters, for a number the number itself.', arg: 'bound' },
-  secCol: { target: 'column', role: null, rule: true, label: 'rule in words', doc: 'A rule in words. The review turns it into an exact rule, and a builder into code, once.', arg: 'words' },
-  // A rule in words whose human line is the sentence SCAN_SENTENCE. Above a column: nothing, or one block of lines without a human line. Above a database: nothing.
-  scanForInjects: { target: 'column', also: ['database'], role: null, rule: true, label: 'scan for injections', doc: 'A scan for injections: a rule in words whose sentence is built into the language. The review writes what is allowed or refused for this column, and a builder builds that check, once. Above a database it covers every text column.' },
-  sqlParamsOnly: { target: 'database', role: null, rule: true, label: 'parameters only', doc: 'A value reaches a query only as a parameter. The tool checks it in the generated code.' }
+  secCol: { target: 'column', role: null, rule: true, label: 'rule in words', doc: 'A rule in words. The review turns it into an exact rule, and a builder into code, once.', arg: 'words' }
+};
+// The decorators that the language had and has no more, each with what the message of K138 says of it: what it asked for is now always done.
+const GONE_DECORATORS = {
+  sqlParamsOnly: 'Parameterized SQL is now a fixed rule of every database, and the tool checks it in every build.',
+  scanForInjects: 'Every column of type text, email or url is now scanned for injections, with nothing written above it.'
 };
 const UNIT_TARGETS = { webpart: 1, page: 1, 'function': 1, service: 1, 'entry': 1 };
 
@@ -982,13 +1046,14 @@ const MESSAGES = {
   K122: { kinds: 'error', about: 'A value of a data shape leaves out fields that the shape requires.' },
   K123: { kinds: 'error', about: 'A ready-made data shape is written without `WebpartsCommon.` in front.' },
   K130: { kinds: 'error', about: 'A rule above a column does not fit the type of the column.' },
-  K131: { kinds: 'error', about: 'A rule has a value that cannot be used: a pattern that is not a pattern, that browser and server read differently, or is too long, too deep or can be slow; a count that is not a whole number; a minimum above the maximum; a value @scanForInjects does not take.' },
-  K132: { kinds: 'error', about: 'The same rule is written twice above one column or one database.' },
-  K133: { kinds: 'error', about: 'A rule of a column, or a protection of a database, is written above something else.' },
+  K131: { kinds: 'error', about: 'A rule has a value that cannot be used: a pattern that is not a pattern, that browser and server read differently, or is too long, too deep or can be slow; a count that is not a whole number; a minimum above the maximum.' },
+  K132: { kinds: 'error', about: 'The same rule is written twice above one column.' },
+  K133: { kinds: 'error', about: 'A rule of a column is written above something else.' },
   K134: { kinds: 'error', about: 'A value that the source writes in an add line does not meet a rule of its column.' },
   K135: { kinds: 'warning', about: 'A column has a pattern that can repeat without a limit, and no largest length.' },
   K136: { kinds: 'error', about: 'A field of a form is written to two columns whose rules no value can meet together.' },
   K137: { kinds: 'error', about: 'A value of a form is written to a column with rules by a road on which the form cannot hold them.' },
+  K138: { kinds: 'error', about: 'A decorator that Kavana no longer has: what it asked for is now always done.' },
   K200: { kinds: 'error', about: 'An interface that is not declared anywhere.' },
   K201: { kinds: 'error', about: 'A webpart implements an interface and has no `on` line for one of its signals.' },
   K202: { kinds: 'error', about: 'An `on` line names a signal that no interface of the webpart has.' },
@@ -1008,7 +1073,7 @@ const MESSAGES = {
   K300: { kinds: 'warning', about: 'A name between `{ }` inside a description matches nothing that the place can see.' },
   K301: { kinds: 'warning', about: 'Something is empty: a description with no words, a form that nothing happens after, or a function that does nothing yet.' },
   K310: { kinds: 'unclear', about: 'The review could not read an intent from a human line. The line `unclear:` says why. A build stops here until the human line is written anew.' },
-  K311: { kinds: 'info', about: 'A description has no intent line yet. The review writes it in stage 2.' },
+  K311: { kinds: 'info', about: 'A description has no intent line yet, or a text column has no pattern yet. The review writes it in stage 2.' },
   K320: { kinds: 'error', about: 'A description has no human line.' },
   K321: { kinds: 'error', about: 'A description has both an intent line and an `unclear` line.' },
   K322: { kinds: 'info', about: 'A description has more agent lines than the limit. The review joins lines or drops one.' },
@@ -1089,7 +1154,7 @@ const OLD_WORDS = {
 // A name from the source is looked up in these tables as it is written. A table without a prototype holds only
 // its own names, so a webpart that is called constructor or toString is found in none of them.
 function ownNamesOnly() { for (let i = 0; i < arguments.length; i++) Object.setPrototypeOf(arguments[i], null); }
-ownNamesOnly(SCALARS, SPECIAL_TYPES, ENUMS, DATA_LIB, PARTS, WORD_KEYS, DECORATORS, UNIT_TARGETS, THEME_KEYS, BUILTIN_ACTIONS, BUILTIN_VALUES, TABLE_OPS, KEYWORD_DOCS, OLD_WORDS);
+ownNamesOnly(SCALARS, SPECIAL_TYPES, ENUMS, DATA_LIB, PARTS, WORD_KEYS, DECORATORS, GONE_DECORATORS, UNIT_TARGETS, THEME_KEYS, BUILTIN_ACTIONS, BUILTIN_VALUES, TABLE_OPS, KEYWORD_DOCS, OLD_WORDS);
 // a map from names of the source to anything, for the same reason
 function nameMap(o) { return Object.assign(Object.create(null), o || {}); }
 const FONT_HINTS = ['Inter', 'Rubik', 'Heebo', 'Assistant', 'Fraunces', 'Playfair Display', 'IBM Plex Sans', 'Space Grotesk', 'Nunito', 'Lora'];
@@ -2319,17 +2384,16 @@ const KIND_WORD = { webpart: 'webpart', 'interface': 'interface', data: 'data sh
 ownNamesOnly(STRINGY, NUMERIC, KIND_LABEL, KIND_WORD);
 
 // ---------------------------------------------------------------- THE RULES OF A COLUMN (decision 37)
-// TEXTUAL: the types that hold a text for a rule. A pattern, a scan and a count of characters are for these.
+// TEXTUAL: the types that hold a text for a rule. A pattern and a count of characters are for these, and every column of one of them is scanned.
 const TEXTUAL = { text: 1, email: 1, url: 1 };
 ownNamesOnly(TEXTUAL);
-// The message of K133: one of the six decorators of a rule stands where it cannot. kind is what it stands above,
+// The message of K133: one of the four decorators of a rule stands where it cannot. kind is what it stands above,
 // written without "a": column, table, field of a data shape, function, page. at holds the names that a message uses.
 function misplacedRule(d, kind, at) {
   const n = '@' + d.name, a = (/^[aeiou]/.test(kind) ? 'an ' : 'a ') + kind;
   at = at || {};
-  if (d.name === 'sqlParamsOnly') return n + ' goes above a database, not above ' + a + '.';
   if (kind === 'field of a data shape') return n + " is a rule of a column of a table. '" + at.field + "' is a field of the data shape " + at.shape + ': write the rule above the column that the field is written to.';
-  if (kind === 'table') return d.name === 'scanForInjects' ? n + ' goes above a database or above one column, not above the table ' + at.table + '.' : n + ' is a rule of a column: write it above a column, not above the table ' + at.table + '.';
+  if (kind === 'table') return n + ' is a rule of a column: write it above a column, not above the table ' + at.table + '.';
   return n + ' is a rule of a column of a table: it cannot stand above ' + a + '.';
 }
 // What is wrong with the pattern of @regex, checked in this order (section 4 of the design): it is empty, it is more than 1000
@@ -2501,11 +2565,11 @@ function parsePattern(pattern) {
         const c = cs[i];
         if (c === '(') {
             const at = i; i++;
-            let look = false;
-            if (cs[i] === '?') { look = cs[i + 1] === '=' || cs[i + 1] === '!'; i += 2; }
+            let look = false, neg = false;        // neg: a look ahead that says "not", which slowRepeats reads
+            if (cs[i] === '?') { look = cs[i + 1] === '=' || cs[i + 1] === '!'; neg = cs[i + 1] === '!'; i += 2; }
             const body = alt();
             i++;                                  // the closing bracket
-            return look ? { t: 'look', body } : { t: 'group', body, at };
+            return look ? { t: 'look', body, neg } : { t: 'group', body, at };
         }
         if (c === '[') {
             let j = i + 1;
@@ -2781,6 +2845,199 @@ function repeatProblem(pattern, note) {
     return found;
 }
 // <<< the rule of the repeating group
+
+// A pattern that the rule above lets through can still be slow on a long value: the engine tries the same text again and again,
+// as with two repeats that can take the same text one after the other, or with a look ahead inside a repeat that reads far in
+// every round. The shape of a pattern does not tell this well. So the tool matches the pattern as the server does, by going back
+// and trying again, against values that are made to be hard for it, counts the steps, and looks at how the count grows with the
+// length of the value. No clock and no chance: the same pattern always gets the same answer.
+const SLOW_STEPS = 1e8;      // the most steps that the longest value may take; a step is one part of the pattern tried at one place
+const SLOW_RUN = 2e7;        // the most steps of one value that is tried (most are short): a pattern that takes more is slow
+const SLOW_BUDGET = 1e8;     // the most steps that are spent on one pattern: one that takes more to judge is refused
+const SLOW_LENGTH = 100000;  // the longest value that is judged
+
+// max: the number of the @max of the column, or null. The pattern has passed patternProblem.
+function slowRepeats(pattern, max) {
+  const tree = parsePattern(pattern);
+  // the pattern as a program for the matcher below; signs that are written alike have one number
+  const program = [], kinds = [];
+  let loops = 0, counts = 0;
+  const kindOf = function (n) { const at = kinds.indexOf(n.c); return at < 0 ? kinds.push(n.c) - 1 : at; };
+  const oneSign = function (n) { return n.t === 'sign' ? n : n.t === 'group' ? oneSign(n.body) : n.t === 'seq' && n.items.length === 1 ? oneSign(n.items[0]) : null; };
+  const put = function (op, a, b, c, d) { return program.push({ op: op, a: a, b: b, c: c, d: d }) - 1; };
+  (function compile(n) {
+    if (n.t === 'sign') put('sign', kindOf(n));
+    else if (n.t === 'group') compile(n.body);
+    else if (n.t === 'seq') n.items.forEach(compile);
+    else if (n.t === 'alt') {
+      const ends = [];
+      n.items.forEach(function (item, k) {
+        const fork = k < n.items.length - 1 ? put('fork') : -1;
+        compile(item);
+        if (fork >= 0) { ends.push(put('jump')); program[fork].a = program.length; }
+      });
+      ends.forEach(function (at) { program[at].a = program.length; });
+    } else if (n.t === 'look') {
+      const at = put('look', n.neg);
+      compile(n.body);
+      put('found');
+      program[at].b = program.length;
+    } else if (n.t === 'rep') {
+      counts += n.max === Infinity ? n.min : n.max;
+      const sign = oneSign(n.item);
+      if (sign) { put('run', kindOf(sign), n.min, n.max, sign.c.src === '.'); return; }
+      const loop = loops++;
+      put('loop', loop);
+      const enter = put('jump'), body = program.length;
+      compile(n.item);
+      program[enter].a = program.length;
+      put('again', loop, body, n);
+    }
+  })(tree);
+  put('end');
+
+  // The characters of the values: one for each way in which the signs take and do not take a character. In a value a character
+  // is its number here, accepts[sign][number] says whether the sign takes it, and often[number] how many signs do.
+  const accepts = kinds.map(function () { return []; }), often = [], ways = new Set();
+  const probes = Array.from('a1 A.,-_<>/!?@"\';:#&()+=\n\x01', function (c) { return c.codePointAt(0); });
+  kinds.reduce(function (all, k) { return all.concat(Array.from(edgesOf(k.src))); }, probes).forEach(function (cp) {
+    const row = kinds.map(function (k) { return (k.plain ? k.src.codePointAt(0) === cp : takes(k, cp)) ? 1 : 0; }), way = row.join('');
+    if (ways.has(way)) return;
+    ways.add(way);
+    row.forEach(function (yes, k) { accepts[k].push(yes); });
+    often.push(row.reduce(function (sum, yes) { return sum + yes; }, 0));
+  });
+  const byOften = often.map(function (v, c) { return c; }).sort(function (a, b) { return often[b] - often[a]; });
+  const main = byOften.slice(0, 16);                                                  // the characters that many signs take
+
+  // the shortest text that a part takes
+  const least = function (n) {
+    if (n.t === 'sign') return [accepts[kindOf(n)].indexOf(1)];
+    if (n.t === 'group') return least(n.body);
+    if (n.t === 'seq') return n.items.reduce(function (out, it) { return out.concat(least(it)).slice(0, 2000); }, []);
+    if (n.t === 'alt') return n.items.map(least).reduce(function (a, b) { return b.length < a.length ? b : a; });
+    let out = [];
+    if (n.t === 'rep') for (let k = 0, one = least(n.item); k < n.min && one.length && out.length < 2000; k++) out = out.concat(one);
+    return out;
+  };
+  // Where a value can get hard: before each repeat and look ahead (starts, the shortest way there), and what is written there
+  // again and again (pumps): one character, two, one round of a repeat, and the text of a look ahead with and without its end.
+  // refused: what a "not" look ahead refuses, with what leads to it. needed: what the other look aheads ask for, all together.
+  const starts = [[]], pumps = main.map(function (c) { return [c]; }), pairs = [], refused = [];
+  let needed = [];
+  const add = function (list, text, most) { if (text.length && list.length < most && !list.some(function (x) { return String(x) === String(text); })) list.push(text); };
+  (function reach(n, before, near) {      // near: the way from the start of this round of a repeat
+    if (n.t === 'group') reach(n.body, before, near);
+    else if (n.t === 'alt') n.items.forEach(function (it) { reach(it, before, near); });
+    else if (n.t === 'seq') n.items.forEach(function (it) {
+      reach(it, before, near);
+      const text = least(it);
+      before = before.concat(text).slice(0, 2000); near = near.concat(text).slice(0, 2000);
+    });
+    else if (n.t === 'rep' || n.t === 'look') {
+      const part = n.t === 'rep' ? n.item : n.body, text = least(part);
+      if (n.neg) refused.push(near.concat(text));
+      else if (n.t === 'look') needed = needed.concat(text).slice(0, 2000);
+      add(starts, before, 6);
+      add(pumps, text, 40);
+      add(pumps, text.slice(0, -1), 40);
+      reach(part, before, n.t === 'rep' ? [] : near);
+    }
+  })(tree, [], []);
+  if (needed.length) starts.splice(1, 0, needed);
+  main.slice(0, 12).forEach(function (a) { main.slice(0, 12).forEach(function (b) { if (a !== b) pairs.push([a, b]); }); });
+
+  // The steps that the engine takes on a value, Infinity when more than SLOW_RUN. The stack holds three numbers for each thing
+  // to go back to: (place in the program, position, lowest position) is another way on, and (~loop, round, position) sets a
+  // repeated group back as it was.
+  let spent = 0, matched = false;
+  const steps = function (value) {
+    const stack = [], round = [], from = [], end = value.length;
+    let used = 0;
+    const match = function (pc, pos) {
+      const base = stack.length;
+      for (;;) {
+        if (++used > SLOW_RUN) return false;
+        const i = program[pc];
+        switch (i.op) {
+          case 'sign': if (pos < end && accepts[i.a][value[pos]]) { pc++; pos++; continue; } break;
+          case 'run': {       // a repeat of one sign takes all that it can, and gives back one place each time what follows fails
+            const low = pos + i.b, high = Math.min(end, pos + i.c);
+            let to = i.d ? Math.max(pos, high) : pos;     // the server jumps over a repeat of ".", which takes every character
+            if (!i.d) { while (to < high && accepts[i.a][value[to]]) to++; used += to - pos; }
+            if (to < low) break;
+            if (to > low) stack.push(pc + 1, to - 1, low);
+            pc++; pos = to; continue;
+          }
+          case 'fork': stack.push(i.a, pos, pos); pc++; continue;
+          case 'jump': pc = i.a; continue;
+          case 'look': if (match(pc + 1, pos) === i.a) break; pc = i.b; continue;       // i.a: the look ahead says "not"
+          case 'found': stack.length = base; return true;
+          case 'loop': stack.push(~i.a, round[i.a], from[i.a]); round[i.a] = 0; from[i.a] = -1; pc++; continue;
+          case 'again': {     // before the first round of a repeated group, and after each
+            const loop = i.a, done = round[loop], rep = i.c;
+            if (done >= rep.min && (done >= rep.max || pos === from[loop])) { pc++; continue; }
+            if (done >= rep.min) stack.push(pc + 1, pos, pos);
+            stack.push(~loop, done, from[loop]); round[loop] = done + 1; from[loop] = pos; pc = i.b; continue;
+          }
+          case 'end': if (pos === end) return true; break;
+        }
+        for (;;) {            // go back to the newest place that has another way
+          if (stack.length === base) return false;
+          const low = stack.pop(), at = stack.pop(), to = stack.pop();
+          if (to < 0) { round[~to] = at; from[~to] = low; continue; }
+          if (at > low) stack.push(to, at - 1, low);
+          pc = to; pos = at; break;
+        }
+      }
+    };
+    matched = match(0, 0);
+    spent += used;
+    return used > SLOW_RUN ? Infinity : used;
+  };
+
+  // The ends of the values: nothing, and up to four on which the match fails, since a failing value makes the engine try every
+  // other way. Tried are what a "not" look ahead refuses, then one character (rare ones first), then two, for no one character
+  // ends free text badly and <a does. They are tried behind the shortest text of the pattern and a run of its most usual
+  // character, longer than the counts, so that a count at the start cannot take the end in.
+  const tails = [[]], before = least(tree).concat(Array(Math.min(counts, 2000) + 32).fill(main[0]));
+  const ends = refused.concat(byOften.slice().reverse().map(function (c) { return [c]; }), pairs);
+  for (let k = 0; k < ends.length && tails.length < 5; k++) {
+    if (steps(before.concat(ends[k])) === Infinity || spent > SLOW_BUDGET) return true;
+    if (!matched) tails.push(ends[k]);
+  }
+
+  // Whether the steps become too many when a pump is written `room` times, the most that fit into a value. stepsFor(times) counts
+  // them. Three short values do when the count grows as the length does and stays small. Else two values that are longer than
+  // every count of the pattern (`past` times the pump) show how it grows. The pump is written `few` times or a multiple of
+  // that, so that every value tried has a length that 2, 3, 4, 5 and 6 divide: rounds of a repeat then end alike in each.
+  const gcd = function (a, b) { return b ? gcd(b, a % b) : a; };
+  const tooMany = function (stepsFor, room, few, past) {
+    if (room <= 4 * few) return stepsFor(room) > SLOW_STEPS;
+    const a = stepsFor(few), b = stepsFor(2 * few), c = stepsFor(4 * few);
+    if (c - b <= 2.2 * (b - a) + 16 && c * (room / (4 * few)) <= SLOW_STEPS) return false;
+    if (room <= 2 * past) return stepsFor(room) > SLOW_STEPS;
+    const x = stepsFor(past), y = stepsFor(2 * past);
+    return y > SLOW_STEPS || y * Math.pow(room / (2 * past), Math.max(0, Math.log2(y / x))) > SLOW_STEPS;
+  };
+  const longest = Math.min(max || SLOW_LENGTH, SLOW_LENGTH), pastCounts = Math.max(256, 2 * Math.min(counts, 2000) + 64);
+  for (let s = 0; s < starts.length; s++) {
+    for (const pump of s < 2 ? pumps.concat(pairs) : pumps) {
+      for (const tail of tails) {
+        const room = Math.floor((longest - starts[s].length - tail.length) / pump.length);
+        if (room < 0) continue;
+        const stepsFor = function (times) {
+          const value = starts[s].slice();
+          for (let k = 0; k < times; k++) value.push.apply(value, pump);
+          return steps(value.concat(tail));
+        };
+        const few = 60 / gcd(pump.length, 60);
+        if (tooMany(stepsFor, room, few, few * Math.ceil(pastCounts / (few * pump.length))) || spent > SLOW_BUDGET) return true;
+      }
+    }
+  }
+  return false;
+}
 // ---- the check of one value (sections 3 and 5 of the design). Pure: it holds the meaning of a rule, the same in every layer.
 // The types whose value is a text. The rest of the types that a rule is written for are NUMERIC and bool.
 const TEXT_TYPES = { text: 1, email: 1, url: 1, date: 1, image: 1, color: 1 };
@@ -2805,7 +3062,7 @@ function malformedText(text) {
 }
 // The names of the rules that a value fails, in the order of section 3: required or type (and then nothing else is
 // checked), or email, url, min, max, regex. [] when the value passes. The scan and the rule in words are not checked here: only
-// the server holds them, as functions that a builder wrote from an intent line (decision 38), and the tool judges no value by them.
+// the server holds them, the scan as the one fixed pattern of its ready-made check and a rule in words as a function that a builder wrote.
 // entry is { type, required, rules }, the rules as the file of rules holds them: { rule: 'min', value: 2, counts: 'characters' }.
 // The list of rules is the only source: a type of email or url adds no rule by itself (the tool always names it).
 function ruleFailures(entry, value) {
@@ -2846,63 +3103,22 @@ function ruleInWords(rule) {
     case 'regex': return 'the pattern ' + r.value;
     case 'email': return 'an e-mail address';
     case 'url': return 'a web address';
-    case 'scan': return 'a scan in words';
+    case 'scan': return 'a scan for injections';
     case 'words': return 'a rule in words';
   }
   return String(r.rule);
 }
-// Whether a database has the two protections, from the decorators above it. database is the name of the database
-// as the tool holds it (a database of a library carries its library: Lights.Readings).
-function databaseProtection(A, database) {
-  const d = A.decls.get(database);
-  const decs = d && d.kind === 'database' ? d.node.decorators || [] : [];
-  const has = function (nm) { return decs.some(function (x) { return x.name === nm; }); };
-  return { sqlParamsOnly: has('sqlParamsOnly'), scanForInjects: has('scanForInjects') };
+// Whether a column still has to get its pattern from the review: a column of type text with no @regex above it. The type email or url is
+// a pattern by itself, and a pattern that stands above the column, whoever wrote it, is the pattern of the column.
+function waitsForPattern(col) {
+  return !!col && !!col.name && !!col.type && col.type.name === 'text' && !col.type.list && !(col.decorators || []).some(function (d) { return d.name === 'regex'; });
 }
-// ---- the scan of a column (decision 38)
-// @scanForInjects is a rule in words, and the human line of its description is the sentence SCAN_SENTENCE, built into the language:
-// no person writes it, and the source holds it nowhere. Above a column the decorator stands bare or with one block of lines (intent,
-// agent, unclear: no human line). Above a database it stands bare, and it means that every column of type text, email or url of every
-// table of that database has a scan. The two messages of K131 for a value that the decorator does not take:
-const SCAN_OWN_WORDS = 'The sentence of @scanForInjects is built into the language, so it takes no words of yours. Write @scanForInjects alone: the review writes its intent line. For a rule in your own words use @secCol.';
-const SCAN_ABOVE_DATABASE = 'Above a database @scanForInjects takes no value. The intent line of each column stands above that column.';
-// The description of a scan: the lines of the block that the source holds (null for a scan that has none) and the sentence as its human
-// line. The description has no tokens for that line: it is not in the source, so nothing is read from it, checked in it or written
-// over it. s and e are the place where the scan stands in the source.
-function scanWords(block, s, e) {
-  const human = { kind: 'str', value: SCAN_SENTENCE, tok: null, s: s, e: s };
-  // isScan: whoever writes a description anew writes this one without a human line
-  if (block) return Object.assign({}, block, { human: human, isScan: true });
-  return { kind: 'words', short: false, human: human, intent: null, agent: null, agents: [], decisions: null, unclear: null, entries: [], s: s, e: e, closed: true, isScan: true };
-}
-// The scan of one column of a table, or null when the column is not scanned. Only a column of type text, email or url (not a list) can
-// be scanned. A column is scanned when it has @scanForInjects itself, or when its database has it. col is the column of the syntax
-// tree (the answer is kept on A, so that the check, the units and the review all read the same description). Gives
-//   { deco, via, valid, words, block, s, e }
-//   deco   the decorator above the column; null when only the database covers the column
-//   via    'database' when only the database covers it, otherwise ''
-//   valid  false when the decorator holds a value that K131 or K103 refused: it is no description then, and words is null
-//   words  the description (scanWords); for a scan that waits it has no intent line
-//   block  the block that the source holds, or null (a bare decorator, a decorator above the database)
-//   s, e   where the scan stands: the decorator, or the name of the column when only the database covers it
-function scanOf(A, table, col) {
-  const t = col && col.type;
-  if (!t || t.list || !TEXTUAL[t.name]) return null;
-  if (!A.scans) A.scans = new Map();
-  if (A.scans.has(col)) return A.scans.get(col);
-  const own = (col.decorators || []).find(function (d) { return d.name === 'scanForInjects'; }) || null;
-  const decl = A.decls.get(table);
-  let r = null;
-  if (own) {
-    const v = own.args.length === 1 ? own.args[0].value : null;
-    if (!own.args.length) r = { deco: own, via: '', valid: true, words: scanWords(null, own.s, own.e), block: null, s: own.s, e: own.e };
-    else if (v && v.kind === 'words' && !v.short && !v.human) r = { deco: own, via: '', valid: true, words: scanWords(v, v.s, v.e), block: v, s: own.s, e: own.e };
-    else r = { deco: own, via: '', valid: false, words: null, block: null, s: own.s, e: own.e };
-  } else if (col.nameTok && decl && decl.db && databaseProtection(A, decl.db).scanForInjects) {
-    r = { deco: null, via: 'database', valid: true, words: scanWords(null, col.nameTok.s, col.nameTok.e), block: null, s: col.nameTok.s, e: col.nameTok.e };
-  }
-  A.scans.set(col, r);
-  return r;
+// Whether the pattern above a column of a table is one that the review wrote: it stands right under a comment of the review, as patternEdit writes it.
+function patternOfReview(A, table, col) {
+  const d = A.decls.get(table), rx = (col.decorators || []).find(function (x) { return x.name === 'regex'; });
+  if (!d || !rx) return false;
+  const text = A.files[d.file].text, ls = text.lastIndexOf('\n', rx.s - 1) + 1;
+  return ls > 0 && !text.slice(ls, rx.s).trim() && text.slice(text.lastIndexOf('\n', ls - 2) + 1, ls).trim().indexOf(REVIEW_COMMENT) === 0;
 }
 // One column as the file of rules holds it (section 7 of the design): its name, its type as it is written (no ?),
 // whether it is required, and its rules in the order of section 6: the type rule, min, max, regex, scan, words.
@@ -2922,8 +3138,7 @@ function columnEntry(A, table, col) {
   if (hi) rules.push({ rule: 'max', value: hi.value, counts: textual ? 'characters' : 'value' });
   const rx = textual ? one('regex', 'str') : null;
   if (rx) rules.push({ rule: 'regex', value: rx.value });
-  const decl = A.decls.get(table);
-  if (textual && (first('scanForInjects') || (decl && decl.db && databaseProtection(A, decl.db).scanForInjects))) rules.push({ rule: 'scan' });
+  if (textual) rules.push({ rule: 'scan' });      // every text is scanned: the source says nothing about it
   if (secColWords(first('secCol'))) rules.push({ rule: 'words' });
   return { name: col.name, type: t.name + (t.list ? '[]' : ''), required: !t.optional, rules: rules };
 }
@@ -3063,9 +3278,10 @@ function reachOf(A, withCalls) {
     if (!r) { const list = columnsOf(A, table), byName = new Map(); list.forEach(function (c) { if (!byName.has(c.name)) byName.set(c.name, c); }); r = { list: list, byName: byName }; colCache.set(table, r); }
     return r;
   };
-  const ruled = function (table, col) {        // the column is there and has rules
+  // the column is there and has rules of its own. The scan, which every text column has, and a pattern that the review wrote do not count: nobody asked for them, and the server holds them on every road
+  const ruled = function (table, col) {
     const k = table + '|' + col; let r = ruleCache.get(k);
-    if (r === undefined) { const c = colsC(table).byName.get(col); r = !!c && columnEntry(A, table, c).rules.length > 0; ruleCache.set(k, r); }
+    if (r === undefined) { const c = colsC(table).byName.get(col); r = !!c && columnEntry(A, table, c).rules.some(function (x) { return x.rule !== 'scan' && !(x.rule === 'regex' && patternOfReview(A, table, c)); }); ruleCache.set(k, r); }
     return r;
   };
   const isShape = function (t) { if (!t || t.list) return false; const k = typeKind(A, t.name); return k === 'data' || k === 'libdata'; };
@@ -3281,8 +3497,9 @@ function hasServerSide(x) {
 // as a function of a form is: a function that takes the shape with other values, or takes a list of it, is not.
 function rulesFileText(A) {
   const shapes = nameMap(), tables = nameMap(), callbacks = nameMap(), named = new Set();
-  shapeRules(A, true).forEach(function (s) { shapes[s.name] = s.fields.map(function (f) { return { field: f.name, type: f.type, required: f.required, rules: f.rules }; }); });
-  tableRules(A).forEach(function (t) { tables[t.name] = t.columns.map(function (c) { return { column: c.name, type: c.type, required: c.required, rules: c.rules }; }); });
+  const label = function (o, name) { const w = A.heLabel && A.heLabel(name); if (w) o.label = w; return o; };   // hebrew: the word that a form shows
+  shapeRules(A, true).forEach(function (s) { shapes[s.name] = s.fields.map(function (f) { return label({ field: f.name, type: f.type, required: f.required, rules: f.rules }, f.name); }); });   // hebrew
+  tableRules(A).forEach(function (t) { tables[t.name] = t.columns.map(function (c) { return label({ column: c.name, type: c.type, required: c.required, rules: c.rules }, c.name); }); });   // hebrew
   (A.forms || []).forEach(function (f) { f.callbacks.forEach(function (fk) { named.add(fk); }); });
   handOvers(A).forEach(function (h) { named.add(h.fn); });
   A.decls.forEach(function (d, name) {
@@ -3329,15 +3546,18 @@ function engineConstraints(engine, column) {
 // no file: A.wantedLibs lists the folders that it still needs, and the caller reads them and analyzes again.
 // unread: the files that the caller could not read because they are not UTF-8, by name, each with what was found
 // in it. Such a file is an error of stage 1 (K003), and its text counts as empty.
+// opts.existing: the source describes code that is there already, and Kavana does not build it. No column waits for a
+// pattern of the review, and the warnings about sign-in do not say that something will be built.
 function analyze(files, side, libs, unread, opts) {
   const notRead = function (n) { return unread && Object.prototype.hasOwnProperty.call(unread, n) ? String(unread[n] || '') || 'its bytes are not UTF-8' : null; };
   const own = Object.keys(files);
   const names = own.slice();   // every file: the project's own, and then the files of the libraries that it reaches
   const A = { files: {}, order: names, side: side || {}, wanted: [], decls: new Map(), imports: nameMap({ '': nameMap() }), libs: nameMap(), wantedLibs: [], library: null, reached: new Set(), website: null, pages: new Map(), refs: [], defs: [],
     stack: { frontend: null, backend: null, style: null, extras: [] }, used: new Set(), sig: new Map(),
-    words: [], links: [], forms: [], clicks: [], tableUse: [], unread: [], flows: [], scans: new Map(), apis: [] };
+    words: [], links: [], forms: [], clicks: [], tableUse: [], unread: [], flows: [], noPattern: [], apis: [] };
   // what the caller gave, kept so that the source can be read again in the same way after an answer of the review
   A.input = { libs: libs || null, unread: unread || null, opts: opts || null };
+  if (opts && opts.existing) A.existing = true;
   for (const f of own) {
     const bad = notRead(f);
     const r = parse(bad ? '' : files[f]);
@@ -3353,6 +3573,10 @@ function analyze(files, side, libs, unread, opts) {
   // a library that this scope may name: the ready-made one, or one that it takes in with import
   const libOf = function (sc, n) { return n === LIB_NAME ? LIB_NAME : (A.imports[sc] && A.imports[sc][n] ? n : null); };
   function D(f, s, e, sev, code, msg, fix) { A.files[f].diags.push({ s: s, e: Math.max(e, s + 1), sev: sev, code: code, msg: msg, fix: fix || null }); }
+  // How the warnings about sign-in end. In a project that describes existing code Kavana builds nothing, so they must not
+  // say that sign-in waits to be built. K402: thing is what asks for sign-in. K403 and K404: there is no @auth.
+  const signInAsked = function (thing) { return A.existing ? '. Kavana describes the sign-in of the existing code, and did not build or check it.' : ', and sign-in is not built yet. A project with this ' + thing + ' can be checked and reviewed. It cannot be built.'; };
+  const signInMissing = A.existing ? 'The source shows no sign-in here: check that the existing code has none.' : 'There is no sign-in yet.';
   function ref(f, s, e, kind, name, target, data) { A.refs.push({ file: f, s: s, e: e, kind: kind, name: name, target: target || null, data: data || null }); }
   function def(f, tok, kind, name, node, extra) { const d = { file: f, s: tok.s, e: tok.e, kind: kind, name: name, node: node }; if (extra) Object.assign(d, extra); A.defs.push(d); }
   function tgt(f, tok) { return tok ? { file: f, s: tok.s, e: tok.e } : null; }
@@ -3428,11 +3652,24 @@ function analyze(files, side, libs, unread, opts) {
     D(f, x.s, x.e, 'error', 'K214', '@' + x.name + ' stands above a table, a database, an api, or one entry of an api.');
     return true;
   }
+  // A decorator that the language no longer has (K138). It is an error and not a warning: whoever wrote it, or a block inside it, has to see
+  // that it does nothing any more. The fix takes the decorator out, with its line when nothing else stands on it. true when d is one.
+  function goneDecorator(d, f) {
+    const says = GONE_DECORATORS[d.name];
+    if (!says) return false;
+    const text = A.files[f].text, ls = text.lastIndexOf('\n', d.s - 1) + 1, nl = text.indexOf('\n', d.e), le = nl < 0 ? text.length : nl;
+    let s = d.s, e = d.e;
+    if (/^[ \t\r]*$/.test(text.slice(e, le))) { while (s > ls && /[ \t]/.test(text[s - 1])) s--; if (s === ls && nl >= 0) e = nl + 1; }
+    else while (/[ \t]/.test(text[e])) e++;
+    D(f, d.s, d.e, 'error', 'K138', '@' + d.name + ' is no longer part of Kavana. ' + says + ' Delete the decorator' + (d.args.length ? ' with its block: nothing reads it any more. The review writes a pattern above the column in its place. A rule in your own words is @secCol("...")' : '') + '.',
+      { type: 'replace', s: s, e: e, text: '', title: 'Delete @' + d.name });
+    return true;
+  }
   function lineDecorators(n, f, what) {
     const notes = [];
     (n.decorators || []).forEach(function (x) {
       if (DECORATORS[x.name] && DECORATORS[x.name].target === 'any') { notes.push(x); return; }
-      if (restWordElsewhere(x, f)) return;
+      if (goneDecorator(x, f) || restWordElsewhere(x, f)) return;
       if (DECORATORS[x.name] && DECORATORS[x.name].rule) { D(f, x.s, x.e, 'error', 'K133', misplacedRule(x, what.replace(/^an? /, ''))); return; }
       D(f, x.s, x.e, 'warning', 'K032', '@' + x.name + ' says nothing above ' + what + '. A decorator stands above the thing that it describes, such as a website, a page, a webpart or a database. Only @note, a note for readers, may stand above any declaration.');
     });
@@ -3953,12 +4190,9 @@ function analyze(files, side, libs, unread, opts) {
     }
   }
   // A description is always three lines. Stage 1 checks its shape; stage 2 (the agent) writes the intent.
-  // opts.scan: the description is the scan of a column (decision 38). Its human line is the sentence of the language, so no one
-  // can rewrite it: the messages do not tell to, and a message that waits has no quick fix that would write a human line.
   // opts.asks: the description is the words of a webpart, of a when or of an on: it may name an api entry (K218 says it for every other description).
   function checkWords(w, ctx, what, opts) {
     if (!w) return;
-    const scan = opts && opts.scan ? opts.scan : null;
     const text = A.files[ctx.file].text;
     const ls = text.lastIndexOf('\n', w.s - 1) + 1; const indent = /^[ \t]*/.exec(text.slice(ls, w.s))[0];
     const human = wordsLine(w, 'human');
@@ -3983,14 +4217,14 @@ function analyze(files, side, libs, unread, opts) {
     }
     if (!w.short && !w.human) D(ctx.file, w.s, w.s + 1, 'error', 'K320', 'A description starts with the human line:  human: "what you want, in your own words"');
     else if (!human.trim()) D(ctx.file, w.human.s, w.human.e, 'warning', 'K301', 'Empty ' + (named ? what.slice(4) : what) + '. Say what you want in your own words.');
-    if (w.unclear && w.intent) D(ctx.file, w.unclear.s, w.unclear.e, 'error', 'K321', 'A description has either an intent or an unclear line, not both. ' + (scan ? 'Remove the unclear line, or the intent line.' : 'Fix the human line, then remove the unclear line.'));
+    if (w.unclear && w.intent) D(ctx.file, w.unclear.s, w.unclear.e, 'error', 'K321', 'A description has either an intent or an unclear line, not both. Fix the human line, then remove the unclear line.');
     const state = wordsState(w);
     if (state === 'unclear') {
       const k = w.entries.find(function (x) { return x.key === 'unclear'; });
-      D(ctx.file, k ? k.keyTok.s : w.s, w.unclear.e, 'error', 'K310', 'The agent could not find an intent here: ' + (w.unclear.value || 'no reason given') + (scan ? ' Write the intent line yourself, or delete this block so that the review writes it anew.' : ' Rewrite the human line, then remove this line.'));
+      D(ctx.file, k ? k.keyTok.s : w.s, w.unclear.e, 'error', 'K310', 'The agent could not find an intent here: ' + (w.unclear.value || 'no reason given') + ' Rewrite the human line, then remove this line.');
     } else if (state === 'pending' && human.trim()) {
       D(ctx.file, w.s, w.e, 'info', 'K311', 'Waiting for review: ' + (named ? what : 'this ' + what) + ' has no intent yet. The agent writes it in stage 2' + (opts && opts.entry ? ', from its name and the tables' : '') + '. You can also write it yourself.',
-        scan || w.fromName ? null : (function () { const r = wordsEditRange(text, w); return { type: 'words', s: r.s, e: r.e, lead: r.lead, human: human, raw: humanAsWritten(text, w), indent: indent, agent: agentLines(w) }; })());
+        w.fromName ? null : (function () { const r = wordsEditRange(text, w); return { type: 'words', s: r.s, e: r.e, lead: r.lead, human: human, raw: humanAsWritten(text, w), indent: indent, agent: agentLines(w) }; })());
     }
     // the agent line: one to three lines, one short decision on each. Longer ones are not an error: the review shortens them.
     const agents = w.agents || [];
@@ -4001,9 +4235,7 @@ function analyze(files, side, libs, unread, opts) {
       if (hasNonLatin(n.value)) D(ctx.file, n.s, n.e, 'warning', 'K330', 'Descriptions are written in English for now. Translation from other languages is on the roadmap.');
       if (k === 'intent' || k === 'agent') checkPlaceholders(n, ctx, opts);
     });
-    const entry = { file: ctx.file, node: w, state: state, unit: ctx.unit, what: what, agents: agentLines(w) };
-    if (scan) entry.scan = scan;
-    A.words.push(entry);
+    A.words.push({ file: ctx.file, node: w, state: state, unit: ctx.unit, what: what, agents: agentLines(w) });
   }
   function checkObject(v, typeName, ctx, opts) {
     const fs = fieldsOf(A, typeName);
@@ -4527,6 +4759,7 @@ function analyze(files, side, libs, unread, opts) {
   function checkDecorators(decs, target, f, named, at, allowAuth) {
     const roles = {}; let auth = false;
     for (const d of decs) {
+      if (goneDecorator(d, f)) continue;
       const spec = DECORATORS[d.name];
       if (!spec) { const m = dym(d.name, Object.keys(DECORATORS)); D(f, d.nameTok.s, d.nameTok.e, 'warning', 'K030', "Unknown decorator '@" + d.name + "'. It is passed to the agent as is." + m.text, m.name ? replaceFix(d.nameTok, m.name) : null); continue; }
       ref(f, d.nameTok.s, d.nameTok.e, 'decorator', d.name, null, spec);
@@ -4576,20 +4809,11 @@ function analyze(files, side, libs, unread, opts) {
           }
         }
       }
-      else if (d.name === 'scanForInjects') {
-        // decision 38. Above a database it takes no value. Above a column it takes none, or one block of lines of its own: intent, agent
-        // and unclear, with no human line, for the human line of a scan is the sentence of the language.
-        if (target === 'database') d.args.forEach(function (a) { if (a.value) D(f, a.value.s, a.value.e, 'error', 'K131', SCAN_ABOVE_DATABASE); });
-        else if (d.args.length) {
-          if (d.args.length > 1 || !v || (v.kind !== 'str' && v.kind !== 'words')) D(f, d.s, d.e, 'error', 'K103', '@scanForInjects takes no value, or one block of lines, for example @scanForInjects({ intent: "..." }).');
-          else if (v.kind === 'str' || v.human) D(f, v.s, v.e, 'error', 'K131', SCAN_OWN_WORDS);
-        }
-      }
       else if (d.args.length) D(f, d.s, d.e, 'warning', 'K104', '@' + d.name + ' takes no values.');
     }
     return roles;
   }
-  // ---- the rules above a column of a table, and the protections above a database (decision 37)
+  // ---- the rules above a column of a table (decision 37)
   // The same decorator written twice above one thing: every one after the first (K132).
   function writtenTwice(decs, names, f, above) {
     names.forEach(function (nm) {
@@ -4598,7 +4822,7 @@ function analyze(files, side, libs, unread, opts) {
   }
   // Above a data shape, an interface or a var the tool looks at no decorator, except that a rule of a column does not belong there (K133).
   function checkRulePlaces(decs, kind, f) {
-    (decs || []).forEach(function (d) { const s = DECORATORS[d.name]; if (restWordElsewhere(d, f)) return; if (s && s.rule) D(f, d.s, d.e, 'error', 'K133', misplacedRule(d, kind)); });
+    (decs || []).forEach(function (d) { const s = DECORATORS[d.name]; if (goneDecorator(d, f) || restWordElsewhere(d, f)) return; if (s && s.rule) D(f, d.s, d.e, 'error', 'K133', misplacedRule(d, kind)); });
   }
   // What the decorators above one column ask of it. checkDecorators says what is wrong with a name, a place or the kind
   // of a value. Here the rule is held against the type of the column (K130), its value against the rule (K131), and
@@ -4606,24 +4830,22 @@ function analyze(files, side, libs, unread, opts) {
   function checkColumnRules(col, f, table) {
     const decs = col.decorators || [];
     checkDecorators(decs, 'column', f, null, { column: col.name });
-    // The scan of the column (decision 38): its own decorator, or the one above its database. It is a description like the rule in
-    // words, and it waits for its intent line in the unit of its table.
-    const sc = scanOf(A, table, col);
-    if (sc && sc.words) {
-      checkWords(sc.words, mkCtx(f, 'table', table, 'table:' + table), 'the scan of the column ' + table + '.' + col.name, { scan: sc });
-      // what the check read from the decisions file belongs to the lines that the source holds, which the clause of the scan prints
-      if (sc.block && sc.words.decisions) { sc.block.fileLines = sc.words.fileLines; sc.block.filePath = sc.words.filePath; sc.block.fileUnread = sc.words.fileUnread; }
+    // A text column with no pattern waits for the review, as a description with no intent line does: the review writes the pattern above it.
+    // Not in a project of existing code: the pattern would claim a rule that the code there does not hold.
+    if (waitsForPattern(col) && !A.existing) {
+      A.noPattern.push({ file: f, table: table, col: col });
+      D(f, col.nameTok.s, col.nameTok.e, 'info', 'K311', 'Waiting for review: the column ' + table + '.' + col.name + ' has no pattern yet. The agent writes one in stage 2, as @regex above the column, from what the source says about it. You can also write it yourself.');
     }
     if (!decs.length) return;
-    writtenTwice(decs, ['regex', 'min', 'max', 'secCol', 'scanForInjects'], f, "the column '" + col.name + "'");
+    writtenTwice(decs, ['regex', 'min', 'max', 'secCol'], f, "the column '" + col.name + "'");
     // A rule in words is a description: it waits for the review, in the unit of its table, like every description.
     const sw = secColWords(decs.find(function (x) { return x.name === 'secCol'; }));
     if (sw) checkWords(sw, mkCtx(f, 'table', table, 'table:' + table), 'the rule in words of the column ' + table + '.' + col.name);
     const ty = col.type && !col.type.list && typeKind(A, col.type.name) === 'scalar' ? col.type.name : null;
     if (!ty) return;     // a type that is not known, or a list, has its own message
     const textual = !!TEXTUAL[ty], numeric = !!NUMERIC[ty];
-    const fits = { regex: textual, scanForInjects: textual, min: textual || numeric, max: textual || numeric };
-    const wants = { regex: 'a column of type text, email or url', scanForInjects: 'a column of type text, email or url', min: 'a text (text, email, url) or a number (number, money, ms)', max: 'a text (text, email, url) or a number (number, money, ms)' };
+    const fits = { regex: textual, min: textual || numeric, max: textual || numeric };
+    const wants = { regex: 'a column of type text, email or url', min: 'a text (text, email, url) or a number (number, money, ms)', max: 'a text (text, email, url) or a number (number, money, ms)' };
     decs.forEach(function (d) {
       if (!DECORATORS[d.name] || !DECORATORS[d.name].rule || fits[d.name] === undefined || fits[d.name]) return;
       D(f, d.s, d.e, 'error', 'K130', '@' + d.name + " does not fit the column '" + col.name + "': it is for " + wants[d.name] + ', and this one is ' + ty + '.');
@@ -4646,7 +4868,8 @@ function analyze(files, side, libs, unread, opts) {
       if (pr) D(f, rx.s, rx.e, 'error', 'K131', patternSentence(pr));
       // a pattern that can repeat without a limit is slow on a long value: @max bounds it. The type email or url bounds the
       // length by itself, and a pattern that K131 refused is not looked at again.
-      else if (!first('max') && ty !== 'email' && ty !== 'url' && repeatsWithoutLimit(pat)) D(f, rx.s, rx.e, 'warning', 'K135', "The pattern of the column '" + col.name + "' can repeat without a limit, and the column has no @max: a long value can make the check slow. Add @max, which bounds it.");
+      // The pattern that the review wrote gets no such warning: nobody asked for it, and the review writes patterns that stay quick.
+      else if (!first('max') && ty !== 'email' && ty !== 'url' && repeatsWithoutLimit(pat) && !patternOfReview(A, table, col)) D(f, rx.s, rx.e, 'warning', 'K135', "The pattern of the column '" + col.name + "' can repeat without a limit, and the column has no @max: a long value can make the check slow. Add @max, which bounds it.");
     }
   }
   const needsServer = function (f, tok, what) {
@@ -4688,7 +4911,7 @@ function analyze(files, side, libs, unread, opts) {
       // Sign-in is not built yet (decision 17 leaves it to the first site with a server). The check
       // says so at once: a builder of such a page would have nothing to build it from.
       const au = pg.decorators.find(function (d) { return d.name === 'auth'; });
-      if (au) D(f, au.s, au.e, 'warning', 'K402', "The page '" + pg.name + "' asks for sign-in, and sign-in is not built yet. A project with this page can be checked and reviewed. It cannot be built.");
+      if (au) D(f, au.s, au.e, 'warning', 'K402', "The page '" + pg.name + "' asks for sign-in" + signInAsked('page'));
       const route = pageRoute(pg); const at = pg.routeTok || pg.nameTok;
       if (routes.has(route)) D(f, at.s, at.e, 'error', 'K050', 'Pages ' + routes.get(route) + ' and ' + pg.name + ' share the address "' + route + '".');
       else routes.set(route, pg.name);
@@ -4853,7 +5076,6 @@ function analyze(files, side, libs, unread, opts) {
     } else if (d.kind === 'database') {
       const rest = restApiKind(n.decorators);
       const roles = checkDecorators(n.decorators, 'database', f, null, null, !!rest);
-      writtenTwice(n.decorators, ['scanForInjects', 'sqlParamsOnly'], f, 'the database ' + name);
       n.engine = roles.engine || null;
       if (!roles.engine) D(f, n.nameTok.s, n.nameTok.e, 'warning', 'K401', 'No engine chosen for this database. Add a decorator such as @sqlite above it.', { type: 'insert', at: n.s, text: '@sqlite\n', title: 'Add @sqlite' });
       needsServer(f, n.nameTok, 'A database');
@@ -4971,8 +5193,8 @@ function analyze(files, side, libs, unread, opts) {
       if (!rest) return;
       const auth = authDeco(d.node.decorators) || (db && dbAuth.get(d.db));
       const bare = baseName(name);
-      if (!auth) D(d.file, d.node.nameTok.s, d.node.nameTok.e, 'warning', 'K403', 'The table ' + bare + ' has a REST API and no @auth: anyone who reaches the server can read, add, change and delete its rows. There is no sign-in yet.');
-      else D(d.file, auth.s, auth.e, 'warning', 'K402', "The table '" + bare + "' asks for sign-in, and sign-in is not built yet. A project with this table can be checked and reviewed. It cannot be built.");
+      if (!auth) D(d.file, d.node.nameTok.s, d.node.nameTok.e, 'warning', 'K403', 'The table ' + bare + ' has a REST API and no @auth: anyone who reaches the server can read, add, change and delete its rows. ' + signInMissing);
+      else D(d.file, auth.s, auth.e, 'warning', 'K402', "The table '" + bare + "' asks for sign-in" + signInAsked('table'));
     });
     // H: one message for an api block, at the word api, for the entries that have no @auth. K402: one for each entry that has one, at the decorator that gives it.
     apiBlocks.forEach(function (b) {
@@ -4980,11 +5202,11 @@ function analyze(files, side, libs, unread, opts) {
       const open = b.entries.filter(function (e) { return !blockAuth && !authDeco(e.decorators); }).map(function (e) { return e.name; });
       if (open.length) {
         const one = open.length === 1;
-        D(b.file, b.node.kwTok.s, b.node.kwTok.e, 'warning', 'K404', 'The api ' + (one ? 'entry ' : 'entries ') + (one ? open[0] : open.slice(0, -1).join(', ') + ' and ' + open[open.length - 1]) + (one ? ' has' : ' have') + ' no @auth: anyone who reaches the server can read what they give. There is no sign-in yet.');
+        D(b.file, b.node.kwTok.s, b.node.kwTok.e, 'warning', 'K404', 'The api ' + (one ? 'entry ' : 'entries ') + (one ? open[0] : open.slice(0, -1).join(', ') + ' and ' + open[open.length - 1]) + (one ? ' has' : ' have') + ' no @auth: anyone who reaches the server can read what they give. ' + signInMissing);
       }
       b.entries.forEach(function (e) {
         const a = authDeco(e.decorators) || blockAuth;
-        if (a) D(b.file, a.s, a.e, 'warning', 'K402', "The api entry '" + e.name + "' asks for sign-in, and sign-in is not built yet. A project with this api entry can be checked and reviewed. It cannot be built.");
+        if (a) D(b.file, a.s, a.e, 'warning', 'K402', "The api entry '" + e.name + "' asks for sign-in" + signInAsked('api entry'));
       });
     });
   }
@@ -5170,31 +5392,18 @@ function computeUnits(A) {
       finish({ id: 'data:' + name, kind: 'data', name: name, label: 'data ' + name, file: f, s: n.s, e: n.e, clauses: cl, contractText: cl.map(function (c) { return c.text; }).join(';'), node: n });
     } else if (d.kind === 'database') {
       const cl = [{ key: 'engine', label: 'Engine', text: n.engine || '', s: n.s, e: n.nameTok.e }, { key: 'tables', label: 'Tables', text: n.tables.filter(function (t) { return !lib || A.reached.has(lib + '.' + t.name); }).map(function (t) { return t.name; }).join(', '), s: n.s, e: n.s }];
-      // The protections of the database are one more clause, only when it has one. They are not part of the contract.
-      const prot = (n.decorators || []).filter(function (x) { return x.name === 'sqlParamsOnly' || x.name === 'scanForInjects'; });
-      if (prot.length) cl.push({ key: 'protection', label: 'Protection', text: decoText(prot), s: prot[0].s, e: prot[prot.length - 1].e });
       finish({ id: 'database:' + name, kind: 'database', name: name, label: 'database ' + name, file: f, s: n.s, e: n.e, clauses: cl, contractText: n.engine || '', node: n });
     } else if (d.kind === 'table') {
       // The text of a column starts with its decorators when it has any, so a changed rule changes this clause and the table is rebuilt.
       // A column with no decorator that counts keeps the text that it always had.
-      // A column that is scanned (decision 38) has one more clause, scan:<column>, right after its own: the scan is a description, and a
-      // description has a clause of its own, so that a changed intent line changes that clause and no other. The text of the clause of the
-      // column holds no scan decorator then. The text of the clause of the scan is the decorator as the source writes it above the column,
-      // or @scanForInjects when only the database has it. The sentence of the language is not part of it: no source holds it.
       const cl = [];
       n.columns.filter(function (x) { return x.name; }).forEach(function (x) {
-        const sc = scanOf(A, name, x);
-        const deco = decoText((x.decorators || []).filter(function (d) { return !sc || d !== sc.deco; }));
+        const deco = decoText(x.decorators || []);
         const c = { key: 'column:' + x.name, label: 'Column', text: (deco ? deco + ' ' : '') + x.name + ': ' + typeLabel(x.type) + (x.doc ? ' ' + JSON.stringify(x.doc) : ''), s: x.s, e: x.e };
         // the rule in words of the column is a description: the review, the check sheet and the decisions find it through the clause
         const sw = secColWords((x.decorators || []).find(function (d) { return d.name === 'secCol'; }));
         if (sw) c.words = sw;
         cl.push(c);
-        if (sc) {
-          const s = { key: 'scan:' + x.name, label: 'Scan', text: sc.deco ? decoText([sc.deco]) : '@scanForInjects', s: sc.s, e: sc.e };
-          if (sc.words) s.words = sc.words;
-          cl.push(s);
-        }
       });
       if (n.doc) cl.unshift({ key: 'about', label: 'About', text: n.doc, s: n.s, e: n.s });
       // A table with a REST API is a contract with the browser too: the word is the end of its contract, so that a unit that names the
@@ -5408,13 +5617,16 @@ function builtOfMapping(map, texts) {
 // one machine never do. The tool keeps a block of its own in the .gitignore of the project, between two marks;
 // every other line of that file is the user's, and stays as it is.
 const IGNORE_OPEN = '# >>> kavana', IGNORE_CLOSE = '# <<< kavana';
+// A project that describes existing code ("code": "existing") keeps out only the working files of Kavana: what its
+// own code installs and bundles is for the user to say, and no folder of its code is Kavana's to keep out.
 function ignoreBlock(settings, outName) {
+  const existing = !!settings && settings.code === 'existing';
   const L = [IGNORE_OPEN + '   (the Kavana tool writes the lines down to the closing mark; the rest of this file is yours)',
     '# The working files of one machine stay out of the repository. The review and the notes go in, with the Kavana files.',
-    '/.kavana/*', '!/.kavana/review.json', '!/.kavana/notes.json',
-    '# What installing and bundling make is not part of the project.',
-    'node_modules/', 'dist/'];
-  if (settings && settings.repository === 'kavana') L.push('# "repository": "kavana" in kavana.json: only the Kavana files go in. The generated code stays out, and its mapping with it.', '/' + outName + '/');
+    '/.kavana/*', '!/.kavana/review.json', '!/.kavana/notes.json'];
+  if (!existing) L.push('# What installing and bundling make is not part of the project.', 'node_modules/', 'dist/',
+    '# The database of the site holds what its visitors sent. It stays on the machine that runs the site.', '/data.sqlite', '/data.sqlite-journal', '/data.sqlite-shm', '/data.sqlite-wal');
+  if (!existing && settings && settings.repository === 'kavana') L.push('# "repository": "kavana" in kavana.json: only the Kavana files go in. The generated code stays out, and its mapping with it.', '/' + outName + '/');
   L.push(IGNORE_CLOSE);
   return L;
 }
@@ -5431,9 +5643,11 @@ function ignoreText(old, settings, outName) {
   while ((m = re.exec(old)) !== null && m[0] !== '') lines.push({ text: m[0].replace(/\r?\n$/, ''), s: m.index, e: m.index + m[0].length });
   const isOpen = function (l) { return l.text.indexOf(IGNORE_OPEN) === 0; }, isClose = function (l) { return l.text.indexOf(IGNORE_CLOSE) === 0; };
   // a line that the tool writes between its marks, whatever the settings are. The line that keeps the code out
-  // names a folder, so it is known by the comment above it.
-  const OWN = ignoreBlock({ repository: 'kavana' }, 'x').slice(1, -2);
-  const isOwn = function (i) { return OWN.indexOf(lines[i].text) >= 0 || (i > 0 && lines[i - 1].text === OWN[OWN.length - 1] && /^\/.+\/$/.test(lines[i].text)); };
+  // names a folder, so it is known by the comment above it. A project of existing code is given the first lines
+  // only, so a node_modules/ or the line of a folder that follows a block with no closing mark is the user's there.
+  const existing = !!settings && settings.code === 'existing';
+  const OWN = existing ? ignoreBlock(settings, outName).slice(1, -1) : ignoreBlock({ repository: 'kavana' }, 'x').slice(1, -2);
+  const isOwn = function (i) { return OWN.indexOf(lines[i].text) >= 0 || (!existing && i > 0 && lines[i - 1].text === OWN[OWN.length - 1] && /^\/.+\/$/.test(lines[i].text)); };
   // every block of the tool: from its opening mark to its closing mark, or, where that is missing, down to the
   // last of its own lines
   const blocks = [];
@@ -5540,6 +5754,33 @@ function hasOwnCode(u, c) {
   return true;
 }
 function ownCodeClauses(u) { return u.clauses.filter(function (c) { return hasOwnCode(u, c); }); }
+// hebrew: a brief gives the value of a var, and says where a unit that reads one finds it: neither can be built without
+function briefCode(v) {   // hebrew: a declared value as a line of code writes it
+  if (v && v.kind === 'list') return '[' + v.items.map(briefCode).join(', ') + ']';   // hebrew
+  if (v && v.kind === 'obj') return '{ ' + v.entries.map(function (e) { return e.key + ': ' + briefCode(e.value); }).join(', ') + ' }';   // hebrew
+  return oneLine(v && v.kind === 'words' ? JSON.stringify(wordsBinding(v)) : v && (v.kind === 'color' || v.kind === 'ref') ? JSON.stringify(printValue(v)) : printValue(v));   // hebrew: a text stays on its line, also one with a U+2028
+}   // hebrew
+function varLines(u, A, text) {   // hebrew: text is the brief as far as it is written, for the vars that it names in braces
+  if (u.kind === 'var') {   // hebrew
+    const v = u.node && u.node.value;   // hebrew
+    if (!v) return [];   // hebrew
+    const value = v.kind === 'list' ? '[\n' + v.items.map(function (x) { return '    ' + briefCode(x); }).join(',\n') + '\n]' : briefCode(v);   // hebrew
+    return ['', '## The value                 (the file of this unit exports it under this name, with these values, in this order)', 'export const ' + u.name.split('.').pop() + ' = ' + value];   // hebrew
+  }   // hebrew
+  if (!u.node || (u.kind !== 'page' && u.kind !== 'webpart' && u.kind !== 'site')) return [];   // hebrew
+  const used = [], pages = u.kind === 'site' ? u.node.pages : [];   // hebrew: the vars in its code and in its braces (the site without its pages)
+  const add = function (name) { const d = A.decls.get(name); if (d && d.kind === 'var' && used.indexOf(name) < 0) used.push(name); };   // hebrew
+  A.refs.forEach(function (r) { if (r.kind === 'var' && r.file === u.file && r.s >= u.s && r.e <= u.e && !pages.some(function (p) { return r.s >= p.s && r.s < p.e; })) add(r.name); });   // hebrew
+  (text.match(/\{[A-Za-z_]\w*(?:\.\w+)*\}/g) || []).forEach(function (m) { const n = m.slice(1, -1).split('.'); add(n[0]); if (n[1]) add(n[0] + '.' + n[1]); });   // hebrew
+  if (!used.length) return [];   // hebrew
+  return ['', '## Named values              (each is exported by the file of its own unit: import it, and never copy its values.',   // hebrew
+    '                             It is no api entry and no table: nothing is asked of the server for it)'].concat(used.map(function (name) {   // hebrew
+    const node = A.decls.get(name).node, parts = name.split('.'), type = node.type && node.type.name, shape = type ? A.decls.get(type) : null;   // hebrew
+    const fields = shape && shape.kind === 'data' ? shape.node.fields.filter(function (f) { return f.name; }) : type ? libData(type) : null;   // hebrew
+    return name + (node.type ? ': ' + typeLabel(node.type) : '') + '   import { ' + parts[parts.length - 1] + " } from '@/data/" + parts.join('/') + "'" +   // hebrew
+      (fields ? '\n    fields: ' + fields.map(function (f) { return f.name + ': ' + typeLabel(f.type); }).join(', ') : '');   // hebrew
+  }));   // hebrew
+}   // hebrew
 function briefFor(u, A, review) {
   const L = [];
   const pad = function (a, n) { return a + ' '.repeat(Math.max(2, n - a.length)); };
@@ -5770,11 +6011,12 @@ function briefFor(u, A, review) {
     // rule in words (a description like every other one) with the line that says where its code stands.
     const tdecl = A.decls.get(u.name), ddecl = tdecl && tdecl.db ? A.decls.get(tdecl.db) : null;
     const engine = ddecl && ddecl.kind === 'database' && ddecl.node ? ddecl.node.engine || '' : '';
-    let schema = false, hasCode = false;
+    let schema = false, hasCode = false, ruled = false;
     columnsOf(A, u.name).forEach(function (c) {
       L.push(hung(pad(c.name + ': ' + typeLabel(c.type), 28), c.doc || ''));
       const e = columnEntry(A, u.name, c);
       if (!e.rules.length) return;
+      ruled = true;
       L.push('    rules: ' + oneLine(e.rules.map(function (r) { return ruleInWords(r); }).join(' · ')));
       engineConstraints(engine, e).forEach(function (x) { L.push('    schema: ' + oneLine(x)); schema = true; });
       const cl = u.clauses.find(function (x) { return x.key === 'column:' + c.name; });
@@ -5784,28 +6026,18 @@ function briefFor(u, A, review) {
         L.push('        code: one function under the line @in_words(' + JSON.stringify(u.name + '.' + c.name) + '), in the region of this column');
         hasCode = true;
       }
-      // The scan (decision 38) is built by the builder like a rule in words: its sentence is built into the language, the intent line is
-      // what the review wrote for this column, and its code stands in a region of its own.
-      const sl = u.clauses.find(function (x) { return x.key === 'scan:' + c.name; });
-      if (sl && sl.words && e.rules.some(function (r) { return r.rule === 'scan'; })) {
-        L.push('    scan:');
-        three(sl.words, '        ');
-        L.push('        code: one function under the line @scan(' + JSON.stringify(u.name + '.' + c.name) + '), in the region scan:' + c.name + '. Build the check that the intent line says, and add no check of your own.');
-        hasCode = true;
-      }
     });
     if (schema) L.push('Write every schema line exactly as it stands, in the text of its column, and no other CHECK. ' + (hasCode ? 'Write the one function of every code: line. ' : '') + 'The other rules are held by the ready-made check of the server: write no code for them.');
+    else if (ruled) L.push((hasCode ? 'Write the one function of every code: line. The other rules' : 'The rules') + ' are held by the ready-made check of the server: write no code for them.');
     const use = A.tableUse.filter(function (t) { return t.table === u.name; });
     if (use.length) L.push('', '## Used by', use.map(function (t) { return t.by + ' ' + t.how; }).join(', '));
   }
   if (u.kind === 'database') {
     L.push('', '## Tables'); n.tables.forEach(function (t) { if (t.name) L.push(hung(pad(t.name, 16), t.doc || '')); });
-    const prot = databaseProtection(A, u.name);
-    if (prot.sqlParamsOnly || prot.scanForInjects) {
-      L.push('', '## Protection');
-      if (prot.sqlParamsOnly) L.push(pad('@sqlParamsOnly', 20) + 'A value reaches a query only as a parameter. The tool checks it in the code of the server side.');
-      if (prot.scanForInjects) L.push(pad('@scanForInjects', 20) + 'Every text column of this database has a scan of its own, built with its table. Write no code for it here.');
-    }
+    // Two things that hold for every database. The source does not say them, so no clause of the unit names them.
+    L.push('', '## Protection                (a must in every database)',
+      'Parameterized SQL: in every query on this database, a value is handed over as a parameter, and it is never a part of the text of the query. The tool checks this in the whole server side, and a build that breaks it does not pass.',
+      'A scan for injections: the ready-made check of the server scans every column of type text, email or url before a row is written. Write no code for it.');
   }
   const fnBrief = function (fn, title) {
     L.push('', title, fn.name + '(' + oneLine(printAstParams(fn.params)) + ')');
@@ -5816,8 +6048,24 @@ function briefFor(u, A, review) {
       st.args.forEach(function (a) { if (a.value && a.value.kind === 'words') { L.push('       ' + (a.name || 'value') + ', described in words:'); three(a.value, '         '); } });
     });
   };
+  // The builder of a function or of a service writes the queries itself, with the names of the columns written out, and it opens
+  // no other file: so the brief says what a value of each data shape holds, and which columns the tables that the lines name have.
+  const valuesAndTables = function (fns) {
+    const shaped = new Map();
+    fns.forEach(function (fn) { fn.params.forEach(function (p) { const k = p.name && p.type ? typeKind(A, p.type.name) : ''; if (k === 'data' || k === 'libdata') shaped.set(p.name + ': ' + typeLabel(p.type), p.type.name); }); });
+    if (shaped.size) {
+      L.push('', '## Values                    (what a value of a data shape holds)');
+      shaped.forEach(function (type, line) { L.push(line); fieldsOf(A, type).forEach(function (f) { L.push('    ' + f.name + ': ' + typeLabel(f.type)); }); });
+    }
+    const used = u.deps.filter(function (x) { return x.indexOf('table:') === 0; }).map(function (x) { return x.slice('table:'.length); });
+    if (used.length) {
+      L.push('', '## Tables                    (the tables that the lines name. The names in the database are these names)');
+      used.forEach(function (t) { L.push(t); columnsOf(A, t).forEach(function (col) { L.push('    ' + col.name + ': ' + typeLabel(col.type)); }); });
+    }
+  };
   if (u.kind === 'function') {
     fnBrief(n, '## Lines                     (run in this order)');
+    valuesAndTables([n]);
     // What the ready-made code of the server checks, and where the code of this function calls it: for each value of a data shape the
     // first statement of the function, and for each add line a call before the row is written.
     const checks = [], GAP = ' '.repeat(10);
@@ -5835,9 +6083,11 @@ function briefFor(u, A, review) {
     if (n.provider) L.push('', '## Provider', '    ' + oneLine(n.provider));
     if (n.settings.length) { L.push('', '## Settings'); n.settings.forEach(function (s) { if (s.name) L.push(pad(s.name + ': ' + typeLabel(s.type), 24) + (s.type && s.type.name === 'secret' ? 'from the environment, never from the source' : s.value ? oneLine(printValue(s.value)) : '')); }); }
     n.functions.forEach(function (fn) { if (fn.name) fnBrief(fn, '## Function'); });
+    valuesAndTables(n.functions);
     L.push('', '## Shared', 'One instance for the whole site.');
   }
   if (u.kind === 'var') { L.push('', '## Content', 'type   ' + (n.type ? typeLabel(n.type) : 'untyped')); if (n.value && n.value.kind === 'list') L.push('items  ' + n.value.items.length); L.push('Webparts read it; they never copy it.'); }
+  L.push(...varLines(u, A, L.join('\n')));   // hebrew
   const keys = ownCodeClauses(u).map(function (c) { return '[' + c.key + ']'; });
   if (keys.length) L.push('', '## Clause keys               (the code of this unit is tagged with these keys, and with no other)', keys.join('  '));
   L.push('', '## Freedom');
@@ -6089,8 +6339,9 @@ function entryPointsText(A) {
 // The agent reads the source and answers. These helpers make that loop exact:
 // what is sent, how the answer is written back into the source, and what still blocks a build.
 // text as a Kavana string, with only the escapes the lexer understands
+// A backslash before a brace stays one: \{id} in a text is a brace that names nothing, and \\{id} would name id again.
 function kavString(s) {
-  return '"' + String(s === undefined || s === null ? '' : s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, '\\n').replace(/[\u0000-\u001f]/g, ' ') + '"';
+  return '"' + String(s === undefined || s === null ? '' : s).replace(/\\(?![{}])/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, '\\n').replace(/[\u0000-\u001f]/g, ' ') + '"';
 }
 // agent: one decision as text, or a list of decisions, each of which gets an agent line of its own;
 // or { file: name } for a description that keeps its decisions in a file.
@@ -6153,10 +6404,9 @@ function unclearText(human, unclear, indent, inner, raw) {
   const q = kavString;
   return '{\n' + indent + inner + 'human:   ' + (typeof raw === 'string' ? raw : q(human)) + ',\n' + indent + inner + 'unclear: ' + q(unclear) + '\n' + indent + '}';
 }
-// The block of a scan (decision 38), written as the block of every description, without a human line: its human line is the sentence of the
-// language. The intent line, and after it one agent line for each decision, or the one line that names the decisions file. No agent line
-// when there is none: a scan that has no decision has none written.
-function scanWordsText(intent, agent, indent, inner) {
+// The block of an api entry that has no human line of its own: the intent line, and after it one agent line for each decision, or the one
+// line that names the decisions file. No agent line when there is none.
+function bareWordsText(intent, agent, indent, inner) {
   const q = kavString;
   const inFile = !!agent && typeof agent === 'object' && !Array.isArray(agent);
   const list = inFile ? [] : (Array.isArray(agent) ? agent : (agent ? [agent] : [])).filter(function (a) { return String(a === undefined || a === null ? '' : a).trim(); });
@@ -6165,21 +6415,23 @@ function scanWordsText(intent, agent, indent, inner) {
   else list.forEach(function (a) { lines.push('agent:  ' + q(a)); });
   return '{\n' + lines.map(function (l, i) { return indent + inner + l + (i < lines.length - 1 ? ',' : ''); }).join('\n') + '\n' + indent + '}';
 }
-function scanUnclearText(unclear, indent, inner) {
+function bareUnclearText(unclear, indent, inner) {
   return '{\n' + indent + inner + 'unclear: ' + kavString(unclear) + '\n' + indent + '}';
 }
-// Where the answer for a scan is written. scan is what scanOf gives. write(indent) gives the block, from scanWordsText or scanUnclearText.
-//  - the column has the decorator itself: the decorator is replaced, whole, by @scanForInjects( and the block and )
-//  - only the database covers the column: a new decorator stands on a line of its own right above the line of the column (below the
-//    decorators of the column that stand on lines above it), with the indent of that line
+// Where the pattern of a column is written, the answer of the review for a column that waits for one: on two lines of its own, a comment that
+// says in words what the pattern lets through, and @regex. They stand right above the first line of the column, which is the line of its first
+// decorator when it has one. A column that shares its line with what stands before it moves to a line of its own.
 // The edit carries line breaks as \n, as every edit does: whoever writes the file ends the lines as the file ends them.
-function scanEdit(file, text, scan, write) {
-  const at = scan.deco ? scan.deco.s : scan.s;
-  const ls = text.lastIndexOf('\n', at - 1) + 1;
-  const indent = /^[ \t]*/.exec(text.slice(ls))[0];
-  if (scan.deco) return { file: file, s: scan.deco.s, e: scan.deco.e, text: '@scanForInjects(' + write(indent) + ')' };
-  return { file: file, s: ls, e: ls, text: indent + '@scanForInjects(' + write(indent) + ')\n' };
+function patternEdit(file, text, col, pattern, says) {
+  const ls = text.lastIndexOf('\n', col.s - 1) + 1, before = text.slice(ls, col.s), own = !before.trim();
+  const indent = /^[ \t]*/.exec(before)[0] + (before.indexOf('{') >= 0 ? '    ' : '');
+  const lines = indent + REVIEW_COMMENT + (says.trim().replace(/\s+/g, ' ') || 'what this column may hold') + '\n' + indent + '@regex(' + patternText(pattern) + ')\n';
+  if (own) return { file: file, s: ls, e: ls, text: lines };
+  return { file: file, s: ls + before.replace(/[ \t]+$/, '').length, e: col.s, text: '\n' + lines + indent };
 }
+// A pattern as a text of the source. A backslash is written twice only where the source would read it as an escape of its own (\" \\ \n, or at
+// the end), so that the pattern stands in the source as it would stand anywhere else: \x00, \d, \[.
+function patternText(pattern) { return '"' + String(pattern).replace(/\\(?=["\\n]|$)/g, '\\\\').replace(/"/g, '\\"') + '"'; }
 // The human line of a description as it stands in the file, quotes and all.
 function humanAsWritten(text, w) {
   const h = w && w.human;
@@ -6211,8 +6463,14 @@ function pendingDescriptions(A) {
     // agents: the decisions it holds already. A description that lost its intent line waits like a new one, and keeps them.
     const d = { id: 'd' + (i + 1), file: w.file, line: text.slice(0, w.node.s).split('\n').length, address: ad ? ad.address : '', what: w.what, human: wordsLine(w.node, 'human'),
       agents: agentLines(w.node), fileName: w.node.decisions ? w.node.decisions.value : '', node: w.node };
-    if (w.scan) d.scan = w.scan;   // the scan of a column (decision 38): where its answer is written is not where a human line stands
     return d;
+  });
+}
+// The columns that have no pattern yet, in source order, with an id the reviewer answers to: c1, c2 and so on.
+function waitingColumns(A) {
+  const list = A.noPattern.slice().sort(function (a, b) { return (A.order.indexOf(a.file) - A.order.indexOf(b.file)) || (a.col.s - b.col.s); });
+  return list.map(function (x, i) {
+    return { id: 'c' + (i + 1), file: x.file, line: A.files[x.file].text.slice(0, x.col.nameTok.s).split('\n').length, address: 'table:' + x.table + '/column:' + x.col.name, says: x.col.doc || '', col: x.col };
   });
 }
 // Every description that has its intent, in source order, with an id the reviewer answers to. The id counts all of
@@ -6239,7 +6497,6 @@ function reviewedDescriptions(A, review, whole) {
     if (!whole && !long.length && !(edited && (edited.fresh || edited.human || edited.intent || edited.agent))) return;
     const d = { id: 'e' + (i + 1), file: w.file, line: A.files[w.file].text.slice(0, node.s).split('\n').length, address: ad ? ad.address : '', what: w.what,
       human: wordsLine(node, 'human'), intent: wordsLine(node, 'intent'), agents: agentLines(node), fileName: node.decisions ? node.decisions.value : '', edited: edited, long: long, node: node };
-    if (w.scan) d.scan = w.scan;
     out.push(d);
   });
   return out;
@@ -6264,7 +6521,7 @@ function reviewSeen(A) {
 }
 // remember which version of the source a review looked at
 // The name of the version: what the tool writes into kavana.json, and what it says.
-const NAME = '0.1';
+const NAME = '0.2';
 // The mark of what the tool keeps on disk: a review or a map with another mark is not read, and is made again.
 const FORM = 1;
 // ---- the files of the tool that go into the repository, read back as the tool wrote them
@@ -6411,13 +6668,14 @@ function noteState(A, address, note) {
 }
 // what stands between the source and a build
 function reviewGate(A, review) {
-  const g = { errors: 0, pending: 0, empty: 0, unclear: 0, long: 0, blockers: 0, questions: 0, changed: false, status: 'passed', ok: true, text: '' };
+  const g = { errors: 0, pending: 0, columns: 0, empty: 0, unclear: 0, long: 0, blockers: 0, questions: 0, changed: false, status: 'passed', ok: true, text: '' };
   A.order.forEach(function (f) { A.files[f].diags.forEach(function (d) { if (d.sev === 'error' && d.code !== 'K310') g.errors++; }); });
   A.words.forEach(function (w) {
     if (w.state === 'unclear') g.unclear++;
     else if (w.state === 'long') g.long++;   // more than three agent lines, or a long one: the review shortens them
     else if (w.state === 'pending' || w.state === 'missing') { if (wordsLine(w.node, 'human').trim()) g.pending++; else g.empty++; }
   });
+  g.columns = A.noPattern.length;   // the columns that have no pattern yet: the review writes one
   ((review && review.findings) || []).forEach(function (f) {
     const st = findingState(A, f);
     if (st !== 'open') return;
@@ -6426,9 +6684,9 @@ function reviewGate(A, review) {
   g.changed = !!review && !!review.source && review.source !== projectFingerprint(A);
   const n = function (k, one, many) { return k + ' ' + (k === 1 ? one : many); };
   if (g.errors) { g.status = 'errors'; g.text = n(g.errors, 'error', 'errors') + ' in the source'; }
-  else if (g.unclear || g.blockers) { g.status = 'blocked'; g.text = [g.unclear ? n(g.unclear, 'description is not clear', 'descriptions are not clear') : '', g.blockers ? n(g.blockers, 'finding stops the build', 'findings stop the build') : ''].filter(Boolean).join(', '); }
+  else if (g.unclear || g.blockers) { g.status = 'blocked'; g.text = [g.unclear ? n(g.unclear, 'description is not clear', 'descriptions are not clear') : '', g.blockers ? n(g.blockers, A.existing ? 'finding stops the mapping' : 'finding stops the build', A.existing ? 'findings stop the mapping' : 'findings stop the build') : ''].filter(Boolean).join(', '); }
   else if (g.empty) { g.status = 'waiting'; g.text = n(g.empty, 'description is empty', 'descriptions are empty'); }
-  else if (g.pending || g.long) { g.status = 'waiting'; g.text = [g.pending ? n(g.pending, 'description waits', 'descriptions wait') + ' for review' : '', g.long ? n(g.long, 'description has', 'descriptions have') + ' agent lines over the limit' : ''].filter(Boolean).join(', '); }
+  else if (g.pending || g.columns || g.long) { g.status = 'waiting'; g.text = [g.pending ? n(g.pending, 'description waits', 'descriptions wait') + ' for review' : '', g.columns ? n(g.columns, 'column waits', 'columns wait') + ' for a pattern' : '', g.long ? n(g.long, 'description has', 'descriptions have') + ' agent lines over the limit' : ''].filter(Boolean).join(', '); }
   else if (!review) { g.status = 'unreviewed'; g.text = 'not reviewed by an agent yet'; }
   else if (g.changed) { g.status = 'changed'; g.text = 'the source changed since the last review'; }
   else g.text = 'passed' + (g.questions ? ', ' + n(g.questions, 'open question', 'open questions') : '');
@@ -6460,6 +6718,22 @@ const API_REST_TEXT = [
   '- A description of the browser side whose words ask for data of the database: name in braces, in its intent line, what gives that data: an entry that already gives exactly that, or a table with a REST API whose one request gives exactly that. When nothing does, give a new entry under "entries": a name that says what it gives, the id of the description it is for, and its intent line. Name the new entry in braces in the intent line of that description. A new entry only reads.',
   '- An entry that is published with @restApi and gives what one request to the REST API of a table gives (all its rows, or one row by its id; for a table with @restApiOData also the rows of one query) is a duplicate: name it under "duplicates", with the table. The tool puts it into a comment. For every description whose intent or agent lines name it in braces, give those lines anew and name the table in braces. A calculation, such as an average or a highest value, is never a duplicate.'
 ];
+// The part of the request about the columns that wait for a pattern. Only a request that lists such a column holds it. PATTERN_STARTS: patterns
+// to start from, each with what it lets through. The request prints them as they stand in the JSON of an answer.
+const PATTERN_STARTS = [
+  ['[^\\x00-\\x1F!#-%*+0-@\\[-\\x60{-\\x7F]+', 'the name of a person, in every language: no digit, no line break, and no sign but \' - . , " & ( ) /'],
+  ['[^\\x00-\\x1F<>]+', 'a short text of one line, such as a title or a city: no line break and no < or >'],
+  ['[^<]*(?:<(?![A-Za-z/!?])[^<]*)*', 'free text: no HTML tag, which is a < with a letter or one of / ! ? right after it']
+];
+const PATTERN_TEXT = [
+  'THE PATTERN OF A COLUMN',
+  'Every column of type text has a pattern that its whole value must match: the line @regex above the column. The browser and the server hold it, next to one scan for injections that is the same for every column. The columns under COLUMNS THAT WAIT FOR A PATTERN have none yet. Under "columns", give each of them "regex", its pattern, and "says", one short sentence that tells the human what the pattern lets through. The tool writes both above the column.',
+  '- Take the pattern from what the source says about the column: its sentence, its rule in words, the name of its table, and what the project writes into it.',
+  '- Let through every value that a person could honestly write there, in every language. When you are not sure whether a sign belongs there, let it through. Refuse the signs that have no place there. In free text refuse only an HTML tag.',
+  '- Leave the length out of the pattern: @min and @max say it.',
+  '- Write it only with characters, classes in [ ], groups in ( ) or (?: ), |, a look ahead, and the counts ? * + {2,5}. Never write \\s, \\p, a look behind, a named group or a backreference: the browser and the server read them differently, and the tool refuses them. Inside a class write [ as \\[. Let one class or one group repeat, and no group that a text can fit in two ways, as in (a+)+.',
+  '- In the JSON of your answer every backslash is written twice. Three patterns to start from, written so:'
+].concat(PATTERN_STARTS.map(function (p) { return '    ' + JSON.stringify(p[0]) + '    ' + p[1]; }));
 function apiRestPart(A) {
   const tables = [];
   A.decls.forEach(function (d, n) { const w = d.kind === 'table' && A.reached.has(n) ? apiTableRestOf(A, n) : null; if (w) tables.push({ name: n, word: w }); });
@@ -6532,10 +6806,13 @@ function reviewRequest(A, review, replies, whole, refusal) {
   // a project with a table or an api entry: how data of the database reaches the browser, and the two lines of the answer that go with it
   const apiPart = A.units.some(function (u) { return u.kind === 'table' || u.kind === 'api'; });
   if (apiPart) { L.push(''); apiRestPart(A).forEach(function (l) { L.push(l); }); }
+  const cols = waitingColumns(A);
+  if (cols.length) { L.push(''); PATTERN_TEXT.forEach(function (l) { L.push(l); }); }
   L.push('', 'ANSWER FORMAT', '{', '  "source": "' + projectFingerprint(A) + '",');
   if (about) L.push('  "about": "' + about + '",');
   L.push('  "verdict": "ready" | "blocked",', '  "summary": "...",',
     '  "descriptions": [ { "id": "d1", "intent": "...", "agent": ["...", "..."] }, { "id": "d2", "unclear": "..." }, { "id": "e1", "intent": "..." }, { "id": "e2", "agent": ["..."] } ],');
+  if (cols.length) L.push('  "columns": [ { "id": "c1", "regex": "...", "says": "..." } ],');
   if (apiPart) L.push('  "entries": [ { "name": "getBestGame", "for": "d4", "intent": "...", "agent": [] } ],', '  "duplicates": [ { "entry": "getScores", "table": "Scores" } ],');
   L.push('  "findings": [ { "at": "<address>", "kind": "unclear" | "vague" | "mismatch" | "missing" | "conflict", "level": "blocker" | "question", "message": "...", "question": "..." } ],',
     '  "units": { "<unit id>": { "effort": 1 } }', '}');
@@ -6559,6 +6836,8 @@ function reviewRequest(A, review, replies, whole, refusal) {
     if (d.agents.length || d.fileName) L.push('        (it has agent lines already: leave "agent" out of your answer to keep them as they are, or give them anew)');
   });
   if (!pend.length) L.push('  nothing: every description has its intent');
+  if (cols.length) L.push('', 'COLUMNS THAT WAIT FOR A PATTERN (' + cols.length + ')');
+  cols.forEach(function (c) { L.push('  ' + c.id + '    ' + c.file + ', line ' + c.line + '    ' + c.address, '        ' + (c.says ? 'says: ' + oneLine(JSON.stringify(c.says)) : 'the source says nothing more about it')); });
   const revd = reviewedDescriptions(A, review, !scope);
   L.push('', 'REVIEWED (' + revd.length + ')' + (revd.length ? '   (each has its intent line; answer for one only when a rule under THE THREE LINES says to)' : ''));
   revd.forEach(function (d) {
@@ -6618,10 +6897,10 @@ function apiUnitOfAddress(address) {
 // The browser side: the site, a page, a webpart.
 function apiBrowserSide(unit) { return unit === 'site' || /^(page|webpart):/.test(unit); }
 // The edit that writes the description of an api entry anew. The words of an entry may hold no human line: its name is its human line then, and none is
-// written (as for the block of a scan). Nothing in the parentheses, and a block that has no human line, are written as a block of the lines that are given;
+// written. Nothing in the parentheses, and a block that has no human line, are written as a block of the lines that are given;
 // a text, and a block with a human line, are written as every description is.
 //   full(raw, indent)  the block with the human line, as wordsText and unclearText give it
-//   bare(indent)       the block without one, as scanWordsText and scanUnclearText give it
+//   bare(indent)       the block without one, as bareWordsText and bareUnclearText give it
 function apiEntryEdit(file, text, entry, w, bare, full) {
   if (w.human && w.human.tok) return wordsEdit(file, text, w, full);
   if (w.fromName) {
@@ -6793,6 +7072,7 @@ function apiNewError(A, edits) {
 //    the file ends with count, and the spaces on its last line are taken away.
 //  - a duplicate: the part of the source that goes in stands between two empty lines in a comment, at the indent of the line that holds its start. The edit says
 //    where that text stands in it (keep), so that whoever writes the file leaves it byte for byte.
+const REVIEW_COMMENT = '//review agent comment - ';
 function apiAnswerEdits(A, news, dups) {
   const edits = [], notes = [], files = [];
   news.forEach(function (n) {
@@ -6805,7 +7085,7 @@ function apiAnswerEdits(A, news, dups) {
     const text = A.files[g.file].text;
     const run = /[ \t\r\n]*$/.exec(text)[0], breaks = (run.match(/\n/g) || []).length;
     const cut = run.length - (run.lastIndexOf('\n') + 1);
-    const block = 'api {\n' + g.list.map(function (n) { return '    //review agent comment - written for ' + apiUnitOfAddress(n.d.address) + '\n    ' + n.name + '(' + scanWordsText(n.intent, n.agent, '    ', '    ') + ')\n'; }).join('') + '}\n';
+    const block = 'api {\n' + g.list.map(function (n) { return '    //review agent comment - written for ' + apiUnitOfAddress(n.d.address) + '\n    ' + n.name + '(' + bareWordsText(n.intent, n.agent, '    ', '    ') + ')\n'; }).join('') + '}\n';
     edits.push({ file: g.file, s: text.length - cut, e: text.length, text: (breaks === 0 ? '\n\n' : breaks === 1 ? '\n' : '') + block });
   });
   apiDupRanges(A, dups).forEach(function (r) {
@@ -6871,14 +7151,32 @@ function applyReviewAnswer(A, answer, date, previous, replies, whole) {
   const api = apiReadAnswer(A, answer, firstItem, byId, byE, pend, revd, listOf, isText);
   const gone = nameMap();
   api.dups.forEach(function (x) { gone['api:' + x.name] = 1; });
-  // where the three lines of a description are written: a scan, an api entry and every other description have each their way
+  // where the three lines of a description are written: an api entry and every other description have each their way
   let entryLines = false;   // the answer gives lines to an api entry
   const describeEdit = function (d, text, bare, full) {
-    if (d.scan) return scanEdit(d.file, text, d.scan, bare);
     const en = apiEntryNodeOf(A, d);
     if (en) entryLines = true;
     return en ? apiEntryEdit(d.file, text, en, d.node, bare, full) : wordsEdit(d.file, text, d.node, full);
   };
+  // The patterns that the answer gives to the columns that wait for one. A pattern that K131 would refuse in the source is not written: the answer is given back with what is wrong in it.
+  const cols = waitingColumns(A), patterned = nameMap(), badPatterns = [];
+  let patterns = 0;
+  (Array.isArray(answer.columns) ? answer.columns : []).forEach(function (x) {
+    if (!x || typeof x !== 'object') return;
+    const c = cols.find(function (y) { return y.id === x.id; });
+    if (!c) { notes.push('Skipped a column with an unknown id: ' + JSON.stringify(x.id) + '.'); return; }
+    if (patterned[c.id] || !isText(x.regex)) return;
+    patterned[c.id] = 1;
+    // one backslash before b, f, n, r or t is an escape of JSON itself: the pattern then holds a control character that nobody meant
+    const pr = patternProblem(x.regex);
+    let wrong = /[\u0000-\u001f]/.test(x.regex) ? 'The pattern holds a control character. In JSON every backslash of a pattern is written twice.' : pr ? patternSentence(pr) : '';
+    // nobody reads this pattern before it runs on the server: one that is slow on a value that the column lets in is not written
+    const max = (c.col.decorators || []).find(function (d) { return d.name === 'max'; }), top = max && max.args.length === 1 && max.args[0].value;
+    if (!wrong && slowRepeats(x.regex, top && top.kind === 'num' ? top.value : null)) wrong = 'The pattern can make the check very slow: two repeats that can take the same text one after the other, or a look ahead inside a repeat that reads far each time. Let one class or one group repeat, and write a look ahead once, at the start.';
+    if (wrong) { badPatterns.push(c.id + ' (' + c.address + '): ' + wrong); return; }
+    patterns++;
+    edits.push(patternEdit(c.file, A.files[c.file].text, c.col, x.regex, isText(x.says) ? x.says : ''));
+  });
   // The tool never writes a fourth agent line or a long one, so an answer that asks for one is not applied.
   const refused = [], answeredE = nameMap();
   items.forEach(function (x) {
@@ -6893,9 +7191,14 @@ function applyReviewAnswer(A, answer, date, previous, replies, whole) {
   });
   revd.forEach(function (d) { if (d.long.length && !answeredE[d.id]) refused.push(d.id + ': it is over the limit (' + d.long.join('; ') + '), and the answer does not give its agent lines anew'); });
   api.limits.forEach(function (x) { refused.push(x); });
-  if (api.texts.length || refused.length) {
-    const limitsText = refused.length ? 'The answer was not applied, because it does not keep the limits of the agent lines. A description holds at most ' + AGENT_LINES + ' agent lines, and a line holds at most ' + AGENT_CHARS + ' characters.\n' + refused.map(function (x) { return '- ' + x; }).join('\n') + '\nGive the same answer again with only these lines changed. Say what was decided in fewer words, and leave the reasons out.' : '';
-    return { refused: api.texts.concat(refused), error: api.texts.length ? api.texts.join('\n') + (limitsText ? '\n\n' + limitsText : '') : limitsText };
+  // Every fault of the answer is said at once: the reviewer is asked only one more time, so that one answer has to be able to mend them all.
+  if (badPatterns.length || api.texts.length || refused.length) {
+    const others = api.texts.length || refused.length;
+    const patternsText = badPatterns.length ? 'The answer was not applied, because it gives a pattern that cannot be used.\n' + badPatterns.map(function (t) { return '- ' + t; }).join('\n') + (others ? '' : '\nGive the same answer again with only ' + (badPatterns.length === 1 ? 'this pattern' : 'these patterns') + ' changed.') : '';
+    const limitsText = refused.length ? 'The answer was not applied, because it does not keep the limits of the agent lines. A description holds at most ' + AGENT_LINES + ' agent lines, and a line holds at most ' + AGENT_CHARS + ' characters.\n' + refused.map(function (x) { return '- ' + x; }).join('\n') + '\nGive the same answer again with only ' + (badPatterns.length ? 'what is named above' : 'these lines') + ' changed. Say what was decided in fewer words, and leave the reasons out.' : '';
+    const parts = [patternsText, api.texts.join('\n'), limitsText].filter(Boolean);
+    if (badPatterns.length && others && !refused.length) parts.push('Give the same answer again with only what is named above changed.');
+    return { refused: badPatterns.concat(api.texts, refused), error: parts.join('\n\n') };
   }
   items.forEach(function (x) {
     const d = byId[x.id] || byE[x.id];
@@ -6909,7 +7212,7 @@ function applyReviewAnswer(A, answer, date, previous, replies, whole) {
       // the last review, and not the intent line. Anywhere else it is skipped, and the tool says so (ט38).
       const why = byId[x.id] ? null : mayNotBeUnclear(d);
       if (why) { notes.push('Skipped the unclear line for ' + d.id + ' (' + d.address + '): the description has its intent line, and ' + why + '. What is not clear there is a blocker finding with a question to the human.'); return; }
-      edits.push(describeEdit(d, text, function (ind) { return scanUnclearText(x.unclear.trim(), ind, '    '); }, function (raw, ind) { return unclearText(d.human, x.unclear.trim(), ind, '    ', raw); }));
+      edits.push(describeEdit(d, text, function (ind) { return bareUnclearText(x.unclear.trim(), ind, '    '); }, function (raw, ind) { return unclearText(d.human, x.unclear.trim(), ind, '    ', raw); }));
       return;
     }
     if (byId[x.id]) {
@@ -6926,7 +7229,7 @@ function applyReviewAnswer(A, answer, date, previous, replies, whole) {
         const at = decisionFilePath(d.file, d.fileName); const old = A.side && typeof A.side[at] === 'string' ? A.side[at] : '';
         if (at) edits.push({ file: at, side: true, by: d.file, s: 0, e: old.length, text: now.join('\n') + '\n' });
       }
-      edits.push(describeEdit(d, text, function (ind) { return scanWordsText(x.intent.trim(), d.fileName ? { file: d.fileName } : now, ind, '    '); }, function (raw, ind) { return wordsText(d.human, x.intent.trim(), d.fileName ? { file: d.fileName } : now, ind, '    ', raw); }));
+      edits.push(describeEdit(d, text, function (ind) { return bareWordsText(x.intent.trim(), d.fileName ? { file: d.fileName } : now, ind, '    '); }, function (raw, ind) { return wordsText(d.human, x.intent.trim(), d.fileName ? { file: d.fileName } : now, ind, '    ', raw); }));
       return;
     }
     // a description that has its intent already
@@ -6959,9 +7262,10 @@ function applyReviewAnswer(A, answer, date, previous, replies, whole) {
         if (df.was.length || df.now.length) fixed.push({ at: d.address, kind: 'agent', was: df.was, now: df.now, long: d.long.length > 0 });
       }
     }
-    if (rewrite) edits.push(describeEdit(d, text, function (ind) { return scanWordsText(intent, agent, ind, '    '); }, function (raw, ind) { return wordsText(d.human, intent, agent, ind, '    ', raw); }));
+    if (rewrite) edits.push(describeEdit(d, text, function (ind) { return bareWordsText(intent, agent, ind, '    '); }, function (raw, ind) { return wordsText(d.human, intent, agent, ind, '    ', raw); }));
   });
   pend.forEach(function (d) { if (!seen[d.id] && !gone[apiUnitOfAddress(d.address)]) notes.push('No answer for ' + d.id + ' (' + d.file + ', line ' + d.line + '). It still waits for review.'); });
+  cols.forEach(function (c) { if (!patterned[c.id]) notes.push('No pattern for ' + c.id + ' (' + c.file + ', line ' + c.line + '). The column still waits for it.'); });
   const findings = [];
   (Array.isArray(answer.findings) ? answer.findings : []).forEach(function (f) {
     if (!f || typeof f.message !== 'string' || !f.message.trim()) return;
@@ -7004,8 +7308,8 @@ function applyReviewAnswer(A, answer, date, previous, replies, whole) {
   const wrote = apiAnswerEdits(A, api.news, api.dups);
   wrote.edits.forEach(function (e) { edits.push(e); });
   wrote.notes.forEach(function (n) { notes.push(n); });
-  // An answer that writes an entry, gives lines to an entry or puts an entry into a comment is applied only if the source after it has no error that it does not have now.
-  if (entryLines || api.news.length || api.dups.length) {
+  // An answer that writes a pattern or an entry, gives lines to an entry or puts an entry into a comment is applied only if the source after it has no error that it does not have now.
+  if (patterns || entryLines || api.news.length || api.dups.length) {
     const bad = apiNewError(A, edits);
     if (bad) {
       const said = oneLine(bad.msg);
@@ -7013,7 +7317,7 @@ function applyReviewAnswer(A, answer, date, previous, replies, whole) {
       return { refused: [text], error: text };
     }
   }
-  return { edits: edits, notes: notes, review: review, fixed: fixed };
+  return { edits: edits, notes: notes, review: review, fixed: fixed, patterns: patterns };
 }
 // A builder's decision is part of the build, not an edit by the human. The review keeps counting that place as seen:
 // otherwise every decision would send its description to review again.
@@ -7146,11 +7450,6 @@ function decisionSetEdit(A, address, lines) {
 }
 // the description w of the unit u, written again with these agent lines
 function agentLinesEdit(A, u, w, list) {
-  if (w.isScan) {
-    // the block of a scan has no human line: only the block is written anew, and the decorator around it stays
-    const text = A.files[u.file].text; const ls = text.lastIndexOf('\n', w.s - 1) + 1;
-    return { file: u.file, s: w.s, e: w.e, text: scanWordsText(wordsLine(w, 'intent'), list, /^[ \t]*/.exec(text.slice(ls, w.s))[0], '    ') };
-  }
   return wordsEdit(u.file, A.files[u.file].text, w, function (raw, ind) { return wordsText(wordsLine(w, 'human'), wordsLine(w, 'intent'), list, ind, '    ', raw); });
 }
 // An agent line that contradicts the lines above it always yields. A builder that meets one builds by the lines
@@ -7775,13 +8074,6 @@ function complete(A, file, offset, trigger) {
   if (endIdx > 0) { const lt = toks[endIdx - 1]; if ((lt.t === 'id' || lt.t === 'kw') && lt.e === offset) endIdx--; }
   return completeAt(A, file, offset, trigger, endIdx);
 }
-// The lines of the block of a scan (decision 38), as the completion explains them. The human line of a scan is the sentence of the
-// language, so its block never has one: it holds an intent line or an unclear line, and the agent lines.
-const SCAN_KEYS = {
-  intent: 'What this column allows or refuses, in one sentence that can be checked: for any value, a reader of the sentence can say whether it passes. Written by the agent in the review, or by you. The build follows it together with the sentence of the language.',
-  agent: WORD_KEYS.agent,
-  unclear: 'Written by the agent when it cannot say what this column should refuse. The build stops until you write the intent line, or delete the block so that the review writes it anew.'
-};
 // What fits at the token endIdx of a file. The cursor is at offset; the word that is being typed is not counted.
 function completeAt(A, file, offset, trigger, endIdx) {
   const fa = A.files[file];
@@ -7794,12 +8086,6 @@ function completeAt(A, file, offset, trigger, endIdx) {
   const wordKeys = function (fr) {
     return ['human', 'intent', 'agent'].filter(function (k) { return !fr.used.has(k); }).map(function (k, i) {
       return { label: k, kind: 'themeKey', insert: k + ': ' + (k === 'human' ? ' ' : '') + '"${1}"', snippet: true, detail: k === 'human' ? 'what you said' : k === 'intent' ? 'what it means' : 'what the agent added', doc: WORD_KEYS[k], sort: '' + i };
-    });
-  };
-  // inside @scanForInjects({ ... }): intent, agent and unclear, never human; an intent line and an unclear line do not stand together (K321)
-  const scanKeys = function (fr) {
-    return ['intent', 'agent', 'unclear'].filter(function (k) { return !fr.used.has(k) && !(k === 'intent' && fr.used.has('unclear')) && !(k === 'unclear' && fr.used.has('intent')); }).map(function (k, i) {
-      return { label: k, kind: 'themeKey', insert: k + ': "${1}"', snippet: true, detail: k === 'intent' ? 'what it allows or refuses' : k === 'agent' ? 'what the agent added' : 'why no intent was found', doc: SCAN_KEYS[k], sort: '' + i };
     });
   };
 
@@ -7922,10 +8208,8 @@ function completeAt(A, file, offset, trigger, endIdx) {
     case 'onparams': return [];
     case 'object': {
       const ot = valueTypeOfFrame(A, top, toks, scope);
-      // the block of a scan: @scanForInjects takes no value of the user, and the block is what the review writes (decision 38)
-      const scanBlock = !!top.parent && top.parent.type === 'decoargs' && !!top.parent.callee && top.parent.callee[0] === 'scanForInjects';
-      const isWords = scanBlock || top.words || (ot && (ot.name === 'words' || ot.name === 'image') && !ot.list);
-      if (isWords) { if (top.cur || tkP(prev, ':')) return []; return (tkP(prev, '{') || tkP(prev, ',') || (prev && prev.t === 'str')) ? (scanBlock ? scanKeys(top) : wordKeys(top)) : []; }
+      const isWords = top.words || (ot && (ot.name === 'words' || ot.name === 'image') && !ot.list);
+      if (isWords) { if (top.cur || tkP(prev, ':')) return []; return (tkP(prev, '{') || tkP(prev, ',') || (prev && prev.t === 'str')) ? wordKeys(top) : []; }
       if (top.cur) return slot ? valueItems(A, slot.type, scope, {}) : [];
       if (!(tkP(prev, '{') || tkP(prev, ','))) return [];
       if (!ot) return [];
@@ -8175,11 +8459,7 @@ function hoverAt(A, file, offset) {
   if (ix < 0) return null;
   const t = fa.toks[ix];
   if (t.t === 'kw' && KEYWORD_DOCS[t.v]) return { s: t.s, e: t.e, md: '**' + t.v + '**\n\n' + KEYWORD_DOCS[t.v] };
-  // The lines inside the block of a scan are explained as the lines of a scan (decision 38), in the hover as in the completion: the human line
-  // of a scan is the sentence of the language, so its intent line is not "understood from the human line", and nobody writes the human line.
   if (t.t === 'id' && WORD_KEYS[t.v] !== undefined && tkP(fa.toks[ix + 1], ':')) {
-    const inScan = A.words.some(function (x) { return x.scan && x.file === file && offset >= x.node.s && offset <= x.node.e; });
-    if (inScan && SCAN_KEYS[t.v] !== undefined) return { s: t.s, e: t.e, md: '**' + t.v + '**, a line of the block of a scan\n\n' + SCAN_KEYS[t.v] };
     return { s: t.s, e: t.e, md: '**' + t.v + '**, one of the three lines of a description\n\n' + WORD_KEYS[t.v] };
   }
   if (t.t === 'str') {
@@ -8187,8 +8467,7 @@ function hoverAt(A, file, offset) {
     if (!w) return null;
     const key = ['human', 'intent', 'agent', 'unclear'].find(function (k) { return w.node[k] && offset >= w.node[k].s && offset <= w.node[k].e; });
     const ad = addressAt(A, file, offset);
-    const says = w.scan && SCAN_KEYS[key || 'human'] !== undefined ? SCAN_KEYS : WORD_KEYS;
-    return { s: t.s, e: t.e, md: '**' + (key || 'human') + '**: ' + says[key || 'human'] + (ad ? '\n\nPart of `' + ad.address + '`.' + (key === 'unclear' ? '' : ' Changing this line rebuilds only that clause.') : '') };
+    return { s: t.s, e: t.e, md: '**' + (key || 'human') + '**: ' + WORD_KEYS[key || 'human'] + (ad ? '\n\nPart of `' + ad.address + '`.' + (key === 'unclear' ? '' : ' Changing this line rebuilds only that clause.') : '') };
   }
   return null;
 }
@@ -8446,15 +8725,6 @@ function explainAt(A, file, offset) {
     if (p.length === 1 && d && d.kind === 'function') return 'Calls the function ' + p[0] + of + ', which runs on the server. ' + functionDoc(d.node);
     return 'Calls ' + (lib ? lib + '.' : '') + p.join('.') + '.';
   };
-  // the scan of a column (decision 38): a rule in words whose human line is the sentence of the language; w is its description (a scan
-  // that is written in a way that K131 or K103 refuses is no description, and the panel says nothing special about it)
-  const scanText = function (col, w) {
-    const st = wordsState(w);
-    return 'The scan of the column ' + u.name + '.' + col + ', a rule in words. Its human line is built into the language: "' + SCAN_SENTENCE + '" ' +
-      (st === 'unclear' ? 'The agent could not find an intent: ' + stop(wordsLine(w, 'unclear') || 'no reason given') + ' Write the intent line yourself, or delete the block so that the review writes it anew.'
-        : st === 'pending' || st === 'missing' ? 'The review writes its intent line in stage 2, as a block above the column. You can also write it yourself.'
-        : 'Its intent line says: ' + stop(wordsLine(w, 'intent').trim()));
-  };
   const k = c ? c.key : '';
   if (u.kind === 'site') {
     if (k === 'theme') out.text = 'The design values of the site. Colors, fonts and radius are exact and come out the same in every build. mood is a description in words.';
@@ -8463,7 +8733,7 @@ function explainAt(A, file, offset) {
   } else if (u.kind === 'page') {
     const st = stmtAt(n.body);
     if (st && st.kind === 'use') out.text = useText(st);
-    else if (st && st.kind === 'custom') out.text = 'A webpart built from words, placed right here. What gets built: ' + stop(say(st.words));
+    else if (st && st.kind === 'custom') out.text = 'A webpart built from words, placed right here. ' + (A.existing ? 'What it is: ' : 'What gets built: ') + stop(say(st.words));
     else if (st && st.kind === 'when') out.text = 'When this happens: ' + say(st.cond) + ', then: ' + stop(st.act && st.act.kind === 'call' ? callText(st.act) : say(st.act));
     else out.text = 'Declares the page ' + u.name + ' at the address ' + pageRoute(n) + (function () { const au = n.decorators.find(function (d) { return d.name === 'auth'; }); return !au ? '' : au.role ? '. Only the role ' + au.role + ' may open it' : '. Only signed-in visitors may open it'; })() + '. What is written inside appears on the page from top to bottom, in this order.';
   } else if (u.kind === 'webpart') {
@@ -8471,7 +8741,7 @@ function explainAt(A, file, offset) {
     const impl = implementsOf(A, u.name);
     if (st && st.kind === 'on') { const sg = st.signals.map(function (x) { return x.name; }); out.text = 'When the signal' + (sg.length > 1 ? 's ' + sg.join(' and ') + ' arrive together' : ' ' + sg[0] + ' arrives') + ', this happens: ' + stop(st.act && st.act.kind === 'call' ? callText(st.act) : say(st.act)) + ' ' + (sg.length > 1 ? 'The lines for each signal alone are skipped in that case.' : 'Every signal of ' + impl.join(', ') + ' needs a line like this, or the build stops.'); }
     else if (st && st.kind === 'when') out.text = 'A trigger. When this happens: ' + say(st.cond) + ', the webpart does this: ' + stop(st.act && st.act.kind === 'call' ? callText(st.act) : say(st.act)) + (st.act && st.act.kind === 'call' && measures(st.act) ? ' The value in the parentheses is what the description measures.' : '');
-    else if (st && st.kind === 'custom') out.text = 'Builds a webpart from words' + (st.bind ? ' and names it ' + st.bind.name : '') + '. What gets built: ' + stop(say(st.words)) + (implicitReturn(n.body) ? ' It is the only line of ' + u.name + ', so it is what ' + u.name + '() hands back. No return is needed.' : '');
+    else if (st && st.kind === 'custom') out.text = 'Builds a webpart from words' + (st.bind ? ' and names it ' + st.bind.name : '') + '. ' + (A.existing ? 'What it is: ' : 'What gets built: ') + stop(say(st.words)) + (implicitReturn(n.body) ? ' It is the only line of ' + u.name + ', so it is what ' + u.name + '() hands back. No return is needed.' : '');
     else if (st && st.kind === 'use') out.text = useText(st) + (implicitReturn(n.body) && st === n.body.stmts[0] ? ' It is the only line of ' + u.name + ', so it is what ' + u.name + '() hands back. No return is needed.' : '');
     else if (st && st.kind === 'return') out.text = 'Hands back the webpart this function built. Whoever writes ' + u.name + '() gets exactly this. A webpart with more than one line always ends this way.';
     else out.text = 'Declares the webpart ' + u.name + ': a function that builds one piece of a page and hands it back.' + (n.params.length ? ' It takes ' + n.params.filter(function (p) { return p.name; }).map(function (p) { return p.name + ' (' + typeLabel(p.type) + ')'; }).join(', ') + '.' : '') + (impl.length ? ' It promises to handle every signal of ' + impl.join(', ') + '.' : '');
@@ -8480,7 +8750,7 @@ function explainAt(A, file, offset) {
     if (sg) { const info = A.sig.get(u.name + '.' + sg.name) || { handledBy: [], sentBy: [] }; out.text = 'A signal named ' + sg.name + (sg.params.length ? ' that carries ' + sg.params.map(function (p) { return p.name + ' (' + typeLabel(p.type) + ')'; }).join(', ') : '') + '. ' + (sg.doc ? sg.doc + ' ' : '') + 'Handled by: ' + (info.handledBy.join(', ') || 'nobody yet') + '. Sent by: ' + (info.sentBy.join(', ') || 'nobody yet') + '.'; }
     else out.text = 'A contract named ' + u.name + '. It lists the signals a webpart can receive. It says what can be said, not what happens.';
   } else if (u.kind === 'data') out.text = k.indexOf('field:') === 0 ? 'A field of ' + u.name + ': ' + c.text + '.' : 'The shape of a piece of data named ' + u.name + ': ' + fieldsOf(A, u.name).map(function (f) { return f.name; }).join(', ') + '.';
-  else if (u.kind === 'table') { const col = k.indexOf('column:') === 0 ? columnsOf(A, u.name).find(function (x) { return 'column:' + x.name === k; }) : null; const use = A.tableUse.filter(function (t) { return t.table === u.name; }); const scanDesc = k.indexOf('scan:') === 0 ? clauseWords(A, u, c) : null; out.text = scanDesc ? scanText(k.slice(5), scanDesc) : col ? 'A column of ' + u.name + ' named ' + col.name + ', holding ' + typeLabel(col.type) + '. ' + (col.doc || '') : 'A table named ' + u.name + '. ' + (n.doc || '') + ' ' + (use.length ? 'Used by: ' + use.map(function (t) { return t.by + ' (' + t.how + ')'; }).join(', ') + '.' : 'Nothing uses it yet.'); }
+  else if (u.kind === 'table') { const col = k.indexOf('column:') === 0 ? columnsOf(A, u.name).find(function (x) { return 'column:' + x.name === k; }) : null; const use = A.tableUse.filter(function (t) { return t.table === u.name; }); out.text = col ? 'A column of ' + u.name + ' named ' + col.name + ', holding ' + typeLabel(col.type) + '. ' + (col.doc || '') + (TEXTUAL[col.type.name] && !col.type.list && !A.existing ? ' Every value is scanned for injections before it is written.' : '') + (waitsForPattern(col) && !A.existing ? ' The review writes its pattern above it, as @regex.' : '') : 'A table named ' + u.name + '. ' + (n.doc || '') + ' ' + (use.length ? 'Used by: ' + use.map(function (t) { return t.by + ' (' + t.how + ')'; }).join(', ') + '.' : 'Nothing uses it yet.'); }
   else if (u.kind === 'database') out.text = 'The database ' + u.name + (n.engine ? ', kept in ' + DECORATORS[n.engine].label : '') + '. It holds the tables ' + n.tables.map(function (t) { return t.name; }).join(', ') + '.';
   else if (u.kind === 'service') {
     const fn = n.functions.find(function (f) { return f.name && offset >= f.s && offset <= f.e; });
@@ -8498,7 +8768,7 @@ function explainAt(A, file, offset) {
     out.text = 'Declares the api entry ' + u.name + '. It runs on the server, in the manner of a function: it reads the tables and gives one value back to the browser.' + (users.length ? ' Named by: ' + users.join(', ') + '.' : ' Nothing names it yet.');
   } else if (u.kind === 'var') out.text = 'A named piece of content: ' + u.name + (n.type ? ', of type ' + typeLabel(n.type) : '') + (n.value && n.value.kind === 'list' ? ', ' + n.value.items.length + ' items' : '') + '. Webparts refer to it by name; editing a value here rebuilds only this piece.';
   const w = A.words.find(function (x) { return x.file === file && offset >= x.node.s && offset <= x.node.e; });
-  if (w) out.text += w.scan ? ' Only its intent and agent lines stand in the source: the human line is built into the language. The build follows the three lines together.' : ' A description is three lines: human is what was said, intent is the gist of what was understood, agent is what the agents decided. The build follows the three lines together.';
+  if (w) out.text += ' A description is three lines: human is what was said, intent is the gist of what was understood, agent is what the agents decided. The build follows the three lines together.';
   return out;
 }
 
@@ -8510,13 +8780,10 @@ const PART_GROUPS = ['Layout', 'Navigation', 'Content', 'Forms and data', 'Media
 const DECO_GROUPS = [['frontend', 'Technology: the browser side'], ['backend', 'Technology: the server side'], ['style', 'Technology: style'], ['engine', 'Technology: the database'], ['provider', 'Technology: outside providers'],
   ['column', 'Rules of a column'], ['website', 'Decorators: site qualities'], ['page', 'Decorators: pages'], ['effort', 'Decorators: who builds it'], ['any', 'Decorators: anywhere']];
 // The groups of the catalog that a decorator stands in. Its role, when it has one of those that the groups are made of;
-// a rule (decision 37) in the group of the rules of a column when it fits a column, and also with the engines when it fits
-// a database; any other decorator by the place where it stands.
+// a rule (decision 37) in the group of the rules of a column; any other decorator by the place where it stands.
 function decoratorGroups(d) {
   if (d.role && ['frontend', 'backend', 'style', 'engine', 'provider', 'effort'].indexOf(d.role) >= 0) return [d.role];
-  if (!d.rule) return [d.target];
-  const places = [d.target].concat(d.also || []);
-  return (places.indexOf('column') >= 0 ? ['column'] : []).concat(places.indexOf('database') >= 0 ? ['engine'] : []);
+  return [d.target];
 }
 function catalogGroups(A, file, query) {
   const q = String(query || '').trim().toLowerCase();
@@ -8832,20 +9099,19 @@ function fixedLines(fixed) {
   });
 }
 // The Descriptions part of the Review tab, as HTML: the descriptions that are not clear, the ones that have no words, and the ones that
-// wait for their intent line, one card each; '' when there is none. A scan (decision 38) has no human line of the user: its sentence is
-// built into the language, and the tool gives no quick fix for it. So its card has no button (the two buttons of the other cards write
-// a human line), and it says who writes the intent line, and where.
+// wait for their intent line, one card each; and after them the columns that have no pattern yet. '' when there is none of all these.
 function descriptionCardsHtml(A) {
   const pend = pendingDescriptions(A);
   const unclear = A.words.filter(function (w) { return w.state === 'unclear'; });
   const empty = A.words.filter(function (w) { return (w.state === 'pending' || w.state === 'missing') && !wordsLine(w.node, 'human').trim(); });
-  if (!pend.length && !unclear.length && !empty.length) return '';
+  const cols = waitingColumns(A);
+  if (!pend.length && !unclear.length && !empty.length && !cols.length) return '';
   const lineOf = function (file, s) { return A.files[file].text.slice(0, s).split('\n').length; };
   let h = '<div class="rv-sec"><h3>Descriptions</h3>';
   unclear.forEach(function (w) {
     h += '<div class="rv-card rv-c-bad"><div class="rv-chead"><span class="tag tag-blocker">not clear</span><button class="rv-at" data-file="' + esc(w.file) + '" data-s="' + w.node.s + '">' + esc(w.file + ', line ' + lineOf(w.file, w.node.s)) + '</button></div>' +
       '<p class="rv-human" dir="auto">' + esc(wordsLine(w.node, 'human')) + '</p><p dir="auto"><b>Agent:</b> ' + esc(wordsLine(w.node, 'unclear')) + '</p><p class="rv-do">' +
-      (w.scan ? 'Write the intent line yourself, or delete this block so that the review writes it anew.' : 'Rewrite the human line so that it says what should appear and what it should do, then delete the unclear line.') + '</p></div>';
+      'Rewrite the human line so that it says what should appear and what it should do, then delete the unclear line.</p></div>';
   });
   empty.forEach(function (w) {
     h += '<div class="rv-card rv-c-wait"><div class="rv-chead"><span class="tag tag-wait">empty</span><button class="rv-at" data-file="' + esc(w.file) + '" data-s="' + (w.node.human ? w.node.human.s + 1 : w.node.s) + '">' + esc(w.file + ', line ' + lineOf(w.file, w.node.s)) + '</button></div><p class="rv-do">This ' + esc(w.what) + ' has no words yet. Say what you want, in your own words.</p></div>';
@@ -8853,8 +9119,11 @@ function descriptionCardsHtml(A) {
   pend.forEach(function (d) {
     h += '<div class="rv-card rv-c-wait"><div class="rv-chead"><span class="tag tag-wait">waits for review</span><button class="rv-at" data-file="' + esc(d.file) + '" data-s="' + d.node.s + '">' + esc(d.file + ', line ' + d.line) + '</button><span class="rv-id">' + d.id + '</span></div>' +
       '<p class="rv-human" dir="auto">' + esc(d.human) + '</p>' +
-      (d.scan ? '<p class="rv-do">This is ' + esc(d.what) + '. Its sentence is built into the language, so only its intent line is missing. The agent writes it in stage 2, as a block above the column. You can also write it yourself.</p>'
-        : '<div class="rv-acts"><button class="aux-btn" data-words="as-is" data-file="' + esc(d.file) + '" data-s="' + d.node.s + '" title="Your words become the intent line, unchanged">My words are exactly what I mean</button><button class="aux-btn" data-words="write" data-file="' + esc(d.file) + '" data-s="' + d.node.s + '">Write the three lines myself</button></div>') + '</div>';
+      '<div class="rv-acts"><button class="aux-btn" data-words="as-is" data-file="' + esc(d.file) + '" data-s="' + d.node.s + '" title="Your words become the intent line, unchanged">My words are exactly what I mean</button><button class="aux-btn" data-words="write" data-file="' + esc(d.file) + '" data-s="' + d.node.s + '">Write the three lines myself</button></div></div>';
+  });
+  cols.forEach(function (c) {
+    h += '<div class="rv-card rv-c-wait"><div class="rv-chead"><span class="tag tag-wait">waits for a pattern</span><button class="rv-at" data-file="' + esc(c.file) + '" data-s="' + c.col.nameTok.s + '">' + esc(c.file + ', line ' + c.line) + '</button><span class="rv-id">' + c.id + '</span></div>' +
+      (c.says ? '<p class="rv-human" dir="auto">' + esc(c.says) + '</p>' : '') + '<p class="rv-do">The column ' + esc(c.col.name) + ' has no pattern yet. The agent writes one in stage 2, as @regex above the column. You can also write it yourself.</p></div>';
   });
   return h + '</div>';
 }
@@ -9368,11 +9637,9 @@ data Score {
 }
 
 @sqlite
-@sqlParamsOnly
 database BananaData {
     table Scores "Every finished game: who played, and how many points." {
         @min(2) @max(20)
-        @scanForInjects
         name:   text    "The name the player chose before the game."
 
         @min(0) @max(100000)
@@ -9543,13 +9810,11 @@ data Score {
 }
 
 @sqlite
-@sqlParamsOnly
 database BananaData {
     table Scores "Every finished game: who played, and how many points." {
+        //review agent comment - Letters of any language, digits, spaces and the signs . ' - _
+        @regex("[^\\x00-\\x1F!-&(-,/:-@\\[-^\\x60{-\\x7F]+")
         @min(2) @max(20)
-        @scanForInjects({
-            intent: "A player name of 2 to 20 characters is allowed only when every character is a letter of any alphabet, a digit, a space, or one of . ' - _; any other value is refused."
-        })
         name:   text    "The name the player chose before the game."
 
         @min(0) @max(100000)
@@ -9939,31 +10204,23 @@ data Lead {
 
 // Where the leads are kept. Each column says what it is for.
 @sqlite
-@sqlParamsOnly
-@scanForInjects
 database StudioData {
     table Leads "Everyone who filled in the contact form." {
+        //review agent comment - Letters of any language, spaces, hyphens, apostrophes and dots.
+        @regex("[^\\x00-\\x1F!-&(-,/-@\\[-\\x60{-\\x7F]+")
         @min(2) @max(60)
         @secCol({
             human:  "really a normal name of a person",
             intent: "Only letters of any language, spaces, hyphens, apostrophes and dots, with at least two letters. No digits and no other signs.",
             agent:  "A letter is whatever Unicode calls a letter. A combining mark counts with its letter."
         })
-        @scanForInjects({
-            intent: "Only letters of any language with their combining marks, spaces, hyphens, apostrophes and dots are allowed, so no tag, no line break and no other sign can reach the page or the e-mail."
-        })
         name:     text   "The visitor's full name."
 
-        @scanForInjects({
-            intent: "Only letters and digits of any language and the signs @ . _ % + - are allowed, so no space, quote, angle bracket or line break can reach the page or the e-mail."
-        })
         email:    email  "Where to write back."
 
+        //review agent comment - Any text that holds no HTML tag.
+        @regex("[^<]*(?:<(?![A-Za-z/!?])[^<]*)*")
         @max(2000)
-        @scanForInjects({
-            intent: "Refuse a message that holds an HTML tag or a javascript: address, because it is shown on the Admin page and sent in an e-mail; everything else passes, also quotes, dashes and words of SQL.",
-            agent:  "A tag is a < followed by a letter, a slash or an exclamation mark."
-        })
         message:  text?  "What they asked for."
 
         received: date   "When the form arrived."
@@ -10313,11 +10570,21 @@ function samplesEdition(samples) {
    ===================================================================== */
 
 // ---------------------------------------------------------------- 9. STATE + HELPERS
-const LS_KEY = 'kavana-ide-0.1-' + samplesEdition(SAMPLES);   // its own saved state, apart from the IDEs of the earlier drafts on the same address; the name also carries the edition of the shipped samples (samples.js), so that no browser keeps showing a saved copy of an older sample
+// `kavana ide` puts one project into the element kavanaProject, as JSON. Such a page holds that project and no sample.
+// PROJECT is null otherwise: with null in the element, and with no document, everything is as with the samples.
+const PROJECT = typeof document === 'undefined' || typeof heShadow === 'function' /* hebrew: ide-he.js takes the project in */ ? null : JSON.parse((document.getElementById('kavanaProject') || { textContent: 'null' }).textContent);
+if (PROJECT) {
+  const names = Object.keys(PROJECT.files);
+  const site = names.find(function (f) { return parse(PROJECT.files[f]).ast.decls.some(function (d) { return d && d.kind === 'website'; }); });
+  Object.keys(SAMPLES).forEach(function (id) { delete SAMPLES[id]; });
+  SAMPLES.project = Object.assign({ active: site || names[0] }, PROJECT);
+}
+const EXISTING_CODE = typeof heExisting === 'function' ? heExisting() : !!(PROJECT && PROJECT.existing);   // it describes code that is there already: nothing of it is built (hebrew)
+const LS_KEY = 'kavana-ide-0.2-' + samplesEdition(SAMPLES);   // its own saved state, apart from the IDEs of the earlier drafts on the same address; the name also carries the edition of the shipped samples (samples.js), so that no browser keeps showing a saved copy of an older sample
 const $ = function (sel, root) { return (root || document).querySelector(sel); };
 const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 const state = {
-  sample: 'banana', projects: {},      // per-sample: { files, side, open, active, built, notes, review, replies, changes }
+  sample: Object.keys(SAMPLES)[0], projects: {},      // per-sample: { files, side, open, active, built, notes, review, replies, changes }
   files: {}, open: [], active: null, built: null,
   side: {},                            // the decisions files, each by its path: they belong to the agents, and no tab opens them
   changes: null,                       // what the last answer of an agent, or the last rename, changed in the source: { label, when, list }
@@ -10352,7 +10619,7 @@ function scheduleAnalysis() { state.dirty = true; clearTimeout(analysisTimer); a
 function runAnalysis() {
   clearTimeout(analysisTimer);
   state.dirty = false;
-  state.analysis = analyzeFolder(state.files, state.side);   // the files of the project and of every library that it imports, and the decisions files next to them
+  state.analysis = analyzeFolder(state.files, state.side, EXISTING_CODE ? { existing: true } : undefined);   // the files of the project and of every library that it imports, and the decisions files next to them
   afterAnalysis();
   return state.analysis;
 }
@@ -10462,7 +10729,7 @@ function highlightHtml(text, L, diags) {
     const t = L.toks[i];
     for (let k = t.s; k < t.e; k++) cls[k] = tc[i];
     if (t.t === 'str') {
-      const re = /\{[A-Za-z_][\w.]*\}/g; let m; const raw = text.slice(t.s, t.e);
+      const re = /\{[A-Za-z_\u05d0-\u05ea][\w.\u05d0-\u05ea]*\}/g; let m; const raw = text.slice(t.s, t.e);   // hebrew
       while ((m = re.exec(raw))) for (let k = t.s + m.index; k < t.s + m.index + m[0].length; k++) cls[k] = 'tk-ph';
     }
   }
@@ -10545,6 +10812,7 @@ function createLiteHost(root) {
     const t = ta.value;
     const fa = state.analysis && !state.dirty && state.analysis.files[file] && state.analysis.files[file].text === t ? state.analysis.files[file] : null;
     hl.innerHTML = highlightHtml(t, fa ? { toks: fa.toks, comments: fa.comments } : lex(t), fa ? fa.diags : null) + '\n';
+    if (typeof heEditorDir === 'function') heEditorDir(le, t);   // hebrew
     const lines = t.split('\n').length;
     const cur = lineColOf(t, ta.selectionStart).line;
     const marks = state.noteMarks[file] || {};
@@ -10554,11 +10822,13 @@ function createLiteHost(root) {
     curline.style.top = (PAD_TOP + (cur - 1) * LH) + 'px';
   }
   function caretXY(off) {
+    if (typeof heCaretXY === 'function' && le.dir === 'rtl') return heCaretXY(ta, hl, le, off);   // hebrew
     const lc = lineColOf(ta.value, off);
     const r = ta.getBoundingClientRect(), b = le.getBoundingClientRect();
     return { x: r.left - b.left + PAD_LEFT + (lc.col - 1) * CW, y: r.top - b.top + PAD_TOP + (lc.line - 1) * LH, line: lc.line, col: lc.col };
   }
   function ensureVisible(off) {
+    if (typeof heEnsureVisible === 'function' && le.dir === 'rtl') return heEnsureVisible(ta, hl, scroller, off);   // hebrew
     const lc = lineColOf(ta.value, off);
     const y = PAD_TOP + (lc.line - 1) * LH, x = 54 + PAD_LEFT + (lc.col - 1) * CW;
     if (y < scroller.scrollTop + LH) scroller.scrollTop = Math.max(0, y - LH * 3);
@@ -10567,6 +10837,7 @@ function createLiteHost(root) {
     else if (x + 30 > scroller.scrollLeft + scroller.clientWidth) scroller.scrollLeft = x - scroller.clientWidth + 120;
   }
   function offsetAtPoint(cx, cy) {
+    if (typeof heOffsetAtPoint === 'function' && le.dir === 'rtl') return heOffsetAtPoint(ta, hl, cx, cy);   // hebrew
     const r = ta.getBoundingClientRect();
     const line = Math.floor((cy - r.top - PAD_TOP) / LH), col = Math.floor((cx - r.left - PAD_LEFT) / CW);
     if (line < 0 || col < 0) return -1;
@@ -10599,7 +10870,7 @@ function createLiteHost(root) {
     const A = fresh(); const off = ta.selectionStart;
     if (ta.selectionEnd !== off) return closeSuggest();
     const before = ta.value.slice(0, off);
-    const m = /[A-Za-z_]\w*$/.exec(before); const word = m ? m[0] : '';
+    const m = /[A-Za-z_\u05d0-\u05ea][\w\u05d0-\u05ea]*$/.exec(before); const word = m ? m[0] : '';   // hebrew
     sugWordStart = off - word.length;
     let items = complete(A, file, off, manual ? null : trigger);
     const lw = word.toLowerCase();
@@ -10718,9 +10989,10 @@ function createLiteHost(root) {
         // stopped would then type a line break into the source.
         e.preventDefault();
         const nv = inp.value.trim(); menu.hidden = true;
-        if (!/^[A-Za-z_]\w*$/.test(nv)) { toast('A name starts with a letter and has only letters, digits and _.', true); ta.focus({ preventScroll: true }); return; }
-        if (KEYWORDS.has(nv)) { toast("'" + nv + "' is a reserved word.", true); ta.focus({ preventScroll: true }); return; }
+        if (!(typeof heReserved === 'function' ? /^[A-Za-z_\u05d0-\u05ea][\w\u05d0-\u05ea]*$/ : /^[A-Za-z_]\w*$/).test(nv)) {   /* hebrew */ toast('A name starts with a letter and has only letters, digits and _.', true); ta.focus({ preventScroll: true }); return; }
+        if (typeof heReserved === 'function' ? heReserved(nv) : KEYWORDS.has(nv)) /* hebrew */ { toast("'" + nv + "' is a reserved word.", true); ta.focus({ preventScroll: true }); return; }
         const occ = found.occ; const before = sourceNow();
+        if (typeof heNameFits === 'function' && !heNameFits(nv, occ.concat([tg]).map(function (o) { return state.files[o.file]; }))) { toast('This file is written in English: its names take English letters.', true); ta.focus({ preventScroll: true }); return; }   // hebrew
         applyEdits(occ.map(function (o) { return { file: o.file, s: o.s, e: o.e, text: nv }; }));
         if (nv !== old) recordRename(old, nv, before);
         toast('Renamed ' + occ.length + ' occurrence' + (occ.length === 1 ? '' : 's') + '.');
@@ -10735,9 +11007,9 @@ function createLiteHost(root) {
     paint(); scheduleAnalysis();
     const ch = e && e.inputType === 'insertText' && e.data && e.data.length === 1 ? e.data : null;
     const del = e && e.inputType && e.inputType.indexOf('delete') === 0;
-    if (ch && /[A-Za-z_@.(,:{"+=> ]/.test(ch)) openSuggest(/[A-Za-z_]/.test(ch) ? null : ch, false);
+    if (ch && /[A-Za-z_\u05d0-\u05ea@.(,:{"+=> ]/.test(ch)) openSuggest(/[A-Za-z_\u05d0-\u05ea]/.test(ch) ? null : ch, false);   // hebrew
     else if (del && !sug.hidden) openSuggest(null, false);
-    else if (!ch || !/[\w]/.test(ch)) closeSuggest();
+    else if (!ch || !/[\w\u05d0-\u05ea]/.test(ch)) closeSuggest();   // hebrew
     showSignature();
   }
   function onCursor() {
@@ -11112,14 +11384,16 @@ function createMonacoHost(root, monaco) {
   });
   const addAction = function (id, label, keys, run, menu) { editor.addAction({ id: id, label: label, keybindings: keys, run: run, contextMenuGroupId: menu ? 'navigation' : undefined, contextMenuOrder: menu ? 0.1 : undefined }); };
   addAction('kavana.explain', 'Kavana: Explain this line', [monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyI], function () { explainHere(); }, true);
-  addAction('kavana.build', 'Kavana: Build (check, review, plan, record)', [monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.KeyB], function () { build(); });
-  addAction('kavana.copyPrompt', 'Kavana: Copy the full prompt for your agent', [], function () { copyPrompt(); });
+  if (!EXISTING_CODE) {
+    addAction('kavana.build', 'Kavana: Build (check, review, plan, record)', [monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.KeyB], function () { build(); });
+    addAction('kavana.copyPrompt', 'Kavana: Copy the full prompt for your agent', [], function () { copyPrompt(); });
+  }
   addAction('kavana.save', 'Kavana: Save', [monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS], function () { saveSoon(); toast('Saved in this browser.'); });
-  addAction('kavana.reset', 'Kavana: Reset this sample', [], function () { resetSample(); });
+  addAction('kavana.reset', PROJECT ? 'Kavana: Put the page back as it was made' : 'Kavana: Reset this sample', [], function () { resetSample(); });
   addAction('kavana.toggleSidebar', 'View: Toggle sidebar', [monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyB], function () { toggleSidebar(); });
   addAction('kavana.togglePanel', 'View: Toggle panel', [monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyJ], function () { togglePanel(); });
-  ['preview', 'map', 'review', 'brief', 'plan', 'guide'].forEach(function (t) { addAction('kavana.show.' + t, 'View: Show ' + t.charAt(0).toUpperCase() + t.slice(1), [], function () { showAux(t); }); });
-  Object.keys(SAMPLES).forEach(function (id) { addAction('kavana.sample.' + id, 'Kavana: Open sample "' + SAMPLES[id].title + '"', [], function () { openSample(id); }); });
+  ['preview', 'map', 'review', 'brief', 'plan', 'guide'].forEach(function (t) { if (!(PROJECT && t === 'guide')) addAction('kavana.show.' + t, 'View: Show ' + t.charAt(0).toUpperCase() + t.slice(1), [], function () { showAux(t); }); });
+  if (!PROJECT) Object.keys(SAMPLES).forEach(function (id) { addAction('kavana.sample.' + id, 'Kavana: Open sample "' + SAMPLES[id].title + '"', [], function () { openSample(id); }); });
 
   const SEV = { error: monaco.MarkerSeverity.Error, warning: monaco.MarkerSeverity.Warning, info: monaco.MarkerSeverity.Info, hint: monaco.MarkerSeverity.Hint };
   const decoIds = {};
@@ -11279,7 +11553,7 @@ function renderExplorer() {
     });
   });
   if (newFileRow) h += '<input class="row-input" id="newFileInput" placeholder="name.kav, or folder/name.kav" aria-label="New file name" style="margin-left:34px;width:calc(100% - 42px)">';
-  h += '<div class="side-note">' + esc(SAMPLES[state.sample].blurb) + '<br><br>All files of a project share one namespace: a webpart declared in one file can be used in every other. A library is a folder of its own with names of its own. A file that imports it writes the name of the library in front: <code>Lights.Lamp</code>.<br><br>Your edits are kept in this browser. The reset button above restores the sample.</div>';
+  h += '<div class="side-note">' + esc(SAMPLES[state.sample].blurb) + '<br><br>All files of a project share one namespace: a webpart declared in one file can be used in every other. A library is a folder of its own with names of its own. A file that imports it writes the name of the library in front: <code>Lights.Lamp</code>.<br><br>Your edits are kept in this browser. The reset button above ' + (PROJECT ? 'puts the page back as it was made' : 'restores the sample') + '.</div>';
   $('#explorerBody').innerHTML = h;
   if (newFileRow) { const inp = $('#newFileInput'); inp.focus(); }
 }
@@ -11460,7 +11734,7 @@ function renderAux() {
   const n = plan.items.length + plan.ripple.length;
   const pc = $('#planCount'); pc.hidden = !n; pc.textContent = n; pc.classList.toggle('hot', !!n);
   const g = reviewGate(A, state.review);
-  const open = g.pending + g.empty + g.unclear + g.blockers + g.questions;
+  const open = g.pending + g.columns + g.empty + g.unclear + g.blockers + g.questions;
   const rc = $('#reviewCount'); rc.hidden = !open; rc.textContent = open; rc.classList.toggle('bad', !g.ok); rc.classList.toggle('hot', g.ok && !!open);
   if (state.auxTab === 'preview') renderPreviewTab(A);
   else if (state.auxTab === 'map') renderMapTab(A);
@@ -11478,6 +11752,7 @@ function renderPreviewTab(A) {
     '<div class="pv-wrap"><div class="pv-url"><i></i><i></i><i></i><span>' + esc((A.website.node.name || 'site').toLowerCase() + '.example' + (pv.route || '/')) + (pv.auth ? '   (sign-in required' + (pv.role ? ', with the role ' + pv.role : '') + ')' : '') + '</span></div><div class="pv-page" style="' + esc(pv.style) + '">' + pv.html + '</div></div>' +
     '<div class="aux-note">A structural drawing of the page, made from the source alone: which webparts, in what order, connected how. Ready-made webparts are sketched. Anything built from words is shown as its words. The real page is built by the agent from the brief. Click a block to jump to its source.</div>';
   el.scrollTop = top;
+  if (typeof hePreview === 'function') hePreview(el, A);   // hebrew
 }
 
 // ---- map: what talks to what, and everything that can come in from outside
@@ -11503,10 +11778,10 @@ function renderMapTab(A) {
   const loose = mapNotes(A);
   if (loose.length) h += '<div class="mp-sec"><h3>Loose ends the structure shows</h3>' + loose.map(function (x) { return '<button class="mp-loose" data-jump="' + esc(x.at) + '">' + ICON.warning + '<span>' + esc(x.text) + '</span></button>'; }).join('') + '</div>';
   const ep = entryPoints(A), lead = entryLead(A);
-  const TAG = { page: 'page', form: 'form', 'function': 'function', service: 'service', table: 'table' };
+  const TAG = { page: 'page', form: 'form', 'function': 'function', service: 'service', table: 'table', api: 'api', rest: 'REST' };  // hebrew
   h += '<div class="mp-sec"><div class="mp-sechead"><h3>Entry points</h3><span class="grow"></span><button class="aux-btn" id="epCopy" title="Copy this list with the source, as a request for a security review">Copy for a security review</button></div>' +
     (lead.caution ? '<p class="mp-caution">' + ICON.warning + '<span>' + esc(lead.caution) + '</span></p>' : '') + '<p class="mp-lead">' + esc(lead.text) + '</p>' +
-    ep.map(function (x) { return '<button class="ep" data-jump="' + esc(x.where) + '"><span class="tag ep-' + x.kind + '">' + TAG[x.kind] + '</span><span class="ep-main"><b>' + esc(x.title) + '</b><span>' + esc(x.detail) + '</span><span class="ep-acc">accepts: ' + esc(x.accepts) + '</span></span></button>'; }).join('') + '</div>';
+    ep.map(function (x) { return '<button class="ep" data-jump="' + esc(x.where) + '"><span class="tag ep-' + x.kind + '">' + (TAG[x.kind] || x.kind) + '</span><span class="ep-main"><b>' + esc(x.title) + '</b><span>' + esc(x.detail) + '</span><span class="ep-acc">accepts: ' + esc(x.accepts) + '</span></span></button>'; }).join('') + '</div>';  // hebrew
   h += '<div class="aux-note">The map is drawn from the source alone, with no model. Click a box to jump to its declaration. Read it like a process: if an arrow is missing, or a box has no reason to exist, the structure is wrong before a single line of code is written.</div>';
   el.innerHTML = h; el.scrollTop = top;
 }
@@ -11517,7 +11792,7 @@ function stageStates(A, g) {
   const plan = computePlan(A, state.built); const work = plan.items.length + plan.ripple.length;
   const s2 = g.errors ? ['locked', 'after stage 1'] : g.status === 'passed' ? ['ok', 'passed'] : g.status === 'blocked' ? ['bad', 'blocked'] : g.status === 'waiting' ? ['wait', 'waiting'] : g.status === 'changed' ? ['wait', 'source changed'] : ['idle', 'not run yet'];
   // a page that asks for sign-in: the project is checked and reviewed, and nothing of it is built yet
-  const signIn = signInPages(A).length > 0;
+  const signIn = !EXISTING_CODE && signInPages(A).length > 0;
   const later = !g.errors && g.ok && !signIn;
   return [
     g.errors ? ['bad', plural(g.errors, 'error', 'errors')] : ['ok', 'no errors'], s2,
@@ -11566,7 +11841,7 @@ function renderReviewTab(A, g) {
       return '<tr data-jump="' + esc(u.id) + '" tabindex="0"><td class="rv-uid">' + esc(u.id) + '</td><td><span class="rv-dots" aria-label="effort ' + ef.level + ' of 5">' + '●'.repeat(ef.level) + '<i>' + '●'.repeat(5 - ef.level) + '</i></span></td><td>' + e.model + ', ' + e.effort + '</td><td class="dim">' + BY[ef.by] + '</td></tr>';
     }).join('') + '</tbody></table><p class="rv-note">Levels 1 to 3: one agent builds the unit. Levels 4 and 5: an Opus agent writes a short plan first, and a Sonnet agent builds from it. After the build the tool checks, with no model, what the source declares exactly, and then one Sonnet agent checks that the code does what the descriptions say. Data shapes, interfaces and content are reproduced exactly and need no judgment.</p></div>';
   }
-  h += '<div class="aux-note">Stage 2 is where the agent reads the source before anything is built: the whole project the first time, and after that only what changed. It writes the intent line of every description, which is the gist of what it understood from your words. What agents decide is kept in the agent line: at most three short lines. The agent says what it cannot plan, asks you where your words and the intent line contradict each other, and sets how hard each unit is. In this page the reviews of the samples are sample data. The Kavana plugin for Claude Code runs the same review with a real agent.</div>';
+  h += '<div class="aux-note">Stage 2 is where the agent reads the source before anything is built: the whole project the first time, and after that only what changed. It writes the intent line of every description, which is the gist of what it understood from your words. What agents decide is kept in the agent line: at most three short lines. The agent says what it cannot plan, asks you where your words and the intent line contradict each other, and sets how hard each unit is. ' + (PROJECT ? '' : 'In this page the reviews of the samples are sample data. ') + 'The Kavana plugin for Claude Code runs the same review with a real agent.</div>';
   el.innerHTML = h; el.scrollTop = top;
 }
 function applyReviewPaste() {
@@ -11591,7 +11866,7 @@ function applyReviewValue(value, how, label) {
   const inFiles = res.edits.filter(function (ed) { return ed.side; }).length, inSource = res.edits.length - inFiles;
   showPanel(rec.list.length ? 'changes' : 'output');
   log('> stage 2: review (' + how + ')', 'cmd');
-  log('  ' + plural(inSource, 'description', 'descriptions') + ' written into the source, ' + (inFiles ? plural(inFiles, 'decisions file', 'decisions files') + ' written, ' : '') + plural(res.review.findings.length, 'finding', 'findings') + ', verdict: ' + res.review.verdict, res.review.verdict === 'ready' ? 'ok' : '');
+  log('  ' + plural(inSource - res.patterns, 'description', 'descriptions') + (res.patterns ? ' and ' + plural(res.patterns, 'pattern', 'patterns') : '') + ' written into the source, ' + (inFiles ? plural(inFiles, 'decisions file', 'decisions files') + ' written, ' : '') + plural(res.review.findings.length, 'finding', 'findings') + ', verdict: ' + res.review.verdict, res.review.verdict === 'ready' ? 'ok' : '');
   // what the reviewer corrected, in the words of the command line
   fixedLines(res.fixed).forEach(function (line) { log('  ' + line, 'sim'); });
   log(rec.list.length ? '  the Changes panel shows what it changed in the source: ' + plural(rec.list.length, 'file', 'files') : '  it changed nothing in the source', 'sim');
@@ -11633,7 +11908,7 @@ function renderBriefTab(A) {
   const top = el.scrollTop;
   el.innerHTML = '<div class="aux-bar"><select class="aux-select" id="briefSelect" aria-label="Unit">' + A.units.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === u.id ? ' selected' : '') + '>' + esc(x.id) + '</option>'; }).join('') + '</select>' +
     '<label class="chip' + (state.followCursor ? ' active' : '') + '" style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="briefFollow"' + (state.followCursor ? ' checked' : '') + ' style="margin:0"> follow the cursor</label><span class="grow"></span>' +
-    '<button class="aux-btn" id="briefCopy">Copy this brief</button><button class="aux-btn primary" id="briefCopyAll">Copy full prompt</button></div>' +
+    '<button class="aux-btn" id="briefCopy">Copy this brief</button>' + (EXISTING_CODE ? '' : '<button class="aux-btn primary" id="briefCopyAll">Copy full prompt</button>') + '</div>' +
     '<div class="brief">' + colorizeBrief(briefFor(u, A, state.review)) + '</div>' +
     '<div class="aux-note">Stage 3. This is what the source compiles to: one brief per unit, in plain technical English. The tool writes it without any model. Every description is in it with all three of its lines, and the agent that builds the unit reads nothing else. ' + plural(A.units.length, 'unit', 'units') + ' in this project.</div>';
   el.scrollTop = top;
@@ -11644,7 +11919,7 @@ function renderPlanTab(A, plan, g) {
   const live = plan.items.length + plan.ripple.length;
   if (g.errors) h += '<div class="plan-err">The build is blocked: ' + plural(g.errors, 'error', 'errors') + ' in the source. A plan is shown below, but nothing is handed to the agent until the source checks.</div>';
   else if (!g.ok) h += '<div class="plan-err">The build is blocked at stage 2: ' + esc(g.text) + '. <button class="linkish" data-open-review="1">Open the review</button></div>';
-  if (signInPages(A).length) h += '<div class="plan-err">' + esc(SIGN_IN_NOT_BUILT) + ' Asked for by: ' + esc(signInPages(A).map(function (p) { return p.name; }).join(', ')) + '. The plan below shows what a build would hold.</div>';
+  if (!EXISTING_CODE && signInPages(A).length) h += '<div class="plan-err">' + esc(SIGN_IN_NOT_BUILT) + ' Asked for by: ' + esc(signInPages(A).map(function (p) { return p.name; }).join(', ')) + '. The plan below shows what a build would hold.</div>';
   if (plan.first) h += '<div class="plan-sum"><span class="big">' + plural(plan.total, 'unit', 'units') + ', none built yet</span>Everything is new. After the first build, only what changes is listed here.</div>';
   else if (!live) h += '<div class="plan-ok"><b>Nothing to do.</b><br>The last build matches the source: ' + plural(plan.total, 'unit', 'units') + ', all untouched. Change one line and come back.</div>';
   else h += '<div class="plan-sum"><span class="big">' + live + ' of ' + (plan.total + plan.items.filter(function (i) { return i.change === 'removed'; }).length) + ' units need work</span><b>' + plan.untouched + ' untouched.</b> Compared with the last build, this is everything the agent is asked to do.</div>';
@@ -11654,7 +11929,7 @@ function renderPlanTab(A, plan, g) {
   plan.items.concat(plan.ripple).forEach(function (it) {
     const u = it.unit;
     const ef = u ? effortOf(u, state.review) : null;
-    h += '<div class="plan-item"><button class="plan-head"' + (u ? ' data-file="' + esc(u.file) + '" data-s="' + u.s + '" data-e="' + u.s + '"' : '') + '><span class="tag tag-' + it.change + '">' + LABEL[it.change] + '</span><span class="uid">' + esc(it.id) + '</span>' +
+    h += '<div class="plan-item"><button class="plan-head"' + (u ? ' data-file="' + esc(u.file) + '" data-s="' + (typeof heOff === 'function' ? heOff(A, u.file, u.s) : u.s) + '" data-e="' + (typeof heOff === 'function' ? heOff(A, u.file, u.s) : u.s) + '"' : '') /* hebrew */ + '><span class="tag tag-' + it.change + '">' + LABEL[it.change] + '</span><span class="uid">' + esc(it.id) + '</span>' +
       (it.contractChanged ? '<span class="tag tag-contract">contract</span>' : '') + '<span class="path">' + (ef ? 'effort ' + ef.level + ': ' + EFFORT[ef.level].model + ', ' + EFFORT[ef.level].effort : '') + '</span></button>';
     (it.clauses || []).forEach(function (c) {
       h += '<div class="plan-clause"><span class="' + OP[c.op][0] + '">' + OP[c.op][1] + '</span> <span class="ck">[' + esc(c.key) + ']</span>\n' + (c.op === '~' && c.before !== undefined ? '<span class="was">' + esc(describeClause(u, { key: c.key, text: c.before })) + '</span>\n' : '') + '<span dir="auto">' + esc(describeClause(u, c)) + '</span></div>';
@@ -11666,7 +11941,7 @@ function renderPlanTab(A, plan, g) {
     h += '</div>';
   });
   if (live) h += '<details class="wo"' + (live <= 3 ? ' open' : '') + '><summary>The work order the agent receives</summary><pre>' + esc(workOrder(plan, A, state.review)) + '</pre></details>';
-  h += '<div class="aux-bar" style="position:static;border:0"><button class="aux-btn primary" id="planBuild">Build</button>' + (live ? '<button class="aux-btn" id="planCopy">Copy work order</button>' : '') + '</div>' +
+  h += (EXISTING_CODE ? '' : '<div class="aux-bar" style="position:static;border:0"><button class="aux-btn primary" id="planBuild">Build</button>' + (live ? '<button class="aux-btn" id="planCopy">Copy work order</button>' : '') + '</div>') +
     '<div class="aux-note">The plan is computed by comparing fingerprints of the source with the last build. No model is involved. All three lines of a description count: edit a human line, and its clause is reviewed and built again. In this page, Build records the plan as done. The Kavana plugin for Claude Code hands the same work order to real agents, one builder per unit.</div>';
   const top = el.scrollTop; el.innerHTML = h; el.scrollTop = top;
 }
@@ -11800,6 +12075,7 @@ function onCursorMoved() {
 
 // ---------------------------------------------------------------- commands
 function build() {
+  if (EXISTING_CODE) return;   // the keys of the built-in editor come here too
   const A = fresh(); const g = reviewGate(A, state.review); const tot = countDiags(A);
   showPanel('output');
   log('> stage 1: check', 'cmd');
@@ -11843,33 +12119,38 @@ function copyPrompt() {
   copyText(fullPrompt(A, state.review));
 }
 function loadProject(id, pristine) {
+  if (typeof heProject === 'function') heProject(SAMPLES[id]);   // hebrew
   const saved = pristine ? null : state.projects[id];
+  const own = !!PROJECT && id === 'project';   // the project of `kavana ide`: its decisions files, review, replies and notes are real, not sample data
+  const made = own ? JSON.parse(JSON.stringify(SAMPLES[id])) : {};   // a copy, so that the reset button finds them as they were
   state.sample = id;
   state.files = Object.assign({}, saved ? saved.files : SAMPLES[id].files);
-  state.side = Object.assign({}, saved && saved.side ? saved.side : {}); state.changes = saved && saved.changes ? saved.changes : null;
+  state.side = Object.assign({}, saved && saved.side ? saved.side : SAMPLES[id].side || {}); /* hebrew */ state.changes = saved && saved.changes ? saved.changes : null;
   // A page of an earlier build may have saved a decisions file among the files, where it is read as Kavana. It goes back to the decisions files.
   const apart = keepDecisionsApart(state.files, state.side);
   if (apart.moved.length) { state.files = apart.files; state.side = apart.side; }
   state.open = saved && saved.open ? saved.open.filter(function (f) { return f in state.files; }) : Object.keys(state.files);
   state.active = saved && saved.active in state.files ? saved.active : (SAMPLES[id].active in state.files ? SAMPLES[id].active : Object.keys(state.files)[0]);
   state.built = saved ? saved.built : null;
-  state.notes = saved && saved.notes ? saved.notes : {}; state.review = saved ? saved.review || null : null; state.replies = saved && saved.replies ? saved.replies : {};
+  state.notes = saved && saved.notes ? saved.notes : {}; state.review = saved ? saved.review || null : null; state.replies = saved ? saved.replies || {} : made.replies || {};
   state.previewPage = null; state.briefUnit = null; state.explain = null; newFileRow = false; deleteAsk = null;
   host.setFiles();
   runAnalysis();
   if (!saved) {
     // a sample starts as already built and already reviewed, so the tabs show only what you change
     const A = state.analysis;
-    state.built = signInPages(A).length ? null : snapshotOf(A);   // a project with sign-in is not built yet
-    state.review = stampReview(A, SAMPLES[id].review);
-    Object.keys(SAMPLES[id].notes || {}).forEach(function (ad) { state.notes[ad] = Object.assign({}, SAMPLES[id].notes[ad], { fingerprint: fingerprintOf(A, ad) }); });
+    const user = own || !!SAMPLES[id].project;   // hebrew: the project of `kavana hebrew ide`, whose review and notes are real too
+    state.built = own ? snapshotOf(A) : user ? SAMPLES[id].built || null : signInPages(A).length ? null : snapshotOf(A);   // a project with sign-in is not built yet; hebrew: a user's project is built as its mapping says
+    state.review = own ? made.review || null : user ? SAMPLES[id].review : stampReview(A, SAMPLES[id].review);   // hebrew: a project's review has its own marks
+    if (own) Object.assign(state.notes, made.notes);
+    else Object.keys(SAMPLES[id].notes || {}).forEach(function (ad) { state.notes[ad] = Object.assign({}, SAMPLES[id].notes[ad], { fingerprint: fingerprintOf(A, ad) }); });
   }
   $('#sampleSelect').value = id;
   renderChanges();
   if (state.open.indexOf(state.active) < 0) state.open.unshift(state.active);
   state.active && openFile(state.active);
   afterAnalysis();
-  log('Opened "' + SAMPLES[id].title + '": ' + plural(Object.keys(state.files).length, 'file', 'files') + ', ' + plural(state.analysis.units.length, 'unit', 'units') + '. ' + (saved ? 'Your edits were restored.' : signInPages(state.analysis).length ? 'One of its pages asks for sign-in, which is not built yet: the sample is checked and reviewed, and the plan shows what a build would hold.' : 'The sample starts as already built, so the plan shows only what you change.'));
+  log('Opened "' + SAMPLES[id].title + '": ' + plural(Object.keys(state.files).length, 'file', 'files') + ', ' + plural(state.analysis.units.length, 'unit', 'units') + '. ' + (saved ? 'Your edits were restored.' : own ? 'It is as it was when the page was made.' : signInPages(state.analysis).length ? 'One of its pages asks for sign-in, which is not built yet: the sample is checked and reviewed, and the plan shows what a build would hold.' : 'The sample starts as already built, so the plan shows only what you change.'));
   if (apart.moved.length) log('  ' + plural(apart.moved.length, 'decisions file was', 'decisions files were') + ' among the files of the project, where it is read as Kavana. It moved to the decisions files: ' + apart.moved.join(', ') + '.', 'sim');
 }
 function openSample(id) {
@@ -11878,7 +12159,7 @@ function openSample(id) {
   loadProject(id, false);
   saveSoon();
 }
-function resetSample() { delete state.projects[state.sample]; loadProject(state.sample, true); saveSoon(); toast('The sample is back to its original state.'); }
+function resetSample() { delete state.projects[state.sample]; loadProject(state.sample, true); saveSoon(); toast(PROJECT ? 'The page is back as it was made.' : 'The sample is back to its original state.'); }
 function dialog(label, html) {
   const ov = $('#overlay');
   ov.innerHTML = '<div class="dialog" role="dialog" aria-label="' + esc(label) + '"><button class="icon-btn close" id="dlgClose" aria-label="Close">' + ICON.close + '</button>' + html + '</div>';
@@ -11887,7 +12168,7 @@ function dialog(label, html) {
 function showShortcuts() {
   const rows = [['Ctrl+Space', 'Suggestions for where the cursor is'], ['Ctrl+I', 'Explain this line: what the tool knows, and the agent\'s note'], ['Hover', 'What a name is: its values, its type, who uses it'], ['F12 or Ctrl+click', 'Go to the declaration (also across files)'],
     ['F2', 'Rename everywhere'], ['Ctrl+.', 'Quick fixes and refactorings'], ['Ctrl+Shift+Space', 'The values a call takes'], ['Shift+Alt+F', 'Format the document'], ['Ctrl+/', 'Toggle comment'], ['Ctrl+Shift+B', 'Build'], ['Ctrl+B', 'Toggle the sidebar'], ['Ctrl+J', 'Toggle the bottom panel'],
-    ['F1', 'All commands (Monaco editor only)']];
+    ['F1', 'All commands (Monaco editor only)']].filter(function (r) { return !(EXISTING_CODE && r[1] === 'Build'); });
   dialog('Keyboard shortcuts', '<h2>Keyboard shortcuts</h2><table>' + rows.map(function (r) { return '<tr><td><span class="kbd">' + r[0] + '</span></td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>' +
     '<p class="dlg-note">Editor in use: ' + (host ? host.label : '') + '. ' + (host && host.kind === 'lite' ? 'The Monaco editor needs a network connection. Open this file in a browser that is online to get it.' : 'Add ?lite to the address to try the built-in editor that works offline.') + '</p>');
 }
@@ -11898,11 +12179,19 @@ function showAgentInfo() {
 }
 
 // ---------------------------------------------------------------- start-up
+// A page of `kavana ide` holds one project: what belongs to the samples is hidden, and the badge says which page it is.
+function setUpProjectPage() {
+  const tag = $('.brand-tag'); tag.textContent = PROJECT.view === 'before' ? 'before the review' : 'after the review';
+  tag.classList.add('of-project');   // style.css keeps it on a narrow screen too: it tells the two pages apart
+  $('.atab[data-aux="guide"]').hidden = true; $('#sampleSelect').hidden = true; $('#btnNewFile').hidden = true;
+  if (EXISTING_CODE) { $('#btnBuild').hidden = true; $('#btnCopy').hidden = true; }
+  const reset = $('#btnReset'); reset.title = 'Put the page back as it was made'; reset.setAttribute('aria-label', reset.title);
+}
 function makeSash(el, cssVar, axis, sign, min, max) {
   el.addEventListener('pointerdown', function (e) {
     e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('dragging');
     const root = document.documentElement; const start = axis === 'x' ? e.clientX : e.clientY; const base = parseFloat(getComputedStyle(root).getPropertyValue(cssVar)) || 0;
-    const move = function (ev) { const d = ((axis === 'x' ? ev.clientX : ev.clientY) - start) * sign; root.style.setProperty(cssVar, Math.max(min, Math.min(max(), base + d)) + 'px'); if (host) host.layout(); };
+    const move = function (ev) { const d = ((axis === 'x' ? ev.clientX : ev.clientY) - start) * (axis === 'x' && document.documentElement.dir === 'rtl' ? -sign : sign); /* hebrew */ root.style.setProperty(cssVar, Math.max(min, Math.min(max(), base + d)) + 'px'); if (host) host.layout(); };
     const up = function () { if (state.auxTab === 'map') renderAux(); el.classList.remove('dragging'); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
     el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   });
@@ -12013,7 +12302,7 @@ function bindUi() {
   });
   $('#auxMap').addEventListener('keydown', function (e) { if (e.key === 'Enter') { const j = e.target.closest('[data-jump]'); if (j) jumpTo(j.dataset.jump); } });
   $('#auxReview').addEventListener('click', function (e) {
-    if (e.target.id === 'reviewAsk') { const A = fresh(); if (reviewGate(A, state.review).errors) return toast('Fix the errors in the source first. The agent only reviews a source that checks.', true); const sc = reviewScope(A, state.review, state.replies); const nothingNew = !!sc && !sc.changed.places.length && !sc.settle.length && !A.words.some(function (w) { return w.state === 'pending' || w.state === 'missing'; }); copyText(reviewRequest(A, state.review, state.replies, nothingNew)); return toast(sc && !nothingNew ? 'The request is on the clipboard. It asks only about what changed since the last review. Paste it to your agent, then paste the answer here.' : 'The review request is on the clipboard. Paste it to your agent, then paste the answer here.'); }
+    if (e.target.id === 'reviewAsk') { const A = fresh(); if (reviewGate(A, state.review).errors) return toast('Fix the errors in the source first. The agent only reviews a source that checks.', true); const sc = reviewScope(A, state.review, state.replies); const nothingNew = !!sc && !sc.changed.places.length && !sc.settle.length && !A.noPattern.length && !A.words.some(function (w) { return w.state === 'pending' || w.state === 'missing'; }); copyText(reviewRequest(A, state.review, state.replies, nothingNew)); return toast(sc && !nothingNew ? 'The request is on the clipboard. It asks only about what changed since the last review. Paste it to your agent, then paste the answer here.' : 'The review request is on the clipboard. Paste it to your agent, then paste the answer here.'); }
     if (e.target.id === 'reviewApply') return applyReviewPaste();
     const w = e.target.closest('[data-words]'); if (w) return applyWordsFix(w.dataset.file, +w.dataset.s, w.dataset.words);
     const j = e.target.closest('[data-jump]'); if (j) return jumpTo(j.dataset.jump);
@@ -12067,18 +12356,21 @@ function start(h, note) {
   const saved = loadSaved();
   if (saved) { state.projects = saved.projects; state.sample = saved.sample; }
   // a link may name the sample to open, as in ide.html?sample=banana-pre-review
+  if (typeof heStartSample === 'function') state.sample = heStartSample(state.sample);   // hebrew
   const asked = new URLSearchParams(location.search).get('sample');
   if (asked && Object.prototype.hasOwnProperty.call(SAMPLES, asked)) state.sample = asked;
   loadProject(state.sample, !state.projects[state.sample]);
-  showAux('preview'); showPanel('problems');
+  showAux(PROJECT && PROJECT.view === 'after' ? 'review' : 'preview'); showPanel('problems');
   log('Editor: ' + host.label + '.' + (note ? ' ' + note : ''));
   if (note) toast(note);
   host.focus();
 }
 function init() {
   bindUi();
+  if (PROJECT) setUpProjectPage();
   const q = location.search || '';
   const liteNote = 'Running the built-in editor. Completions, hovers, quick fixes, rename and "explain this line" all work offline. Open this file online to get the Monaco editor.';
+  if (typeof heShadow === 'function') return start(createLiteHost($('#editor')), null);   // hebrew: Monaco does not lay out right to left
   if (/[?&](lite|plain)\b/.test(q)) return start(createLiteHost($('#editor')), null);
   loadMonaco(function (monaco) {
     try { start(createMonacoHost($('#editor'), monaco), null); }

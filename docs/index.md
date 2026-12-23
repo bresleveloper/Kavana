@@ -1,10 +1,10 @@
-# Kavana 0.1: the docs
+# Kavana 0.2: the docs
 
 Kavana is a programming language that sits one layer above the code. Structure is written as code: a website, its pages, webparts, interfaces, a database, services and functions. Descriptions are written in words. Agents turn the two into code, in the technology the project chose.
 
 A Kavana file reads like pseudo-code. A person who cannot program can read it line by line and say what the system does. Whoever writes Kavana never has to read the generated code.
 
-These pages are the reference: everything the language has, and everything the tool does. To learn Kavana step by step, read the tutorial first (`04-tutorial.html`, next to the folder of these pages). The tutorial teaches, and these pages are where things are looked up.
+These pages are the reference: everything the language has, and everything the tool does. To learn Kavana step by step, read the tutorial first (`tutorial.html`, in the folder of these pages; it is in Hebrew). The tutorial teaches, and these pages are where things are looked up.
 
 ## A first look
 
@@ -60,7 +60,9 @@ The page [The six stages of a build](stages.md) has each stage in full.
 | [The project](project.md) | The files of a project, its settings, and what goes into the repository. |
 | [The messages](messages.md) | Every message of the check, by its number. |
 | [The plugin for Claude Code](plugin.md) | How to install the plugin, and how to build a site with it. |
+| [Kavana for existing code](reverse.md) | A site that was not built with Kavana: how Kavana writes the Kavana files that describe it. |
 | [The IDE](ide.md) | The editor in the browser: one HTML file. |
+| [Writing in Hebrew](hebrew.md) | How to write Kavana files in Hebrew, and what stays in English. |
 | [What is left open](open.md) | What Kavana does not do yet, and what was not tried. |
 
 ## The words of these pages

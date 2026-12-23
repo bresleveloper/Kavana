@@ -5,7 +5,7 @@ A build turns the Kavana files of a project into the generated code. It always g
 | # | Stage | Who | What goes in | What comes out | What stops it |
 |---|---|---|---|---|---|
 | 1 | Check | the tool | the Kavana files | a list of messages | any error |
-| 2 | Review | one large agent | the whole source | intent lines and agent lines in the source, and findings | a description that is unclear or still waiting, a finding that is a blocker |
+| 2 | Review | one large agent | the whole source | intent lines and agent lines in the source, a pattern above each `text` column that had none, and findings | a description that is unclear or still waiting, a column that still waits for its pattern, a finding that is a blocker |
 | 3 | Brief | the tool | the source, and what was built before | a work order, and one brief for each unit in it | nothing |
 | 4 | Build | small agents, one for each unit | a brief, and the technology guide | the code of the unit, and a report | a builder that says the source cannot be built as written |
 | 5 | Verify | the tool, then the build of the technology, then one agent | the code, and the source | passed, or the units that go back to their builders | a clause without code, code without a clause, a declared value that is not in the code, units that do not fit, code that does not do what its description says |
@@ -28,7 +28,7 @@ The tool reads every Kavana file of the project, and the files of the libraries 
 
 - An **error** stops the build. It is fixed in the source.
 - A **warning** stops nothing. It names something that works, and that the user would want to know.
-- A description that has no intent line yet is not an error. It waits for the review, stage 2.
+- A description that has no intent line yet is not an error, and neither is a column of type `text` that has no pattern yet. Both wait for the review, stage 2.
 
 The page [The messages](messages.md) lists every message.
 
@@ -39,6 +39,7 @@ One large agent, the reviewer, reads the whole project and builds nothing. It an
 What the review does:
 
 - It writes an **intent line** for every description that has none, and with it up to three **agent lines** for what the human line leaves open.
+- It writes a **pattern**, `@regex`, above every column of type `text` that has none, with a comment line that says what the pattern lets through. The section The rules of a column on the page [The language](language.md) says more.
 - Where it cannot say what a human line means, it marks the description `unclear`, and the build stops.
 - It keeps the three lines of every description in line with each other. A human line and an intent line that contradict each other are a blocker, with a question for the user. An agent line that contradicts the lines above it is corrected or deleted, and nobody is asked.
 - It reports **findings**: something vague, something missing, two places that do not fit. A finding is a **blocker**, which stops the build, or a **question**, which does not.
@@ -60,7 +61,7 @@ The tool compares the source with what was built before, and writes a **work ord
 - Comments, spacing and the order of the declarations change nothing.
 - A unit whose neighbor changed its contract is marked for a check, and is not built again.
 
-For each unit of the work order the tool writes a **brief**: everything that the builder of that unit is given. A brief holds what kind of thing the unit is, the technology, its contract, every description of it with its three lines, and what is left open. For a unit that already exists, the brief names the clauses that changed, and the builder touches only those.
+For each unit of the work order the tool writes a **brief**: everything that the builder of that unit is given. A brief holds what kind of thing the unit is, the technology, its contract, every description of it with its three lines, and what is left open. For a unit that already exists, the brief names the clauses that changed, and the builder touches only those. The brief of a function, and of a service, also says what each data shape that it receives holds, and which columns the tables named by its lines have: the builder writes the queries with those names. The brief of a database always holds two musts, which no source has to ask for: a value reaches a query only as a parameter, and the server scans every column of type `text`, `email` or `url` for injections before a row is written.
 
 This stage is why a change of one line is a change of one piece of code.
 
@@ -93,7 +94,7 @@ Three checks, from the cheapest to the dearest.
 - a declared value that is not in the code. What the source states exactly is looked for in the code: the address and the name of every page, the values of the theme, the values that a line gives to a webpart, the signals of an interface, the fields of a data shape. A value that is not there at all fails the unit, like a value that differs: a webpart that the source places and the code does not hold, a signal or a field whose name is not in its place. A value that is there in a form that the tool cannot read with certainty fails nothing: it is counted as not checked, and the end of the build lists it with the reason;
 - code that was changed although the work order does not name it. The tool keeps its own copy of the code as it was recorded, and puts such code back from the copy, with no model.
 
-For a project with a server side, the tool also checks the rules of the columns in the code: the constraints of each table, the ready-made check of what arrives (`arrived`) for every parameter of a function that is a data shape, the ready-made check of what is written (`written`) wherever a function adds a row to a table, the form that sends through `sendForm`, and, with `@sqlParamsOnly`, that a value reaches a query only as a parameter. The file of rules, `rules.json`, is written by the tool itself, and `kavana verify` compares it with the source.
+For a project with a server side, the tool also checks the rules of the columns in the code: the constraints of each table, the ready-made check of what arrives (`arrived`) for every parameter of a function that is a data shape, the ready-made check of what is written (`written`) wherever a function adds a row to a table, the form that sends through `sendForm`, and, in every project with a database, that a value reaches a query only as a parameter. The file of rules, `rules.json`, is written by the tool itself, and `kavana verify` compares it with the source.
 
 **2. The build of the technology.** The technology has a build of its own, with a type check. It proves that the units fit each other: values, contracts, signals. The tool does not run it: the step prints the commands, and the main agent runs them.
 
@@ -128,7 +129,7 @@ The first line of what `kavana next` prints says what kind of step it is.
 | `STEP: THE BUILD OF THE TECHNOLOGY` | Run the commands that the step prints. |
 | `STEP: CHECK` | Start the checker. |
 | `STOP: ...` | The build waits for the user. The step says for what. |
-| `DONE: ...` | The build is recorded, or there was nothing to build, or a library was checked and reviewed. When there was nothing to build, the tool first checks the code as `kavana verify` does, and the step names what it found: code that was changed outside a build is not put back and is not built again. |
+| `DONE: ...` | The build is recorded, or there was nothing to build, or a library was checked and reviewed. When there was nothing to build, the tool first checks the code as `kavana verify` does, and the step names what it found: code that was changed outside a build is not put back and is not built again. The one exception is a newer Kavana with a newer fixed part, in a project where nobody changed a file of the fixed part since the last build: the new files are written, and the technology is built and recorded again. |
 
 ## The stops
 

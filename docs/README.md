@@ -1,64 +1,49 @@
-<div dir="rtl">
+# Kavana (כוונה)
 
-<h1 dir="rtl">Kavana (כוונה)</h1>
+**English** · [עברית](README.he.md)
 
-שפת תכנות שכבה אחת מעל הקוד: את המבנה כותבים כקוד, את ההתנהגות במילים, וסוכני AI בונים מזה אתר. גרסה 0.1, לניסיון ולפידבק.
+A programming language one layer above the code: you write the structure as code and the behavior in words, and AI agents build a real Vue + Python site from it. Version 0.2, for trying out and for feedback.
 
-</div>
+## What is new in 0.2
 
-*A programming language one layer above the code: AI agents build a real Vue + Python site from your structure and words.*
+- **[Writing in Hebrew](hebrew.md)**: Kavana files can be written in Hebrew, and there is [an IDE in Hebrew](https://bresleveloper.github.io/Kavana/he/ide.html), right to left. The generated code is in English
+- **[Kavana for existing code](reverse.md)**: you already have a site? `/kavana:reverse` reads it and writes the Kavana files that describe it. Mapping changes nothing in your code. When the code changes, run it again and the Kavana files follow. When you change a Kavana file, an agent changes the code, and the tool stops where it cannot follow the change
 
-<div dir="rtl">
+## Where to start
 
-## מאיפה מתחילים
+- **[The tutorial](https://bresleveloper.github.io/Kavana/tutorial.html)** (in Hebrew): learn the language step by step, with the banana game at the top of the page
+- **[The banana in the IDE, before the review](https://bresleveloper.github.io/Kavana/ide.html?sample=banana-pre-review)**: the code as a person wrote it, only in their own words
+- **[The banana in the IDE, after the review](https://bresleveloper.github.io/Kavana/ide.html?sample=banana-post-review)**: the same code after an agent added what it understood (`intent`) and what it decided (`agent`)
+- **[The source code of the banana](banana-code/web)**: the HTML, the CSS and the TypeScript (Vue files) that Kavana built from the files of the game
+- **[Docs in English](index.md)**: the language, the tool and the plugin
+- **[Docs in Hebrew (עברית)](he/index.md)**: the same pages, in Hebrew
 
-- **[ה־Tutorial](https://bresleveloper.github.io/Kavana/tutorial.html)**: ללמוד את השפה צעד אחר צעד
-- **[הבננה ב־IDE, לפני הסקירה](https://bresleveloper.github.io/Kavana/ide.html?sample=banana-pre-review)**: הקוד כמו שאדם כתב אותו, רק במילים שלו
-- **[הבננה ב־IDE, אחרי הסקירה](https://bresleveloper.github.io/Kavana/ide.html?sample=banana-post-review)**: אותו קוד אחרי שסוכן הוסיף מה הבין (`intent`) ומה החליט (`agent`)
-- **[קוד המקור של הבננה](examples/banana-2/src)**: קובצי Kavana של המשחק, כמו שהם ברפוזיטורי
-- **[Docs בעברית](he/index.md)**: השפה, הכלי וה־plugin
-- **[Docs באנגלית (English)](index.md)**: אותם דפים, באנגלית
+## What is in the repository
 
-## מה יש ברפוזיטורי
+- The folder [`claude-plugin`](../claude-plugin): the plugin for Claude Code. This is what you install
+- The folder [`docs`](.): the docs, the tutorial, the IDE and the examples
+- The folder [`v0.2`](../v0.2): the source code of the tool and of the IDE, and the tests
 
-- התיקייה [`claude-plugin`](../claude-plugin): ה־plugin ל־Claude Code. זה מה שמתקינים
-- התיקייה [`docs`](.): ה־docs, ה־tutorial, ה־IDE והדוגמאות
-- התיקייה [`v0.1`](../v0.1): קוד המקור של הכלי ושל ה־IDE, והבדיקות
+## Install
 
-## התקנה
+You need [Claude Code](https://claude.com/claude-code) and [Node.js](https://nodejs.org) (22.18 or later of the 22 line, or 24.11 or later: the packages of a site ask for it). To run a site that has a server you also need [Python](https://www.python.org) 3.10 or later.
 
-צריך [Claude Code](https://claude.com/claude-code) ו־[Node.js](https://nodejs.org). כדי להריץ אתר שיש לו שרת צריך גם [Python](https://www.python.org) בגרסה 3.10 ומעלה.
-
-**1. להוסיף את Kavana ל־Claude Code.** בטרמינל:
-
-</div>
+**1. Add Kavana to Claude Code.** In a terminal:
 
 ```bash
 claude plugin marketplace add bresleveloper/Kavana
 ```
 
-<div dir="rtl">
-
-**2. להתקין את ה־plugin:**
-
-</div>
+**2. Install the plugin:**
 
 ```bash
 claude plugin install kavana@kavana
 ```
 
-<div dir="rtl">
-
-**3. לבנות משהו.** פותחים תיקייה ריקה, מריצים בה `claude`, וכותבים לו:
-
-</div>
+**3. Build something.** Open an empty folder, run `claude` in it, and write to it:
 
 ```text
-תבנה לי אתר ב-Kavana: דף אחד עם כפתור שמספר בדיחה
+Build me a site in Kavana: one page with a button that tells a joke
 ```
 
-<div dir="rtl">
-
-זהו. בהמשך, לעדכון לגרסה חדשה: `claude plugin update kavana@kavana`
-
-</div>
+That's it. Later, to update to a new version: `claude plugin update kavana@kavana`

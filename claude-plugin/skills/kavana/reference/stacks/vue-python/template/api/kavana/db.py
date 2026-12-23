@@ -2,6 +2,9 @@
 #
 # The one way from the code of the server to the database, which is SQLite. The text of a query and its values are
 # handed to SQLite apart, so a value is always a parameter and never part of the text.
+# Every write is held to the rules of its texts in rules.py, whatever code makes it: the scan for injections, the pattern,
+# the length and the form of an address. Each connection has TEMP triggers above the scanned columns of the tables. A write
+# that they refuse raises rules.Refused, and nothing of it is saved.
 # The file of the database is data.sqlite in the folder of the project, next to app/: the server sets the environment
 # variable KAVANA_DATABASE to it, or to the file that it was given, and this file opens the one that the variable names.
 # With no such variable it is data.sqlite in the working folder.
@@ -14,8 +17,15 @@ import sqlite3
 import threading
 from datetime import datetime, timezone
 
+from kavana import rules
+
 _tables = {}
 _mine = threading.local()
+# the number of calls of create_all(): a connection whose guard is older puts it anew
+_made = 0
+# the start of the words of a refusal by a trigger of the guard; the name of the column follows
+_REFUSED = 'kavana refused: '
+_TABLE_CHANGES = (sqlite3.SQLITE_CREATE_TABLE, sqlite3.SQLITE_ALTER_TABLE, sqlite3.SQLITE_DROP_TABLE)
 
 
 class _Table:
@@ -50,6 +60,12 @@ def _allowed(action, first, second, database, source):
     # inside a block of reading() the setting that refuses every write is not for the code to change
     if action == sqlite3.SQLITE_PRAGMA and second is not None and str(first).lower() == 'query_only' and getattr(_mine, 'reading', 0):
         return sqlite3.SQLITE_DENY
+    # a table that is made, changed or dropped: the guard of this connection is put anew before the next statement
+    if action in _TABLE_CHANGES:
+        _mine.guarded = None
+    # these settings, given a value, can drop every TEMP trigger, and so the guard: it is put anew in the same way
+    if action == sqlite3.SQLITE_PRAGMA and second is not None and str(first).lower() in ('temp_store', 'temp_store_directory'):
+        _mine.guarded = None
     return sqlite3.SQLITE_OK
 
 
@@ -58,12 +74,86 @@ def _open():
     if connection is None:
         connection = sqlite3.connect(os.environ.get('KAVANA_DATABASE') or 'data.sqlite')
         connection.row_factory = sqlite3.Row
+        connection.create_function('kavana_check', 2, _check)
+        _mine.guarded = None
+        _mine.triggers = []
+        _mine.held = []
+        _mine.refusal = None
         # a connection that is opened inside a block of reading() refuses every write from its first statement
         if getattr(_mine, 'reading', 0):
             _refuse_writes(connection, True)
         connection.set_authorizer(_allowed)
         _mine.connection = connection
     return connection
+
+
+def _quoted(text, mark='"'):
+    """A name as SQL writes it, between double quotes; with the mark ', a text."""
+    return mark + text.replace(mark, mark + mark) + mark
+
+
+def _check(number, value):
+    """Asked by a trigger of the guard: 1 when the text that is written into a column breaks one of its rules. The refusal is kept."""
+    table, column = _mine.held[number]
+    refusal = rules.stored_refusal(table, column, value)
+    if refusal is None:
+        return 0
+    _mine.refusal = {'field': column, **refusal}
+    return 1
+
+
+def _guard(connection):
+    """Puts the triggers of the guard above the scanned columns of the tables that are there, and puts them anew when a table or
+    the file of rules has changed. A block of reading() writes nothing, and no trigger can be made inside it."""
+    if getattr(_mine, 'reading', 0):
+        return
+    wanted = (_made, rules.scanned_columns())
+    if wanted == _mine.guarded:
+        return
+    _mine.guarded = None
+    for name in _mine.triggers:
+        connection.execute('DROP TRIGGER IF EXISTS temp.' + name)
+    _mine.triggers = []
+    _mine.held = []
+    for number, (table, columns) in enumerate(wanted[1].items()):
+        found = connection.execute(
+            'SELECT c.name FROM main.sqlite_master AS t, pragma_table_info(t.name, \'main\') AS c '
+            'WHERE t.type = \'table\' AND t.name = ? COLLATE NOCASE', [table])
+        there = {row['name'].lower(): row['name'] for row in found}
+        # only a column that the table of the database has: the words of its refusal, and its name in the database
+        held = []
+        for column in columns:
+            if column.lower() in there:
+                held.append((len(_mine.held), _quoted(_REFUSED + column, "'"), _quoted(there[column.lower()])))
+                _mine.held.append((table, column))
+        if not held:
+            continue
+        # the value goes to the check as bytes, so it arrives whole: a text could be cut at a character of the number 0
+        added = ''.join('SELECT RAISE(ABORT, %s) WHERE kavana_check(%d, CAST(NEW.%s AS BLOB)); ' % (words, at, name) for at, words, name in held)
+        # a change is checked only where the new value is not the old one: what is stored already never stops another change
+        changed = ''.join('SELECT RAISE(ABORT, %s) WHERE NEW.%s IS NOT OLD.%s COLLATE BINARY AND kavana_check(%d, CAST(NEW.%s AS BLOB)); '
+                          % (words, name, name, at, name) for at, words, name in held)
+        for trigger, event, body in (('kavana_guard_%d_add' % number, 'INSERT', added),
+                                     ('kavana_guard_%d_change' % number, 'UPDATE OF ' + ', '.join(name for _, _, name in held), changed)):
+            connection.execute('CREATE TEMP TRIGGER %s BEFORE %s ON main.%s BEGIN %sEND' % (trigger, event, _quoted(table), body))
+            _mine.triggers.append(trigger)
+    _mine.guarded = wanted
+
+
+@contextlib.contextmanager
+def _saved():
+    """The connection of this thread with the guard in place. What the block writes is saved at its end. A write that the guard
+    refuses is taken back and raises rules.Refused."""
+    connection = _open()
+    _guard(connection)
+    _mine.refusal = None
+    try:
+        with connection:
+            yield connection
+    except sqlite3.IntegrityError as problem:
+        if not str(problem).startswith(_REFUSED) or _mine.refusal is None:
+            raise
+        raise rules.Refused([_mine.refusal]) from None
 
 
 @contextlib.contextmanager
@@ -87,22 +177,29 @@ def reading():
 
 
 def create_all():
-    """Creates every declared table that is not there yet."""
+    """Creates every declared table that is not there yet, and puts the guard above their scanned columns."""
+    global _made
+    connection = _open()
     for declared in list(_tables.values()):
-        run('CREATE TABLE IF NOT EXISTS "' + declared.name + '" (' + ', '.join(declared.columns) + ')', [])
+        with connection:
+            connection.execute('CREATE TABLE IF NOT EXISTS "' + declared.name + '" (' + ', '.join(declared.columns) + ')', [])
+    _made += 1
+    try:
+        _guard(connection)
+    except Exception:
+        # such as a file of rules that cannot be read: no table is at fault, and the next statement raises it before it writes
+        pass
 
 
 def run(sql, values=()):
     """Runs a statement that changes the database, saves it, and gives back the number of rows it changed."""
-    connection = _open()
-    with connection:
+    with _saved() as connection:
         return connection.execute(sql, values).rowcount
 
 
 def rows(sql, values=()):
     """Runs a query and gives back its rows, each as a dictionary."""
-    connection = _open()
-    with connection:
+    with _saved() as connection:
         return [dict(row) for row in connection.execute(sql, values).fetchall()]
 
 

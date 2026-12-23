@@ -14,7 +14,7 @@
 #      to the columns that the units declare.
 #   3. It reads entry.json and rules.json and holds them to what was loaded: each function of entry.json is in its file, under its
 #      name, and takes exactly the values that entry.json lists, and a value whose type names a data shape names one of rules.json;
-#      each api entry of entry.json has its function, which takes no values; each column with a scan or a rule in words has its
+#      each api entry of entry.json has its function, which takes no values; each column with a rule in words has its
 #      function; each table of rules.json is declared by a unit; and the tables with a REST API can be served (odata.load()).
 # Then it prints  Kavana: the site is at http://127.0.0.1:8000/  and serves:
 #   POST /api/functions/<name>   a function of entry.json (a function of a library is <Library>/<name>). The body is one JSON object,
@@ -285,7 +285,7 @@ def _table_file(key):
 
 
 def _hold_rules(data, failed, problems):
-    """The part of step 3 that reads rules.json: its tables, and the functions of its scans and rules in words."""
+    """The part of step 3 that reads rules.json: its tables, and the functions of its rules in words."""
     declared = _db.declared()
     recorded = _rules.recorded()
     tables = data.get('tables', {})
@@ -304,10 +304,7 @@ def _hold_rules(data, failed, problems):
         file, table = _table_file(key)
         if 'tables.' + table in failed or key in recorded[kind]:
             return
-        if kind == 'scan':
-            _add(problems, file + ': the scan of ' + key + ' has no code: no function stands under @scan("' + key + '")')
-        else:
-            _add(problems, file + ': the rule in words of ' + key + ' has no code: no function stands under @in_words("' + key + '")')
+        _add(problems, file + ': the rule in words of ' + key + ' has no code: no function stands under @in_words("' + key + '")')
 
     for table, columns in tables.items():
         if 'tables.' + table not in failed and table not in declared:

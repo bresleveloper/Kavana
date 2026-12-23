@@ -1,13 +1,13 @@
-# The Kavana language, version 0.1
+# The Kavana language, version 0.2
 
 Kavana is a layer above the code. Structure is written as code. Descriptions are written in words. A person who cannot program must be able to read a Kavana file line by line and say what the system does.
 
-This guide is complete for version 0.1. What comes with the language, and first of all the ready-made webparts, is in `stdlib-web.md`.
+This guide is complete for version 0.2. What comes with the language, and first of all the ready-made webparts, is in `stdlib-web.md`.
 
 ## Writing rules
 
 - Blocks are delimited by `{ }`. Indentation and line breaks do not matter. `;` and `,` after a line are optional.
-- Comments are `// to the end of the line` and `/* a block */`. Comments belong to the human. They never reach a builder and never cause a rebuild. An agent does not write comments into the source.
+- Comments are `// to the end of the line` and `/* a block */`. Comments belong to the human. They never reach a builder and never cause a rebuild. An agent does not write comments into the source. The one exception is the review, which marks what it adds or takes out with a comment that says `//review agent comment`.
 - Names are letters, digits and `_`, starting with a letter or `_`. By convention `PascalCase` for websites, pages, webparts, data shapes, databases, tables, services, roles and libraries, and `camelCase` for functions, vars, fields and columns. An interface is `I_` and then `PascalCase`, and the `I_` is a rule (K023).
 - These words are reserved: `website library import page webpart interface data database table service setting function var role api theme layout body new return implements at on when true false`. A reserved word cannot name something that is declared. It can still name a field, a column or a value that is passed by name: `{ name: "Noa Levi", role: "Founder" }`.
 - Names say what things are for, not how they are stored: `received`, not `created_at`.
@@ -300,8 +300,6 @@ data Lead {
 }
 
 @sqlite
-@sqlParamsOnly
-@scanForInjects
 database StudioData {
     table Leads "Everyone who filled in the contact form." {
         @min(2) @max(60)
@@ -327,7 +325,6 @@ function saveTheLead(lead: Lead) {
 | `@regex("pattern")` | one text | `text`, `email`, `url` |
 | `@min(n)`, `@max(n)` | one number | `text`, `email`, `url` (the number of characters), `number`, `money`, `ms` (the value) |
 | `@secCol("in words")` | a description | every type |
-| `@scanForInjects` | none, or the block that the review writes | `text`, `email`, `url` |
 
 - The types `email` and `url` are a rule by themselves. They need no decorator.
 - A column whose type ends with `?` may stay empty. Its rules are checked only when there is a value.
@@ -339,7 +336,7 @@ function saveTheLead(lead: Lead) {
 - **The server** checks again when the form arrives, before any function runs. A value that an `add` line writes is checked before it is written.
 - **The database** holds the rule as a constraint where its engine can. SQLite holds `@min` and `@max`. The server holds every other rule.
 
-**Which field is held to which rule.** A form collects one data shape and hands it to its callbacks. The tool reads from the source which column each field is written to: an `add` line with the shape as its unnamed value (`Leads.add(lead, ...)`) writes every field to the column of the same name, and a named value that is a field of the shape (`Leads.add(owner: lead.name)`) writes that field to that column. A call that hands the shape, or a field of it, to another function is followed into that function in the same way, and so is a function that is given as a value. A field is held to the rules of every column that it reaches, through every form that collects its shape. A line in words, a value in words and a call to a service reach no column: the rule of a column is held when the row is written.
+**Which field is held to which rule.** A form collects one data shape and hands it to its callbacks. The tool reads from the source which column each field is written to: an `add` line with the shape as its unnamed value (`Leads.add(lead, ...)`) writes every field to the column of the same name, and a named value that is a field of the shape (`Leads.add(owner: lead.name)`) writes that field to that column. A call that hands the shape, or a field of it, to another function is followed into that function in the same way, and so is a function that is given as a value. A field is held to the rules of every column that it reaches, through every form that collects its shape. A field that reaches no column is held to no rule of a column, and is not scanned. A line in words, a value in words and a call to a service reach no column: the rule of a column is held when the row is written.
 
 **A rule in words.** `@secCol` is a description like every other, and one column has one. Its human line says what is wanted, and the review writes its intent line as an exact rule that code can check: which characters, how many, in which order, and what is never allowed.
 
@@ -353,18 +350,18 @@ function saveTheLead(lead: Lead) {
 
 When the review cannot word such a rule, it marks the description unclear, and the build stops until the user answers. A builder turns the rule into code once, as one function that answers yes or no. No model runs when the site runs. The function is checked on the server for every value, and the form shows the answer next to the field.
 
-**The two protections of a database.** `@sqlParamsOnly` says that a value reaches a query only as a parameter, never as a part of the text of the query. The tool checks it in the generated code of the server side. `@scanForInjects` above a database gives every text column of its tables a scan, and above a column only that column. The scan is an extra net, and the real protection is the parameter.
+**Every database is protected.** Two protections hold in every project with a database, and you write nothing for them. A value reaches a query only as a parameter, never as a part of its text: this is a fixed part of the brief of every database, the tool checks it in the generated code, and a build that breaks it does not pass stage 5 (Verify). And every column of type `text`, `email` or `url` is scanned for injections: the server holds one fixed set of patterns, the same in every project, that refuses what looks like an injection attempt, when a form arrives and before a row is written.
 
-**A scan is a rule in words whose human line is built into the language:** `Refuse a value that could attack what this column feeds: a query, a page, an e-mail, a model. For example SQL injection and prompt injection.` Write the decorator bare, with no value: a text of your own, or a `human:` line, is an error (`K131`). The review writes the intent line of each scanned column above that column, as a block, and the tool puts the decorator there when only the database has it:
+**The pattern of a column.** Next to the scan, which is the same everywhere, a column of type `text` has a pattern that fits it: `@regex` above the column. The review writes one for every `text` column that has none, from what the source says about the column: its sentence, its rule in words, the name of its table and what the project writes into it. A comment line above it says in words what it lets through:
 
 ```kavana
-@scanForInjects({
-    intent: "Refuse a message that holds an HTML tag or a javascript: address, because it is shown on the Admin page and sent in an e-mail; everything else passes, also quotes, dashes and words of SQL.",
-    agent:  "A tag is a < followed by a letter, a slash or an exclamation mark."
-})
+//review agent comment - Letters of any language, spaces, hyphens, apostrophes and dots.
+@regex("[^\x00-\x1F!-&(-,/-@\[-\x60{-\x7F]+")
 ```
 
-The block holds `intent`, `agent` and `unclear` like every description, and never `human`. A column may carry `@secCol` and a scan together: they are two descriptions, and each is built as its own function. To get a new intent line, delete the block: the scan then waits for the review again.
+A `text` column with no pattern waits for the review (`K311`), as a description with no intent line does. You can change a pattern, and a `@regex` of your own is kept as it is. To get a new one, delete the pattern with its comment line. For `email` and `url` the type is the pattern.
+
+The scan is one more net: what protects a query is the parameter, and what protects a page is that Vue escapes the text that it shows. The scan does not catch an attempt that is encoded or split up, or a kind of attack that it does not know, and it refuses an honest text that quotes a whole attempt. Nothing switches it off for one column.
 
 **A pattern** is run in two engines, one in the browser and one on the server, so only what means the same in both is allowed. The whole value has to match it. The tool refuses a pattern that uses `\s`, `\p`, a back reference, `\c`, `\u{...}`, a named group, a look behind, a class inside a class, an empty class, `^` or `$` anywhere but at the start or the end, a count above 1000, a group with flags, more than 1000 characters, groups more than 20 deep, or a group that repeats and that one text can fit in more than one way, as in `(a+)+`. Write `@max` next to `@regex`: a value that is longer than the maximum is refused before the pattern is tried, so the check stays quick.
 
@@ -372,14 +369,16 @@ The block holds `intent`, `agent` and `unclear` like every description, and neve
 
 - Stage 1, the check of the source:
   - `K130`: a rule that does not fit the type of its column.
-  - `K131`: a value of a rule that cannot be used: an empty pattern, a pattern that is not a pattern, that the two engines read differently, that is too long, too deep or can be very slow, a bound that is not a whole number, or a minimum above the maximum. Also `@scanForInjects` with words of your own in the place of its built-in sentence, or with any value above a database.
-  - `K132`: the same rule twice above one column, or one protection twice above one database.
-  - `K133`: a rule above something that is not a column, or a protection above something that is not a database.
+  - `K131`: a value of a rule that cannot be used: an empty pattern, a pattern that is not a pattern, that the two engines read differently, that is too long, too deep or can be very slow, a bound that is not a whole number, or a minimum above the maximum.
+  - `K132`: the same rule twice above one column.
+  - `K133`: a rule above something that is not a column.
   - `K134`: a value that an `add` line writes, and that does not meet a rule of its column.
-  - `K135`, a warning: a pattern that can repeat without a limit, in a column with no `@max`.
+  - `K135`, a warning: a pattern that can repeat without a limit, in a column with no `@max`. It is not said of a pattern that the review wrote.
   - `K136`: a field of a form that is written to two columns whose rules no value can meet together.
-  - `K137`: a value of a form that is written to a column with rules by a road on which the form cannot hold them: a field of a shape inside the collected shape, or a function that is given as a value and that the tool cannot find.
-- Stage 5, the check of the generated code: the constraints of every column and the calls of the ready-made checks are in the code, and the file of rules is what the source gives now.
+  - `K137`: a value of a form that is written to a column with rules by a road on which the form cannot hold them: a field of a shape inside the collected shape, or a function that is given as a value and that the tool cannot find. The scan, and a pattern that the review wrote, do not count here.
+  - `K138`: `@sqlParamsOnly` or `@scanForInjects`, which Kavana no longer has: what they asked for is now always done. Delete the decorator, with its block if it has one.
+  - `K311`, for information: a column of type `text` that has no pattern yet. It waits for the review.
+- Stage 5, the check of the generated code: the constraints of every column and the calls of the ready-made checks are in the code, every query hands its values over as parameters, and the file of rules is what the source gives now.
 
 **Not built yet.**
 
@@ -511,8 +510,8 @@ The tool splits a project into units, and every unit into clauses. An address is
 | `webpart:Arrows` | `signature`, `composition`, `webpart:1`, `when:controls.pressUp`, `when:controls.pressDown` |
 | `interface:I_ArrowControl` | `about`, `signal:pressUp`, ... |
 | `data:Lead` | `field:name`, ... |
-| `database:StudioData` | `engine`, `tables`, and `protection` when the database has `@sqlParamsOnly` or `@scanForInjects` |
-| `table:Leads` | `about`, `column:name`, ..., and `scan:name` for a column that is scanned |
+| `database:StudioData` | `engine`, `tables` |
+| `table:Leads` | `about`, `column:name`, ... |
 | `service:Email` | `about`, `setting:apiKey`, `send/signature`, `send/body` |
 | `function:saveTheLead` | `signature`, and `line:1`, `line:2`, ... or `body` |
 | `var:services` | `value` |
@@ -528,7 +527,7 @@ Examples: `webpart:Banana/on:pressUp`, `function:saveTheLead/line:1`, `site/them
 
 ## What the tool checks, and what it cannot
 
-The tool checks everything declared: names, types, required values, that every signal has its line, that what is handed to an interface-typed value implements it, that a callback takes the form's shape, that every column gets a value, that services and tables are used only from functions, that a role a page names is declared, and that an imported library is in its folder and declares the version that was asked for. The exact rules of a column are checked in the source and in the generated code, and a rule in words only for its place there: whether its function does what its intent line says is for the agent that checks the code.
+The tool checks everything declared: names, types, required values, that every signal has its line, that what is handed to an interface-typed value implements it, that a callback takes the form's shape, that every column gets a value, that services and tables are used only from functions, that a role a page names is declared, and that an imported library is in its folder and declares the version that was asked for. The exact rules of a column are checked in the source and in the generated code, and a rule in words only for its place there: whether its function does what its intent line says is for the agent that checks the code. In every project with a database the tool also checks in the generated code that a value reaches a query only as a parameter. The scan for injections is ready-made code of the server, so no builder writes it.
 
 After a build, the tool also looks in the code for what the source states exactly: the address of every page, the values of the theme, the values that a line gives to a webpart, the signals of an interface, the fields of a data shape. A value that it finds wrong, or does not find at all, sends the unit back to its builder. A value that is there in a form that it cannot read with certainty fails nothing: it is listed as not checked, at the end of the build.
 

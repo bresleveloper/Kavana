@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavana IDE</title>
+<meta name="description" content="A browser IDE for the Kavana language: completions, a map of the system, the review of stage 2, notes from the agent, the compiled brief and the build plan.">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="titlebar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">{<b>"</b>}</span>
+      <span class="brand-name">Kavana IDE</span>
+      <span class="brand-tag">language v0.2</span>
+    </div>
+    <button class="cmdcenter" id="cmdCenter" title="Show all commands (F1)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+      <span id="cmdCenterText">banana-disco</span>
+    </button>
+    <div class="tb-actions">
+      <a class="tb-lang" href="he/ide.html" lang="he" dir="rtl">עברית</a><!-- hebrew -->
+      <button class="tb-btn tb-agent" id="btnAgent" title="How this page talks to an agent"><i></i>Agent: not connected</button>
+      <select class="tb-select" id="sampleSelect" title="Open a sample project" aria-label="Sample project"></select>
+      <button class="tb-btn" id="btnFormat" title="Format document (Shift+Alt+F)">Format</button>
+      <button class="tb-btn" id="btnCopy" title="Copy the compiled briefs as one prompt for your agent">Copy prompt</button>
+      <button class="tb-btn primary" id="btnBuild" title="Run the six stages of a build (Ctrl+Shift+B)">Build</button>
+    </div>
+  </header>
+
+  <div class="workbench" id="workbench">
+    <nav class="activitybar" aria-label="Views">
+      <button class="ab-btn active" data-view="explorer" title="Explorer" aria-label="Explorer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14 3H8a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V7l-4-4z"/><path d="M14 3v4h4"/><path d="M7 7H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"/></svg>
+      </button>
+      <button class="ab-btn" data-view="catalog" title="Catalog: webparts, decorators, types" aria-label="Catalog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/><path d="M16.5 3.5 20.5 7.5 16.5 11.5 12.5 7.5z"/></svg>
+      </button>
+      <button class="ab-btn" data-view="outline" title="Outline" aria-label="Outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 6h14M9 12h10M9 18h10M5 6v12M5 12h2M5 18h2"/></svg>
+      </button>
+      <span class="ab-spacer"></span>
+      <button class="ab-btn" id="abHelp" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>
+      </button>
+    </nav>
+
+    <aside class="sidebar" id="sidebar">
+      <section class="view" data-view="explorer">
+        <div class="view-title"><span>Explorer</span>
+          <button class="icon-btn" id="btnNewFile" title="New file" aria-label="New file"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9.5 2H4.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5V4.5L9.5 2z"/><path d="M8 7v4M6 9h4"/></svg></button>
+          <button class="icon-btn" id="btnReset" title="Reset this sample to its original state" aria-label="Reset sample"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M3 8a5 5 0 1 0 1.6-3.7"/><path d="M3 2.5v3h3"/></svg></button>
+        </div>
+        <div class="view-body" id="explorerBody"></div>
+      </section>
+      <section class="view" data-view="catalog" hidden>
+        <div class="view-title"><span>Catalog</span></div>
+        <input class="search" id="catalogSearch" type="search" placeholder="Search webparts, decorators, types" aria-label="Search the catalog">
+        <div class="view-body" id="catalogBody"></div>
+      </section>
+      <section class="view" data-view="outline" hidden>
+        <div class="view-title"><span>Outline</span></div>
+        <div class="view-body tree" id="outlineBody"></div>
+      </section>
+    </aside>
+    <div class="sash sash-v" id="sashSidebar" title="Drag to resize"></div>
+
+    <main class="center" id="center">
+      <div class="editor-area">
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div class="breadcrumbs" id="breadcrumbs"></div>
+        <div class="editor-host" id="editorHost">
+          <div id="editor"></div>
+          <div class="empty-editor" id="emptyEditor" hidden><div><span class="logo">{<b>"</b>}</span>No file is open.<br>Pick one in the Explorer.</div></div>
+          <div class="loading" id="loading">Loading the editor…</div>
+        </div>
+      </div>
+      <div class="sash sash-h" id="sashPanel" title="Drag to resize"></div>
+      <section class="panel" id="panel">
+        <div class="panel-tabs">
+          <button class="ptab active" data-panel="problems">Problems <span class="badge" id="problemCount">0</span></button>
+          <button class="ptab" data-panel="output">Output</button>
+          <button class="ptab" data-panel="notes">Notes <span class="badge" id="noteCount" hidden>0</span></button>
+          <button class="ptab" data-panel="changes" title="What the last answer of an agent, or the last rename, changed in the source">Changes <span class="badge" id="changeCount" hidden>0</span></button>
+          <span class="spacer"></span>
+          <button class="icon-btn" id="btnHidePanel" title="Hide panel (Ctrl+J)" aria-label="Hide panel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+        </div>
+        <div class="panel-body" id="panelProblems"></div>
+        <div class="panel-body" id="panelOutput" hidden></div>
+        <div class="panel-body" id="panelNotes" hidden></div>
+        <div class="panel-body" id="panelChanges" hidden></div>
+      </section>
+    </main>
+    <div class="sash sash-v" id="sashAux" title="Drag to resize"></div>
+
+    <aside class="aux" id="aux">
+      <div class="aux-tabs">
+        <button class="atab active" data-aux="preview">Preview</button>
+        <button class="atab" data-aux="map">Map</button>
+        <button class="atab" data-aux="review">Review <span class="badge" id="reviewCount" hidden>0</span></button>
+        <button class="atab" data-aux="brief">Brief</button>
+        <button class="atab" data-aux="plan">Plan <span class="badge" id="planCount" hidden>0</span></button>
+        <button class="atab" data-aux="guide">Guide</button>
+      </div>
+      <div class="aux-body" id="auxPreview"></div>
+      <div class="aux-body" id="auxMap" hidden></div>
+      <div class="aux-body" id="auxReview" hidden></div>
+      <div class="aux-body" id="auxBrief" hidden></div>
+      <div class="aux-body" id="auxPlan" hidden></div>
+      <div class="aux-body" id="auxGuide" hidden></div>
+    </aside>
+  </div>
+
+  <footer class="statusbar" id="statusbar">
+    <button class="sb-item" id="sbProblems" title="Show problems"></button>
+    <button class="sb-item" id="sbBuild" title="Where the build stands"></button>
+    <span class="sb-spacer"></span>
+    <span class="sb-item" id="sbPos">Ln 1, Col 1</span>
+    <span class="sb-item hide-narrow">Spaces: 4</span>
+    <span class="sb-item hide-narrow">UTF-8</span>
+    <span class="sb-item hide-narrow" id="sbStack"></span>
+    <span class="sb-item">Kavana</span>
+  </footer>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+<div class="overlay" id="overlay" hidden></div>
+
+<script type="application/json" id="kavanaProject">null</script>
+<script>
+(function () {
+/*__JS__*/
+})();
+</script>
+</body>
+</html>

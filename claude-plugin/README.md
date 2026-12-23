@@ -4,17 +4,23 @@ Kavana is a programming language that sits one layer above the code. Structure i
 
 This plugin teaches Claude Code to work with Kavana projects (`*.kav` files).
 
+Kavana files can be written in Hebrew: [how](https://github.com/bresleveloper/Kavana/blob/master/docs/hebrew.md).
+
 ## What is inside
 
 | Part | What it does |
 |---|---|
 | `skills/kavana` | The skill: how a build is run, the rules, and the language reference |
+| `skills/reverse` | The skill `/kavana:reverse`, for a website that was not built with Kavana: maps it to Kavana files, with two pages to read them in, and brings the files up to date after the code changed, or changes the code after a Kavana file changed |
 | `skills/kavana/reference/stacks` | The technology guides. Each says exactly where every unit goes, how units meet, and how a declared value is written in the code. Each comes with a template: the fixed part of a project, with locked versions. There is one guide today, for Vue |
 | `tool/kavana.mjs` | The tool. One file, no dependencies. It never calls a model, runs no other program, and opens no connection of its own: it reads only files, and an import line can name a folder on another computer. It checks the source, prepares the review, plans what changed, writes the briefs, writes the decisions of the builders into the source, compares the generated code with the source, puts back code that nobody asked to change, and records a build. `kavana next` runs a whole build one step at a time |
+| `tool/ide.html`, `tool/serve-ide.mjs` | The IDE, and a small server for the two pages of a mapped project. The server listens on this machine only, and stops after 60 minutes without a visit |
 | `agents/kavana-reviewer` | Stage 2 (Review): reads the project before anything is built. After the first review, only what changed |
 | `agents/kavana-builder-1` to `-3` | Stage 4 (Build): builders, chosen by the effort level of each unit. A builder reads files and writes files, and runs no command on the computer. What it decides it reports, and the tool writes it into the source |
 | `agents/kavana-planner-4`, `-5` | Stage 4 (Build), for the hardest units: writes a short plan that a builder then follows. It builds nothing and starts no agent |
 | `agents/kavana-checker` | Stage 5 (Verify): answers one question about each description: does its code do what the description says, in its three lines together? It reads one file and changes nothing |
+| `agents/kavana-outliner`, `-mapper`, `-map-checker` | For existing code: outlines the Kavana files, writes the descriptions, and checks them against the code |
+| `agents/kavana-builder-existing` | For existing code: changes the code in place after a Kavana file changed |
 
 ## Install it
 
@@ -41,7 +47,7 @@ The tool can also be run on its own:
 node claude-plugin/tool/kavana.mjs init --dir <a new folder>
 node claude-plugin/tool/kavana.mjs check --dir docs/examples/banana
 node claude-plugin/tool/kavana.mjs next --dir <a copy of docs/examples/banana>
-node claude-plugin/tool/kavana.mjs verify --dir v0.1/conformance/build/banana-phase1
+node claude-plugin/tool/kavana.mjs verify --dir v0.2/conformance/build/banana-phase1
 ```
 
 ## The effort of the agents
@@ -98,14 +104,14 @@ A settings file is read when a session starts, so open a new session afterwards.
 
 ## What has not been tried
 
-- **A site with a server.** No build so far has a form, a function, a service or a database. `kavana verify` reads the code of the server side only for the rules of the columns, and says so. The fixed forms of that code were run on cases against a real SQLite database, never by a real builder.
-- **Sign-in.** It is not built yet. `kavana check` gives a warning on every page that has `@auth`, and `kavana next` stops before the review for a project that has one. How a visitor signs in, and how a person gets a role, are set when the first site with a server is built.
+- **A site with a server, beyond trials.** Real agents have built, in trial projects that were not measured, a form that saves to a database, functions, a service, tables and api entries. The code of one of them, the banana game, is in `docs/banana-code`. `kavana verify` reads the code of the server side only for the rules of the columns and for the form of an api entry, and says so. The fixed forms of that code were also run on cases against a real SQLite database.
+- **Sign-in.** It is not built yet. `kavana check` gives a warning on every page that has `@auth`, and `kavana next` stops before the review for a project that has one. How a visitor signs in, and how a person gets a role, are not settled yet.
 - **Another technology.** There is one guide, for `@vue @python @tailwind` with `@sqlite`.
-- **The planners.** No real build had a unit of effort 4 or 5 yet.
+- **The planners.** A planner ran in one trial build, for one unit of effort 4. No measured build had a unit of effort 4 or 5.
 - **A unit that fails twice.** In the real builds a unit went back to its builder in three builds: the tool sent two back, the checker sent one, and each passed at its second try. A unit that fails twice and goes up one effort level was not seen.
 - **A library that comes from an address.** A library is taken from a folder on the disk.
 
-There is no bridge to the browser IDE yet.
+`kavana ide` and `kavana hebrew ide` put a project into a page of the browser IDE. Nothing comes back: an edit in that page does not reach the files of the project.
 
 ## Licence
 

@@ -1,6 +1,6 @@
 # The IDE
 
-The IDE is one page in the browser for reading and writing Kavana files. It is the file `06-ide.html` of this folder: open it in a browser, and it works. Nothing is installed. What is written in it stays in the browser, and is sent nowhere.
+The IDE is one page in the browser for reading and writing Kavana files. It is the file `ide.html` of this folder (`he/ide.html` is the same page in Hebrew): open it in a browser, and it works. Nothing is installed. What is written in it stays in the browser, and is sent nowhere.
 
 The IDE and the tool are built from the same code of the language. So the two never disagree about what a source means: an error in the IDE is the same error that `kavana check` reports.
 

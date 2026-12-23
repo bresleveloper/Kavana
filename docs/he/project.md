@@ -36,7 +36,7 @@ bakery/
 
 ```text
 {
-  "kavana": "0.1",
+  "kavana": "0.2",
   "source": "src",
   "output": "app",
   "repository": "everything",
@@ -53,6 +53,14 @@ bakery/
 | `"output"` | התיקייה של הקוד שנוצר. |
 | `"repository"` | מה נכנס לרפוזיטורי: `"everything"` או `"kavana"`. |
 | `"compare"` | איך הכלי מוצא מה השתנה: `"content"` או `"git"`. |
+
+לפרויקט של [קוד קיים](reverse.md), שנוצר עם `kavana init --existing`, יש גם את אלה. שם `"output"` הוא `"."`, התיקייה של הפרויקט עצמו.
+
+| הגדרה | משמעות |
+|---|---|
+| `"code"` | `"existing"`: קובצי Kavana מתארים קוד שהיה שם קודם. |
+| `"leave"` | רשימה של התיקיות והקבצים בקוד שלא מתוארים. |
+| `"commands"` | רשימה של הבדיקות של הפרויקט, למשל `["python -m pytest"]`. הן רצות אחרי שסוכן שינה את הקוד, ורק אחרי שאישרתם בדיוק את הרשימה הזאת במחשב הזה. |
 
 ### שתי התיקיות
 
@@ -156,6 +164,11 @@ bakery/
 # What installing and bundling make is not part of the project.
 node_modules/
 dist/
+# The database of the site holds what its visitors sent. It stays on the machine that runs the site.
+/data.sqlite
+/data.sqlite-journal
+/data.sqlite-shm
+/data.sqlite-wal
 # <<< kavana
 ```
 

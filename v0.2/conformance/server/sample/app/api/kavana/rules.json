@@ -1,0 +1,250 @@
+{
+  "shapes": {
+    "Entry": [
+      {
+        "field": "name",
+        "type": "text",
+        "required": true,
+        "rules": [
+          {
+            "rule": "min",
+            "value": 2,
+            "counts": "characters",
+            "column": "Entries.name"
+          },
+          {
+            "rule": "max",
+            "value": 30,
+            "counts": "characters",
+            "column": "Entries.name"
+          },
+          {
+            "rule": "scan",
+            "column": "Entries.name"
+          },
+          {
+            "rule": "scan",
+            "column": "Signatures.name"
+          }
+        ]
+      },
+      {
+        "field": "rating",
+        "type": "number",
+        "required": true,
+        "rules": [
+          {
+            "rule": "min",
+            "value": 1,
+            "counts": "value",
+            "column": "Entries.rating"
+          },
+          {
+            "rule": "max",
+            "value": 5,
+            "counts": "value",
+            "column": "Entries.rating"
+          }
+        ]
+      },
+      {
+        "field": "comment",
+        "type": "text",
+        "required": false,
+        "rules": [
+          {
+            "rule": "max",
+            "value": 200,
+            "counts": "characters",
+            "column": "Entries.comment"
+          },
+          {
+            "rule": "regex",
+            "value": "[^<]*(?:<(?![A-Za-z/!?])[^<]*)*",
+            "column": "Entries.comment"
+          },
+          {
+            "rule": "scan",
+            "column": "Entries.comment"
+          }
+        ]
+      }
+    ]
+  },
+  "tables": {
+    "Entries": [
+      {
+        "column": "name",
+        "type": "text",
+        "required": true,
+        "rules": [
+          {
+            "rule": "min",
+            "value": 2,
+            "counts": "characters"
+          },
+          {
+            "rule": "max",
+            "value": 30,
+            "counts": "characters"
+          },
+          {
+            "rule": "scan"
+          }
+        ]
+      },
+      {
+        "column": "rating",
+        "type": "number",
+        "required": true,
+        "rules": [
+          {
+            "rule": "min",
+            "value": 1,
+            "counts": "value"
+          },
+          {
+            "rule": "max",
+            "value": 5,
+            "counts": "value"
+          }
+        ]
+      },
+      {
+        "column": "comment",
+        "type": "text",
+        "required": false,
+        "rules": [
+          {
+            "rule": "max",
+            "value": 200,
+            "counts": "characters"
+          },
+          {
+            "rule": "regex",
+            "value": "[^<]*(?:<(?![A-Za-z/!?])[^<]*)*"
+          },
+          {
+            "rule": "scan"
+          }
+        ]
+      },
+      {
+        "column": "added",
+        "type": "date",
+        "required": true,
+        "rules": []
+      }
+    ],
+    "Signatures": [
+      {
+        "column": "name",
+        "type": "text",
+        "required": true,
+        "rules": [
+          {
+            "rule": "scan"
+          }
+        ]
+      },
+      {
+        "column": "signed",
+        "type": "date",
+        "required": true,
+        "rules": []
+      }
+    ],
+    "TeamOne.Orders": [
+      {
+        "column": "bread",
+        "type": "number",
+        "required": true,
+        "rules": [
+          {
+            "rule": "min",
+            "value": 1,
+            "counts": "value"
+          },
+          {
+            "rule": "max",
+            "value": 100,
+            "counts": "value"
+          }
+        ]
+      },
+      {
+        "column": "placed",
+        "type": "date",
+        "required": true,
+        "rules": []
+      }
+    ],
+    "Ratings": [
+      {
+        "column": "who",
+        "type": "text",
+        "required": true,
+        "rules": [
+          {
+            "rule": "max",
+            "value": 30,
+            "counts": "characters"
+          },
+          {
+            "rule": "scan"
+          }
+        ]
+      },
+      {
+        "column": "stars",
+        "type": "number",
+        "required": true,
+        "rules": [
+          {
+            "rule": "min",
+            "value": 1,
+            "counts": "value"
+          },
+          {
+            "rule": "max",
+            "value": 5,
+            "counts": "value"
+          }
+        ]
+      }
+    ],
+    "Scores": [
+      {
+        "column": "player",
+        "type": "text",
+        "required": true,
+        "rules": [
+          {
+            "rule": "scan"
+          }
+        ]
+      },
+      {
+        "column": "points",
+        "type": "number",
+        "required": true,
+        "rules": [
+          {
+            "rule": "min",
+            "value": 0,
+            "counts": "value"
+          }
+        ]
+      },
+      {
+        "column": "won",
+        "type": "bool",
+        "required": false,
+        "rules": []
+      }
+    ]
+  },
+  "callbacks": {
+    "signTheBook": "entry"
+  }
+}

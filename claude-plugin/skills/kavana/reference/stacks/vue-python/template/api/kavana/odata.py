@@ -59,7 +59,7 @@ _LARGEST_BODY = 1048576
 _TYPE_WORDS = {'text': 'not a text', 'number': 'not a number', 'date': 'not a date', 'bool': 'not yes or no'}
 _RULE_WORDS = {
     'required': 'missing', 'email': 'not an e-mail address', 'url': 'not a web address', 'regex': 'does not fit its pattern',
-    'scan': 'refused by the scan', 'words': 'refused by the rule in words',
+    'scan': 'looks like an injection', 'words': 'refused by the rule in words',
 }
 _DATABASE_REFUSAL = {'code': 'database', 'target': '', 'message': 'The database did not take the row.'}
 _JSON = 'application/json; charset=utf-8'
@@ -680,7 +680,7 @@ def _detail(column, refusal):
 
 def _check_row(table, values, fresh):
     """The row as it will be, checked column by column in the order of the table with rules.check_value. `fresh` names the columns that came with
-    the body. Gives the details of every refusal, and what each column keeps."""
+    the body: only these are scanned, every other rule holds for the whole row. Gives the details of every refusal, and what each column keeps."""
     details = []
     kept = {}
     for column in table['columns']:
@@ -693,7 +693,9 @@ def _check_row(table, values, fresh):
                 continue
             value = stamp
         for refusal in rules.check_value(column['entry'], value, table['name']):
-            details.append(_detail(column, refusal))
+            # a stored value that the body does not name is not written again, so the scan does not stop the change of another column
+            if refusal['rule'] != 'scan' or name in fresh:
+                details.append(_detail(column, refusal))
         if value is None or (isinstance(value, str) and value == ''):
             kept[name] = None
         else:
@@ -950,6 +952,9 @@ def answer(method, path, query, body):
         return _route(method, path, query, body)
     except _Stop as stop:
         return _error_answer(stop)
+    except rules.Refused as refused:
+        # a write that the guard of db.py refused and the check of the row did not
+        return _error_answer(_refused([_detail({'name': one['field'], 'kind': 'text'}, one) for one in refused.refused]))
     except (Exception, SystemExit):
         traceback.print_exc()
         return _error_answer(_Stop(500, 'failed', _FAILED))
