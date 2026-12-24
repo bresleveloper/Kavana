@@ -76,9 +76,16 @@ website StudioNoa {
     }
 
     // The history of everything that came in through the form. Only the owner may open it.
-    @auth(Owner)
+    @auth(Owner, {
+        human:  "a user name and a password",
+        intent: "The owner signs in with a user name and a password."
+    })
     page Admin at "/admin" {
         WebpartsCommon.Heading(text: "Leads")
-        WebpartsCommon.DataTable(rows: Leads, columns: [received, name, email, message], newestFirst: received)
+        webpart({
+            human:  "a table of everyone who wrote to us, the newest first",
+            intent: "A table with one row for each lead of {Leads} that {getLeads} gives, in the same order: when it came in, the name, the e-mail and the message.",
+            agent:  "When there is no lead yet, one line says so."
+        })
     }
 }

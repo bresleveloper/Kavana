@@ -1,4 +1,4 @@
-# The grammar of Kavana 0.2
+# The grammar of Kavana 0.3
 
 The grammar is the core of the language. It says what can be written in a Kavana file, and nothing else. The ready-made webparts, such as `WebpartsCommon.Hero`, are outside the core: they are a library, and a library can be replaced or joined by another one.
 
@@ -36,10 +36,16 @@ Words in quotes are written as they are. `IDENT` is a name. `STRING` is text in 
 ```ebnf
 file       = { decl } ;
 decl       = { decorator } ( website | library | import | webpart | interface | data
-                           | database | service | function | var | role | api ) ;
+                           | database | service | function | var | role | api | zone ) ;
 decorator  = "@" IDENT [ "(" [ args ] ")" ] ;
 
-website    = "website" IDENT "{" { theme | layout | { decorator } page } "}" ;
+website    = ( "website" named | appword ( named | [ brief ] ) )
+             "{" { theme | layout | { decorator } ( page | zone ) } "}" ;
+appword    = "app" | "webapp" | "mobile-app" | "desktop-app" ;                     (* new *)
+named      = IDENT [ brief ] | brief IDENT ;                                       (* new *)
+brief      = "(" words ")" ;                                                       (* new *)
+zone       = "freedom-zone" [ IDENT ] zonebody ;                                   (* new *)
+zonebody   = "{" ( STRING | wordlines ) "}" ;                                      (* new *)
 theme      = "theme" "{" { IDENT ":" value } "}" ;
 layout     = "layout" block ;
 page       = "page" IDENT [ "at" STRING ] block ;
@@ -68,7 +74,7 @@ type       = name [ "[" "]" ] [ "?" ] ;
 
 block      = "{" { stmt } "}" ;
 stmt       = wexpr | "var" IDENT "=" wexpr | "return" ( IDENT | wexpr ) | on | when | "body" ;
-wexpr      = use | fromwords ;
+wexpr      = use | fromwords | "freedom-zone" zonebody ;
 use        = name "(" [ args ] ")" [ block ] ;
 fromwords  = [ "new" ] "webpart" "(" words ")" ;
 on         = "on" sigref { "+" sigref } "=>" act ;
@@ -102,16 +108,20 @@ The smallest pieces:
 | Comments | `// to the end of the line` and `/* a block */`. They belong to the user, except those of the review, which open with `//review agent comment`. They never reach a builder. |
 | Spaces, line breaks | Not significant. `;` and `,` after a line are allowed and ignored. |
 | Reserved words | `website library import page webpart interface data database table service setting function var role api theme layout body new return implements at on when true false` |
+| Words with a `-` | `mobile-app`, `desktop-app` and `freedom-zone`. Each is one word. |
 
-Three words are reserved: `library`, `import` and `role`. A reserved word can still name a field, a column or a value that is passed by name, so `{ name: "Noa Levi", role: "Founder" }` stays correct. The words `from`, `version` and `decisions` are read only in the one place where the grammar shows them. Everywhere else they are ordinary names.
+Three words are reserved: `library`, `import` and `role`. A reserved word can still name a field, a column or a value that is passed by name, so `{ name: "Noa Levi", role: "Founder" }` stays correct. The words `from`, `version` and `decisions` are read only in the one place where the grammar shows them. Everywhere else they are ordinary names. The words for an app, `app`, `webapp`, `mobile-app` and `desktop-app`, are read only at the start of a declaration, before a name, `(` or `{`, and `app` and `webapp` stay ordinary names everywhere else.
 
 ## 2. How to read each rule
 
 | Rule | What it is | Example |
 |---|---|---|
 | `file`, `decl` | A file is a list of declarations. All files of a project share their names. | |
-| `decorator` | A line that starts with `@`, above a declaration, a field or a column. Technology appears only here. | `@vue`, `@auth(Owner)`, `@max(60)` |
-| `website` | The project. A project has exactly one. A library alone has none. It holds the theme, the layout and the pages. | `website StudioNoa { ... }` |
+| `decorator` | A line that starts with `@`, above a declaration, a field or a column. Technology appears only here, and in the words of an app and of a freedom-zone. | `@vue`, `@auth(Owner)`, `@max(60)` |
+| `website` | The project. A project has exactly one, a website or an app. A library alone has none. It holds the theme, the layout, the pages and freedom-zones. | `website StudioNoa { ... }` |
+| `appword` | A word for an app, in place of `website`. | `mobile-app Tips { ... }` |
+| `named`, `brief` | The name of the project, and words about it in brackets, before the name or after it. | `app("iPhone only") Tips` |
+| `zone`, `zonebody` | A freedom-zone: free words for what Kavana has no word for. Also inside a page, in place of `webpart("...")`. | `freedom-zone Adder { "..." }` |
 | `theme` | Exact design values, and one description: `mood`. | `theme { primary: #2F5D50 }` |
 | `layout` | What surrounds every page. `body` marks where the page goes. | `layout { body }` |
 | `page` | A page and its address. What is inside appears from top to bottom. | `page Home at "/" { ... }` |
@@ -331,13 +341,18 @@ website StudioNoa {
 }
 ```
 
+- `@auth` closes what it stands above.
 - `@auth` alone: any signed-in visitor.
-- `@auth(Owner)`: only a visitor who has that role. It takes one role, and the role must be declared with `role`.
-- Who may open a page is written once. Two `@auth` lines above one page are an error of the check, `K031`: nobody can say which of the two was meant.
-- Nothing is built for a role. It is a unit of the check and of the review, and the entry points and the map show it.
-- Sign-in is not built yet. The check gives a warning, `K402`, on every page that has `@auth`: a project with such a page can be checked and reviewed, and it cannot be built. `kavana next` stops before the review, names the pages, and says what still works.
-- How a visitor signs in, and how a person gets a role, are not built yet, and are not settled yet.
-- Open: putting `@auth` above a page, or taking it away, builds that page again and not the router. The list of the pages that need sign-in is not part of the clause `site/routes`. It stays so, because sign-in is not built yet, and it is settled with the first site that has a server.
+- `@auth(Owner)`: only a visitor who has that role. It takes one role, and the role must be declared with `role`. `@auth("Owner")`, with quotes, where a role `Owner` is declared, in any case of letters, is an error of the check, `K033`, with a fix that removes the quotes.
+- `@auth("google account")`: words that say how people sign in. `@auth(Owner, "user and password")`: a role and words. The words are a description like every other, one text or `human`, `intent` and `agent` lines. They hold for the whole site, wherever they stand, and they may say who may come in too, as in `@auth("only me")`.
+- `@auth` stands above a page, an `api` block, one entry of it, a table or a database that has `@restApi` or `@restApiOData`, a `function`, a `freedom-zone` at the top of a file or directly in the website or app (never one inside a page, a webpart or the layout), and `website` or the app in its place. Above `website` or the app it closes every page that has no `@auth` of its own: the nearer one wins.
+- What a closed page runs is closed with it. A function that a page runs, an api entry that is not in the REST API, and a freedom-zone that a page names in braces, with no `@auth` of their own, ask for sign-in when every page that uses them does. When an open page uses one too, or no page does, it is open. What the layout uses counts as used by every page. A table, or an entry in the REST API, is closed only by an `@auth` above it, above its `api` block or above its database. A freedom-zone may have an `@auth` of its own too. Its own `@auth` and that of the pages that name it hold together: the stricter one counts, and two different roles are both needed. When an open page names it, only its own counts.
+- When the words do not say who can make an account: everyone can, if something asks for sign-in with no role. Nobody can by himself, if every `@auth` names a role.
+- A role is given only by whoever runs the server, never by signing up.
+- Keys that the sign-in needs, such as those of a Google account, go into the environment, never into the source.
+- Who may open a page is written once. Two `@auth` lines above one page are an error of the check, `K031`: nobody can say which of the two was meant. The same holds above anything else.
+- Nothing is built for a role by itself. It is a unit of the check and of the review, and the entry points and the map show it.
+- When no `@auth` has words, the agent decides how people sign in, and the check gives one hint, `K402`. Sign-in needs a server side: without one the check gives a warning, `K400`.
 
 ### The rules of a column
 
@@ -351,7 +366,7 @@ The tool splits a project into units, and every unit into clauses. An address is
 
 | Unit | Its clauses |
 |---|---|
-| `site` | `stack`, `theme`, `layout`, `routes`, and one for every ready-made webpart the project uses: `WebpartsCommon.Hero`, `WebpartsCommon.Navbar`, ... |
+| `site` | `stack`, `form` (only for an app, or a website with words), `theme`, `layout`, `routes`, and one for every ready-made webpart the project uses: `WebpartsCommon.Hero`, `WebpartsCommon.Navbar`, ... |
 | `page:Home` | `route`, `composition`, `webpart:1`, `webpart:2`, ... |
 | `webpart:Banana` | `signature`, `composition`, `webpart:1`, `on:pressUp`, `on:pressLeft+pressRight` |
 | `webpart:Arrows` | `signature`, `composition`, `webpart:1`, `when:controls.pressUp`, `when:controls.pressDown` |
@@ -363,6 +378,7 @@ The tool splits a project into units, and every unit into clauses. An address is
 | `function:saveTheLead` | `signature`, and `line:1`, `line:2`, ... or `body` |
 | `var:services` | `value` |
 | `role:Owner` | `about` |
+| `zone:Adder` | `about` |
 | `webpart:TeamOne.Cards` | The same clauses as a webpart of the project. |
 | `data:TeamOne.Product`, `service:TeamOne.Mailer`, `function:TeamOne.saveTheOrder`, ... | The same clauses as the same kind of unit in the project. |
 
@@ -389,7 +405,7 @@ This mirrors the `on` line, which was always named by the signal it handles: `on
 
 ### The tags in the generated code
 
-The tags carry the same keys. A file starts with its unit, and every clause has its code between two tag lines:
+The tags carry the same keys. A tag is a comment in the language of its file, so the tags work the same way in every language. A file names its unit in one of its first five lines, and every clause has its code between two tag lines:
 
 ```
 <!-- kavana:unit webpart:Arrows -->
@@ -413,4 +429,4 @@ The code of a unit that comes from a library carries the name of the library in 
 // kavana:end
 ```
 
-There is no conversion of a project from an earlier draft. A project of draft 2 or draft 3 is reviewed and built whole once with 0.2, and the tool says why. A project of 0.1 needs no conversion.
+There is no conversion of a project from an earlier draft. A project of draft 2 or draft 3 is reviewed and built whole once with 0.3, and the tool says why. A project of 0.1 or 0.2 needs no conversion.

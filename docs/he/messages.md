@@ -44,7 +44,7 @@ banana.kav:12:29  error K201  Banana implements I_ArrowControl but has no line f
 | `K130` עד `K138` | הכללים של עמודה. |
 | `K200` עד `K213` | ממשקים ואותות, פונקציות, שירותים וטבלאות, והגבול בין צד הדפדפן לצד השרת. |
 | `K300` עד `K340` | תיאורים והשורות שלהם, וסודות. |
-| `K400` עד `K402` | מה שהאתר צריך: צד שרת, מנוע לבסיס נתונים, כניסה לחשבון. |
+| `K400` עד `K405` | מה שהאתר צריך, ומה שכדאי לדעת עליו: צד שרת, מנוע לבסיס נתונים, איך אנשים נכנסים לחשבון, מה פתוח לכולם, טבלה שעדיין לא מציגה שורות. |
 | `K500` | משהו שמוצהר ואף פעם לא משתמשים בו. |
 
 ## ארבע הודעות שכדאי להכיר
@@ -52,7 +52,7 @@ banana.kav:12:29  error K201  Banana implements I_ArrowControl but has no line f
 - **`K002`: סימנים של התנגשות מיזוג.** קובץ Kavana או קובץ החלטות מחזיק שתי גרסאות של אותן שורות, ואף אחד עוד לא בחר. כל עוד זה המצב, הבדיקה לא מדווחת על שום שגיאה אחרת. המשתמש בוחר בין שתי הגרסאות, ואף אחד אחר לא.
 - **`K003`: קובץ שלא שמור כ־UTF-8.** ההודעה מציינת את הקובץ. הכלי לא כותב דבר לתוך קובץ כזה. שומרים אותו כ־UTF-8 ומריצים את הבדיקה שוב.
 - **`K310`: תיאור שסומן `unclear`.** זו אינה שגיאה של שלב 1. הבנייה נעצרת בשלב 2 ושואלת את המשתמש.
-- **`K402`: דף עם `@auth`.** Kavana עדיין לא בונה כניסה לחשבון. פרויקט שיש בו דף כזה אפשר לבדוק ולסקור, ו־`kavana next` נעצרת לפני הסקירה.
+- **`K402`: איך אנשים נכנסים לחשבון.** כשמשהו מבקש כניסה לחשבון ואף `@auth` לא אומר במילים איך אנשים נכנסים, הסוכן מחליט, והבדיקה אומרת זאת ברמז אחד. כדי לבחור, כותבים מילים, למשל `@auth("google account")` או `@auth("user and password")`. רמז שני מופיע על עמוד שה-`@auth` שלו כולל מילים בלי תפקיד, תחת אתר שמבקש תפקיד: ה-`@auth` הקרוב יותר קובע, ולכן כל מי שנכנס לחשבון יכול לפתוח את העמוד, ו-`@auth(Owner, "...")` שומר על התפקיד. אזהרה מופיעה גם כשהדפים של אזור חופשי, של נקודת קצה (`api`) או של פונקציה מבקשים תפקיד שה-`@auth` שלהם עצמם לא מבקש: באזור החופשי גובר המחמיר מביניהם, ונקודת קצה ופונקציה נשארות עם ה-`@auth` שלהן. בפרויקט שמתאר קוד קיים, `K402` היא אזהרה על כל דבר שמבקש כניסה לחשבון: את הכניסה הזאת Kavana לא בנתה ולא בדקה.
 
 ## כל ההודעות
 
@@ -66,18 +66,18 @@ banana.kav:12:29  error K201  Banana implements I_ArrowControl but has no line f
 | `K001` | error | The file cannot be read as Kavana: a word or a sign is missing, or one stands where it does not belong. The message says what was expected. |
 | `K002` | error | A Kavana file or a decisions file holds the marks of a merge conflict that is not finished. While it stands, no other error is reported. |
 | `K003` | error | A file is not UTF-8 text. The tool reads and writes UTF-8 only. |
-| `K010` | warning | The project has no website yet. |
-| `K011` | error | A second website is declared. A project has exactly one. |
-| `K012` | warning | The website has no pages yet. |
+| `K010` | warning | The project has no website or app yet. |
+| `K011` | error | A second website or app is declared. A project has exactly one. |
+| `K012` | warning | The website or app has no pages yet. |
 | `K020` | error | A name is declared twice, or it is already the name of a library that is imported, or one library has two import lines. |
 | `K021` | error | The name `WebpartsCommon` is taken. It is the library of the ready-made webparts, and it is part of the tool. |
 | `K022` | error | Two names differ only in upper and lower case letters. In the code they would become one name, one file or one folder. |
 | `K023` | error | The name of an interface does not start with `I_`, or no name comes after the `I_`. An interface is named as in `I_ArrowControl`. |
 | `K024` | error | A name that starts with `I_` is given to something that is not an interface. Such names are kept for interfaces. |
 | `K030` | warning | A decorator that the tool does not know. It is passed to the agent as it is. |
-| `K031` | error | Two decorators set the same thing: two technologies for one side of the site, or two `@auth` lines above one page. |
-| `K032` | warning | A decorator stands above something that it says nothing about. |
-| `K033` | error | `@auth` names something that is not a declared role. |
+| `K031` | error, warning | Two decorators set the same thing: two technologies for one side of the site (a warning: the first one fills the side, and all are passed on), or two `@auth` lines above one thing (an error). |
+| `K032` | warning | A decorator stands above something that it says nothing about, or `@auth` stands where it has nothing to close. |
+| `K033` | error | `@auth` names something that is not a declared role, or a declared role in quotes. |
 | `K040` | warning | A key that the theme does not have. |
 | `K041` | error | A key of the theme got a value of the wrong type, such as a word where a color belongs. |
 | `K050` | error, warning | Two pages share one address (an error), or an address does not start with "/" (a warning). |
@@ -150,9 +150,9 @@ banana.kav:12:29  error K201  Banana implements I_ArrowControl but has no line f
 | `K340` | error | A setting of the type `secret` has a value in the source. A secret comes from the environment when the site runs. |
 | `K400` | warning | Something needs a server, and the website has no decorator for the server side. |
 | `K401` | warning | A database has no decorator that says which engine keeps it. |
-| `K402` | warning | A page, an api, or a table with a REST API asks for sign-in. Such a project is checked and reviewed, and it is not built yet. |
-| `K403` | warning | A table has a REST API and no @auth: anyone who reaches the server can read, add, change and delete its rows. There is no sign-in yet. |
-| `K404` | warning | Api entries have no @auth: anyone who reaches the server can read what they give. There is no sign-in yet. |
+| `K402` | hint, warning | A hint: no `@auth` says how people sign in, so the agent decides. A warning: the pages of a freedom-zone, api entry or function ask for a role that its own `@auth` does not, or, in existing code, Kavana did not build or check the sign-in. |
+| `K403` | warning | A table has a REST API and no @auth: anyone who reaches the server can read, add, change and delete its rows. Put @auth above it to ask for sign-in. |
+| `K404` | warning | Api entries have no @auth, and no page closes them: anyone who reaches the server can read what they give. Put @auth above it to ask for sign-in. |
 | `K405` | warning | WebpartsCommon.DataTable gets no rows yet: it will show the columns of the table and stay empty. To show rows, describe a webpart of your own in words. |
 | `K500` | hint | Something is declared and never used. |
 <!-- end generated -->

@@ -111,7 +111,7 @@ A few names come with the language, and nobody declares them.
 
 ## Decorators
 
-A decorator is a line that starts with `@`, above a declaration. It says one thing about the declaration under it. Decorators are the only place where technology is named.
+A decorator is a line that starts with `@`, above a declaration. It says one thing about the declaration under it. Decorators are the only place where technology is named, apart from the words of a website or an app, and a freedom-zone.
 
 <!-- generated: decorators (by ide-src/build-docs.mjs, from the tool: do not edit by hand) -->
 | Decorator | Goes above | Fills the role | Meaning |
@@ -128,6 +128,36 @@ A decorator is a line that starts with `@`, above a declaration. It says one thi
 | `@tailwind` | a website | style | Style with Tailwind CSS. |
 | `@css` | a website | style | Style with hand-written CSS. |
 | `@bootstrap` | a website | style | Style with Bootstrap. |
+| `@next` | a website |  | Build the site with Next.js. |
+| `@nuxt` | a website |  | Build the site with Nuxt. |
+| `@astro` | a website |  | Build the site with Astro. |
+| `@solid` | a website |  | Build the site with SolidJS. |
+| `@htmx` | a website |  | Build the site with htmx. |
+| `@typescript` | a website |  | Build the site in TypeScript. |
+| `@javascript` | a website |  | Build the site in JavaScript. |
+| `@express` | a website |  | Build the site with Express. |
+| `@nest` | a website |  | Build the site with NestJS. |
+| `@django` | a website |  | Build the site with Django. |
+| `@flask` | a website |  | Build the site with Flask. |
+| `@fastapi` | a website |  | Build the site with FastAPI. |
+| `@java` | a website |  | Build the site in Java. |
+| `@spring` | a website |  | Build the site with Spring Boot. |
+| `@go` | a website |  | Build the site in Go. |
+| `@php` | a website |  | Build the site in PHP. |
+| `@laravel` | a website |  | Build the site with Laravel. |
+| `@ruby` | a website |  | Build the site in Ruby. |
+| `@rails` | a website |  | Build the site with Ruby on Rails. |
+| `@rust` | a website |  | Build the site in Rust. |
+| `@kotlin` | a website |  | Build the site in Kotlin. |
+| `@deno` | a website |  | Build the site with Deno. |
+| `@bun` | a website |  | Build the site with Bun. |
+| `@scss` | a website |  | Style with SCSS. |
+| `@sass` | a website |  | Style with Sass. |
+| `@less` | a website |  | Style with Less. |
+| `@shadcn` | a website |  | Style with shadcn/ui. |
+| `@mui` | a website |  | Style with MUI. |
+| `@supabase` | a database or a website |  | Build the site with Supabase, and keep the tables in Supabase. |
+| `@firebase` | a database or a website |  | Build the site with Firebase, and keep the tables in Firebase. |
 | `@rtl` | a website |  | The site reads right to left. |
 | `@lang("...")` | a website | language | The language of the site, e.g. @lang("he"). |
 | `@darkmode` | a website |  | Provide a dark color scheme as well. |
@@ -135,13 +165,19 @@ A decorator is a line that starts with `@`, above a declaration. It says one thi
 | `@sqlite` | a database | engine | Keep the tables in a SQLite file. |
 | `@postgres` | a database | engine | Keep the tables in PostgreSQL. |
 | `@mongo` | a database | engine | Keep the tables in MongoDB. |
+| `@mysql` | a database | engine | Keep the tables in MySQL. |
+| `@mariadb` | a database | engine | Keep the tables in MariaDB. |
+| `@sqlserver` | a database | engine | Keep the tables in SQL Server. |
+| `@oracle` | a database | engine | Keep the tables in Oracle Database. |
+| `@redis` | a database | engine | Keep the tables in Redis. |
+| `@firestore` | a database | engine | Keep the tables in Firestore. |
 | `@provider("...")` | a service | provider | The outside provider this service talks to, e.g. @provider("Resend"). |
-| `@restApi` | a table or a database or a entry or a api |  | Publish a table, a database, an api or one entry as a REST API. |
-| `@restApiOData` | a table or a database or a entry or a api |  | Publish a table, a database, an api or one entry as an OData REST API, with queries. |
-| `@auth`, `@auth(Role)` | a api or a entry or a page |  | Only signed-in visitors may open this page. With a role, only that role: @auth(Owner). Sign-in is not built yet: a project with such a page can be checked and reviewed, and it cannot be built. |
+| `@restApi` | a table or a database or an entry or an api |  | Publish a table, a database, an api or one entry as a REST API. |
+| `@restApiOData` | a table or a database or an entry or an api |  | Publish a table, a database, an api or one entry as an OData REST API, with queries. |
+| `@auth`, `@auth(Role)` | an api or an entry or a website or a function or a zone or a page |  | Closes what it stands above: only signed-in visitors may use it. With a role, only that role: @auth(Owner). Words say how people sign in, such as @auth("google account"), and both may stand together. Above website, or above app and the like, it closes every page that has no @auth of its own. It also stands above a page, an api or one entry, a function, a freedom-zone, and a table or database with a REST API. |
 | `@hidden` | a page |  | The page exists but is left out of menus. |
 | `@title("...")` | a page | title | The title shown in the browser tab, e.g. @title("About us"). |
-| `@effort(1..5)` | a page, a webpart, a function, a service | effort | How hard this is to build, from 1 to 5. The agent sets it during review; write it here to overrule the agent. |
+| `@effort(1..5)` | a website, a page, a webpart, a function, a service | effort | How hard this is to build, from 1 to 5. The agent sets it during review; write it here to overrule the agent. |
 | `@note("...")` | anything |  | A note for the people who read the source. The tool passes it to no agent, and it changes nothing in a build. |
 | `@regex("...")` | a column |  | The whole value has to match this pattern. For a column of type text, email or url. The review writes one for every text column that has none. |
 | `@min(n)` | a column |  | The smallest value: for a text the number of characters, for a number the number itself. |
@@ -149,12 +185,12 @@ A decorator is a line that starts with `@`, above a declaration. It says one thi
 | `@secCol("...")` | a column |  | A rule in words. The review turns it into an exact rule, and a builder into code, once. |
 <!-- end generated -->
 
-- **"Fills the role"** means that only one decorator of that role may stand above the same declaration. A website has one decorator for the browser side, one for the server side and one for style. A database has one engine.
-- **One technology line has a guide so far:** `@vue @python @tailwind`, with `@sqlite` for a database. A project with another combination can be checked and reviewed. It is not built: the build stops before the review and says so.
+- **"Fills the role"** means that the decorator sets one thing of the declaration under it. A website has one side of the browser, one side of the server and one style, and a database one engine. Two technologies for one of these get a warning (`K031`): the first one fills the role, and all of them are passed to the builders. For another role, such as `@auth` or `@effort`, two lines are an error.
+- **Any technology can be built.** The builder of the frame reads the names, and the other builders learn the rest from the code that it wrote. So far real builds were tried with only a few: Vue with Python and SQLite; React and TypeScript with Supabase, or with Node and SQLite; and web apps in TypeScript with no server. The Supabase build was tried on a local PostgreSQL stand-in, not on a real Supabase. When a project that was built changes its technology, the new code goes into a new folder, and the old code stays.
 - **`@effort(n)`** above a unit sets how hard it is to build, from 1 to 5. Without it, the review sets the level. The page [The plugin for Claude Code](plugin.md) says which agent builds at each level.
-- **`@auth`** above a page: see "Who may open a page" on the page [The language](language.md). Kavana does not build sign-in yet.
+- **`@auth`** closes what it stands above: see "Who may open a page" on the page [The language](language.md).
 - **`@note("...")`** is a note for the people who read the source. It is passed to no agent, and it changes nothing in a build.
-- A decorator that the tool does not know is not an error. The check warns about it (`K030`), and the decorator is passed to the agents as it is written. A decorator above a declaration that it does not fit, such as `@sqlite` above a page, gets a warning too (`K032`).
+- A decorator that the tool does not know is not an error. The check warns about it (`K030`), and the decorator is passed to the agents as it is written, so a technology that is not in this table can be named too. A decorator above a declaration that it does not fit, such as `@sqlite` above a page, gets a warning too (`K032`).
 
 ```kavana
 @vue @python @tailwind
@@ -202,7 +238,7 @@ The theme holds the exact design values of a site, and one description. Every re
 - A site uses only the colors that its theme declares, and lighter shades of them. No other color appears anywhere in it.
 - The `mood` guides spacing, shapes and motion. It never changes an exact value.
 - `mood` is a description, so it has the three lines of every description. See the page [Descriptions](descriptions.md).
-- After a build, the tool looks for every exact value of the theme in the generated code. A color that the code changed sends the site back to its builder.
+- Every builder is told to write the exact values of the theme, and the agent that checks the code reads them. A color that it finds changed sends the site back to its builder.
 
 ```kavana
 website Bakery {

@@ -1,6 +1,6 @@
 # Writing in Hebrew
 
-Kavana files can be written in Hebrew: the structure, the names and the descriptions. The site that is built is a Hebrew site, right to left. The generated code is in English.
+Kavana files can be written in Hebrew: the structure, the names and the descriptions. The site or the app that is built is in Hebrew, right to left. The generated code is in English.
 
 ## Getting started
 
@@ -20,7 +20,7 @@ Kavana files can be written in Hebrew: the structure, the names and the descript
 }
 ```
 
-- `@vue @python @tailwind` names the technology. Without this line nothing is built.
+- `@vue @python @tailwind` names the technology. Without such a line, the builder of the frame chooses a well-known one and says so in `FRAME.md`.
 - `אתר מאפייה` is the project, and `עמוד בית` is its first page.
 - `רכיבים_מוכנים.באנר(...)` places a ready-made webpart, with exact values.
 - `רכיב("...")` builds a webpart from your words.
@@ -37,6 +37,7 @@ Kavana files can be written in Hebrew: the structure, the names and the descript
 - The name of an interface starts with `ממשק_`.
 - A name has no gershayim and no maqaf.
 - A word of the language, such as `תוכן`, `תפקיד`, `עמוד`, `טבלה`, `הגדרה` and `פריסה`, cannot be a name.
+- The words for an app, `אפליקציה`, `אפליקציית_רשת`, `אפליקציית_נייד` and `אפליקציית_מחשב`, and the word `אזור_חופשי`, are not reserved: each means this only where a declaration starts, and `אזור_חופשי` also where a webpart can stand.
 
 ## The Hebrew page
 
@@ -82,6 +83,11 @@ The [page with the samples](https://bresleveloper.github.io/Kavana/he/ide.html) 
 | מתוך | `from` |
 | גרסה | `version` |
 | החלטות | `decisions` |
+| אפליקציה | `app` |
+| אפליקציית_רשת | `webapp` |
+| אפליקציית_נייד | `mobile-app` |
+| אפליקציית_מחשב | `desktop-app` |
+| אזור_חופשי | `freedom-zone` |
 
 **Lines of a description**
 
@@ -317,5 +323,5 @@ The [page with the samples](https://bresleveloper.github.io/Kavana/he/ide.html) 
 | אודות | `about` |
 | צור_קשר | `contact` |
 
-These words stay in English in a Hebrew file too: `api`, `regex`, `vue`, `react`, `svelte`, `angular`, `html`, `python`, `node`, `dotnet`, `tailwind`, `css`, `bootstrap`, `sqlite`, `postgres`, `mongo`, `restApi`, `restApiOData`.
+These words stay in English in a Hebrew file too: `api`, `regex`, `vue`, `react`, `svelte`, `angular`, `html`, `python`, `node`, `dotnet`, `tailwind`, `css`, `bootstrap`, `sqlite`, `postgres`, `mongo`, `restApi`, `restApiOData`, `next`, `nuxt`, `astro`, `solid`, `htmx`, `typescript`, `javascript`, `express`, `nest`, `django`, `flask`, `fastapi`, `java`, `spring`, `go`, `php`, `laravel`, `ruby`, `rails`, `rust`, `kotlin`, `deno`, `bun`, `scss`, `sass`, `less`, `shadcn`, `mui`, `supabase`, `firebase`, `mysql`, `mariadb`, `sqlserver`, `oracle`, `redis`, `firestore`.
 <!-- /words -->

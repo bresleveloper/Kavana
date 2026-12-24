@@ -419,8 +419,8 @@ A value of one of these types takes one of the listed words, written without quo
 | `TestimonialLayout` | `carousel`, `grid` |
 <!-- end generated -->
 
-## What the tool checks after a build
+## What is checked after a build
 
-After a build, the tool looks in the generated code for every value that a line of the source gives to a ready-made webpart: the text, the number, the option, the page, the function. A value that is not in the code sends the unit back to its builder, and so does a webpart that the source places and the code does not hold. A value that is there in a form that the tool cannot read with certainty fails nothing, and the end of the build lists it as not checked.
+Every builder is told to write every value that a line of the source gives to a ready-made webpart: the text, the number, the option, the page, the function. The tool does not prove it. An agent reads the code for it, in stage 5 of a build (Verify), and a value that it finds missing or changed sends the unit back to its builder, and so does a webpart that the source places and the code does not hold.
 
-Whether the code of a ready-made webpart does what its description says is checked by an agent, in stage 5 of a build (Verify), like every other description.
+The same agent checks whether the code of a ready-made webpart does what its description says, like every other description.

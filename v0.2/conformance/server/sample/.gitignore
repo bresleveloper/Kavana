@@ -1,2 +1,0 @@
-# The sample stands as a project stands after a build, with its tiny built site. The repository ignores every dist/ folder, and this one is kept.
-!dist/

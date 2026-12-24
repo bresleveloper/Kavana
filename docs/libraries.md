@@ -108,7 +108,7 @@ Libraries do not import each other in a circle: if `TeamOne` imports `Design`, t
 - **Agents write into a library as into the source of the project.** The review completes intent lines there, and a decision of a builder becomes an agent line there, also when the folder is outside the project. One folder can serve several projects: what an agent of one project wrote in it looks to the other project like a change in the library.
 - **A file of a library that cannot be written.** A review and a build write into the files of a library. Before the first write, the tool checks that every file it is about to change can be written. When one cannot, for example a file in a shared folder that may only be read, the command ends with one line that names the file, and no file is changed.
 - **The server boundary holds for a library too.** A function of a library that a page calls is an entry point of the site, and the list of entry points says which library it comes from.
-- **The databases of the libraries are part of the technology.** The technology of a project covers every database that it uses, its own and those of its libraries: each engine needs a guide, and no engine stands in for another. A project whose library keeps a table in an engine that the guide does not cover is not built, and the stop names that database and the library it comes from.
+- **The databases of the libraries are part of the technology.** The technology of a project covers every database that it uses, its own and those of its libraries: each keeps its own engine, and no engine stands in for another.
 
 ## A library alone
 

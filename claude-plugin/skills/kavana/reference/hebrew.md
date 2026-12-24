@@ -1,6 +1,6 @@
 # Kavana in Hebrew
 
-A Kavana file may be written in Hebrew: the words of the language, the names and the descriptions. The site is built in Hebrew and reads from right to left, and the generated code is in English. The rest of the language is as `language.md` says.
+A Kavana file may be written in Hebrew: the words of the language, the names and the descriptions. The site or the app is built in Hebrew and reads from right to left, and the generated code is in English. The rest of the language is as `language.md` says.
 
 ## Rules
 
@@ -11,7 +11,7 @@ A Kavana file may be written in Hebrew: the words of the language, the names and
 5. A name has no gershayim (`״`) and no maqaf (`־`).
 6. Name a function in the imperative: `שמור_הזמנה`.
 7. A var and a webpart may share a name: `משתנה בננה = בננה()`.
-8. No word of the language can be a name, so `תוכן`, `תפקיד`, `עמוד`, `טבלה`, `הגדרה` and `פריסה` are taken. Write `תוכן_המאמר`.
+8. No word of the language can be a name, so `תוכן`, `תפקיד`, `עמוד`, `טבלה`, `הגדרה` and `פריסה` are taken. Write `תוכן_המאמר`. The words for an app, `אפליקציה`, `אפליקציית_רשת`, `אפליקציית_נייד` and `אפליקציית_מחשב`, and the word `אזור_חופשי`, are not taken: each means this only where a declaration starts, and `אזור_חופשי` also where a webpart can stand.
 9. Descriptions are written in Hebrew, and so is every text that a visitor sees.
 10. Never write an English translation into a Kavana file. `kavana next` asks for the English names and sentences, and the tool keeps them in `kavana-hebrew.json`, next to `kavana.json`. It goes into the repository.
 
@@ -70,7 +70,7 @@ A bakery: the breads of today, and orders for tomorrow.
 }
 ```
 
-A Hebrew site is right to left and its language is Hebrew without any line that says so, and the button of a ready-made form says שליחה. `@שפה("en")` above the website turns this off.
+A Hebrew site is right to left and its language is Hebrew without any line that says so, and the button of a ready-made form says שליחה. `@שפה("en")` above the website or the app turns this off.
 
 ## The words
 
@@ -112,6 +112,11 @@ A Hebrew site is right to left and its language is Hebrew without any line that 
 | מתוך | `from` |
 | גרסה | `version` |
 | החלטות | `decisions` |
+| אפליקציה | `app` |
+| אפליקציית_רשת | `webapp` |
+| אפליקציית_נייד | `mobile-app` |
+| אפליקציית_מחשב | `desktop-app` |
+| אזור_חופשי | `freedom-zone` |
 
 **Lines of a description**
 
@@ -347,5 +352,5 @@ A Hebrew site is right to left and its language is Hebrew without any line that 
 | אודות | `about` |
 | צור_קשר | `contact` |
 
-These words stay in English in a Hebrew file too: `api`, `regex`, `vue`, `react`, `svelte`, `angular`, `html`, `python`, `node`, `dotnet`, `tailwind`, `css`, `bootstrap`, `sqlite`, `postgres`, `mongo`, `restApi`, `restApiOData`.
+These words stay in English in a Hebrew file too: `api`, `regex`, `vue`, `react`, `svelte`, `angular`, `html`, `python`, `node`, `dotnet`, `tailwind`, `css`, `bootstrap`, `sqlite`, `postgres`, `mongo`, `restApi`, `restApiOData`, `next`, `nuxt`, `astro`, `solid`, `htmx`, `typescript`, `javascript`, `express`, `nest`, `django`, `flask`, `fastapi`, `java`, `spring`, `go`, `php`, `laravel`, `ruby`, `rails`, `rust`, `kotlin`, `deno`, `bun`, `scss`, `sass`, `less`, `shadcn`, `mui`, `supabase`, `firebase`, `mysql`, `mariadb`, `sqlserver`, `oracle`, `redis`, `firestore`.
 <!-- /words -->

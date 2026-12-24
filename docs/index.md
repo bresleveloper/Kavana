@@ -1,6 +1,6 @@
-# Kavana 0.2: the docs
+# Kavana 0.3: the docs
 
-Kavana is a programming language that sits one layer above the code. Structure is written as code: a website, its pages, webparts, interfaces, a database, services and functions. Descriptions are written in words. Agents turn the two into code, in the technology the project chose.
+Kavana is a programming language that sits one layer above the code. Structure is written as code: a website or an app, its pages, webparts, interfaces, a database, services and functions. Descriptions are written in words. What Kavana has no word for goes into a freedom-zone, in any language. Agents turn it all into code, in the technology the project chose.
 
 A Kavana file reads like pseudo-code. A person who cannot program can read it line by line and say what the system does. Whoever writes Kavana never has to read the generated code.
 
@@ -21,7 +21,7 @@ website Bakery {
 ```
 
 - `website Bakery` is the project.
-- The line with the `@` signs chooses the technology. Technology appears nowhere else.
+- The line with the `@` signs chooses the technology. Technology appears nowhere else, except in the words of a website or an app, and in a freedom-zone.
 - `page Home at "/"` declares a page and its address.
 - `WebpartsCommon.Hero(...)` places a ready-made webpart: one of the webparts that come with the language. It takes exact values.
 - `webpart("...")` builds a webpart from a description. What is between the quotes is what the user said, in the user's own words.
@@ -37,8 +37,8 @@ A build turns the Kavana files into code. It always passes the same six stages, 
 | 1 | Check | the tool | Every Kavana file is read and checked: names, types, values, contracts. An error stops the build. |
 | 2 | Review | one large agent | The agent reads the whole project before anything is built. It writes what each description means into the source, and asks the user about what cannot be built as written. |
 | 3 | Brief | the tool | The tool finds what changed since the last build, and writes a brief for each unit that has to be built. |
-| 4 | Build | small agents, one for each unit | Each agent builds one unit from its brief. What it decides on the way is written into the source. |
-| 5 | Verify | the tool, then an agent | The tool compares the code with the source. Then the type check of the technology runs. Then one agent checks that the code does what the descriptions say. |
+| 4 | Build | small agents, one for each unit | First one agent builds the frame: what belongs to no single unit. Then each agent builds one unit from its brief. What it decides on the way is written into the source. |
+| 5 | Verify | the tool, then an agent | The tool compares the code with the source. Then the build and the checks of the technology run. Then one agent checks that the code does what the descriptions say, and keeps the protections. |
 | 6 | Record | the tool | The tool writes down what was built from what, so that the next build touches only what changed. |
 
 After a build is recorded, the next change starts the circle again. A change of one line passes the same six stages, and builds one piece of code.
@@ -74,6 +74,7 @@ A few words are used on every page, always with the same meaning.
 | the Kavana files | The source: the files that end with `.kav`. They are what a person reads and edits. |
 | the generated code | The code that the agents write from the Kavana files. Nobody edits it by hand. |
 | a unit | One thing that is built by one agent: the site itself, a page, a webpart, an interface, a function and so on. |
+| the frame | The code of the unit `site`: what belongs to no single unit, such as the packages, the settings and the shared code. It is built first, and its page `FRAME.md` tells the other agents about it. |
 | a clause | One line or one small part of a unit, that has its own piece of code. A change of one clause builds one piece of code. |
 | a description | Words in place of structure. It has three lines: `human`, `intent` and `agent`. |
 | a ready-made webpart | A webpart that comes with the language, such as `WebpartsCommon.Hero`. |

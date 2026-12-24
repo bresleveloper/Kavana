@@ -28,7 +28,7 @@ There are two kinds of content here, and each has one name on these pages:
 
 ```text
 {
-  "kavana": "0.2",
+  "kavana": "0.3",
   "source": "src",
   "output": "app",
   "repository": "everything",
@@ -50,7 +50,35 @@ A project of [existing code](reverse.md), made by `kavana init --existing`, has 
 |---|---|
 | `"code"` | `"existing"`: the Kavana files describe code that was there before. |
 | `"leave"` | The folders and files of the code that are not described, as a list. |
+| `"read"` | Kinds such as `".xml"`, or files and folders, that are read although they are left out by themselves, as a list. Files that may hold secrets are never read. |
 | `"commands"` | The checks of the project, as a list, such as `["python -m pytest"]`. They run after an agent changed the code, and only after you approved exactly this list on this computer. |
+| `"only"` | The folders and files to map first, as a list. Without it, all the code is mapped. `kavana only <path>` writes it, and `kavana only --all` takes it out. |
+
+### The files of a large code base
+
+Every first mapping starts with a plan, in `kavana/plan.md`. Code of more than 15,000 lines, and a part that is mapped first, is cut into areas, as the plan says. Each area has a folder of its own:
+
+```text
+kavana/
+    plan.md           the plan: what the code is, and how it becomes Kavana
+    areas.json        the list of the areas
+    overview.md       the areas, in a table to read
+    orders/           one area: its Kavana files, kavana-map.json and report.md
+.kavana/
+    areas/orders/     the working files of that area
+```
+
+The folder `kavana/` goes into the repository, and so do the `review.json` and `notes.json` of each area. The rest of `.kavana/areas/` stays on this computer. For this, the block in `.gitignore` of a project of existing code holds these lines:
+
+```text
+/.kavana/*
+!/.kavana/review.json
+!/.kavana/notes.json
+!/.kavana/areas/
+/.kavana/areas/*/*
+!/.kavana/areas/*/review.json
+!/.kavana/areas/*/notes.json
+```
 
 ### The two folders
 
@@ -112,7 +140,7 @@ With the default settings:
 |---|---|
 | `kavana.json` | The settings of the project. |
 | The Kavana files, in `src/` | The source, with the decisions of the agents in its agent lines. |
-| `app/` | The generated code. |
+| `app/` | The generated code, with `FRAME.md`, a page about it that the builders read. |
 | `app/kavana-map.json` | The mapping. For every clause of the source: the file that holds its code, the tag that opens it there, the fingerprint of the source that it was built from, and the fingerprint of its code. For every unit: who built it. |
 | `.kavana/review.json` | The last review: its verdict, its summary, the effort levels, the findings, the user's answers, and a fingerprint of every place that the reviewer saw. |
 | `.kavana/notes.json` | Explanations by address, each with a date and the fingerprint of the place that it explains. |
@@ -129,11 +157,14 @@ Everything else in `.kavana/` is the working files of one computer, and the bloc
 | `.kavana/local.json` | The local record of this computer: the date of the last build that was recorded here, and the commit that the repository was at. |
 | `.kavana/code/` | The tool's own copy of the code as it was recorded. Code that a builder changed without being asked is put back from it. |
 | `.kavana/code-at-start/` | Files that somebody had changed by hand when a build started, as they were at that moment. |
+| `.kavana/put-back/` | What the tool took out of files that a builder wrote into and that were not its own, under the same paths. It stays until the next build. |
 | `.kavana/built-source.json` | The words of every clause as they were when its code was built, so that a work order can show what a clause said before. |
 | `.kavana/build.json` | A build that is in the middle. It is deleted when the build is recorded. |
 | `.kavana/plan.md`, `.kavana/last-build.md` | The last work order, and what the last build said when it finished. |
 | `.kavana/briefs/`, `plans/`, `reports/`, `check/` and the review request | What the tool hands to the agents of a build, and what they hand back. |
-| `.kavana/builder-notes.md` | Remarks of builders about a brief, the technology guide or the tool. |
+| `.kavana/builder-notes.md` | Remarks of builders about a brief, the frame or the tool. They are listed in `.kavana/missing.md` too. |
+| `.kavana/missing.md` | What Kavana had no way for in this project, one line each, with no code in it, and with what looks like a secret masked. Each freedom-zone that is built has its line there too. Nothing sends it: you may send it to the makers, in the [issues of the repository](https://github.com/bresleveloper/Kavana/issues). The rule behind it is on the page [The plugin](plugin.md). |
+| `.kavana/by-hand/` | In a project of existing code: a copy of a file that your agent made before it changed the file by hand. |
 
 A computer that has just pulled the project has none of these files, and nothing is missing. A build there starts from the mapping that came with the code, and the tool makes its own copy of the code at the start of the first build.
 

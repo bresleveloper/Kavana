@@ -12,14 +12,14 @@ Every example on this page is a whole file. It can be saved as it is and checked
 - **Comments** are `// to the end of the line` and `/* a block */`. Comments belong to the user. They never reach a builder, and a change in a comment builds nothing. An agent does not write comments into the source, with one exception: the review marks each pattern and each `api` entry that it adds, and each entry that it takes out, with a comment that opens with `//review agent comment`.
 - **Names** are made of letters, digits and `_`, and start with a letter or `_`. By habit, a website, a page, a webpart, a data shape, a database, a table, a service, a role and a library are written `LikeThis`, and a function, a named value, a field and a column are written `likeThis`. An interface is written `I_LikeThis`, and its `I_` is a rule, not a habit.
 - **Names say what things are for,** and not how they are kept: `received`, and not `created_at`.
-- **Text** is written between double quotes, in English for now. Text over several lines is written between triple quotes: `"""first line`, and so on, up to the closing `"""`. Between double quotes, `\"` is a quote, `\\` is a backslash and `\n` is a new line. A backslash before any other character stays a backslash, so `C:\temp` is read as it is written.
+- **Text** is written between double quotes. Text over several lines is written between triple quotes: `"""first line`, and so on, up to the closing `"""`. Between double quotes, `\"` is a quote, `\\` is a backslash and `\n` is a new line. A backslash before any other character stays a backslash, so `C:\temp` is read as it is written.
 - **Files** are saved as UTF-8. A Kavana file in another encoding is an error of the check, `K003`.
 - **One namespace.** All the files of a project share their names. A webpart that one file declares can be used in every other file. What comes from outside the project carries the name of where it comes from: `WebpartsCommon.Hero`, `TeamOne.Cards`.
 - **Upper and lower case.** Two things of one kind whose names differ only in upper and lower case letters, such as two webparts `Cards` and `cards`, are an error, `K022`. In the generated code each would be a file of its name in the same folder.
 
 ### The words of the language
 
-These words are reserved. A reserved word cannot name something that is declared. It can still name a field, a column or a value that is given by name, so `{ name: "Noa Levi", role: "Founder" }` is correct.
+These words are reserved, except the words for an app, `app`, `webapp`, `mobile-app` and `desktop-app`: those are words of the language only at the start of a declaration, and elsewhere `app` is an ordinary name. A reserved word cannot name something that is declared. It can still name a field, a column or a value that is given by name, so `{ name: "Noa Levi", role: "Founder" }` is correct.
 
 <!-- generated: keywords (by ide-src/build-docs.mjs, from the tool: do not edit by hand) -->
 | Word | What it is |
@@ -27,7 +27,7 @@ These words are reserved. A reserved word cannot name something that is declared
 | `website` | Declares the project: a website. It takes the place of main. Exactly one per project. Decorators above it pick the technology. Inside: theme, layout and pages. |
 | `page` | Declares a page of the website. The webparts inside appear top to bottom, in the order written. Also the type of a value that refers to a page. |
 | `webpart` | Declares a webpart: a function that builds one piece of a web page and hands it back. With one line inside, that line is what it hands back. With more lines, it ends with return. Inside a page or a webpart, webpart("...") builds one from your words. |
-| `role` | Declares a role: a name for who may enter. Write it above a page: @auth(Owner). Nothing is built for a role. |
+| `role` | Declares a role: a name for who may enter. Write it above what only that role may use: @auth(Owner). Nothing is built for a role by itself. |
 | `library` | Makes this folder a library: its name, one sentence about it, and its version. A project takes it in with import. |
 | `import` | Takes a library into the project: its name, and the folder it is in. Everything that comes from it is written with its name in front: TeamOne.Cards(...). |
 | `interface` | Declares a contract: named signals with typed values. It says what can be said to a webpart, not what happens. |
@@ -50,6 +50,11 @@ These words are reserved. A reserved word cannot name something that is declared
 | `when` | Words trigger structure: when { what happens, in words } => target.signal(...). |
 | `true` | Yes. |
 | `false` | No. |
+| `app` | Declares the project as an app, in place of website. Words in brackets say more about it, such as for which devices: app("iPhone only") Name. |
+| `webapp` | Declares the project as a web app, in place of website: it runs in the browser and can be put on the home screen. |
+| `mobile-app` | Declares the project as an app for phones, in place of website. Its pages are its screens. |
+| `desktop-app` | Declares the project as a program with its own window, in place of website. Its pages are its screens. |
+| `freedom-zone` | Free words for what Kavana has no word for, built in the language and with the tools that they name: freedom-zone Name { "what to build" }. |
 <!-- end generated -->
 
 Three more words, `from`, `version` and `decisions`, are read only in the one place where the grammar shows them. Everywhere else they are ordinary names.
@@ -61,6 +66,7 @@ A Kavana file is a list of declarations, in any order. The order of the declarat
 | Declaration | What it declares | Section |
 |---|---|---|
 | `website` | The project itself: its theme, its layout and its pages. | [The website](#the-website-website-theme-layout-page) |
+| `app`, `webapp`, `mobile-app`, `desktop-app` | An app, in place of the website. | [An app in place of a website](#an-app-in-place-of-a-website) |
 | `webpart` | A webpart of your own: one piece of a page. | [Webparts](#webparts-webpart-use-fromwords) |
 | `interface` | A contract between webparts: signals that one can send to another. | [Interfaces and signals](#interfaces-and-signals-interface-signal-on-when) |
 | `data` | The shape of a piece of data. | [Data, a database, a service, functions](#data-a-database-a-service-functions-data-database-table-service-setting-function-var) |
@@ -68,6 +74,7 @@ A Kavana file is a list of declarations, in any order. The order of the declarat
 | `service` | One shared connection to something outside the system. | the same section |
 | `function` | Lines that run on the server, in order. | the same section |
 | `var` | A named value: content. | the same section |
+| `freedom-zone` | Free words, for what Kavana has no word for. | [A freedom-zone](#a-freedom-zone-zone) |
 | `role` | A role that a visitor can have. | [Who may open a page](#who-may-open-a-page-role-auth) |
 | `library` | Makes the folder a library. | [Libraries](#libraries-library-import-name) |
 | `import` | Says that the project uses a library. | the same section |
@@ -103,11 +110,36 @@ website StudioNoa {
 }
 ```
 
-- **`website`** is the project. A project has exactly one. A library alone has none.
-- **The decorators above it** choose the technology: one for the browser side, one for the server side, one for style. **Technology appears nowhere else.** Change a decorator and the same system is built with something else. `@static` means that there is no server. One technology line has a guide so far: `@vue @python @tailwind`. A project with another line can be checked and reviewed, and it is not built.
+- **`website`** is the project, or an app in its place. A project has exactly one website or app. A library alone has none.
+- **The decorators above it** choose the technology: one for the browser side, one for the server side, one for style. **Technology appears nowhere else,** except in the words of a website or an app, and in a freedom-zone. Change a decorator and the same system is built with something else. `@static` means that there is no server. A build can use any technology that you name there. So far real builds were tried with only a few: Vue with Python and SQLite; React and TypeScript with Supabase, or with Node and SQLite; and web apps in TypeScript with no server. The Supabase build was tried on a local PostgreSQL stand-in, not on a real Supabase.
 - **`theme`** holds exact design values, such as colors, fonts and the roundness of corners, and one description, `mood`. The keys are listed on the page [Types, decorators and the theme](types.md).
 - **`layout`** is what surrounds every page. The word `body` marks where the page itself goes.
-- **`page Name at "/address" { ... }`** declares a page and its address. What is written inside appears on the page from top to bottom, in that order. A page is open to everyone, unless `@auth` stands above it.
+- **`page Name at "/address" { ... }`** declares a page and its address. What is written inside appears on the page from top to bottom, in that order. A page is open to everyone, unless `@auth` stands above it, or above `website` or the app.
+
+### An app in place of a website
+
+Kavana builds apps too. Instead of `website`, write the word for the kind of app. Everything else is written the same way: the theme, the layout and the pages.
+
+```kavana
+mobile-app("iPhone only") PushUps {
+    page Home at "/" {
+        webpart("today's number of push-ups in large digits, and a button that adds one")
+    }
+}
+```
+
+| Word | What is built |
+|---|---|
+| `app` | A program that people use. Its words say for which devices. Where they do not, it runs in the browser and fits a phone and a computer. |
+| `webapp` | An app that runs in the browser and can be put on the home screen. |
+| `mobile-app` | An app for iPhone and Android, unless the words name one. The pages are its screens. |
+| `desktop-app` | A program with its own window, for Windows, Mac and Linux, unless the words name one. The pages are its screens. |
+
+- **Words in brackets** say more about the app, such as for which devices it is. They stand before the name or after it: `app("iPhone only") Tips` and `app Tips("iPhone only")` say the same. `website` takes words too. They are a description like every other, a short text or its lines, and the review writes its intent line. This is the place for words about devices, languages and tools.
+- **The name may be left out.** `app { ... }` is an app named `App`.
+- **A project has exactly one** website or app.
+- **The lines above it** choose the technology, as they do above a website. Where they name none, the builder takes a well-known one for this kind of app and names it in `FRAME.md`. What cannot be built or started on your computer is said, and the rest is built.
+- **The words for an app are not reserved.** They are words of the language only at the start of a declaration, before a name, `(` or `{`. Anywhere else `app` is an ordinary name, so a webpart or a table can still be called `app`. A wrong spelling, such as `mobile_app` or `mobileapp`, is an error, and the check offers the right one.
 
 ## Webparts (`webpart`, `use`, `fromwords`)
 
@@ -266,7 +298,7 @@ website StudioNoa {
 
     @auth
     page Admin at "/admin" {
-        WebpartsCommon.DataTable(rows: Leads, newestFirst: received)
+        webpart("a table of everyone in {Leads}, the newest first")
     }
 }
 
@@ -359,7 +391,7 @@ The types `email` and `url` are a rule by themselves: a column of type `email` t
 
 - The form in the browser checks every field before it sends, and says next to the field what is wrong.
 - The server checks again when the form arrives, before any function runs. It does not trust the browser. A value that a function gives a column by its name is checked too, before the row is written.
-- The database holds the rule itself, as a constraint, wherever its engine can express it. SQLite holds `@min` and `@max`. The fixed database code of Kavana also stands above every write: a text, an e-mail address or a web address that breaks the length, the pattern, the form of the address or the scan of its column is not saved, also when the generated code forgot to check it.
+- The database holds the rule itself, as a constraint, wherever its engine can express it. Where the browser reaches the database itself, every rule stands in the database.
 
 When a value does not meet a rule, no callback runs and no row is written.
 
@@ -375,7 +407,7 @@ When a value does not meet a rule, no callback runs and no row is written.
 })
 ```
 
-**Every database is protected.** Two protections hold in every project with a database, and you write nothing for them. First, a value reaches a query only as a parameter, never as a part of its text. This is a fixed part of the brief of every database, the tool checks it in the generated code, and a build that breaks it does not pass stage 5 (Verify). Second, every column of type `text`, `email` or `url` is scanned for injections. A value has to pass two patterns: one fixed pattern, the same in every project, that refuses what looks like an injection into a query (`' or 1=1`, `; drop table users`) or into a page (a script, a tag with an `on...=` handler, a `javascript:` address that runs code), and one pattern that is adapted to the column. The browser and the server hold the pattern of the column, like every `@regex`. Only the server holds the fixed one: it scans when a form arrives and again before a row is written, and the form shows the refusal next to the field.
+**Every database is protected.** Two protections hold in every project with a database, and you write nothing for them. First, a value reaches a query only as a parameter, never as a part of its text. Second, every text that arrives passes two scans on the server before it is used or stored: two regular expressions. The general one refuses what looks like an injection into a query (`' or '1'='1`, `; drop table users`) or into a page (a script, a tag with an `on...=` handler, a `javascript:` address that runs code), and lets an honest text such as `O'Brien` pass. The other says what this field can be, as its rules say where there are any. A free text gets the general one and a length. The form shows a refusal next to the field. Where the browser reaches the database itself, both scans stand in the database. Every builder is told so, in every language and with every database, and the agent that checks the code reads it: a build in which it finds a value joined into a query, or a text that is not scanned, does not pass stage 5 (Verify).
 
 **The pattern of a column.** The review writes it above every `text` column that has none, as `@regex`. It goes by what the source says about the column: its sentence, its rule in words, the name of its table, and what the project writes into it. The pattern is meant to let through every value that a person could honestly write there, in every language. A comment line above it says in words what it lets through. Until a column has a pattern, it waits for the review, like a description with no intent line (`K311`). For `email` and `url` the type is the pattern, and the review writes nothing. After a review, a table of a contact form can look like this:
 
@@ -407,15 +439,15 @@ database StudioData {
 
 The pattern is an ordinary `@regex`. You can change it, and a pattern that you wrote is kept as it is: the review never changes a pattern that stands. When a pattern no longer fits what the source says, the review asks you, with a new pattern in its question. For a new pattern, delete the old one with its comment line. The tool knows a pattern of the review by that line: it gives no `K135` for it, and does not count it for `K137`. So when you change such a pattern, delete its comment too, and the tool treats it as yours.
 
-**The scan is one more net,** and not a replacement for parameters. What protects a query is that every value is a parameter, and what protects a page is that Vue escapes the text. The fixed pattern does not catch an attack that is encoded or split up by comments, one that is written in another way, such as `' or 2>1`, a tag that holds no code, prompt injection, template, shell or path injection, or a kind of attack that it does not know. It can also refuse an honest text that quotes a whole attack, and it cannot be switched off for one column. Give a column that takes text from strangers a `@max`: a longer text is refused, and neither pattern is run on it.
+**The scan is one more net,** and not a replacement for parameters. What protects a query is that every value is a parameter, and what protects a page is that the text is escaped where it is shown. No scan catches every attempt, such as one that is encoded or split up, or of a kind that it does not know, such as prompt injection. A scan can also refuse an honest text that quotes a whole attempt, and it cannot be switched off for one column. Give a column that takes text from strangers a `@max`, so that a very long text is refused.
 
-**A pattern.** A pattern is written only with what the browser and the server read in the same way. The tool refuses the rest (`K131`) and says what to write instead: `\s`, `\p`, a backreference, a named group, a look behind, and a few more. A pattern has at most 1000 characters, and its groups stand at most 20 deep. It also refuses a group that repeats and that one text can fit in more than one way, as in `(a+)+`: such a pattern can take minutes on a short value. A group like `(-[a-z]+)*`, where every round starts with a character that the rest cannot hold, passes. So does a group with a largest count that can be read in a few ways only, such as the parts of an IPv4 address. The tool does not find every slow pattern: several repeats in a row that can take the same text pass, and six of them, as in `a*a*a*a*a*a*b`, take more than a second on 60 characters. A pattern from the review is held to more: the tool tries it on values that are made to be hard for it, as long as the column lets in (its `@max`, or 100,000 characters with none), and refuses one that would take very long. Write `@max` next to `@regex`, so that a very long text is refused before the pattern is tried (`K135` warns when a pattern of yours can repeat without a limit and `@max` is missing).
+**A pattern.** A pattern is written only with what the browser and the server read in the same way. Where the language of the server or the database reads a pattern another way, the builder writes one that accepts and refuses the same values. The tool refuses the rest (`K131`) and says what to write instead: `\s`, `\p`, a backreference, a named group, a look behind, and a few more. A pattern has at most 1000 characters, and its groups stand at most 20 deep. It also refuses a group that repeats and that one text can fit in more than one way, as in `(a+)+`: such a pattern can take minutes on a short value. A group like `(-[a-z]+)*`, where every round starts with a character that the rest cannot hold, passes. So does a group with a largest count that can be read in a few ways only, such as the parts of an IPv4 address. The tool does not find every slow pattern: several repeats in a row that can take the same text pass, and six of them, as in `a*a*a*a*a*a*b`, take more than a second on 60 characters. A pattern from the review is held to more: the tool tries it on values that are made to be hard for it, as long as the column lets in (its `@max`, or 100,000 characters with none), and refuses one that would take very long. Write `@max` next to `@regex`, so that a very long text is refused before the pattern is tried (`K135` warns when a pattern of yours can repeat without a limit and `@max` is missing).
 
-**What the tool checks.** In stage 1: a rule that does not fit the type of its column (`K130`), a value of a rule that is not valid, such as a pattern that is no pattern or a smallest that is greater than the largest (`K131`), the same rule twice (`K132`), a rule that stands where there is no column (`K133`), a value written in an `add` line that does not meet the rule of its column (`K134`), a field that no value can pass (`K136`), a value of a form that is written to a column with rules of its own by a road on which the form cannot hold them (`K137`), and a decorator that Kavana no longer has (`K138`). In stage 5: that the constraints and the ready-made checks are in the code, that the file of rules is what the source gives, and, in every project with a database, that a value reaches a query only as a parameter.
+**What the tool checks.** In stage 1: a rule that does not fit the type of its column (`K130`), a value of a rule that is not valid, such as a pattern that is no pattern or a smallest that is greater than the largest (`K131`), the same rule twice (`K132`), a rule that stands where there is no column (`K133`), a value written in an `add` line that does not meet the rule of its column (`K134`), a field that no value can pass (`K136`), a value of a form that is written to a column with rules of its own by a road on which the form cannot hold them (`K137`), and a decorator that Kavana no longer has (`K138`). In stage 5: that every clause has code, or a report that says why it needs none. That the rules of the columns are in the code, and that a value reaches a query only as a parameter, the tool does not prove: every builder is told to, and the agent that checks the code reads it.
 
-**What a changed rule rebuilds.** Only the table of the column. The form and the server read the rules from a file that the tool itself writes, so they follow with no build.
+**What a changed rule rebuilds.** Only what holds the rule: the table of the column, and the form and the server code that check it. In a project that was built with 0.2, the form and the server read the rules from a file that the tool writes, so they follow with no build.
 
-**Not built yet.** A rule above a field of a data shape. `@min` and `@max` above a date. Your own message to the visitor when a value is refused: the builder words it. A rule that changes when the table already holds rows that break it. A model that checks a value while the site runs. A security agent that checks the whole project at the end, from the list of entry points.
+**Not built yet.** A rule above a field of a data shape. `@min` and `@max` above a date. Your own message to the visitor when a value is refused: the builder words it. Finding or fixing old rows that break a changed rule: those rows stay, and the rule holds for what is written from now on. A model that checks a value while the site runs. A security agent that checks the whole project at the end, from the list of entry points.
 
 ### The server boundary
 
@@ -429,9 +461,11 @@ This is what makes the list of entry points complete. Everything that can enter 
 
 When the form is sent, **all the callbacks receive it and run at the same time**. If one fails, the others still run. To do things in order, write one callback, and put the lines in order inside it.
 
-`WebpartsCommon.DataTable(rows: Leads)` shows the rows of a table. A page with `@auth` that shows a table is the history of everything that came in.
+`WebpartsCommon.DataTable(rows: Leads)` is the ready-made webpart for the rows of a table. No rows are brought to it yet: it shows the columns and stays empty (`K405`). To show rows, describe a webpart of your own in words, and say in them what to show of the table. On a page with `@auth`, such a webpart can show the history of everything that came in.
 
 ## Who may open a page (`role`, `@auth`)
+
+`@auth` closes what it stands above.
 
 ```kavana
 role Owner "The owner of the studio."
@@ -440,6 +474,11 @@ role Owner "The owner of the studio."
 website StudioNoa {
     page Home at "/" {
         WebpartsCommon.Heading(text: "Studio Noa")
+    }
+
+    @auth("google account")
+    page Account at "/account" {
+        WebpartsCommon.Heading(text: "Your account")
     }
 
     @auth(Owner)
@@ -454,11 +493,20 @@ website StudioNoa {
 | nothing | everyone |
 | `@auth` | every signed-in visitor |
 | `@auth(Owner)` | only a signed-in visitor who has that role. It takes one role. |
+| `@auth("google account")` | every signed-in visitor. The words say how people sign in. |
+| `@auth(Owner, "user and password")` | only that role. The words say how people sign in. |
 
-- `role Owner "..."` declares a role, once, at the top of a file. The sentence says who this is. A role that a page names and nobody declared is an error.
+- `role Owner "..."` declares a role, once, at the top of a file. The sentence says who this is. A role that is named and nobody declared is an error. So is `@auth("Owner")`, with quotes, where a role `Owner` is declared (`K033`): as words, it would let in every signed-in visitor.
+- The words are a description like every other: one text, or `human`, `intent` and `agent` lines. They hold for the whole site, wherever they stand, and they may say who may come in too, as in `@auth("only me")`. When no `@auth` has words, the agent decides how people sign in, and the check gives the hint `K402`.
+- When the words do not say who can make an account: everyone can, if something asks for sign-in with no role. Nobody can by himself, if every `@auth` names a role.
+- `@auth` also stands above an `api` block or one of its entries, a table or a database with a REST API, a `function`, a `freedom-zone` at the top of a file or directly in the website or app, and `website` or the app in its place. Above `website` or the app it closes every page that has no `@auth` of its own: the nearer one wins.
+- What a closed page runs is closed with it: a function that it runs, an api entry that it shows and a freedom-zone that it names in braces, with no `@auth` of their own, ask for sign-in too, when every page that uses them does. When an open page uses one too, or no page does, it is open. A table, or an entry in the REST API, is closed only by an `@auth` above it, above its `api` block or above its database. A freedom-zone may have an `@auth` of its own too. Its own `@auth` and that of the pages that name it hold together: the stricter one counts, and two different roles are both needed. When an open page names it, only its own counts.
+- A build makes the sign-in. The server checks who is asking at every request: hiding a page or a button protects nothing. See [The six stages of a build](stages.md).
+- A role is given only by whoever runs the server, never by signing up. The page `FRAME.md`, about the generated code, says how, and the end of a build points to it.
+- Keys that the sign-in needs, such as those of a Google account, go into the environment, never into the source. The end of a build names them, and while one is missing, nobody gets in.
+- Sign-in needs a server side, such as `@python`. Without one the check gives a warning, `K400`.
 - Who may open a page is written once. Two `@auth` lines above one page are an error of the check, `K031`.
-- Nothing is built for a role. It is checked and reviewed, and the list of entry points and the map show it.
-- **Kavana does not build sign-in yet.** The check gives a warning, `K402`, on every page that has `@auth`. A project with such a page can be checked and reviewed, and it cannot be built. The page [What is left open](open.md) says more.
+- Nothing is built for a role by itself. It is checked and reviewed, and the list of entry points and the map show it.
 
 ## Data from the server: api and @restApi (`api`, `@restApi`, `@restApiOData`)
 
@@ -482,15 +530,14 @@ Every row of such a table has a key named `id`, so the table cannot have a colum
 
 ### Who may reach the data
 
-Without `@auth`, anyone who reaches the server can read what the entries of an api block give, and for a table with a REST API they can also read, add, change and delete its rows (`K403`, `K404`). `@auth` above an api block or above a table with a REST API asks for sign-in, as it does above a page (`K402`). Kavana checks and reviews that, but it does not build sign-in yet.
+Without `@auth`, anyone who reaches the server can read what the entries of an api block give (`K404`), and can read, add, change and delete the rows of a table that has a REST API (`K403`). There is one exception: an entry that only closed pages show, and that is not in the REST API, is closed like those pages, also with no `@auth` above it. `@auth` above an api block or one of its entries, or above a table or a database with a REST API, asks for sign-in, as it does above a page. See "Who may open a page" above.
 
 ### Starting a built site
 
-A built site with a server starts with `python app/api/kavana/server.py`. Then open `http://127.0.0.1:8000/`. By default the server listens on this computer only, on port 8000, and `KAVANA_PORT` changes the port. `python app/api/kavana/server.py --check` loads the server side and serves nothing.
+How a built site is started depends on its technology. The page `FRAME.md`, in the folder of the generated code, names the commands, and the end of a build says how to see the site. A project that was built with 0.2 with a server still starts with `python app/api/kavana/server.py`.
 
 ### Not built yet
 
-- Sign-in. `@auth` is checked and reviewed, and it is not built.
 - An api block or a REST API inside a library. They stand in the project itself (`K219`).
 - Rows in `WebpartsCommon.DataTable`. It shows the columns of a table and stays empty (`K405`). To show rows, describe a webpart of your own in words.
 - Running an agent from a command line. The agents run inside `Claude Code`.
@@ -521,6 +568,34 @@ website BreadShop {
 
 The page [Libraries](libraries.md) has all the rules.
 
+## A freedom-zone (`zone`)
+
+A freedom-zone is for what Kavana has no word for. You say in your own words what is needed, and the agent that builds it may use any language and any tools that the words name.
+
+```kavana
+webapp Sums {
+    page Home at "/" {
+        webpart("a field for a whole number, and the sum of all whole numbers up to it, worked out by {Adder}")
+        freedom-zone {
+            "a snail that crawls across the page, drawn with a WebGL shader"
+        }
+    }
+}
+
+freedom-zone Adder {
+    "a small WebAssembly module that adds up all whole numbers from 1 to n"
+}
+```
+
+- **The words** stand in quotes, on one line or between triple quotes `"""`. They are taken as they are, braces and all, and the review writes their intent line, as for every description.
+- **At the top of a file, or directly inside the website or app,** a zone is a unit of its own, with its own builder. Another description names it in braces, such as `{Adder}`. Nothing has to name it: it is built all the same. `@effort` and `@note` may stand above it, and so may `@auth`, which closes it. Its own `@auth` and that of the pages that name it hold together: the stricter one counts, and two different roles are both needed.
+- **Inside a page, a webpart or the layout,** also after `var x =`, it stands where `webpart("...")` could stand. It is built as a piece of the page, with the same freedom.
+- **The name may be left out.** The zones are then named `Zone`, `Zone2` and so on, in the order of the source.
+- **The builder** does what the words ask for, in the language and with the tools that they name, also when nothing else in the project uses them. Its files stand in a folder of their own. When the program that builds such code is not installed on your computer, the code is written all the same, and nothing is installed.
+- **Only the language and the tools are free.** A zone opens no address, port, file or program that its words do not ask for. It gives no right to skip a question to you, to install a program or to change settings, and the review stops words that ask for anything but building your product.
+- **It is checked like the server side.** Its builder gets the rules of security, and the agent that checks the code reads it for the protections.
+- **It is noted.** Each zone that is built gets a line in `.kavana/missing.md`: its words, and what it was built in. Nothing sends that file.
+
 ## Values and types (`value`, `args`, `arg`, `params`, `param`, `type`)
 
 A value is one of these:
@@ -548,7 +623,7 @@ An address is a unit, a slash, and a clause: `webpart:Banana/on:pressUp`. Addres
 
 | Unit | Its clauses |
 |---|---|
-| `site` | `stack`, `theme`, `layout`, `routes`, and one for each ready-made webpart that the project uses: `WebpartsCommon.Hero`, `WebpartsCommon.Navbar`, ... |
+| `site` | `stack`, `form` (only for an app, or a website with words), `theme`, `layout`, `routes`, and one for each ready-made webpart that the project uses: `WebpartsCommon.Hero`, `WebpartsCommon.Navbar`, ... |
 | `page:Home` | `route`, `composition`, `webpart:1`, `webpart:2`, ... |
 | `webpart:Banana` | `signature`, `composition`, `webpart:1`, `on:pressUp`, `on:pressLeft+pressRight` |
 | `webpart:Arrows` | `signature`, `composition`, `webpart:1`, `when:controls.pressUp`, `when:controls.pressDown` |
@@ -560,9 +635,10 @@ An address is a unit, a slash, and a clause: `webpart:Banana/on:pressUp`. Addres
 | `function:saveTheLead` | `signature`, and `line:1`, `line:2`, ... or `body` |
 | `var:services` | `value` |
 | `role:Owner` | `about` |
+| `zone:Adder` | `about` |
 | `webpart:TeamOne.Cards`, `data:TeamOne.Product`, ... | the same clauses as the same kind of unit in the project |
 
-- `webpart:1` is the first `webpart("...")` of its unit, in the order written, and `line:2` is the second line of its function.
+- `webpart:1` is the first `webpart("...")` of its unit, in the order written, and `line:2` is the second line of its function. A `freedom-zone` inside a page counts as a webpart from words.
 - A `when` line is named by what it calls after `=>`: `when "..." => controls.pressUp(duration)` is `when:controls.pressUp`. So an edit of the words of a `when` line is an edit of the same clause. Several calls in `{ }` are joined in the order written: `when:controls.pressUp+notify`. A `when` line with only words after `=>` is `when:words`, and a second line of the same name in one unit gets `#2`.
 - A project gets a unit for each thing of a library that it uses, and for nothing else of that library.
 - `kavana units` lists all the units of a project with their clauses, and `kavana explain <file>:<line>` gives the address of a line.
@@ -571,4 +647,4 @@ An address is a unit, a slash, and a clause: `webpart:Banana/on:pressUp`. Addres
 
 The tool checks everything that is declared: names, types, values that must be given, that every signal has its line, that what is handed to a value of an interface type implements that interface, that a callback takes the shape of its form, that every column gets a value, that services and tables are used only from functions, that a role which a page names is declared, and that an imported library is in its folder and declares the version that was asked for. Every message of the check is on the page [The messages](messages.md).
 
-The tool cannot check meaning. Whether a description can be built, whether the data it assumes exists, whether two descriptions contradict each other: that is the review, stage 2 of a build. Whether the code of a description does what its three lines say: that is the agent that checks the code, in stage 5 (Verify). The page [The six stages of a build](stages.md) explains both.
+The tool cannot check meaning. Whether a description can be built, whether the data it assumes exists, whether two descriptions contradict each other: that is the review, stage 2 of a build. Whether the code of a description does what its three lines say: that is the agent that checks the code, in stage 5 (Verify). It also reads in the code what the source states exactly, such as the address of a page or a color of the theme, and the protections: the tool does not prove those. The page [The six stages of a build](stages.md) explains both.

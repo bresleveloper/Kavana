@@ -1,6 +1,6 @@
 # Kavana for Claude Code
 
-Kavana is a programming language that sits one layer above the code. Structure is written as code: a website, its pages, webparts, interfaces, a database, services and functions. Descriptions are written in words. It reads like pseudo-code, so a person who cannot program can follow what a system does, line by line.
+Kavana is a programming language that sits one layer above the code. Structure is written as code: a website or an app, its pages, webparts, interfaces, a database, services and functions. Descriptions are written in words. What Kavana has no word for goes into a freedom-zone, built in any language. It reads like pseudo-code, so a person who cannot program can follow what a system does, line by line.
 
 This plugin teaches Claude Code to work with Kavana projects (`*.kav` files).
 
@@ -10,17 +10,24 @@ Kavana files can be written in Hebrew: [how](https://github.com/bresleveloper/Ka
 
 | Part | What it does |
 |---|---|
-| `skills/kavana` | The skill: how a build is run, the rules, and the language reference |
-| `skills/reverse` | The skill `/kavana:reverse`, for a website that was not built with Kavana: maps it to Kavana files, with two pages to read them in, and brings the files up to date after the code changed, or changes the code after a Kavana file changed |
-| `skills/kavana/reference/stacks` | The technology guides. Each says exactly where every unit goes, how units meet, and how a declared value is written in the code. Each comes with a template: the fixed part of a project, with locked versions. There is one guide today, for Vue |
+| `skills/kavana` | The skill: how a build is run, the rules, and the language reference. Typed alone, `/kavana` says what Kavana is and what the folder holds, and asks what you want |
+| `skills/reverse` | The skill `/kavana:reverse`, for a website or an app that was not built with Kavana: maps it to Kavana files, with two pages to read them in, and brings the files up to date after the code changed, plans new things on it, or changes the code after a Kavana file changed. A code base of any size is mapped, a large one area by area, after a plan that you can read, and only after you said yes |
 | `tool/kavana.mjs` | The tool. One file, no dependencies. It never calls a model, runs no other program, and opens no connection of its own: it reads only files, and an import line can name a folder on another computer. It checks the source, prepares the review, plans what changed, writes the briefs, writes the decisions of the builders into the source, compares the generated code with the source, puts back code that nobody asked to change, and records a build. `kavana next` runs a whole build one step at a time |
 | `tool/ide.html`, `tool/serve-ide.mjs` | The IDE, and a small server for the two pages of a mapped project. The server listens on this machine only, and stops after 60 minutes without a visit |
 | `agents/kavana-reviewer` | Stage 2 (Review): reads the project before anything is built. After the first review, only what changed |
 | `agents/kavana-builder-1` to `-3` | Stage 4 (Build): builders, chosen by the effort level of each unit. A builder reads files and writes files, and runs no command on the computer. What it decides it reports, and the tool writes it into the source |
 | `agents/kavana-planner-4`, `-5` | Stage 4 (Build), for the hardest units: writes a short plan that a builder then follows. It builds nothing and starts no agent |
-| `agents/kavana-checker` | Stage 5 (Verify): answers one question about each description: does its code do what the description says, in its three lines together? It reads one file and changes nothing |
+| `agents/kavana-checker` | Stage 5 (Verify): reads what the tool cannot prove. Does the code of each description do what it says, in its three lines together, and hold exactly what the source states? Are the protections in place, and does a file that no description claims do something it should not? It changes nothing |
+| `agents/kavana-map-lead` | For existing code: runs the tool, starts the agents that it names, and reports after the plan and after each area |
+| `agents/kavana-map-planner` | For existing code: reads it first and plans the mapping, before anything is translated: what the code is, how it becomes Kavana, one mapping or areas, and what is left out |
 | `agents/kavana-outliner`, `-mapper`, `-map-checker` | For existing code: outlines the Kavana files, writes the descriptions, and checks them against the code |
 | `agents/kavana-builder-existing` | For existing code: changes the code in place after a Kavana file changed |
+
+## A guide, not a gate
+
+Nothing that Kavana lacks and nothing that is unclear stops your work: not a size, a language, a decorator, a form of the language, or an open question. Your agent counts first, plans and goes on in small steps. What is unclear, it decides the way you most likely mean it, and tells you at the end what it decided and what is still open. What is missing, it adds in your project, and notes in `.kavana/missing.md`. A part of your product that Kavana has no word for is written as a freedom-zone, and noted there too. Nothing sends that file. If you want to help, send it to the makers: the issues of https://github.com/bresleveloper/Kavana.
+
+Your agent still asks you, and waits for your yes: before a command line is approved, before the first mapping of your code, before a package or a setting that another agent asks for, before a package that is not well known is installed, about who may see or change something, and before it touches a change when it does not know whose it is.
 
 ## Install it
 
@@ -39,7 +46,7 @@ To load the plugin for one session, without installing:
 claude --plugin-dir ./claude-plugin
 ```
 
-Then open a folder that has `.kav` files, or ask for a site "in Kavana".
+Then open a folder that has `.kav` files, or ask for a site or an app "in Kavana". Or type `/kavana` in any folder, and you are asked what you want.
 
 The tool can also be run on its own:
 
@@ -47,7 +54,7 @@ The tool can also be run on its own:
 node claude-plugin/tool/kavana.mjs init --dir <a new folder>
 node claude-plugin/tool/kavana.mjs check --dir docs/examples/banana
 node claude-plugin/tool/kavana.mjs next --dir <a copy of docs/examples/banana>
-node claude-plugin/tool/kavana.mjs verify --dir v0.2/conformance/build/banana-phase1
+node claude-plugin/tool/kavana.mjs verify --dir v0.3/conformance/build/banana-phase1
 ```
 
 ## The effort of the agents
@@ -104,12 +111,14 @@ A settings file is read when a session starts, so open a new session afterwards.
 
 ## What has not been tried
 
-- **A site with a server, beyond trials.** Real agents have built, in trial projects that were not measured, a form that saves to a database, functions, a service, tables and api entries. The code of one of them, the banana game, is in `docs/banana-code`. `kavana verify` reads the code of the server side only for the rules of the columns and for the form of an api entry, and says so. The fixed forms of that code were also run on cases against a real SQLite database.
-- **Sign-in.** It is not built yet. `kavana check` gives a warning on every page that has `@auth`, and `kavana next` stops before the review for a project that has one. How a visitor signs in, and how a person gets a role, are not settled yet.
-- **Another technology.** There is one guide, for `@vue @python @tailwind` with `@sqlite`.
-- **The planners.** A planner ran in one trial build, for one unit of effort 4. No measured build had a unit of effort 4 or 5.
+- **A site with a server, beyond trials.** Real agents have built, in trial projects that were not measured, a form that saves to a database, functions, a service, tables and api entries. The code of one of them, the banana game, is in `docs/banana-code`. These trials ran when Kavana still had fixed code of its own for one technology; now the builder of the unit `site` writes it, and the tool does not prove the rules of the columns or the queries.
+- **Sign-in with an outside account.** A build makes the sign-in that the words of `@auth` ask for, such as `@auth("google account")`. No real sign-in through an outside account was tried: it needs keys from the provider.
+- **Another technology.** Any technology builds. So far real builds were tried with only a few: Vue with Python and SQLite; React and TypeScript with Supabase, or with Node and SQLite; and web apps in TypeScript with no server. The Supabase build was tried on a local PostgreSQL stand-in, not on a real Supabase.
+- **The planners.** A planner plans the frame of a new site, and did so in trial builds, none of them measured. No measured build had a unit of effort 4 or 5.
 - **A unit that fails twice.** In the real builds a unit went back to its builder in three builds: the tool sent two back, the checker sent one, and each passed at its second try. A unit that fails twice and goes up one effort level was not seen.
 - **A library that comes from an address.** A library is taken from a folder on the disk.
+- **An app on a device.** No app was tried on a real phone or in a real desktop window. Neither was code in a language whose tools are not on the computer, such as Swift: it is written and not built.
+- **A large code base, from start to end.** Mapping area by area was tried only in part. No code of more than 15,000 lines was mapped as a whole by real agents.
 
 `kavana ide` and `kavana hebrew ide` put a project into a page of the browser IDE. Nothing comes back: an edit in that page does not reach the files of the project.
 

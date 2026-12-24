@@ -10,7 +10,7 @@
     {
       "name": "kavana",
       "source": "./claude-plugin",
-      "description": "The Kavana language: a readable layer above the code. Version 0.2."
+      "description": "The Kavana language: a readable layer above the code. Version 0.3."
     }
   ]
 }

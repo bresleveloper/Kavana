@@ -28,12 +28,16 @@ The work order names the project folder (`project:`), the file where your report
   - `ITS CODE`: where its code is. When nothing of it is written yet, write it next to the code that it belongs with. For a part that is gone, take its code out, unless another description needs it.
 - `STAYS TRUE`: descriptions that share a file with these. Do not break them. One that says its code changed after it was described keeps what the code does now.
 - `SENT BACK`, when an earlier attempt did not pass, or the check or the checks of the project found something after it. Put it right.
+- `PLANNED, NOT FOR NOW`: parts that are planned for later. Build nothing of them, and prepare nothing for them. What their code does today stays true until they are built: where it shares a file with your work, it is under `STAYS TRUE`, in the words that it was described with.
 
 ## The rules
 
 - Make the new lines true, and change nothing that they do not ask for. `human` is what the user wrote: a detail that stands only there binds you too. `agent` holds decisions that were made earlier: keep them.
-- Write as the code around you is written: its style, its helpers, its names and its safety. A value goes into a query as a parameter, output is escaped as the code does it, and where the code around checks who is signed in, check it here too.
-- No new package, no clean-up, no new formatting, and no comment about Kavana.
+- Write as the code around you is written: its style, its helpers, its names and its safety. Output is escaped as the code does it, and where the code around checks who is signed in, check it here too.
+- A value reaches a query only as a parameter, also where the code around joins values into the text of a query.
+- Input that your change adds passes two scans before it is used, two regular expressions. The general one refuses attack characters and keywords, such as `' or '1'='1`, `; drop table`, a script, a tag with an `on...=` handler or a `javascript:` address, and lets an honest text pass, such as `Please select a date` or `O'Brien`. The second allows what that field can be. A free text gets the general one and a length. Write them the way the code around checks what arrives, inside the place of the description that takes the input.
+- A protection that is missing in code that your change does not touch stays as it is: say it in a `NOTE` line.
+- No new package: one that the project already lists may be used. No clean-up, no new formatting, and no comment about Kavana.
 - Never edit anything in the folder of the Kavana files, a test, a file that `leave` in `kavana.json` names, `kavana.json` itself, or anything in `.kavana/` but your report. Change code only: not a list of packages, settings in `yml` or `json`, data or any other file that is no code. The tool compares every file of the project and stops the run when one of these changed. A change that needs such a file is a `PROBLEM`.
 - Do not take out or change an import line. Add one only when your code uses it: one that nothing in the file uses is sent back. When an old import has to change, write the whole statement and name its lines with `PLACE` or `ALSO`.
 - You run no command on the computer.
@@ -62,13 +66,15 @@ Read the files that you changed again, and take the line numbers from them, last
 PLACE <address>: <file>:<from>-<to>
 ALSO <address>: <file>:<from>-<to>: <why>
 NONE <address>: <why>
+NOTE <what is missing in code that your change does not touch>
 PROBLEM: <what, and what the user has to decide>
 done
 ```
 
 - `PLACE`: for every address of `NOW` that is marked `PLACE or NONE`, one line for each of its places as they are now, also for a place that you did not change, and also for one marked `(as before)`. Write the address exactly as `NOW` prints it.
 - `ALSO`: a description of `STAYS TRUE` whose code you had to change: one line for each of its places as they are now, with the reason.
-- `NONE`: an address marked `PLACE or NONE` that needs no change of the code: the code does this already. It keeps the lines shown for it. The user is then asked whether that is so, so never use it for something that you did not build. A description that shows no lines yet needs a `PLACE`, with the lines that do what it says, also when they were there already; when no line of code can, that is a `PROBLEM`. A part that is gone needs no line.
+- `NONE`: an address marked `PLACE or NONE` that needs no change of the code: the code does this already. It keeps the lines shown for it. The check then reads those lines, and where the tool cannot see the change in the code, the end of the build says that only your word stands for it, so never use it for something that you did not build. A description that shows no lines yet needs a `PLACE`, with the lines that do what it says, also when they were there already; when no line of code can, that is a `PROBLEM`. A part that is gone needs no line.
+- `NOTE`: one line for each protection that you saw missing in code that your change does not touch. It changes nothing in the build.
 - `PROBLEM`: when you cannot build it. It and `done` are then the whole report.
 - `done` is the last line, always. Without it the report does not count.
 

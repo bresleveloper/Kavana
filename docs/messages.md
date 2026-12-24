@@ -38,7 +38,7 @@ The number of a message says what it is about:
 | `K130` to `K138` | The rules of a column. |
 | `K200` to `K213` | Interfaces and signals, functions, services and tables, and the boundary between the browser side and the server side. |
 | `K300` to `K340` | Descriptions and their lines, and secrets. |
-| `K400` to `K402` | What the website needs: a server side, an engine for a database, sign-in. |
+| `K400` to `K405` | What the website needs, and what is worth knowing about it: a server side, an engine for a database, how people sign in, what is open to everyone, a table that shows no rows yet. |
 | `K500` | Something that is declared and never used. |
 
 ## Four messages worth knowing
@@ -46,7 +46,7 @@ The number of a message says what it is about:
 - **`K002`: the marks of a merge conflict.** A Kavana file or a decisions file holds two versions of the same lines, and nobody has chosen yet. While it stands, the check reports no other error. The user chooses between the two versions, and nobody else.
 - **`K003`: a file that is not saved as UTF-8.** The message names the file. The tool writes nothing into such a file. Save it as UTF-8 and run the check again.
 - **`K310`: a description marked `unclear`.** It is not an error of stage 1. The build stops in stage 2 and asks the user.
-- **`K402`: a page with `@auth`.** Kavana does not build sign-in yet. A project with such a page can be checked and reviewed, and `kavana next` stops before the review.
+- **`K402`: how people sign in.** When something asks for sign-in and no `@auth` has words that say how people sign in, the agent decides, and the check says so with one hint. To choose, write words, such as `@auth("google account")` or `@auth("user and password")`. A second hint stands on a page whose `@auth` has words and no role, under a website that asks for a role: the nearer `@auth` wins, so every signed-in visitor may open that page, and `@auth(Owner, "...")` keeps the role. A warning also says when the pages of a freedom-zone, an api entry or a function ask for a role that its own `@auth` does not: the zone takes the stricter one, an entry and a function keep their own. In a project that describes existing code, `K402` is a warning on each thing that asks for sign-in: Kavana did not build or check it.
 
 ## All the messages
 
@@ -58,18 +58,18 @@ The list says what each message is about. The message itself says more: it names
 | `K001` | error | The file cannot be read as Kavana: a word or a sign is missing, or one stands where it does not belong. The message says what was expected. |
 | `K002` | error | A Kavana file or a decisions file holds the marks of a merge conflict that is not finished. While it stands, no other error is reported. |
 | `K003` | error | A file is not UTF-8 text. The tool reads and writes UTF-8 only. |
-| `K010` | warning | The project has no website yet. |
-| `K011` | error | A second website is declared. A project has exactly one. |
-| `K012` | warning | The website has no pages yet. |
+| `K010` | warning | The project has no website or app yet. |
+| `K011` | error | A second website or app is declared. A project has exactly one. |
+| `K012` | warning | The website or app has no pages yet. |
 | `K020` | error | A name is declared twice, or it is already the name of a library that is imported, or one library has two import lines. |
 | `K021` | error | The name `WebpartsCommon` is taken. It is the library of the ready-made webparts, and it is part of the tool. |
 | `K022` | error | Two names differ only in upper and lower case letters. In the code they would become one name, one file or one folder. |
 | `K023` | error | The name of an interface does not start with `I_`, or no name comes after the `I_`. An interface is named as in `I_ArrowControl`. |
 | `K024` | error | A name that starts with `I_` is given to something that is not an interface. Such names are kept for interfaces. |
 | `K030` | warning | A decorator that the tool does not know. It is passed to the agent as it is. |
-| `K031` | error | Two decorators set the same thing: two technologies for one side of the site, or two `@auth` lines above one page. |
-| `K032` | warning | A decorator stands above something that it says nothing about. |
-| `K033` | error | `@auth` names something that is not a declared role. |
+| `K031` | error, warning | Two decorators set the same thing: two technologies for one side of the site (a warning: the first one fills the side, and all are passed on), or two `@auth` lines above one thing (an error). |
+| `K032` | warning | A decorator stands above something that it says nothing about, or `@auth` stands where it has nothing to close. |
+| `K033` | error | `@auth` names something that is not a declared role, or a declared role in quotes. |
 | `K040` | warning | A key that the theme does not have. |
 | `K041` | error | A key of the theme got a value of the wrong type, such as a word where a color belongs. |
 | `K050` | error, warning | Two pages share one address (an error), or an address does not start with "/" (a warning). |
@@ -142,9 +142,9 @@ The list says what each message is about. The message itself says more: it names
 | `K340` | error | A setting of the type `secret` has a value in the source. A secret comes from the environment when the site runs. |
 | `K400` | warning | Something needs a server, and the website has no decorator for the server side. |
 | `K401` | warning | A database has no decorator that says which engine keeps it. |
-| `K402` | warning | A page, an api, or a table with a REST API asks for sign-in. Such a project is checked and reviewed, and it is not built yet. |
-| `K403` | warning | A table has a REST API and no @auth: anyone who reaches the server can read, add, change and delete its rows. There is no sign-in yet. |
-| `K404` | warning | Api entries have no @auth: anyone who reaches the server can read what they give. There is no sign-in yet. |
+| `K402` | hint, warning | A hint: no `@auth` says how people sign in, so the agent decides. A warning: the pages of a freedom-zone, api entry or function ask for a role that its own `@auth` does not, or, in existing code, Kavana did not build or check the sign-in. |
+| `K403` | warning | A table has a REST API and no @auth: anyone who reaches the server can read, add, change and delete its rows. Put @auth above it to ask for sign-in. |
+| `K404` | warning | Api entries have no @auth, and no page closes them: anyone who reaches the server can read what they give. Put @auth above it to ask for sign-in. |
 | `K405` | warning | WebpartsCommon.DataTable gets no rows yet: it will show the columns of the table and stay empty. To show rows, describe a webpart of your own in words. |
 | `K500` | hint | Something is declared and never used. |
 <!-- end generated -->

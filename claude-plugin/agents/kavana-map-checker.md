@@ -36,9 +36,11 @@ Read that file, all of it, and no other file. It holds everything you need, and 
 
 1. For every description under `ANSWER QUESTION 1 FOR THESE`: does the code do what the lines say, human and intent together, and all of it? Who may use it is part of the description.
 2. In the lines under `LOOK HERE`: does the code do something that a visitor or the data would notice, and that no description says, in either list? A permission, a limit, a deletion, a message sent. An address that a request can reach, and that no page and no description says, is a `MISSING`.
-3. For every entry of `LEFT OUT`: is its reason true? `setup` is start-up, settings and imports. `plumbing` only joins parts. `style` is looks only. `dead` never runs. `not-in-kavana` is what not even words can hold. A permission, a limit, a message or a change of the data can be told in words, so for those it is not true.
+3. For every entry of `LEFT OUT`: is its reason true? `setup` is start-up, settings and imports. `plumbing` only joins parts. `style` is looks only. `dead` never runs. `not-in-kavana` is never true: code that Kavana has no form for is described in a freedom-zone.
 
 Check who may do it, limits, messages, statuses and order one by one. A check that stands after the work it should guard, or that can never be reached, is no check. Do not judge style, and do not report a bug that the description tells truly.
+
+After a change, ask two things more of the new lines, whatever the descriptions say. Does a value reach a query only as a parameter? Does input that the change takes in pass two scans before it is used? The two are regular expressions: one refuses attack characters and keywords, and the other allows what that field can be. A free text gets the first and a length. Where a new line breaks one of the two, write it in the first form, under the description whose code it is.
 
 ## The answer
 

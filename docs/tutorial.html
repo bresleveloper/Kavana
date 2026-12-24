@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kavana: חוברת ההדרכה</title>
-<meta name="description" content="חוברת ההדרכה של Kavana, שפת תכנות שנקראת כמו פסאודו־קוד: המבנה כתוב כקוד, התיאורים כתובים במילים, וסוכנים בונים ממנה אתר אמיתי. כל השפה של גרסה 0.2, שיעור אחרי שיעור.">
+<meta name="description" content="חוברת ההדרכה של Kavana, שפת תכנות שנקראת כמו פסאודו־קוד: המבנה כתוב כקוד, התיאורים כתובים במילים, וסוכנים בונים ממנה אתר אמיתי. כל השפה של גרסה 0.3, שיעור אחרי שיעור.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@300;400;600;700&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
@@ -151,7 +151,7 @@ pre.plain .h { color: var(--banana); font-weight: 500; } pre.plain .h2 { color: 
 .map svg { display: block; font-family: var(--body); max-width: none; }
 .mp-coltitle { fill: #8C8CAE; font-size: 11px; }
 .mp-node rect { fill: var(--ink-2); stroke-width: 1.4; }
-.mp-k-page rect { stroke: #A9D4FF; } .mp-k-webpart rect { stroke: var(--banana); } .mp-k-function rect { stroke: #F3E9A8; } .mp-k-service rect { stroke: #D9A6F5; } .mp-k-table rect { stroke: #8FD6CF; }
+.mp-k-page rect { stroke: #A9D4FF; } .mp-k-webpart rect { stroke: var(--banana); } .mp-k-function rect { stroke: #F3E9A8; } .mp-k-service rect { stroke: #D9A6F5; } .mp-k-table rect { stroke: #8FD6CF; } .mp-k-api rect { stroke: #8C8CAE; }
 .mp-label { fill: #F7F7FF; font-size: 12.5px; font-weight: 600; } .mp-sub { fill: #A8A8C8; font-size: 10.5px; }
 .mp-edge { fill: none; stroke-width: 1.5; stroke-linejoin: round; }
 .mp-edge.mp-shows { stroke: #8C8CAE; } .mp-edge.mp-calls { stroke: #F3E9A8; } .mp-edge.mp-writes { stroke: var(--coral); } .mp-edge.mp-reads { stroke: #8FD6CF; }
@@ -210,7 +210,7 @@ table.grid .en { display: block; font: 400 .78rem/1.5 var(--mono); color: var(--
 
 <header class="hero">
   <div class="hero-in">
-    <div class="wordmark"><span>language v0.2</span><b>{<i>"</i>} Kavana</b></div>
+    <div class="wordmark"><span>language v0.3</span><b>{<i>"</i>} Kavana</b></div>
     <div>
       <h1><span>כותבים מה.</span><span>לא איך.</span></h1>
       <p>Kavana היא שפת תכנות שנקראת כמו פסאודו־קוד. המבנה כתוב כקוד, והתיאורים כתובים במילים. מי שלא יודע לתכנת יכול לקרוא אותה ולהבין מה המערכת עושה, וסוכן כמו Claude בונה ממנה אתר אמיתי. הבננה שלצדכם מתוארת בקובץ אחד, והחוברת הזאת מלמדת לקרוא ולכתוב אותו.</p>
@@ -278,7 +278,7 @@ table.grid .en { display: block; font: 400 .78rem/1.5 var(--mono); color: var(--
         <div class="l2"><b>מתואר</b>מה שכתוב במילים מחייב במשמעות. לפי הכוונה בונים.</div>
         <div class="l3"><b>הוחלט</b>מה שלא אמרתם, סוכן מחליט. ההחלטה נכתבת במקור, ליד מה שאמרתם.</div>
       </div>
-      <p>החוברת מלמדת את כל השפה של גרסה 0.2, שיעור אחרי שיעור. שני דברים היא משאירה ל־docs: את <code>@restApiOData</code>, ואת הכתיבה של בלוק <code>api</code> בעצמכם. הרשימות המלאות, כמו כל הרכיבים המוכנים וכל הפקודות של הכלי, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/index.md">docs</a>, וכל שיעור מפנה לדף שלו שם.</p>
+      <p>החוברת מלמדת את כל השפה של גרסה 0.3, שיעור אחרי שיעור. שני דברים היא משאירה ל־docs: את <code>@restApiOData</code>, ואת הכתיבה של בלוק <code>api</code> בעצמכם. הרשימות המלאות, כמו כל הרכיבים המוכנים וכל הפקודות של הכלי, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/index.md">docs</a>, וכל שיעור מפנה לדף שלו שם.</p>
       <p class="aside">Kavana פירושה כוונה. קובצי Kavana מסתיימים ב־<code>.kav</code>. כלי בדק כל דוגמה שבחוברת. דוגמה שלמה אפשר להדביק ב־<a href="ide.html">IDE</a> ולראות מה הכלי אומר עליה. דוגמה שמסומנת "חלק מקובץ" מראה רק את השורות שהשיעור מדבר עליהן.</p>
     </section>
 
@@ -312,7 +312,17 @@ website Leaflet {
         WebpartsCommon.Hero(title: "Open every day", subtitle: "From six in the morning.")
     }
 }</code></pre>
-      <p class="aside">מדריך טכנולוגיה יש לשורה אחת בלבד: <code>@vue @python @tailwind</code>. מדריך לשורה אחרת, גם לזו שיש בה <code>@static</code>, עוד לא נבנה. פרויקט עם שורה אחרת אפשר לבדוק ולסקור, ועדיין אי אפשר לבנות. את כל הדקורייטורים תפגשו ב<a href="#l23">שיעור 23</a>.</p>
+      <p class="aside">אפשר לבנות בכל טכנולוגיה שהשורה הזאת מציינת. עד כה נוסו בנייות אמיתיות רק עם כמה: Vue עם Python ו־SQLite;&rlm; React ו־TypeScript עם Supabase, או עם Node ו־SQLite; ואפליקציות web ב־TypeScript בלי שרת. הבנייה עם Supabase נוסתה על PostgreSQL מקומי שמחליף אותו, ולא על Supabase אמיתי. את כל הדקורייטורים תפגשו ב<a href="#l23">שיעור 23</a>.</p>
+
+      <h3>אפליקציה במקום אתר</h3>
+<pre><code>mobile-app("iPhone only") PushUps {
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "Push-ups today")
+    }
+}</code></pre>
+      <p>ב־Kavana בונים גם אפליקציות. במקום <code>website</code> כותבים את המילה לסוג האפליקציה, וכל השאר נכתב כמו באתר. <code>webapp</code> רצה בדפדפן, ואפשר להוסיף אותה למסך הבית. <code>mobile-app</code> היא אפליקציה ל־iPhone ול־Android, ו־<code>desktop-app</code> היא תוכנה עם חלון משלה, ל־Windows, ל־Mac ול־Linux. בשתיהן הדפים הם המסכים. <code>app</code> היא תוכנה שאנשים משתמשים בה, והמילים שלה אומרות לאילו מכשירים. כשהן לא אומרות, היא רצה בדפדפן ומתאימה לטלפון ולמחשב.</p>
+      <p>המילים שבסוגריים אומרות עוד על האפליקציה. כאן הן <code>"iPhone only"</code>, ולכן בונים ל־iPhone ולא ל־Android. גם <code>website</code> יכול לקבל מילים כאלה. אלה מילים במקום קוד, ועליהן ב<a href="#l5">שיעור 5</a>.</p>
+      <p class="aside">בקובץ בעברית המילים הן <code>אפליקציה</code>, <code>אפליקציית_רשת</code>, <code>אפליקציית_נייד</code> ו־<code>אפליקציית_מחשב</code>. עוד על כך בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/language.md">השפה</a> שב־docs.</p>
     </section>
 
     <section id="l2">
@@ -368,7 +378,7 @@ WebpartsCommon.Section(title: "What we do") {
         WebpartsCommon.Hero(title: "The Dancing Banana")
     }
 }</code></pre>
-      <p><code>theme</code> הוא ערכת העיצוב של האתר. צבעים, גופנים ורדיוס הפינות הם ערכים מדויקים. בכל בנייה, אצל כל סוכן, הם יוצאים זהים, ואחרי הבנייה הכלי בודק שהם אכן בקוד. <code>mood</code> הוא המפתח היחיד שכתוב במילים, והוא התיאור הראשון שפגשתם. עוד שלושה שיעורים תראו מה קורה לו.</p>
+      <p><code>theme</code> הוא ערכת העיצוב של האתר. צבעים, גופנים ורדיוס הפינות הם ערכים מדויקים. בכל בנייה, אצל כל סוכן, הם צריכים לצאת זהים: כך אומרים לכל בונה, ואחרי הבנייה סוכן קורא את הקוד ובודק שהם שם. <code>mood</code> הוא המפתח היחיד שכתוב במילים, והוא התיאור הראשון שפגשתם. עוד שלושה שיעורים תראו מה קורה לו.</p>
       <p class="aside">שלושת הצבעים שבדוגמה הם הצבעים של הדף שאתם קוראים. כל המפתחות של ערכת העיצוב נמצאים ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/types.md">טיפוסים, דקורייטורים וערכת העיצוב</a>.</p>
     </section>
 
@@ -409,7 +419,19 @@ WebpartsCommon.Section(title: "What we do") {
       <p>כשאין רכיב מוכן, כותבים <code>webpart("…")</code> ומתארים במילים שלכם. זה רכיב לכל דבר, רק שהוא נבנה ממשפט.</p>
       <p>לא צריך לנסח יפה. כותבים כמו שמדברים. את הניסוח המדויק עושה סוכן, בשיעור הבא.</p>
       <div class="rule">מה שבתיאור מחייב. מה שבהערה, אחרי <code>//</code>, לא קיים מבחינת הבנייה.</div>
-      <p class="aside">בינתיים כותבים תיאורים באנגלית. תרגום משפות אחרות מתוכנן להמשך.</p>
+      <p class="aside">כותבים תיאורים בשפה של הקובץ, אנגלית או עברית. קובצי Kavana של קוד קיים נכתבים בינתיים באנגלית.</p>
+
+      <h3>אזור חופשי</h3>
+<pre><code>website BananaDisco {
+    page Home at "/" {
+        WebpartsCommon.Hero(title: "The Dancing Banana")
+
+        freedom-zone {
+            "a snail that crawls across the page, drawn with a WebGL shader"
+        }
+    }
+}</code></pre>
+      <p>למה שאין לו מילה ב־Kavana יש אזור חופשי, <code>freedom-zone</code>. בסוגריים המסולסלים כותבים בין מירכאות, במילים שלכם, מה צריך. הסוכן שבונה אותו יכול להשתמש בכל שפת תכנות ובכל כלי שהמילים מציינות, כאן WebGL, דרך לצייר בדפדפן. בתוך דף הוא עומד במקום שבו יכול לעמוד <code>webpart("…")</code>, ונבנה כחלק מהדף. אפשר לכתוב אותו גם מחוץ לדפים, עם שם, כמו <code>freedom-zone Adder { "…" }</code>, ואז הוא יחידה בפני עצמה, שסוכן משלה בונה. רק השפה והכלים חופשיים: הוא לא פותח כתובת, קובץ או תוכנה שהמילים שלו לא מבקשות, ובודקים אותו כמו את צד השרת. בקובץ בעברית כותבים <code>אזור_חופשי</code>. עוד על כך בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/language.md">השפה</a> שב־docs.</p>
     </section>
 
     <section id="l6">
@@ -581,7 +603,7 @@ website BananaDisco {
     <section id="l11" class="wide">
       <span class="num">11</span>
       <h2>שתי בניות, אותה כוונה</h2>
-      <p>כל יחידה שצריך לבנות מקבלת תדריך: מסמך קצר באנגלית, שהכלי כותב מהמקור. זה כל מה שהבונה של היחידה מקבל. כך נראה התדריך של הבננה:</p>
+      <p>כל יחידה שצריך לבנות מקבלת תדריך: מסמך קצר באנגלית, שהכלי כותב מהמקור. זה מה שהבונה של היחידה מקבל על המקור, ולצדו הדף <code>FRAME.md</code>, שאומר איך הקוד של הפרויקט בנוי. כך נראה התדריך של הבננה:</p>
 <pre class="plain" id="briefBox"></pre>
       <p class="cap">התדריך מקוצר כאן. שורה של שלוש נקודות מסמנת שורות שהושמטו.</p>
       <p>שימו לב מה יש בו: לכל תיאור, שלוש השורות שלו. שורת האדם, במילים שלכם, מגיעה אל הבונה יחד עם שורת הכוונה ועם שורות הסוכן, והוא בונה לפי שלושתן יחד. פרט שכתבתם רק בשורת האדם מחייב אותו.</p>
@@ -750,10 +772,10 @@ database StudioData {
       <ul>
         <li>הטופס בדפדפן בודק כל שדה לפני השליחה, ואומר ליד השדה מה לא בסדר.</li>
         <li>השרת בודק שוב כשהטופס מגיע, לפני שפונקציה כלשהי רצה. הוא לא סומך על הדפדפן.</li>
-        <li>בסיס הנתונים מחזיק את הכלל בעצמו, בכל מקום שהמנוע שלו יודע לבטא אותו. ובעמודות של טקסט, קוד קבוע של Kavana, שכל כתיבה עוברת דרכו, לא נותן לשמור ערך שלא עומד באורך, בתבנית, בצורה של כתובת או בסריקה, גם אם הקוד שנוצר שכח לבדוק אותו.</li>
+        <li>בסיס הנתונים מחזיק את הכלל בעצמו, בכל מקום שהמנוע שלו יודע לבטא אותו. כשהדפדפן ניגש ישירות לבסיס הנתונים, כל הכללים עומדים בתוכו.</li>
       </ul>
       <p>כשערך לא עומד בכלל, שום פונקציה חוזרת לא רצה ושום שורה לא נכתבת: הפנייה לא נשמרת, וגם הדואר לא יוצא. גם ערך שפונקציה נותנת לעמודה בשמה נבדק לפני הכתיבה.</p>
-      <p>איך יודעים איזה שדה שייך לאיזו עמודה? מהמקור עצמו. הטופס אוסף <code>Lead</code>, הפונקציה החוזרת מקבלת אותו, ו־<code>Leads.add(lead, …)</code> ממלא את העמודות שיש להן אותו שם. את הדרך הזאת הכלי מוצא לבד, בלי מודל. כלל מדויק לא צריך מודל בכלל: הכלי עצמו נושא אותו אל הקוד שנוצר, ו־<code>kavana verify</code> בודק שהוא שם.</p>
+      <p>איך יודעים איזה שדה שייך לאיזו עמודה? מהמקור עצמו. הטופס אוסף <code>Lead</code>, הפונקציה החוזרת מקבלת אותו, ו־<code>Leads.add(lead, …)</code> ממלא את העמודות שיש להן אותו שם. את הדרך הזאת הכלי מוצא לבד, בלי מודל, וכותב בתדריך של כל בונה את הכללים של כל שדה. הבונה כותב אותם בקוד, והסוכן שבודק את הקוד קורא אותם.</p>
 
       <h3>כלל במילים</h3>
       <p>יש כללים שקשה לכתוב כתבנית. <code>@secCol("…")</code> הוא כלל במילים: כאן, שהשם הוא באמת שם רגיל של אדם. זה תיאור כמו כל תיאור, ובסקירה הוא הופך לשלוש שורות:</p>
@@ -765,8 +787,8 @@ database StudioData {
       <p>הסקירה כותבת את שורת הכוונה ככלל מדויק, שקוד יכול לבדוק: אילו תווים מותרים, כמה, ומה אסור. כשהיא לא מצליחה לנסח כלל כזה, היא מסמנת את התיאור כלא ברור, והבנייה נעצרת עד שתענו. בונה הופך את הכוונה לקוד פעם אחת. כשהאתר רץ, שום מודל לא בודק ערכים: רץ רק הקוד הזה, בצד השרת, והטופס מציג את התשובה ליד השדה.</p>
 
       <h3>הגנות של בסיס הנתונים</h3>
-      <p>שתי הגנות חלות על כל בסיס נתונים, ואתם לא כותבים בשבילן דבר. ערך מגיע אל שאילתה רק כפרמטר, ולעולם לא כחלק מהטקסט שלה: זו דרישה קבועה בתדריך של כל בסיס נתונים, הכלי בודק אותה בקוד שנוצר, ובנייה שלא עומדת בה לא עוברת את שלב 5.</p>
-      <p>וכל ערך של עמודה מהטיפוס <code>text</code>, <code>email</code> או <code>url</code> נסרק נגד הזרקות לפני שהוא נכתב, בשתי בדיקות. הראשונה היא תבנית קבועה אחת, זהה בכל פרויקט: השרת דוחה ערך שנראה כמו הזרקה. השנייה היא תבנית שמתאימה לעמודה. בעמודה מהטיפוס <code>email</code> או <code>url</code> הטיפוס עצמו הוא התבנית הזאת. ואם לעמודה מהטיפוס <code>text</code> אין תבנית, כותבת אותה הסקירה מעל העמודה, ב־<code>@regex</code>, לפי מה שהמקור אומר עליה. כך נראית העמודה <code>message</code> אחרי הסקירה:</p>
+      <p>שתי הגנות חלות על כל בסיס נתונים, ואתם לא כותבים בשבילן דבר. ערך מגיע אל שאילתה רק כפרמטר, ולעולם לא כחלק מהטקסט שלה: כך אומרים לכל בונה, והסוכן שבודק את הקוד קורא אותו. בנייה שבה הוא מוצא ערך שחובר לתוך שאילתה לא עוברת את שלב 5.</p>
+      <p>וכל טקסט שמגיע נסרק נגד הזרקות בשרת לפני שמשתמשים בו או שומרים אותו, בשתי בדיקות, ששתיהן ביטויים רגולריים. הראשונה כללית: השרת דוחה ערך שנראה כמו הזרקה. השנייה אומרת מה השדה הזה יכול להיות, ובעמודה היא תבנית שמתאימה לעמודה. בעמודה מהטיפוס <code>email</code> או <code>url</code> הטיפוס עצמו הוא התבנית הזאת. ואם לעמודה מהטיפוס <code>text</code> אין תבנית, כותבת אותה הסקירה מעל העמודה, ב־<code>@regex</code>, לפי מה שהמקור אומר עליה. כך נראית העמודה <code>message</code> אחרי הסקירה:</p>
 <pre data-frame="column"><code>//review agent comment - Any text that holds no HTML tag.
 @regex("[^&lt;]*(?:&lt;(?![A-Za-z/!?])[^&lt;]*)*")
 @max(2000)
@@ -778,7 +800,7 @@ message:  text?  "What they asked for."</code></pre>
       <div class="err"><b>K130</b>  @regex does not fit the column 'received': it is for a column of type text, email or url, and this one is date.</div>
       <div class="err"><b>K131</b>  @min(80) is greater than @max(60): no value can meet both.</div>
       <div class="err"><b>K134</b>  Leads.add gives the column 'name' the value "X", which does not meet its rule: at least 2 characters.</div>
-      <p>כשמשנים כלל, נבנית מחדש רק הטבלה שלו. הטופס והשרת קוראים את הכללים מקובץ שהכלי עצמו כותב, ולכן הם מתעדכנים בלי בנייה.</p>
+      <p>כשמשנים כלל, נבנה מחדש רק מה שמחזיק אותו: הטבלה של העמודה, והטופס וקוד השרת שבודקים אותו.</p>
       <p class="aside">כלל נכתב רק מעל עמודה של טבלה. כלל מעל שדה של צורת נתונים עוד לא נבנה, וגם <code>@min</code> ו־<code>@max</code> מעל תאריך עוד לא נבנו.</p>
     </section>
 
@@ -839,30 +861,28 @@ website StudioNoa {
         WebpartsCommon.Form(collects: Lead, callbacks: [emailTheOwner, saveTheLead])
     }
 
-    @auth
+    @auth("google account")
     page Account at "/account" {
         WebpartsCommon.Heading(text: "Your account")
     }
 
     @auth(Owner)
     page Admin at "/admin" {
-        WebpartsCommon.DataTable(
-            rows:        Leads,
-            columns:     [received, name, email],
-            newestFirst: received
-        )
+        webpart("everything that came in, newest first, from {Leads}")
     }
 }</code></pre>
+      <p><code>@auth</code> סוגר את מה שהוא עומד מעליו:</p>
       <ul>
         <li>דף שאין מעליו כלום פתוח לכולם.</li>
         <li><code>@auth</code> לבדו: כל מבקר שנכנס לחשבון רשאי לפתוח את הדף.</li>
         <li><code>@auth(Owner)</code>: רק מבקר שנכנס לחשבון ויש לו התפקיד הזה. כותבים תפקיד אחד.</li>
+        <li><code>@auth("google account")</code>: כל מבקר שנכנס לחשבון, והמילים אומרות איך נכנסים. אפשר לכתוב תפקיד ומילים יחד: <code>@auth(Owner, "user and password")</code>.</li>
       </ul>
-      <p><code>role</code> מצהיר על תפקיד, פעם אחת, בראש קובץ. המשפט אומר מי זה. תפקיד שדף נוקב בשמו ואף אחד לא הצהיר עליו הוא שגיאה (<code>K033</code>). שום דבר לא נבנה בשביל תפקיד: הוא נבדק ונסקר, והמפה ורשימת נקודות הכניסה מציגות אותו.</p>
+      <p><code>role</code> מצהיר על תפקיד, פעם אחת, בראש קובץ. המשפט אומר מי זה. תפקיד שדף נוקב בשמו ואף אחד לא הצהיר עליו הוא שגיאה (<code>K033</code>). את התפקיד נותן רק מי שמריץ את השרת. הרשמה לא נותנת תפקיד.</p>
+      <p>אפשר לכתוב <code>@auth</code> גם מעל <code>website</code>: אז הוא סוגר כל דף שאין לו <code>@auth</code> משלו. ומה שרק דפים סגורים מריצים או מציגים נסגר איתם, כמו הפונקציה של טופס שעומד בדף סגור. על REST API זה לא חל: אותו סוגר רק <code>@auth</code> מעליו, ב<a href="#l21">שיעור 21</a>. הדף Admin מבקש כאן במילים את כל מה שנכנס, מהטבלה <code>Leads</code>. איך רכיב מבקש נתון במילים, ב<a href="#l20">שיעור 20</a>.</p>
       <p>מי רשאי לפתוח דף כותבים פעם אחת. שתי שורות <code>@auth</code> מעל דף אחד הן שגיאה (<code>K031</code>).</p>
-      <p><code>WebpartsCommon.DataTable</code> מציג את השורות של טבלה, בדף עם <code>@auth</code>. דף כזה הוא ההיסטוריה של כל מה שנכנס, ואין בו שום דבר שלא למדתם.</p>
-      <div class="rule">כניסה לחשבון עוד לא נבנתה.</div>
-      <p>על כל דף שיש מעליו <code>@auth</code> הכלי נותן אזהרה, <code>K402</code>. פרויקט עם דף כזה אפשר לבדוק ולסקור, והמפה ורשימת נקודות הכניסה שלו עובדות. לבנות אותו עדיין אי אפשר: הבנייה נעצרת לפני הסקירה, נוקבת בשמות הדפים, ואומרת מה כן עובד.</p>
+      <div class="rule">את הכניסה לחשבון בונים יחד עם האתר.</div>
+      <p>הבנייה משתמשת בכניסה של הטכנולוגיה או של הספק שהמילים מציינות, או בספרייה מוכרת. השרת בודק בכל בקשה מי שואל, כי להסתיר דף לא מגן על שום דבר. כשלאף <code>@auth</code> אין מילים, הסוכן מחליט איך נכנסים, והכלי אומר את זה ברמז אחד, <code>K402</code>. מפתחות שהכניסה צריכה, למשל של חשבון Google, נכנסים למשתני הסביבה, ולא למקור. בסוף הבנייה מופיעים השמות שלהם, וכתוב איפה לקרוא איך נותנים לאדם תפקיד. כל עוד מפתח חסר, אף אחד לא נכנס.</p>
     </section>
 
     <section id="l20">
@@ -903,7 +923,7 @@ api {
     })
 }</code></pre>
       <p>ההערה שמעל נקודת הקצה אומרת בשביל איזה רכיב הסוכן כתב אותה. שורת הכוונה של הרכיב נוקבת בנקודת הקצה בסוגריים מסולסלים, <code>{getTopScore}</code>, כמו בכל שם אחר בתיאור: <a href="#l7">שיעור 7</a>. שורת הכוונה של נקודת הקצה נוקבת בטבלה שהיא קוראת. נקודת קצה רק קוראת נתון. היא לא מקבלת ערכים, ולא כותבת.</p>
-      <p>נקודת קצה שאין מעליה <code>@auth</code> פתוחה לכל מי שמגיע לשרת. הכלי מזהיר על זה כבר בשלב 1 (<code>K404</code>). על <code>@auth</code> קראתם ב<a href="#l19">שיעור 19</a>.</p>
+      <p>נקודת קצה שאין מעליה <code>@auth</code> פתוחה לכל מי שמגיע לשרת. יוצאת מן הכלל נקודת קצה שרק דפים סגורים מציגים, ושאינה ב־REST API: היא סגורה כמוהם. כשנקודת קצה פתוחה, הכלי מזהיר על זה כבר בשלב 1 (<code>K404</code>). על <code>@auth</code> קראתם ב<a href="#l19">שיעור 19</a>.</p>
       <p class="aside">איך כותבים בלוק <code>api</code> בעצמכם, ומה עוד אפשר לכתוב בו, מוסבר ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/language.md">השפה</a>.</p>
     </section>
 
@@ -927,7 +947,7 @@ database GameData {
       <p>ל־REST API של טבלה יש חמש פעולות: לקרוא את כל השורות, לקרוא שורה אחת, להוסיף שורה, לשנות שורה ולמחוק שורה. כל שורה מקבלת מפתח בשם <code>id</code>, ולכן בטבלה עם <code>@restApi</code> הכלי לא מקבל עמודה בשם הזה (<code>K217</code>). בטבלה בלי <code>@restApi</code>, כמו <code>Scores</code>, מותרת עמודה בשם <code>id</code>.</p>
       <p>הכללים של העמודות מחזיקים בכל כתיבה. דירוג של 6 כוכבים נדחה, כי <code>@max(5)</code> כתוב ליד העמודה: <a href="#l17">שיעור 17</a>.</p>
       <p>טבלה עם <code>@restApi</code> ובלי <code>@auth</code> פתוחה לכל מי שמגיע לשרת: כל אחד יכול לקרוא, להוסיף, לשנות ולמחוק את השורות שלה. הכלי מזהיר על זה כבר בשלב 1 (<code>K403</code>).</p>
-      <p>את <code>@auth</code> כותבים מעל הטבלה, ליד <code>@restApi</code>. הוא אומר מי רשאי לפנות ל־REST API שלה, כמו שמעל דף הוא אומר מי רשאי לפתוח אותו: <a href="#l19">שיעור 19</a>. עם <code>@auth</code> אפשר לבדוק ולסקור את הפרויקט, ואי אפשר לבנות אותו עדיין, כמו דף עם <code>@auth</code>.</p>
+      <p>את <code>@auth</code> כותבים מעל הטבלה, ליד <code>@restApi</code>. הוא אומר מי רשאי לפנות ל־REST API שלה, כמו שמעל דף הוא אומר מי רשאי לפתוח אותו: <a href="#l19">שיעור 19</a>. בלי <code>@auth</code> מעליה, ה־REST API שלה פתוח, גם כשרק דפים סגורים משתמשים בו.</p>
     </section>
 
     <section id="l22">
@@ -1015,7 +1035,7 @@ database Shop {
         asked: date "When the button was pressed."
     }
 }</code></pre>
-      <p>אל <code>WebpartsCommon.DataTable</code> בדף פתוח עוד לא מגיעות שורות: הוא מציג רק את העמודות של הטבלה, והכלי מזהיר על כך (<code>K405</code>). רכיב שמציג שורות מתארים במילים, כמו ב<a href="#l20">שיעור 20</a>.</p>
+      <p>אל <code>WebpartsCommon.DataTable</code> עוד לא מגיעות שורות: הוא מציג רק את העמודות של הטבלה, והכלי מזהיר על כך (<code>K405</code>). רכיב שמציג שורות מתארים במילים, כמו ב<a href="#l20">שיעור 20</a>.</p>
       <p class="aside">עוד טיפוס אחד פגשתם ב<a href="#l14">שיעור 14</a>: <code>secret</code>, להגדרה של שירות בלבד. הרשימה המלאה נמצאת ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/types.md">טיפוסים, דקורייטורים וערכת העיצוב</a>.</p>
     </section>
 
@@ -1035,7 +1055,21 @@ database Shop {
 <pre class="one" data-frame="tech"><code>@svelte @dotnet @css</code></pre>
 <pre class="one" data-frame="tech"><code>@angular @python @tailwind</code></pre>
 <pre class="one" data-frame="tech"><code>@html @static @css</code></pre>
-      <p>כל שילוב כזה עובר את הבדיקה ואת הסקירה. לבנות אפשר רק שילוב שיש לו מדריך טכנולוגיה, ויש אחד בלבד: <code>@vue @python @tailwind</code>, עם <code>@sqlite</code>. מדריך לשילוב אחר עוד לא נבנה. לפרויקט עם שילוב אחר הבנייה נעצרת לפני הסקירה ואומרת זאת, כדי שאף אחד לא ישלם על סקירה של פרויקט שאי אפשר לבנות.</p>
+      <p>כל שילוב כזה עובר את הבדיקה ואת הסקירה, ואפשר לבנות בו. את השמות קורא הבונה של השלד, והבונים האחרים לומדים את השאר מהקוד שהוא כתב. עד כה נוסו בנייות אמיתיות רק עם כמה: Vue עם Python ו־SQLite;&rlm; React ו־TypeScript עם Supabase, או עם Node ו־SQLite; ואפליקציות web ב־TypeScript בלי שרת. הבנייה עם Supabase נוסתה על PostgreSQL מקומי שמחליף אותו, ולא על Supabase אמיתי.</p>
+      <p>יש עוד שמות של טכנולוגיות, וכל אחד מהם נכתב מעל <code>website</code>, לבד או עם אחרים:</p>
+<pre class="one" data-frame="tech"><code>@next @nest @typescript @shadcn</code></pre>
+<pre class="one" data-frame="tech"><code>@react @express @javascript @mui</code></pre>
+<pre class="one" data-frame="tech"><code>@nuxt @deno @sass</code></pre>
+<pre class="one" data-frame="tech"><code>@astro @django @less</code></pre>
+<pre class="one" data-frame="tech"><code>@solid @bun @scss</code></pre>
+<pre class="one" data-frame="tech"><code>@htmx @flask</code></pre>
+<pre class="one" data-frame="tech"><code>@htmx @fastapi</code></pre>
+<pre class="one" data-frame="tech"><code>@java @kotlin @spring</code></pre>
+<pre class="one" data-frame="tech"><code>@php @laravel @supabase</code></pre>
+<pre class="one" data-frame="tech"><code>@ruby @rails @firebase</code></pre>
+<pre class="one" data-frame="tech"><code>@go @htmx</code></pre>
+<pre class="one" data-frame="tech"><code>@rust @htmx</code></pre>
+      <p>את <code>@supabase</code> ואת <code>@firebase</code> אפשר לכתוב גם מעל <code>database</code>.</p>
 
       <h3>כל השאר</h3>
 <pre><code>@vue @python @tailwind
@@ -1079,8 +1113,8 @@ database Logs {
         <tr><td><code>@a11y("AA")</code></td><td>מעל <code>website</code>. רמת הנגישות שהאתר צריך לעמוד בה.</td></tr>
         <tr><td><code>@title("Our story")</code></td><td>מעל דף. הכותרת שמופיעה בלשונית של הדפדפן.</td></tr>
         <tr><td><code>@hidden</code></td><td>מעל דף. הדף קיים, ואינו מופיע בתפריטים.</td></tr>
-        <tr><td><code>@auth</code>, <code>@auth(Owner)</code></td><td>מעל דף, נקודת קצה או טבלה עם <code>@restApi</code>. מי רשאי להגיע אליהם: בשיעורים <a href="#l19">19</a>, <a href="#l20">20</a> ו־<a href="#l21">21</a>.</td></tr>
-        <tr><td><code>@sqlite</code> <code>@postgres</code> <code>@mongo</code></td><td>מעל <code>database</code>. המנוע שבו נשמרות הטבלאות.</td></tr>
+        <tr><td><code>@auth</code>, <code>@auth(Owner)</code></td><td>מעל דף, נקודת קצה, טבלה עם <code>@restApi</code>, פונקציה או <code>website</code>. מי רשאי להגיע אליהם, ובמילים, כמו <code>@auth("google account")</code>, גם איך נכנסים: בשיעורים <a href="#l19">19</a>, <a href="#l20">20</a> ו־<a href="#l21">21</a>.</td></tr>
+        <tr><td><code>@sqlite</code> <code>@postgres</code> <code>@mongo</code> <code>@mysql</code> <code>@mariadb</code> <code>@sqlserver</code> <code>@oracle</code> <code>@redis</code> <code>@firestore</code></td><td>מעל <code>database</code>. המנוע שבו נשמרות הטבלאות.</td></tr>
         <tr><td><code>@restApi</code></td><td>מעל טבלה. מפרסם אותה כ־REST API: <a href="#l21">שיעור 21</a>.</td></tr>
         <tr><td><code>@restApiOData</code></td><td>מעל טבלה. סוג של REST API שמוסבר ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/types.md">טיפוסים, דקורייטורים וערכת העיצוב</a>.</td></tr>
         <tr><td><code>@min(n)</code>, <code>@max(n)</code>, <code>@regex("…")</code>, <code>@secCol("…")</code></td><td>מעל עמודה של טבלה. הכללים של העמודה: <a href="#l17">שיעור 17</a>.</td></tr>
@@ -1088,7 +1122,25 @@ database Logs {
         <tr><td><code>@effort(4)</code></td><td>מעל יחידה, כמו רכיב, דף או פונקציה. רמת המאמץ של הבנייה שלה, מ־1 עד 5. הסקירה קובעת רמה לכל יחידה, והשורה הזאת גוברת על הסקירה.</td></tr>
         <tr><td><code>@note("…")</code></td><td>מעל כל הצהרה. הערה לקוראים של המקור. היא אינה עוברת לשום סוכן, ואינה משנה דבר בבנייה.</td></tr>
       </table>
-      <p>הכלי בודק גם את הדקורייטורים. שניים שקובעים אותו דבר, כמו <code>@vue</code> ו־<code>@react</code> יחד, הם שגיאה (<code>K031</code>). דקורייטור שעומד מעל דבר שאין לו מה לומר עליו, כמו <code>@sqlite</code> מעל דף, מקבל אזהרה (<code>K032</code>). ודקורייטור שהכלי אינו מכיר מקבל אזהרה (<code>K030</code>), ועובר לסוכן כמו שהוא.</p>
+      <p>יש עוד מנועים, וכל אחד נכתב מעל <code>database</code> משלו:</p>
+<pre data-frame="server"><code>@mysql
+database Shop { table Items "One thing that the shop sells." { name: text "Its name." } }
+
+@mariadb
+database Team { table Workers "One person who works here." { name: text "The name of the person." } }
+
+@sqlserver
+database Money { table Payments "One payment that came in." { amount: number "How much was paid." } }
+
+@oracle
+database Archive { table Papers "One paper that was filed." { title: text "The title of the paper." } }
+
+@redis
+database Counts { table Hits "One visit to the site." { path: text "Which page was opened." } }
+
+@firestore
+database Talk { table Remarks "One remark of a customer." { words: text "What was written." } }</code></pre>
+      <p>הכלי בודק גם את הדקורייטורים. שתי טכנולוגיות לאותו צד, כמו <code>@vue</code> ו־<code>@react</code> יחד, מקבלות אזהרה (<code>K031</code>): הראשונה ממלאת את התפקיד, ושתיהן מועברות לבונים. דקורייטור שעומד מעל דבר שאין לו מה לומר עליו, כמו <code>@sqlite</code> מעל דף, מקבל אזהרה (<code>K032</code>). ודקורייטור שהכלי אינו מכיר מקבל אזהרה (<code>K030</code>), ועובר לסוכן כמו שהוא.</p>
       <p class="aside">הרשימה, כפי שהכלי עצמו נותן אותה, נמצאת ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/types.md">טיפוסים, דקורייטורים וערכת העיצוב</a>.</p>
     </section>
 
@@ -1190,7 +1242,7 @@ var team: WebpartsCommon.Person[] = [
         <li><b>שמות.</b> אותיות, ספרות ו־<code>_</code>, והשם מתחיל באות או ב־<code>_</code>. לפי המוסכמה כותבים <code>PascalCase</code> לאתרים, דפים, רכיבים, צורות נתונים, בסיסי נתונים, טבלאות, שירותים, תפקידים וספריות, ו־<code>camelCase</code> לפונקציות, לערכים בעלי שם, לשדות ולעמודות. שם של ממשק הוא <code>I_</code> ואחריו <code>PascalCase</code>, וה־<code>I_</code> הוא כלל, לא מוסכמה.</li>
         <li><b>שמות אומרים בשביל מה.</b> ולא איך הדבר נשמר: <code>received</code>, לא <code>created_at</code>.</li>
         <li><b>מילים של השפה.</b> מילה של השפה, כמו <code>page</code> או <code>role</code>, אינה יכולה להיות שם של דבר שמצהירים עליו. היא יכולה להיות שם של שדה, של עמודה או של ערך שניתן בשמו, כמו <code>role: "Founder"</code> שבדוגמה. כל המילים נמצאות ב<a href="#sheet">דף העזר</a>.</li>
-        <li><b>טקסט.</b> בינתיים באנגלית, בין מירכאות כפולות. טקסט של כמה שורות כותבים בין שלוש מירכאות, <code>"""</code>. בין מירכאות כפולות, <code>\"</code> הוא מירכאה, <code>\\</code> הוא לוכסן הפוך, ו־<code>\n</code> הוא שורה חדשה.</li>
+        <li><b>טקסט.</b> בשפה של הקובץ, אנגלית או עברית, בין מירכאות כפולות. טקסט של כמה שורות כותבים בין שלוש מירכאות, <code>"""</code>. בין מירכאות כפולות, <code>\"</code> הוא מירכאה, <code>\\</code> הוא לוכסן הפוך, ו־<code>\n</code> הוא שורה חדשה.</li>
         <li><b>קבצים.</b> נשמרים כ־UTF-8. קובץ בקידוד אחר הוא שגיאה של הבדיקה (<code>K003</code>).</li>
         <li><b>כל הקבצים של פרויקט חולקים את אותם שמות.</b> רכיב שהצהירו עליו בקובץ אחד מוכר בכל קובץ אחר, בלי שום שורה נוספת. מה שבא מחוץ לפרויקט נושא את השם של המקום שממנו הוא בא: <code>WebpartsCommon.Hero</code>, <code>TeamOne.Cards</code>.</li>
         <li><b>אותיות גדולות וקטנות.</b> הן לבדן אינן מבדילות בין שני דברים: שני רכיבים, <code>Cards</code> ו־<code>cards</code>, הם שגיאה (<code>K022</code>), כי בקוד כל אחד מהם הוא קובץ בשמו, באותה תיקייה.</li>
@@ -1294,9 +1346,9 @@ A signal named pressUp that carries duration (ms). Up was pressed and released. 
       <span class="num">28</span>
       <h2>לקרוא מערכת</h2>
       <p>מכיוון שהכול מבנה, הכלי יכול לצייר את המערכת בלי שום מודל. זו המפה של אתר הסטודיו, שחלקים ממנו פגשתם בשיעורים <a href="#l13">13</a> עד <a href="#l19">19</a>, כפי שה־IDE מצייר אותה:</p>
-      <div class="map full"><svg class="mp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 444" width="548" height="444" role="img" aria-label="המפה של אתר הסטודיו: חמישה דפים, רכיב אחד, שתי פונקציות, שירות וטבלה, והחצים שביניהם"><defs><marker id="tmA-shows" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mp-head mp-shows" d="M0 0L8 4L0 8z"/></marker><marker id="tmA-calls" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mp-head mp-calls" d="M0 0L8 4L0 8z"/></marker><marker id="tmA-writes" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mp-head mp-writes" d="M0 0L8 4L0 8z"/></marker><marker id="tmA-reads" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mp-head mp-reads" d="M0 0L8 4L0 8z"/></marker></defs><text class="mp-coltitle" x="12" y="18">Pages</text><text class="mp-coltitle" x="12" y="172">Webparts</text><text class="mp-coltitle" x="12" y="274">Functions</text><text class="mp-coltitle" x="12" y="376">Services and tables</text><path class="mp-edge mp-shows" d="M73 74 L73 80 L140 80 L140 182 L73 182 L73 183" marker-end="url(#tmA-shows)"/><path class="mp-edge mp-calls" d="M454.7 74 L454.7 83 L408 83 L408 284 L73 284 L73 285" marker-end="url(#tmA-calls)"/><path class="mp-edge mp-calls" d="M495.3 74 L495.3 77 L411 77 L411 281 L207 281 L207 285" marker-end="url(#tmA-calls)"/><path class="mp-edge mp-reads" d="M73 126 L73 132 L6 132 L6 386 L52.7 386 L52.7 387" marker-end="url(#tmA-reads)"/><path class="mp-edge mp-calls" d="M73 330 C73 358.5 207 358.5 207 387" marker-end="url(#tmA-calls)"/><path class="mp-edge mp-writes" d="M207 330 C207 358.5 93.3 358.5 93.3 387" marker-end="url(#tmA-writes)"/><text class="mp-elabel mp-calls" x="408" y="140.3" text-anchor="middle">form</text><text class="mp-elabel mp-calls" x="94.4" y="344.1" text-anchor="middle">send</text><text class="mp-elabel mp-writes" x="188.8" y="344.1" text-anchor="middle">add</text><g class="mp-node mp-k-page"><rect x="12" y="34" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="51">Home</text><text class="mp-sub" x="22" y="66">/</text></g><g class="mp-node mp-k-page"><rect x="146" y="34" width="122" height="40" rx="6"/><text class="mp-label" x="156" y="51">Projects</text><text class="mp-sub" x="156" y="66">/projects</text></g><g class="mp-node mp-k-page"><rect x="280" y="34" width="122" height="40" rx="6"/><text class="mp-label" x="290" y="51">About</text><text class="mp-sub" x="290" y="66">/about</text></g><g class="mp-node mp-k-page"><rect x="414" y="34" width="122" height="40" rx="6"/><text class="mp-label" x="424" y="51">Contact</text><text class="mp-sub" x="424" y="66">/contact</text></g><g class="mp-node mp-k-page"><rect x="12" y="86" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="103">Admin</text><text class="mp-sub" x="22" y="118">/admin · sign-in ·…</text></g><g class="mp-node mp-k-webpart"><rect x="12" y="188" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="214">ClientLogos</text></g><g class="mp-node mp-k-function"><rect x="12" y="290" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="307">emailTheOwner</text><text class="mp-sub" x="22" y="322">(Lead)</text></g><g class="mp-node mp-k-function"><rect x="146" y="290" width="122" height="40" rx="6"/><text class="mp-label" x="156" y="307">saveTheLead</text><text class="mp-sub" x="156" y="322">(Lead)</text></g><g class="mp-node mp-k-table"><rect x="12" y="392" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="409">Leads</text><text class="mp-sub" x="22" y="424">4 columns</text></g><g class="mp-node mp-k-service"><rect x="146" y="392" width="122" height="40" rx="6"/><text class="mp-label" x="156" y="409">Email</text><text class="mp-sub" x="156" y="424">Resend</text></g></svg></div>
-      <ul class="legend"><li><i class="k-shows"></i>דף מציג רכיב</li><li><i class="k-calls"></i>קריאה לפונקציה או לשירות</li><li><i class="k-writes"></i>שורה שנוספת לטבלה</li><li><i class="k-reads"></i>הצגה של טבלה</li></ul>
-      <p>קוראים אותה מלמעלה למטה. הדף Contact קורא לשתי פונקציות. אחת קוראת לשירות הדואר, והשנייה מוסיפה שורה לטבלה. הדף Admin מציג את הטבלה. המילה שעל חץ אומרת דרך מה הקשר עובר: <code>form</code>, <code>send</code>, <code>add</code>. אם חץ חסר, או שיש תיבה שאין לה סיבה, משהו במבנה שגוי, ורואים את זה לפני שנכתבה שורת קוד.</p>
+      <div class="map full"><svg class="mp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 444" width="548" height="444" role="img" aria-label="המפה של אתר הסטודיו: חמישה דפים, רכיב אחד, שתי פונקציות, שירות, טבלה ונקודת קצה אחת, והחצים שביניהם"><defs><marker id="tmA-shows" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mp-head mp-shows" d="M0 0L8 4L0 8z"/></marker><marker id="tmA-calls" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mp-head mp-calls" d="M0 0L8 4L0 8z"/></marker><marker id="tmA-writes" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="mp-head mp-writes" d="M0 0L8 4L0 8z"/></marker></defs><text class="mp-coltitle" x="12" y="18">Pages</text><text class="mp-coltitle" x="12" y="172">Webparts</text><text class="mp-coltitle" x="12" y="274">Functions</text><text class="mp-coltitle" x="12" y="376">Services and tables</text><path class="mp-edge mp-shows" d="M73 74 L73 80 L140 80 L140 182 L73 182 L73 183" marker-end="url(#tmA-shows)"/><path class="mp-edge mp-calls" d="M454.7 74 L454.7 83 L408 83 L408 284 L73 284 L73 285" marker-end="url(#tmA-calls)"/><path class="mp-edge mp-calls" d="M495.3 74 L495.3 77 L411 77 L411 281 L207 281 L207 285" marker-end="url(#tmA-calls)"/><path class="mp-edge mp-calls" d="M73 330 C73 358.5 73 358.5 73 387" marker-end="url(#tmA-calls)"/><path class="mp-edge mp-writes" d="M207 330 C207 358.5 207 358.5 207 387" marker-end="url(#tmA-writes)"/><text class="mp-elabel mp-calls" x="408" y="140.3" text-anchor="middle">form</text><text class="mp-elabel mp-calls" x="73" y="344.1" text-anchor="middle">send</text><text class="mp-elabel mp-writes" x="207" y="344.1" text-anchor="middle">add</text><g class="mp-node mp-k-page"><rect x="12" y="34" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="51">Home</text><text class="mp-sub" x="22" y="66">/</text></g><g class="mp-node mp-k-page"><rect x="146" y="34" width="122" height="40" rx="6"/><text class="mp-label" x="156" y="51">Projects</text><text class="mp-sub" x="156" y="66">/projects</text></g><g class="mp-node mp-k-page"><rect x="280" y="34" width="122" height="40" rx="6"/><text class="mp-label" x="290" y="51">About</text><text class="mp-sub" x="290" y="66">/about</text></g><g class="mp-node mp-k-page"><rect x="414" y="34" width="122" height="40" rx="6"/><text class="mp-label" x="424" y="51">Contact</text><text class="mp-sub" x="424" y="66">/contact</text></g><g class="mp-node mp-k-page"><rect x="12" y="86" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="103">Admin</text><text class="mp-sub" x="22" y="118">/admin · sign-in ·…</text></g><g class="mp-node mp-k-webpart"><rect x="12" y="188" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="214">ClientLogos</text></g><g class="mp-node mp-k-function"><rect x="12" y="290" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="307">emailTheOwner</text><text class="mp-sub" x="22" y="322">(Lead)</text></g><g class="mp-node mp-k-function"><rect x="146" y="290" width="122" height="40" rx="6"/><text class="mp-label" x="156" y="307">saveTheLead</text><text class="mp-sub" x="156" y="322">(Lead)</text></g><g class="mp-node mp-k-service"><rect x="12" y="392" width="122" height="40" rx="6"/><text class="mp-label" x="22" y="409">Email</text><text class="mp-sub" x="22" y="424">Resend</text></g><g class="mp-node mp-k-table"><rect x="146" y="392" width="122" height="40" rx="6"/><text class="mp-label" x="156" y="409">Leads</text><text class="mp-sub" x="156" y="424">4 columns</text></g><g class="mp-node mp-k-api"><rect x="280" y="392" width="122" height="40" rx="6"/><text class="mp-label" x="290" y="418">getLeads</text></g></svg></div>
+      <ul class="legend"><li><i class="k-shows"></i>דף מציג רכיב</li><li><i class="k-calls"></i>קריאה לפונקציה או לשירות</li><li><i class="k-writes"></i>שורה שנוספת לטבלה</li></ul>
+      <p>קוראים אותה מלמעלה למטה. הדף Contact קורא לשתי פונקציות. אחת קוראת לשירות הדואר, והשנייה מוסיפה שורה לטבלה. את השורות של הטבלה הדף Admin מבקש במילים, דרך נקודת הקצה <code>getLeads</code> שבבלוק <code>api</code>, ולמילים אין חץ: לכן <code>getLeads</code> עומדת לבדה, והמפה שואלת על הטבלה בקצוות הפתוחים. המילה שעל חץ אומרת דרך מה הקשר עובר: <code>form</code>, <code>send</code>, <code>add</code>. אם חץ חסר, או שיש תיבה שאין לה סיבה, צריך להבין למה: לפעמים, כמו כאן, יש תשובה, ולפעמים משהו במבנה שגוי, ורואים את זה לפני שנכתבה שורת קוד.</p>
       <p>אותה מפה אפשר לקבל כטקסט, מהפקודה <code>kavana map</code>:</p>
 <pre class="plain">pages: Home (/), Projects (/projects), About (/about), Contact (/contact), Admin (/admin · sign-in · role Owner)
 webparts: ClientLogos
@@ -1307,18 +1359,20 @@ tables: Leads (4 columns)
 page:Home  shows  webpart:ClientLogos
 page:Contact  calls  function:emailTheOwner   [form]
 page:Contact  calls  function:saveTheLead   [form]
-page:Admin  shows the rows of  table:Leads
 function:emailTheOwner  calls  service:Email   [send]
-function:saveTheLead  adds rows to  table:Leads   [add]</pre>
+function:saveTheLead  adds rows to  table:Leads   [add]
+
+loose ends:
+  table:Leads: Rows are added to Leads, but no page shows them. Who looks at this data?</pre>
       <p class="cap">המקור המלא של האתר הזה נמצא בתיקייה <code>examples/studio</code>, בארבעה קבצים. הקובץ הראשי הוא <a href="examples/studio/src/site.kav">site.kav</a>.</p>
 
       <h3>כל מה שיכול להיכנס</h3>
-      <p>מאותו מבנה הכלי מפיק רשימה סגורה של נקודות הכניסה: כל דף עם מי שרשאי לפתוח אותו, כל טופס עם מה שהוא יכול לשלוח ועם הפונקציות שמקבלות אותו, כל שירות עם הסודות שהוא לוקח מהסביבה, וכל טבלה עם מי שכותב אליה ומי שקורא ממנה. ליד כל טופס הרשימה אומרת גם אילו כללים חלים על כל שדה שלו. זה הסוף של מה ש־<code>kavana entry</code> מדפיסה על האתר הזה, אחרי ארבעת הדפים שפתוחים לכולם:</p>
+      <p>מאותו מבנה הכלי מפיק רשימה סגורה של נקודות הכניסה: כל דף עם מי שרשאי לפתוח אותו, כל טופס עם מה שהוא יכול לשלוח, עם הפונקציות שמקבלות אותו ועם מי שרשאי להריץ אותן, כל שירות עם הסודות שהוא לוקח מהסביבה, וכל טבלה עם מי שכותב אליה ומי שקורא ממנה. ליד כל טופס הרשימה אומרת גם אילו כללים חלים על כל שדה שלו. זה הסוף של מה ש־<code>kavana entry</code> מדפיסה על האתר הזה, אחרי ארבעת הדפים שפתוחים לכולם:</p>
 <pre class="plain">[page] /admin  (page:Admin)
     Admin: only signed-in visitors with the role Owner
     accepts: nothing: a page takes no values
 [form] Form collecting Lead  (page:Contact)
-    hands the filled form to: emailTheOwner, saveTheLead (at the same time)
+    hands the filled form to: emailTheOwner, saveTheLead (at the same time) · open to everyone
     accepts: name: text, email: email, message: text?
     rules: name is written to Leads.name: at least 2 characters · at most 60 characters · the pattern [^\x00-\x1F!-&amp;(-,/-@\[-\x60{-\x7F]+ · a scan for injections · a rule in words
     rules: email is written to Leads.email: an e-mail address · a scan for injections
@@ -1327,8 +1381,13 @@ function:saveTheLead  adds rows to  table:Leads   [add]</pre>
     talks to Resend: send
     accepts: secrets from the environment: apiKey
 [table] Table Leads  (table:Leads)
-    written by: function:saveTheLead · read by: page:Admin
-    accepts: name: text, email: email, message: text?, received: date</pre>
+    written by: function:saveTheLead · read by: api:getLeads
+    accepts: name: text, email: email, message: text?, received: date
+[api] getLeads  (api:getLeads)
+    gives: All rows of Leads, the newest Leads.received first, each with its Leads.received, Leads.name, Leads.email and Leads.message. Nothing comes back when Leads has no rows.
+    reads: Leads
+    asked by: page:Admin
+    only signed-in visitors with the role Owner · GET /api/entries/getLeads</pre>
       <p>הרשימה כתובה במילים של השפה. נקודת קצה (<a href="#l20">שיעור 20</a>) ו־REST API של טבלה (<a href="#l21">שיעור 21</a>) נמצאים בה גם הם, כל אחד עם הכתובת שפונים אליה ועם מי שרשאי לפנות. מה שאינו ברשימה לא יכול להיכנס למערכת. מי שבודק אבטחה יודע בדיוק על מה להסתכל.</p>
 
       <h3>"מה זה?"</h3>
@@ -1376,7 +1435,7 @@ function:saveTheLead  adds rows to  table:Leads   [add]</pre>
 
       <h3>מה הכלי בודק, ומה לא</h3>
       <p>הכלי בודק את כל מה שהצהרתם עליו: שמות, טיפוסים, ערכים שחובה לתת, שלכל אות יש שורה, שמה שניתן לערך שהטיפוס שלו ממשק אכן מממש אותו, שפונקציה חוזרת מקבלת את הצורה של הטופס, שכל עמודה מקבלת ערך, שרכיב קורא לשירותים ולטבלאות רק דרך פונקציות, שהצהירו על תפקיד שדף נוקב בשמו, ושספרייה מיובאת נמצאת בתיקייה שלה ומצהירה על הגרסה שביקשו.</p>
-      <p>אחרי בנייה, הכלי מחפש בקוד את מה שהמקור קובע במדויק: הכתובת של כל דף, הערכים של ערכת העיצוב, הערכים ששורה נותנת לרכיב, האותות של ממשק, השדות של צורת נתונים. ובפרויקט עם בסיס נתונים הוא בודק גם שכל ערך מגיע אל שאילתה כפרמטר. ערך שנמצא שגוי מחזיר את היחידה לבונה שלה. ערך שהכלי לא יכול לקרוא בוודאות אינו מכשיל דבר: הוא מופיע בסוף הבנייה, ברשימת הערכים שלא נבדקו.</p>
+      <p>אחרי בנייה, הכלי בודק שלכל סעיף יש קוד, או סיבה למה הוא לא צריך קוד. את מה שהמקור קובע במדויק, כמו הכתובת של כל דף, הערכים של ערכת העיצוב, הערכים ששורה נותנת לרכיב, האותות של ממשק והשדות של צורת נתונים, ובפרויקט עם בסיס נתונים גם את ההגנות, הכלי לא מוכיח: לכל בונה אומרים זאת, וסוכן קורא את הקוד ובודק. ערך שנמצא שגוי מחזיר את היחידה לבונה שלה.</p>
       <div class="rule">משמעות, הכלי לא יכול לבדוק.</div>
       <p>האם אפשר לבנות תיאור, האם הנתונים שהוא מניח קיימים, האם שני תיאורים סותרים זה את זה: על כך עונה הסקירה. האם הקוד של תיאור עושה את מה ששלוש השורות שלו אומרות: על כך עונה הסוכן שבודק את הקוד אחרי הבנייה.</p>
       <p class="aside">כל הפקודות, עם כל האפשרויות שלהן, נמצאות ב־docs, בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/tool.md">הכלי</a>. כל המספרים של ההודעות, עם מה שכל אחת אומרת, נמצאים בדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/messages.md">ההודעות</a>.</p>
@@ -1412,9 +1471,10 @@ claude plugin install kavana@kavana</pre>
       <p>בנייה מריצים בפקודה אחת, <code>kavana next</code>, שוב ושוב. את זה עושה הסוכן הראשי, ולא אתם. בכל פעם הכלי עושה את כל מה שלא צריך מודל, ואז מדפיס את הצעד האחד שצריך מישהו אחר: סוכן שצריך להפעיל, או פקודה שצריך להריץ. השורה הראשונה של כל צעד אומרת מהו:</p>
       <table class="sheet">
         <tr><td><code>STEP: REVIEW</code></td><td>להפעיל את הסוכן הסוקר. הוא קורא את המקור, כותב שורות כוונה ושורות סוכן, כותב תבנית לעמודת <code>text</code> שאין לה (<a href="#l17">שיעור 17</a>), כותב נקודת קצה לרכיב שצריך נתון מהשרת (<a href="#l20">שיעור 20</a>), ומדווח על ממצאים. אחרי הסקירה הראשונה הוא קורא רק את מה שהשתנה.</td></tr>
+        <tr><td><code>STEP: BUILD THE FRAME</code></td><td>להפעיל את הבונה של היחידה <code>site</code>. כשאין עדיין שלד, או שהטכנולוגיה או ערכת העיצוב השתנו, היא נבנית לבדה, לפני כל האחרות, והבונה שלה כותב את <code>FRAME.md</code>, דף על הקוד שלה שכל בונה אחר קורא.</td></tr>
         <tr><td><code>STEP: BUILD</code></td><td>להפעיל את הבונים: סוכן אחד לכל יחידה שבהזמנת העבודה, וכולם עובדים באותו זמן. כל בונה מקבל את התדריך של היחידה שלו.</td></tr>
-        <tr><td><code>STEP: THE BUILD OF THE TECHNOLOGY</code></td><td>להריץ את הפקודות שהצעד מדפיס, כמו בדיקת הטיפוסים של הטכנולוגיה. הן מוכיחות שיחידות שבנו סוכנים שונים מתאימות זו לזו.</td></tr>
-        <tr><td><code>STEP: CHECK</code></td><td>להפעיל את הסוכן הבודק. על כל תיאור הוא עונה על שאלה אחת: האם הקוד שלו עושה את מה שהתיאור אומר, בשלוש השורות שלו יחד?</td></tr>
+        <tr><td><code>STEP: THE BUILD OF THE TECHNOLOGY</code></td><td>להריץ את הפקודות שהצעד מדפיס, שהבונה של השלד כתב: התקנה, בנייה ובדיקה. הן מוכיחות שיחידות שבנו סוכנים שונים מתאימות זו לזו.</td></tr>
+        <tr><td><code>STEP: CHECK</code></td><td>להפעיל את הסוכן הבודק. הוא קורא את הקוד: האם הקוד של כל תיאור עושה את מה שהתיאור אומר, בשלוש השורות שלו יחד, האם יש בו את מה שהמקור קובע, והאם ההגנות על המידע מתקיימות?</td></tr>
         <tr><td><code>STOP: …</code></td><td>הבנייה מחכה לכם. הצעד אומר למה.</td></tr>
         <tr><td><code>DONE: …</code></td><td>הבנייה נרשמה, או שלא היה מה לבנות.</td></tr>
       </table>
@@ -1436,20 +1496,16 @@ claude plugin install kavana@kavana</pre>
 What was built
   CHANGE       webpart:Banana    kavana-builder-3    + on:pressLeft+pressRight
 
-Declared values   (what the source states exactly: the addresses of the pages, the values given to webparts, the theme, the signals)
-  46 were checked against the code, and each is in the code of its clause.
-  None was left unchecked.
-
 Open questions of the review   (they did not stop the build; the user may still answer them)
   f1   webpart:Banana/on:pressLeft+pressRight   (banana.kav, line 40)   ...
 
 Nobody has looked at the site in a browser.
-The command that shows the site:   npm --prefix "&lt;the folder of the project&gt;/app/web" run dev</pre>
+The command that shows the site:   npm --prefix app/web run dev</pre>
       <p class="cap">הרשימה מקוצרת כאן: השאלה <code>f1</code> היא זו שקראתם למעלה.</p>
-      <p>הסוכן הראשי מעביר לכם את הרשימה הזאת במילים רגילות, ובמונחים של המקור: מה נבנה ומי בנה אותו, כל החלטה שנכתבה לשורת סוכן, כל החלטה שתוקנה או נמחקה, עם הנוסח הקודם שלה, והשאלות הפתוחות. כשבנייה מסתיימת, אף אחד עוד לא הסתכל על האתר בדפדפן. הצעד האחרון אומר זאת, ומדפיס את הפקודה האחת שמציגה את האתר.</p>
-      <p>וכמה זה עולה? במדידה, הבנייה הראשונה של אתר הבננה נמשכה 211 שניות, ומחיר המחירון שלה היה 0.59 דולר. השורה האחת שנוספה נמשכה 86 שניות, ב־0.36 דולר. כל מספר כזה הוא מדידה אחת, וזמן של בנייה משתנה מפעם לפעם. כל המדידות, סוכן אחרי סוכן, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/v0.2/conformance/build/README.md">conformance/build</a>.</p>
+      <p>הסוכן הראשי מעביר לכם את הרשימה הזאת במילים רגילות, ובמונחים של המקור: מה נבנה ומי בנה אותו, כל החלטה שנכתבה לשורת סוכן, כל החלטה שתוקנה או נמחקה, עם הנוסח הקודם שלה, והשאלות הפתוחות. כשבנייה מסתיימת, אף אחד עוד לא הסתכל על האתר בדפדפן. הצעד האחרון אומר זאת, ואומר איך רואים את האתר.</p>
+      <p>וכמה זה עולה? במדידה, הבנייה הראשונה של אתר הבננה נמשכה 211 שניות, ומחיר המחירון שלה היה 0.59 דולר. השורה האחת שנוספה נמשכה 86 שניות, ב־0.36 דולר. כל מספר כזה הוא מדידה אחת, וזמן של בנייה משתנה מפעם לפעם. כל המדידות, סוכן אחרי סוכן, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/v0.3/conformance/build/README.md">conformance/build</a>.</p>
       <p>לפי ברירת המחדל, גם הקוד שנוצר נכנס לרפוזיטורי, יחד עם קובצי Kavana ועם הסקירה. מי שעושה פול מקבל אתר שרץ, ובנייה אצלו בונה רק את מה שהשתנה.</p>
-      <p class="aside">ה־<a href="ide.html">IDE</a> אינו קורא למודל, ואינו בונה אתר. הוא מראה בזמן ההקלדה את כל מה שהכלי יודע בלי מודל, ולסקירה, להסבר ולבנייה הוא נותן בקשה להעתקה. התוסף עדיין אינו מחובר אליו. על התוסף, על שבעת הסוכנים שלו ועל רמות המאמץ: הדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/plugin.md">התוסף ל־Claude Code</a> שב־docs. על ההגדרות של פרויקט ועל מה שנכנס לרפוזיטורי: הדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/project.md">הפרויקט</a>.</p>
+      <p class="aside">ה־<a href="ide.html">IDE</a> אינו קורא למודל, ואינו בונה אתר. הוא מראה בזמן ההקלדה את כל מה שהכלי יודע בלי מודל, ולסקירה, להסבר ולבנייה הוא נותן בקשה להעתקה. התוסף עדיין אינו מחובר אליו. על התוסף, על שלושה־עשר הסוכנים שלו ועל רמות המאמץ: הדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/plugin.md">התוסף ל־Claude Code</a> שב־docs. על ההגדרות של פרויקט ועל מה שנכנס לרפוזיטורי: הדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/project.md">הפרויקט</a>.</p>
     </section>
 
     <section id="sheet">
@@ -1459,6 +1515,7 @@ The command that shows the site:   npm --prefix "&lt;the folder of the project&g
         <tr class="grp"><th colspan="2">אתר</th></tr>
         <tr><td><code>@vue @python @tailwind</code></td><td>דקורייטורים: ממה בונים <a class="ln" href="#l1">1</a></td></tr>
         <tr><td><code>website Name { … }</code></td><td>הפרויקט. אחד בלבד. <a class="ln" href="#l1">1</a></td></tr>
+        <tr><td><code>app  webapp  mobile-app  desktop-app</code></td><td>אפליקציה במקום אתר: אחת מהמילים עומדת במקום <code>website</code> <a class="ln" href="#l1">1</a></td></tr>
         <tr><td><code>page Home at "/" { … }</code></td><td>דף, וכתובת הדף <a class="ln" href="#l1">1</a></td></tr>
         <tr><td><code>WebpartsCommon.Hero(title: "…", align: left)</code></td><td>רכיב מוכן. הערכים ניתנים בשמם. <a class="ln" href="#l2">2</a></td></tr>
         <tr><td><code>WebpartsCommon.Section(title: "…") { … }</code></td><td>רכיב מוכן שמחזיק רכיבים אחרים <a class="ln" href="#l2">2</a></td></tr>
@@ -1467,6 +1524,7 @@ The command that shows the site:   npm --prefix "&lt;the folder of the project&g
 
         <tr class="grp"><th colspan="2">מילים</th></tr>
         <tr><td><code>webpart("…")</code></td><td>רכיב שנבנה ממילים <a class="ln" href="#l5">5</a></td></tr>
+        <tr><td><code>freedom-zone { "…" }</code></td><td>אזור חופשי: למה שאין לו מילה ב־Kavana, בכל שפת תכנות <a class="ln" href="#l5">5</a></td></tr>
         <tr><td><code>{ human: "…", intent: "…", agent: "…" }</code></td><td>תיאור אחרי סקירה: מה אמרתם, מה הובן, מה הוחלט <a class="ln" href="#l6">6</a></td></tr>
         <tr><td><code>{ human: "…", unclear: "…" }</code></td><td>תיאור שאי אפשר להבין. הבנייה נעצרת. <a class="ln" href="#l6">6</a></td></tr>
         <tr><td><code>"… {name} …"</code></td><td>שם בתוך תיאור <a class="ln" href="#l7">7</a> <a class="ln" href="#l24">24</a></td></tr>
@@ -1493,8 +1551,8 @@ The command that shows the site:   npm --prefix "&lt;the folder of the project&g
         <tr><td><code>WebpartsCommon.Form(collects: D, callbacks: [f, g])</code></td><td>טופס. הפונקציות החוזרות רצות באותו זמן. <a class="ln" href="#l16">16</a></td></tr>
         <tr><td><code>when "…" =&gt; goto(Page)</code><br><code>… =&gt; open("https://…")</code><br><code>… =&gt; notify("…")</code><br><code>… =&gt; f()</code></td><td>אחרי החץ: מעבר לדף, פתיחה של כתובת, הודעה קצרה, קריאה לפונקציה <a class="ln" href="#l18">18</a></td></tr>
         <tr><td><code>WebpartsCommon.Button(label: "…", onClick: f)</code></td><td>כפתור שקורא לפונקציה <a class="ln" href="#l18">18</a></td></tr>
-        <tr><td><code>role R "…"</code><br><code>@auth</code> או <code>@auth(R)</code> מעל דף, נקודת קצה או טבלה עם <code>@restApi</code></td><td>תפקיד, ומי רשאי להגיע אליהם <a class="ln" href="#l19">19</a> <a class="ln" href="#l20">20</a> <a class="ln" href="#l21">21</a></td></tr>
-        <tr><td><code>WebpartsCommon.DataTable(rows: T)</code></td><td>מציג את השורות של טבלה, בדף עם <code>@auth</code> <a class="ln" href="#l19">19</a>. בדף פתוח עוד לא מגיעות אליו שורות <a class="ln" href="#l22">22</a></td></tr>
+        <tr><td><code>role R "…"</code><br><code>@auth</code> או <code>@auth(R)</code> מעל דף, נקודת קצה, טבלה עם <code>@restApi</code>, פונקציה או <code>website</code></td><td>תפקיד, ומי רשאי להגיע אליהם. במילים אומרים איך נכנסים, כמו <code>@auth("google account")</code> <a class="ln" href="#l19">19</a> <a class="ln" href="#l20">20</a> <a class="ln" href="#l21">21</a></td></tr>
+        <tr><td><code>WebpartsCommon.DataTable(rows: T)</code></td><td>מציג את העמודות של טבלה. עוד לא מגיעות אליו שורות <a class="ln" href="#l22">22</a></td></tr>
 
         <tr class="grp"><th colspan="2">כל השפה</th></tr>
         <tr><td><code>text number bool color image url email date money ms</code></td><td>הטיפוסים הפשוטים <a class="ln" href="#l22">22</a></td></tr>
@@ -1502,9 +1560,10 @@ The command that shows the site:   npm --prefix "&lt;the folder of the project&g
         <tr><td><code>type?   type[]   v: type = value</code></td><td>לא חובה, רשימה, ברירת מחדל <a class="ln" href="#l22">22</a></td></tr>
         <tr><td><code>true false</code></td><td>שני הערכים של <code>bool</code> <a class="ln" href="#l22">22</a></td></tr>
         <tr><td><code>@vue @react @svelte @angular @html</code><br><code>@python @node @dotnet @static</code><br><code>@tailwind @css @bootstrap</code></td><td>מעל <code>website</code>: צד הדפדפן, צד השרת, הסגנון <a class="ln" href="#l23">23</a></td></tr>
+        <tr><td><code>@next @nuxt @astro @solid @htmx @typescript @javascript</code><br><code>@express @nest @django @flask @fastapi @java @spring</code><br><code>@go @php @laravel @ruby @rails @rust @kotlin @deno @bun</code><br><code>@scss @sass @less @shadcn @mui @supabase @firebase</code></td><td>מעל <code>website</code>: עוד שמות של טכנולוגיות <a class="ln" href="#l23">23</a></td></tr>
         <tr><td><code>@rtl @lang("he") @darkmode @a11y("AA")</code></td><td>מעל <code>website</code>: כיוון, שפה, ערכת צבעים כהה, נגישות <a class="ln" href="#l23">23</a></td></tr>
         <tr><td><code>@title("…") @hidden</code></td><td>מעל דף: הכותרת בלשונית של הדפדפן, ודף שאינו בתפריטים <a class="ln" href="#l23">23</a></td></tr>
-        <tr><td><code>@sqlite @postgres @mongo</code></td><td>מעל <code>database</code>: המנוע <a class="ln" href="#l23">23</a></td></tr>
+        <tr><td><code>@sqlite @postgres @mongo @mysql @mariadb</code><br><code>@sqlserver @oracle @redis @firestore</code></td><td>מעל <code>database</code>: המנוע <a class="ln" href="#l23">23</a></td></tr>
         <tr><td><code>@restApiOData</code></td><td>מעל טבלה: סוג של REST API, שמוסבר ב־docs</td></tr>
         <tr><td><code>@min(2) @max(60) @regex("…") @secCol("…")</code></td><td>מעל עמודה: מה מותר לה לקבל <a class="ln" href="#l17">17</a></td></tr>
         <tr><td><code>@effort(4)   @note("…")</code></td><td>רמת המאמץ של יחידה, והערה לקוראים <a class="ln" href="#l23">23</a></td></tr>
@@ -1529,8 +1588,8 @@ The command that shows the site:   npm --prefix "&lt;the folder of the project&g
             <tr><td><b>1. בדיקה</b> (Check)</td><td>הכלי</td><td>קובצי Kavana</td><td>רשימה של הודעות</td><td>כל שגיאה</td></tr>
             <tr><td><b>2. סקירה</b> (Review)</td><td>סוכן גדול אחד</td><td>המקור כולו</td><td>שורות כוונה ושורות סוכן במקור, תבניות לעמודות טקסט, נקודות קצה לנתונים מהשרת, וממצאים</td><td>תיאור לא ברור, תיאור או עמודה שעדיין מחכים, ממצא חוסם</td></tr>
             <tr><td><b>3. תדריך</b> (Brief)</td><td>הכלי</td><td>המקור, ומה שנבנה קודם</td><td>הזמנת עבודה, ותדריך אחד לכל יחידה שבה</td><td>שום דבר</td></tr>
-            <tr><td><b>4. בנייה</b> (Build)</td><td>סוכנים קטנים, אחד לכל יחידה</td><td>תדריך, ומדריך הטכנולוגיה</td><td>הקוד של היחידה, ודוח</td><td>בונה שאומר שאי אפשר לבנות את המקור כפי שהוא כתוב</td></tr>
-            <tr><td><b>5. אימות</b> (Verify)</td><td>הכלי, אחריו הבנייה של הטכנולוגיה, ואחריה סוכן אחד</td><td>הקוד, והמקור</td><td>עבר, או היחידות שחוזרות לבונים שלהן</td><td>סעיף בלי קוד, קוד בלי סעיף, ערך מוצהר שאינו בקוד, יחידות שלא מתאימות זו לזו, קוד שלא עושה את מה שהתיאור שלו אומר, ובפרויקט עם בסיס נתונים גם ערך שמגיע לשאילתה שלא כפרמטר</td></tr>
+            <tr><td><b>4. בנייה</b> (Build)</td><td>סוכן אחד לשלד, כשצריך לבנות אותו, ואחריו סוכנים קטנים, אחד לכל יחידה</td><td>תדריך, והדף של השלד</td><td>הקוד של היחידה, ודוח</td><td>בונה שאומר שאי אפשר לבנות את המקור כפי שהוא כתוב</td></tr>
+            <tr><td><b>5. אימות</b> (Verify)</td><td>הכלי, אחריו הבנייה של הטכנולוגיה, ואחריה סוכן אחד</td><td>הקוד, והמקור</td><td>עבר, או היחידות שחוזרות לבונים שלהן</td><td>סעיף בלי קוד, קוד שמציין משהו שאינו במקור, סימן שלא נסגר, יחידות שלא מתאימות זו לזו, קוד שלא עושה את מה שהתיאור שלו אומר, והגנה שלא מתקיימת, כמו ערך שמגיע לשאילתה שלא כפרמטר</td></tr>
             <tr><td><b>6. רישום</b> (Record)</td><td>הכלי</td><td>הקוד שעבר</td><td>המיפוי, ליד הקוד</td><td>שום דבר</td></tr>
           </tbody>
         </table>
@@ -1548,6 +1607,7 @@ The command that shows the site:   npm --prefix "&lt;the folder of the project&g
           <tbody>
             <tr data-section="Writing rules"><td><b>כללי הכתיבה</b> <span class="en">Writing rules</span></td><td><a href="#l25">25. כללי הכתיבה</a>, <a href="#l5">5. מילים במקום קוד</a></td></tr>
             <tr data-section="The project"><td><b>הפרויקט</b> <span class="en">The project</span></td><td><a href="#l1">1. אתר בחמש שורות</a>, <a href="#l3">3. ערכת העיצוב</a>, <a href="#l4">4. מה שעוטף כל דף</a>, <a href="#l23">23. שורות שמתחילות ב־@</a></td></tr>
+            <tr data-section="An app in place of a website"><td><b>אפליקציה במקום אתר</b> <span class="en">An app in place of a website</span></td><td><a href="#l1">1. אתר בחמש שורות</a></td></tr>
             <tr data-section="Webparts"><td><b>רכיבים</b> <span class="en">Webparts</span></td><td><a href="#l2">2. הרכיבים המוכנים</a>, <a href="#l5">5. מילים במקום קוד</a>, <a href="#l7">7. רכיב של הפרויקט</a>, <a href="#l22">22. טיפוסים</a></td></tr>
             <tr data-section="One line, or more than one"><td><b>שורה אחת, או יותר מאחת</b> <span class="en">One line, or more than one</span></td><td><a href="#l7">7. רכיב של הפרויקט</a>, <a href="#l8">8. חוזה</a></td></tr>
             <tr data-section="Descriptions: always three lines"><td><b>תיאורים: תמיד שלוש שורות</b> <span class="en">Descriptions: always three lines</span></td><td><a href="#l6">6. שלוש שורות</a>, <a href="#l11">11. שתי בניות, אותה כוונה</a>, <a href="#l24">24. היכן כותבים תיאור</a></td></tr>
@@ -1558,6 +1618,7 @@ The command that shows the site:   npm --prefix "&lt;the folder of the project&g
             <tr data-section="Forms and callbacks"><td><b>טפסים ופונקציות חוזרות</b> <span class="en">Forms and callbacks</span></td><td><a href="#l16">16. גבול השרת</a>, <a href="#l19">19. מי רשאי לפתוח דף</a></td></tr>
             <tr data-section="Who may open a page"><td><b>מי רשאי לפתוח דף</b> <span class="en">Who may open a page</span></td><td><a href="#l19">19. מי רשאי לפתוח דף</a></td></tr>
             <tr data-section="Libraries"><td><b>ספריות</b> <span class="en">Libraries</span></td><td><a href="#l26">26. ספריות</a></td></tr>
+            <tr data-section="A freedom-zone"><td><b>אזור חופשי</b> <span class="en">A freedom-zone</span></td><td><a href="#l5">5. מילים במקום קוד</a></td></tr>
             <tr data-section="Units, clauses and addresses"><td><b>יחידות, סעיפים וכתובות</b> <span class="en">Units, clauses and addresses</span></td><td><a href="#l27">27. יחידות, סעיפים וכתובות</a></td></tr>
             <tr data-section="What the tool checks, and what it cannot"><td><b>מה הכלי בודק, ומה לא</b> <span class="en">What the tool checks, and what it cannot</span></td><td><a href="#l29">29. לעבוד עם הכלי</a></td></tr>
           </tbody>
@@ -1576,7 +1637,7 @@ The command that shows the site:   npm --prefix "&lt;the folder of the project&g
   </main>
 </div>
 
-<footer>Kavana. שפה בגרסה 0.2.</footer>
+<footer>Kavana. שפה בגרסה 0.3.</footer>
 
 <!-- Frames. An example that is marked "חלק מקובץ" is a part of a Kavana file. Each frame below is the rest of such a file.
      The check of the tutorial (ide-src/check-tutorial.mjs) puts the example in the place of the one line that holds only
@@ -1952,7 +2013,6 @@ website Demo {
     '# BRIEF · webpart:Banana',
     'kind      webpart',
     'source    banana.kav',
-    'built in  browser side: Vue · server side: Python · style: Tailwind CSS',
     'builder   effort 3 of 5: Sonnet, high   (set in review)',
     '',
     '## How to read a description',

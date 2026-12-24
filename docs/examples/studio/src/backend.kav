@@ -59,3 +59,12 @@ function emailTheOwner(lead: Lead) {
 function saveTheLead(lead: Lead) {
     Leads.add(lead, received: now)
 }
+
+// What the Admin page may ask for. Only the owner gets an answer.
+@auth(Owner)
+api {
+    getLeads({
+        human:  "everyone who wrote to us, the newest first",
+        intent: "All rows of {Leads}, the newest {Leads.received} first, each with its {Leads.received}, {Leads.name}, {Leads.email} and {Leads.message}. Nothing comes back when {Leads} has no rows."
+    })
+}

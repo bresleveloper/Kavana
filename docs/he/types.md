@@ -125,7 +125,7 @@ var today: Bread[] = [
 
 ## דקורייטורים
 
-דקורייטור הוא שורה שמתחילה ב־`@`, מעל הצהרה. הוא אומר דבר אחד על ההצהרה שמתחתיו. הדקורייטורים הם המקום היחיד שבו מופיע שם של טכנולוגיה.
+דקורייטור הוא שורה שמתחילה ב־`@`, מעל הצהרה. הוא אומר דבר אחד על ההצהרה שמתחתיו. שם של טכנולוגיה מופיע רק בדקורייטורים, ובמילים של אתר, של אפליקציה ושל אזור חופשי.
 
 </div>
 
@@ -144,6 +144,36 @@ var today: Bread[] = [
 | `@tailwind` | a website | style | Style with Tailwind CSS. |
 | `@css` | a website | style | Style with hand-written CSS. |
 | `@bootstrap` | a website | style | Style with Bootstrap. |
+| `@next` | a website |  | Build the site with Next.js. |
+| `@nuxt` | a website |  | Build the site with Nuxt. |
+| `@astro` | a website |  | Build the site with Astro. |
+| `@solid` | a website |  | Build the site with SolidJS. |
+| `@htmx` | a website |  | Build the site with htmx. |
+| `@typescript` | a website |  | Build the site in TypeScript. |
+| `@javascript` | a website |  | Build the site in JavaScript. |
+| `@express` | a website |  | Build the site with Express. |
+| `@nest` | a website |  | Build the site with NestJS. |
+| `@django` | a website |  | Build the site with Django. |
+| `@flask` | a website |  | Build the site with Flask. |
+| `@fastapi` | a website |  | Build the site with FastAPI. |
+| `@java` | a website |  | Build the site in Java. |
+| `@spring` | a website |  | Build the site with Spring Boot. |
+| `@go` | a website |  | Build the site in Go. |
+| `@php` | a website |  | Build the site in PHP. |
+| `@laravel` | a website |  | Build the site with Laravel. |
+| `@ruby` | a website |  | Build the site in Ruby. |
+| `@rails` | a website |  | Build the site with Ruby on Rails. |
+| `@rust` | a website |  | Build the site in Rust. |
+| `@kotlin` | a website |  | Build the site in Kotlin. |
+| `@deno` | a website |  | Build the site with Deno. |
+| `@bun` | a website |  | Build the site with Bun. |
+| `@scss` | a website |  | Style with SCSS. |
+| `@sass` | a website |  | Style with Sass. |
+| `@less` | a website |  | Style with Less. |
+| `@shadcn` | a website |  | Style with shadcn/ui. |
+| `@mui` | a website |  | Style with MUI. |
+| `@supabase` | a database or a website |  | Build the site with Supabase, and keep the tables in Supabase. |
+| `@firebase` | a database or a website |  | Build the site with Firebase, and keep the tables in Firebase. |
 | `@rtl` | a website |  | The site reads right to left. |
 | `@lang("...")` | a website | language | The language of the site, e.g. @lang("he"). |
 | `@darkmode` | a website |  | Provide a dark color scheme as well. |
@@ -151,13 +181,19 @@ var today: Bread[] = [
 | `@sqlite` | a database | engine | Keep the tables in a SQLite file. |
 | `@postgres` | a database | engine | Keep the tables in PostgreSQL. |
 | `@mongo` | a database | engine | Keep the tables in MongoDB. |
+| `@mysql` | a database | engine | Keep the tables in MySQL. |
+| `@mariadb` | a database | engine | Keep the tables in MariaDB. |
+| `@sqlserver` | a database | engine | Keep the tables in SQL Server. |
+| `@oracle` | a database | engine | Keep the tables in Oracle Database. |
+| `@redis` | a database | engine | Keep the tables in Redis. |
+| `@firestore` | a database | engine | Keep the tables in Firestore. |
 | `@provider("...")` | a service | provider | The outside provider this service talks to, e.g. @provider("Resend"). |
-| `@restApi` | a table or a database or a entry or a api |  | Publish a table, a database, an api or one entry as a REST API. |
-| `@restApiOData` | a table or a database or a entry or a api |  | Publish a table, a database, an api or one entry as an OData REST API, with queries. |
-| `@auth`, `@auth(Role)` | a api or a entry or a page |  | Only signed-in visitors may open this page. With a role, only that role: @auth(Owner). Sign-in is not built yet: a project with such a page can be checked and reviewed, and it cannot be built. |
+| `@restApi` | a table or a database or an entry or an api |  | Publish a table, a database, an api or one entry as a REST API. |
+| `@restApiOData` | a table or a database or an entry or an api |  | Publish a table, a database, an api or one entry as an OData REST API, with queries. |
+| `@auth`, `@auth(Role)` | an api or an entry or a website or a function or a zone or a page |  | Closes what it stands above: only signed-in visitors may use it. With a role, only that role: @auth(Owner). Words say how people sign in, such as @auth("google account"), and both may stand together. Above website, or above app and the like, it closes every page that has no @auth of its own. It also stands above a page, an api or one entry, a function, a freedom-zone, and a table or database with a REST API. |
 | `@hidden` | a page |  | The page exists but is left out of menus. |
 | `@title("...")` | a page | title | The title shown in the browser tab, e.g. @title("About us"). |
-| `@effort(1..5)` | a page, a webpart, a function, a service | effort | How hard this is to build, from 1 to 5. The agent sets it during review; write it here to overrule the agent. |
+| `@effort(1..5)` | a website, a page, a webpart, a function, a service | effort | How hard this is to build, from 1 to 5. The agent sets it during review; write it here to overrule the agent. |
 | `@note("...")` | anything |  | A note for the people who read the source. The tool passes it to no agent, and it changes nothing in a build. |
 | `@regex("...")` | a column |  | The whole value has to match this pattern. For a column of type text, email or url. The review writes one for every text column that has none. |
 | `@min(n)` | a column |  | The smallest value: for a text the number of characters, for a number the number itself. |
@@ -167,12 +203,12 @@ var today: Bread[] = [
 
 <div dir="rtl">
 
-- **"Fills the role"** (ממלא את התפקיד) אומר שמעל אותה הצהרה יכול לעמוד רק דקורייטור אחד של אותו תפקיד. לאתר יש דקורייטור אחד לצד הדפדפן, אחד לצד השרת ואחד לסגנון. לבסיס נתונים יש מנוע אחד.
-- **לשורת טכנולוגיה אחת יש מדריך עד כה:** `@vue @python @tailwind`, עם `@sqlite` לבסיס נתונים. פרויקט עם צירוף אחר אפשר לבדוק ולסקור. הוא לא נבנה: הבנייה נעצרת לפני הסקירה (Review) ואומרת זאת.
+- **"Fills the role"** (ממלא את התפקיד) אומר שהדקורייטור קובע דבר אחד בהצהרה שמתחתיו. לאתר יש צד דפדפן אחד, צד שרת אחד וסגנון אחד, ולבסיס נתונים מנוע אחד. שתי טכנולוגיות לאחד מאלה מקבלות אזהרה (`K031`): הראשונה ממלאת את התפקיד, וכולן מועברות לבונים. לתפקיד אחר, כמו `@auth` או `@effort`, שתי שורות הן שגיאה.
+- **אפשר לבנות בכל טכנולוגיה.** הבונה של השלד קורא את השמות, והבונים האחרים לומדים את השאר מהקוד שהוא כתב. עד כה נוסו בנייות אמיתיות רק עם כמה: Vue עם Python ו־SQLite; ‏React ו־TypeScript עם Supabase, או עם Node ו־SQLite; ואפליקציות web ב־TypeScript בלי שרת. הבנייה עם Supabase נוסתה על PostgreSQL מקומי שמחליף אותו, ולא על Supabase אמיתי. כשפרויקט שכבר נבנה משנה טכנולוגיה, הקוד החדש נכתב לתיקייה חדשה, והקוד הישן נשאר.
 - **`@effort(n)`** מעל יחידה קובע כמה קשה לבנות אותה, מ־1 עד 5. בלעדיו, הסקירה קובעת את הרמה. הדף [התוסף ל־Claude Code](plugin.md) אומר איזה סוכן בונה בכל רמה.
-- **`@auth`** מעל דף: הפרטים נמצאים תחת "מי רשאי לפתוח דף" בדף [השפה](language.md). Kavana עדיין לא בונה כניסה לחשבון.
+- **`@auth`** סוגר את מה שהוא עומד מעליו: הפרטים נמצאים תחת "מי רשאי לפתוח דף" בדף [השפה](language.md).
 - **`@note("...")`** היא הערה לקוראים של המקור. היא לא מועברת לשום סוכן, והיא לא משנה דבר בבנייה.
-- דקורייטור שהכלי לא מכיר הוא לא שגיאה. הבדיקה (Check) מזהירה עליו (`K030`), והדקורייטור מועבר לסוכנים כמו שהוא כתוב. גם דקורייטור מעל הצהרה שהוא לא מתאים לה, כמו `@sqlite` מעל דף, מקבל אזהרה (`K032`).
+- דקורייטור שהכלי לא מכיר הוא לא שגיאה. הבדיקה (Check) מזהירה עליו (`K030`), והדקורייטור מועבר לסוכנים כמו שהוא כתוב, ולכן אפשר לציין כך גם טכנולוגיה שלא מופיעה בטבלה. גם דקורייטור מעל הצהרה שהוא לא מתאים לה, כמו `@sqlite` מעל דף, מקבל אזהרה (`K032`).
 
 </div>
 
@@ -228,7 +264,7 @@ webpart Oven() {
 - אתר משתמש רק בצבעים שערכת העיצוב שלו מצהירה עליהם, ובגוונים בהירים יותר שלהם. שום צבע אחר לא מופיע בו בשום מקום.
 - ה־`mood` מנחה את הרווחים, את הצורות ואת התנועה. הוא אף פעם לא משנה ערך מדויק.
 - `mood` הוא תיאור, ולכן יש לו שלוש השורות של כל תיאור. הפרטים בדף [תיאורים](descriptions.md).
-- אחרי בנייה, הכלי מחפש בקוד שנוצר כל ערך מדויק של ערכת העיצוב. צבע שהקוד שינה מחזיר את האתר לבונה שלו.
+- לכל בונה אומרים לכתוב את הערכים המדויקים של ערכת העיצוב, והסוכן שבודק את הקוד קורא אותם. צבע שהוא מוצא ששונה מחזיר את האתר לבונה שלו.
 
 </div>
 

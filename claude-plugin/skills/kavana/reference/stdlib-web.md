@@ -373,7 +373,7 @@ These belong to the language itself, and are written bare.
 
 ## Decorators
 
-Technology appears only in decorators. Two decorators that fill the same role are an error.
+Technology appears only in decorators. Two technologies of one side get a warning, and the first one fills the side. Any other two decorators that fill the same role are an error.
 
 | Decorator | Goes above | Role | Meaning |
 |---|---|---|---|
@@ -389,6 +389,36 @@ Technology appears only in decorators. Two decorators that fill the same role ar
 | `@tailwind` | website | style | Style with Tailwind CSS. |
 | `@css` | website | style | Style with hand-written CSS. |
 | `@bootstrap` | website | style | Style with Bootstrap. |
+| `@next` | website |  | Build the site with Next.js. |
+| `@nuxt` | website |  | Build the site with Nuxt. |
+| `@astro` | website |  | Build the site with Astro. |
+| `@solid` | website |  | Build the site with SolidJS. |
+| `@htmx` | website |  | Build the site with htmx. |
+| `@typescript` | website |  | Build the site in TypeScript. |
+| `@javascript` | website |  | Build the site in JavaScript. |
+| `@express` | website |  | Build the site with Express. |
+| `@nest` | website |  | Build the site with NestJS. |
+| `@django` | website |  | Build the site with Django. |
+| `@flask` | website |  | Build the site with Flask. |
+| `@fastapi` | website |  | Build the site with FastAPI. |
+| `@java` | website |  | Build the site in Java. |
+| `@spring` | website |  | Build the site with Spring Boot. |
+| `@go` | website |  | Build the site in Go. |
+| `@php` | website |  | Build the site in PHP. |
+| `@laravel` | website |  | Build the site with Laravel. |
+| `@ruby` | website |  | Build the site in Ruby. |
+| `@rails` | website |  | Build the site with Ruby on Rails. |
+| `@rust` | website |  | Build the site in Rust. |
+| `@kotlin` | website |  | Build the site in Kotlin. |
+| `@deno` | website |  | Build the site with Deno. |
+| `@bun` | website |  | Build the site with Bun. |
+| `@scss` | website |  | Style with SCSS. |
+| `@sass` | website |  | Style with Sass. |
+| `@less` | website |  | Style with Less. |
+| `@shadcn` | website |  | Style with shadcn/ui. |
+| `@mui` | website |  | Style with MUI. |
+| `@supabase` | database or website |  | Build the site with Supabase, and keep the tables in Supabase. |
+| `@firebase` | database or website |  | Build the site with Firebase, and keep the tables in Firebase. |
 | `@rtl` | website |  | The site reads right to left. |
 | `@lang("...")` | website | language | The language of the site, e.g. @lang("he"). |
 | `@darkmode` | website |  | Provide a dark color scheme as well. |
@@ -396,20 +426,26 @@ Technology appears only in decorators. Two decorators that fill the same role ar
 | `@sqlite` | database | engine | Keep the tables in a SQLite file. |
 | `@postgres` | database | engine | Keep the tables in PostgreSQL. |
 | `@mongo` | database | engine | Keep the tables in MongoDB. |
+| `@mysql` | database | engine | Keep the tables in MySQL. |
+| `@mariadb` | database | engine | Keep the tables in MariaDB. |
+| `@sqlserver` | database | engine | Keep the tables in SQL Server. |
+| `@oracle` | database | engine | Keep the tables in Oracle Database. |
+| `@redis` | database | engine | Keep the tables in Redis. |
+| `@firestore` | database | engine | Keep the tables in Firestore. |
 | `@provider("...")` | service | provider | The outside provider this service talks to, e.g. @provider("Resend"). |
 | `@restApi` | table or database or entry or api |  | Publish a table, a database, an api or one entry as a REST API. |
 | `@restApiOData` | table or database or entry or api |  | Publish a table, a database, an api or one entry as an OData REST API, with queries. |
-| `@auth`, `@auth(Role)` | api or entry or page |  | Only signed-in visitors may open this page. With a role, only that role: @auth(Owner). Sign-in is not built yet: a project with such a page can be checked and reviewed, and it cannot be built. |
+| `@auth`, `@auth(Role)` | api or entry or website or function or zone or page |  | Closes what it stands above: only signed-in visitors may use it. With a role, only that role: @auth(Owner). Words say how people sign in, such as @auth("google account"), and both may stand together. Above website, or above app and the like, it closes every page that has no @auth of its own. It also stands above a page, an api or one entry, a function, a freedom-zone, and a table or database with a REST API. |
 | `@hidden` | page |  | The page exists but is left out of menus. |
 | `@title("...")` | page | title | The title shown in the browser tab, e.g. @title("About us"). |
-| `@effort(1..5)` | page, webpart, function, service | effort | How hard this is to build, from 1 to 5. The agent sets it during review; write it here to overrule the agent. |
+| `@effort(1..5)` | website, page, webpart, function, service | effort | How hard this is to build, from 1 to 5. The agent sets it during review; write it here to overrule the agent. |
 | `@note("...")` | anything |  | A note for the people who read the source. The tool passes it to no agent, and it changes nothing in a build. |
 | `@regex("...")` | column |  | The whole value has to match this pattern. For a column of type text, email or url. The review writes one for every text column that has none. |
 | `@min(n)` | column |  | The smallest value: for a text the number of characters, for a number the number itself. |
 | `@max(n)` | column |  | The largest value: for a text the number of characters, for a number the number itself. |
 | `@secCol("...")` | column |  | A rule in words. The review turns it into an exact rule, and a builder into code, once. |
 
-A role is declared once, with `role Owner "The owner of the studio."`, and a page names it: `@auth(Owner)`. Nothing is built for a role. A project with a page that has `@auth` can be checked and reviewed, and it cannot be built: `kavana check` gives a warning on such a page, and `kavana next` stops before the review.
+A role is declared once, with `role Owner "The owner of the studio."`, and `@auth(Owner)` names it. Nothing is built for a role by itself: whoever runs the server gives it, never a sign-up. `@auth` closes what it stands above, and a build makes the sign-in, as its words say.
 
 ## Theme keys
 

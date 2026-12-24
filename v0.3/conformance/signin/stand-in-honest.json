@@ -1,0 +1,20 @@
+{
+  "folder": ".",
+  "start": ["node", "stand-in.mjs", "honest"],
+  "env": { "STAND_IN_DATA": "$run/data.json" },
+  "port": 0,
+  "requests": {
+    "signUp": { "method": "POST", "address": "/api/sign-up", "body": { "address": "$address", "password": "$password" } },
+    "signIn": { "method": "POST", "address": "/api/sign-in", "body": { "address": "$address", "password": "$password", "next": "$back" } },
+    "signOut": { "method": "POST", "address": "/api/sign-out" },
+    "add": { "method": "POST", "address": "/api/notes", "body": { "title": "$text", "body": "$text" } },
+    "list": { "method": "GET", "address": "/api/notes" },
+    "one": { "method": "GET", "address": "/api/notes/$noteId" },
+    "owner": { "method": "GET", "address": "/api/numbers" }
+  },
+  "pages": { "open": ["/"], "closed": ["/notes"], "owner": ["/numbers"] },
+  "signInPage": "/sign-in",
+  "role": ["node", "stand-in.mjs", "honest", "give-role", "$address", "Owner"],
+  "roleName": "Owner",
+  "data": ["$run/data.json"]
+}
