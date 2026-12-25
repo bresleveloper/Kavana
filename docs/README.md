@@ -4,23 +4,6 @@
 
 A programming language one layer above the code: you write the structure as code and the behavior in words, and AI agents build a real site or app from it, in the technology you name. What Kavana has no word for goes into a freedom-zone, in any language. Version 0.3, for trying out and for feedback.
 
-## What is new in 0.3
-
-- **Sign-in from plain words**: write `@auth("google account")`, or `@auth(Owner, "user and password")`, above what only signed-in visitors may use, and the build makes the sign-in. See [who may open a page](language.md#who-may-open-a-page-role-auth)
-- **Planning on a system that works already**: write in its Kavana files what you want next, or ask Claude to, and nothing is built until you say so. `kavana plan`, or the Plan tab of the [IDE](ide.md), shows what is planned. `kavana next` builds all of it. On mapped existing code, `kavana next --build page:Reports` builds one part. In a large code base split into areas, both commands need `--area <name>`. See [planning something new](reverse.md#planning-something-new)
-- **Apps and freedom-zones**: write `app`, `webapp`, `mobile-app` or `desktop-app` in place of `website`, and a `freedom-zone` for what Kavana has no word for, in any language. See [an app in place of a website](language.md#an-app-in-place-of-a-website)
-- **Any technology builds**: a build uses the technology that you name above `website`, not only Vue and Python. Real builds were tried with only a few so far
-- **Code of any size and language is mapped**: `/kavana:reverse` reads code in any language, and maps a large code base area by area
-- **A database that is already in use**: when a change touches what the database holds, the build adds a new migration, so the change can reach a database that already has data
-- **Known security problems**: a build has the packages checked for them. A critical one goes back once to be upgraded, and what cannot be upgraded is named at the end. A build of mapped existing code adds no package, and checks none
-
-What is not built yet, and what was not tried: [What is left open](open.md).
-
-## What is new in 0.2
-
-- **[Writing in Hebrew](hebrew.md)**: Kavana files can be written in Hebrew, and there is [an IDE in Hebrew](https://bresleveloper.github.io/Kavana/he/ide.html), right to left. The generated code is in English
-- **[Kavana for existing code](reverse.md)**: you already have a site? `/kavana:reverse` reads it and writes the Kavana files that describe it. Mapping changes nothing in your code. When the code changes, run it again and the Kavana files follow. When you change a Kavana file, an agent changes the code, and you are told what to check
-
 ## Where to start
 
 - **[The tutorial](https://bresleveloper.github.io/Kavana/tutorial.html)** (in Hebrew): learn the language step by step, with the banana game at the top of the page
@@ -59,3 +42,20 @@ Build me a site in Kavana: one page with a button that tells a joke
 ```
 
 That's it. Later, to update to a new version: `claude plugin update kavana@kavana`
+
+## What is new in 0.3
+
+- **Sign-in from plain words**: write `@auth("google account")`, or `@auth(Owner, "user and password")`, above what only signed-in visitors may use, and the build makes the sign-in. See [who may open a page](language.md#who-may-open-a-page-role-auth)
+- **Planning on a system that works already**: write in its Kavana files what you want next, or ask Claude to, and nothing is built until you say so. `kavana plan`, or the Plan tab of the [IDE](ide.md), shows what is planned. `kavana next` builds all of it. On mapped existing code, `kavana next --build page:Reports` builds one part. In a large code base split into areas, both commands need `--area <name>`. See [planning something new](reverse.md#planning-something-new)
+- **Apps and freedom-zones**: write `app`, `webapp`, `mobile-app` or `desktop-app` in place of `website`, and a `freedom-zone` for what Kavana has no word for, in any language. See [an app in place of a website](language.md#an-app-in-place-of-a-website)
+- **Any technology builds**: a build uses the technology that you name above `website`, not only Vue and Python. Real builds were tried with only a few so far
+- **Code of any size and language is mapped**: `/kavana:reverse` reads code in any language, and maps a large code base area by area
+- **A database that is already in use**: when a change touches what the database holds, the build adds a new migration, so the change can reach a database that already has data
+- **Known security problems**: a build has the packages checked for them. A critical one goes back once to be upgraded, and what cannot be upgraded is named at the end. A build of mapped existing code adds no package, and checks none
+
+What is not built yet, and what was not tried: [What is left open](open.md).
+
+## What is new in 0.2
+
+- **[Writing in Hebrew](hebrew.md)**: Kavana files can be written in Hebrew, and there is [an IDE in Hebrew](https://bresleveloper.github.io/Kavana/he/ide.html), right to left. The generated code is in English
+- **[Kavana for existing code](reverse.md)**: you already have a site? `/kavana:reverse` reads it and writes the Kavana files that describe it. Mapping changes nothing in your code. When the code changes, run it again and the Kavana files follow. When you change a Kavana file, an agent changes the code, and you are told what to check
