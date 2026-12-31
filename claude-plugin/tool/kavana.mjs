@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import os from 'node:os';
 /* =====================================================================
-   Kavana language core, 0.3.
+   Kavana language core, 0.4.
    Everything in this section is deterministic: no model, and no connection of its own.
    1. catalog   2. lexer   3. parser
    ===================================================================== */
@@ -6851,7 +6851,7 @@ function reviewSeen(A) {
 }
 // remember which version of the source a review looked at
 // The name of the version: what the tool writes into kavana.json, and what it says.
-const NAME = '0.3';
+const NAME = '0.4';
 // The mark of what the tool keeps on disk: a review or a map with another mark is not read, and is made again.
 const FORM = 1;
 // ---- the files of the tool that go into the repository, read back as the tool wrote them

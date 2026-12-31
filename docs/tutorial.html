@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kavana: חוברת ההדרכה</title>
-<meta name="description" content="חוברת ההדרכה של Kavana, שפת תכנות שנקראת כמו פסאודו־קוד: המבנה כתוב כקוד, התיאורים כתובים במילים, וסוכנים בונים ממנה אתר אמיתי. כל השפה של גרסה 0.3, שיעור אחרי שיעור.">
+<meta name="description" content="חוברת ההדרכה של Kavana, שפת תכנות שנקראת כמו פסאודו־קוד: המבנה כתוב כקוד, התיאורים כתובים במילים, וסוכנים בונים ממנה אתר אמיתי. כל השפה של גרסה 0.4, שיעור אחרי שיעור.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@300;400;600;700&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
@@ -210,7 +210,7 @@ table.grid .en { display: block; font: 400 .78rem/1.5 var(--mono); color: var(--
 
 <header class="hero">
   <div class="hero-in">
-    <div class="wordmark"><span>language v0.3</span><b>{<i>"</i>} Kavana</b></div>
+    <div class="wordmark"><span>language v0.4</span><b>{<i>"</i>} Kavana</b></div>
     <div>
       <h1><span>כותבים מה.</span><span>לא איך.</span></h1>
       <p>Kavana היא שפת תכנות שנקראת כמו פסאודו־קוד. המבנה כתוב כקוד, והתיאורים כתובים במילים. מי שלא יודע לתכנת יכול לקרוא אותה ולהבין מה המערכת עושה, וסוכן כמו Claude בונה ממנה אתר אמיתי. הבננה שלצדכם מתוארת בקובץ אחד, והחוברת הזאת מלמדת לקרוא ולכתוב אותו.</p>
@@ -278,7 +278,7 @@ table.grid .en { display: block; font: 400 .78rem/1.5 var(--mono); color: var(--
         <div class="l2"><b>מתואר</b>מה שכתוב במילים מחייב במשמעות. לפי הכוונה בונים.</div>
         <div class="l3"><b>הוחלט</b>מה שלא אמרתם, סוכן מחליט. ההחלטה נכתבת במקור, ליד מה שאמרתם.</div>
       </div>
-      <p>החוברת מלמדת את כל השפה של גרסה 0.3, שיעור אחרי שיעור. שני דברים היא משאירה ל־docs: את <code>@restApiOData</code>, ואת הכתיבה של בלוק <code>api</code> בעצמכם. הרשימות המלאות, כמו כל הרכיבים המוכנים וכל הפקודות של הכלי, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/index.md">docs</a>, וכל שיעור מפנה לדף שלו שם.</p>
+      <p>החוברת מלמדת את כל השפה של גרסה 0.4, שיעור אחרי שיעור. שני דברים היא משאירה ל־docs: את <code>@restApiOData</code>, ואת הכתיבה של בלוק <code>api</code> בעצמכם. הרשימות המלאות, כמו כל הרכיבים המוכנים וכל הפקודות של הכלי, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/index.md">docs</a>, וכל שיעור מפנה לדף שלו שם.</p>
       <p class="aside">Kavana פירושה כוונה. קובצי Kavana מסתיימים ב־<code>.kav</code>. כלי בדק כל דוגמה שבחוברת. דוגמה שלמה אפשר להדביק ב־<a href="ide.html">IDE</a> ולראות מה הכלי אומר עליה. דוגמה שמסומנת "חלק מקובץ" מראה רק את השורות שהשיעור מדבר עליהן.</p>
     </section>
 
@@ -1503,7 +1503,7 @@ Nobody has looked at the site in a browser.
 The command that shows the site:   npm --prefix app/web run dev</pre>
       <p class="cap">הרשימה מקוצרת כאן: השאלה <code>f1</code> היא זו שקראתם למעלה.</p>
       <p>הסוכן הראשי מעביר לכם את הרשימה הזאת במילים רגילות, ובמונחים של המקור: מה נבנה ומי בנה אותו, כל החלטה שנכתבה לשורת סוכן, כל החלטה שתוקנה או נמחקה, עם הנוסח הקודם שלה, והשאלות הפתוחות. כשבנייה מסתיימת, אף אחד עוד לא הסתכל על האתר בדפדפן. הצעד האחרון אומר זאת, ואומר איך רואים את האתר.</p>
-      <p>וכמה זה עולה? במדידה, הבנייה הראשונה של אתר הבננה נמשכה 211 שניות, ומחיר המחירון שלה היה 0.59 דולר. השורה האחת שנוספה נמשכה 86 שניות, ב־0.36 דולר. כל מספר כזה הוא מדידה אחת, וזמן של בנייה משתנה מפעם לפעם. כל המדידות, סוכן אחרי סוכן, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/v0.3/conformance/build/README.md">conformance/build</a>.</p>
+      <p>וכמה זה עולה? במדידה, הבנייה הראשונה של אתר הבננה נמשכה 211 שניות, ומחיר המחירון שלה היה 0.59 דולר. השורה האחת שנוספה נמשכה 86 שניות, ב־0.36 דולר. כל מספר כזה הוא מדידה אחת, וזמן של בנייה משתנה מפעם לפעם. כל המדידות, סוכן אחרי סוכן, נמצאות ב־<a href="https://github.com/bresleveloper/Kavana/blob/master/v0.4/conformance/build/README.md">conformance/build</a>.</p>
       <p>לפי ברירת המחדל, גם הקוד שנוצר נכנס לרפוזיטורי, יחד עם קובצי Kavana ועם הסקירה. מי שעושה פול מקבל אתר שרץ, ובנייה אצלו בונה רק את מה שהשתנה.</p>
       <p class="aside">ה־<a href="ide.html">IDE</a> אינו קורא למודל, ואינו בונה אתר. הוא מראה בזמן ההקלדה את כל מה שהכלי יודע בלי מודל, ולסקירה, להסבר ולבנייה הוא נותן בקשה להעתקה. התוסף עדיין אינו מחובר אליו. על התוסף, על שלושה־עשר הסוכנים שלו ועל רמות המאמץ: הדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/plugin.md">התוסף ל־Claude Code</a> שב־docs. על ההגדרות של פרויקט ועל מה שנכנס לרפוזיטורי: הדף <a href="https://github.com/bresleveloper/Kavana/blob/master/docs/he/project.md">הפרויקט</a>.</p>
     </section>
@@ -1637,7 +1637,7 @@ The command that shows the site:   npm --prefix app/web run dev</pre>
   </main>
 </div>
 
-<footer>Kavana. שפה בגרסה 0.3.</footer>
+<footer>Kavana. שפה בגרסה 0.4.</footer>
 
 <!-- Frames. An example that is marked "חלק מקובץ" is a part of a Kavana file. Each frame below is the rest of such a file.
      The check of the tutorial (ide-src/check-tutorial.mjs) puts the example in the place of the one line that holds only

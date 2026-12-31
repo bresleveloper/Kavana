@@ -660,7 +660,7 @@ button.sb-item:hover { background: rgba(255, 255, 255, .14); }
     <div class="brand">
       <span class="logo" aria-hidden="true">{<b>"</b>}</span>
       <span class="brand-name">Kavana IDE</span>
-      <span class="brand-tag">language v0.3</span>
+      <span class="brand-tag">language v0.4</span>
     </div>
     <button class="cmdcenter" id="cmdCenter" title="Show all commands (F1)">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
@@ -777,7 +777,7 @@ button.sb-item:hover { background: rgba(255, 255, 255, .14); }
 <script>
 (function () {
 /* =====================================================================
-   Kavana language core, 0.3.
+   Kavana language core, 0.4.
    Everything in this section is deterministic: no model, and no connection of its own.
    1. catalog   2. lexer   3. parser
    ===================================================================== */
@@ -7622,7 +7622,7 @@ function reviewSeen(A) {
 }
 // remember which version of the source a review looked at
 // The name of the version: what the tool writes into kavana.json, and what it says.
-const NAME = '0.3';
+const NAME = '0.4';
 // The mark of what the tool keeps on disk: a review or a map with another mark is not read, and is made again.
 const FORM = 1;
 // ---- the files of the tool that go into the repository, read back as the tool wrote them
@@ -12891,7 +12891,7 @@ const HE_LABELS = {
   'Copy prompt': 'העתקת ההנחיה',
   // Title bar and sample projects
   'Kavana IDE': 'סביבת הפיתוח של כוונה',
-  'language v0.3': 'שפה, גרסה 0.3',
+  'language v0.4': 'שפה, גרסה 0.4',
   'Show all commands': 'הצגת כל הפקודות',
   'Agent: not connected': 'סוכן: לא מחובר',
   'How this page talks to an agent': 'איך הדף הזה מדבר עם סוכן',
@@ -14036,7 +14036,7 @@ if (PROJECT) {
   SAMPLES.project = Object.assign({ active: site || names[0] }, PROJECT);
 }
 const EXISTING_CODE = typeof heExisting === 'function' ? heExisting() : !!(PROJECT && PROJECT.existing);   // it describes code that is there already: nothing of it is built (hebrew)
-const LS_KEY = 'kavana-ide-0.3-' + samplesEdition(SAMPLES);   // its own saved state, apart from the IDEs of the earlier drafts on the same address; the name also carries the edition of the shipped samples (samples.js), so that no browser keeps showing a saved copy of an older sample
+const LS_KEY = 'kavana-ide-0.4-' + samplesEdition(SAMPLES);   // its own saved state, apart from the IDEs of the earlier drafts on the same address; the name also carries the edition of the shipped samples (samples.js), so that no browser keeps showing a saved copy of an older sample
 const $ = function (sel, root) { return (root || document).querySelector(sel); };
 const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 const state = {

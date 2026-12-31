@@ -28,7 +28,7 @@ There are two kinds of content here, and each has one name on these pages:
 
 ```text
 {
-  "kavana": "0.3",
+  "kavana": "0.4",
   "source": "src",
   "output": "app",
   "repository": "everything",

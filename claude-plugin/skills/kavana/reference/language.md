@@ -1,8 +1,8 @@
-# The Kavana language, version 0.3
+# The Kavana language, version 0.4
 
 Kavana is a layer above the code. Structure is written as code. Descriptions are written in words. A person who cannot program must be able to read a Kavana file line by line and say what the system does.
 
-This guide is complete for version 0.3. What comes with the language, and first of all the ready-made webparts, is in `stdlib-web.md`.
+This guide is complete for version 0.4. What comes with the language, and first of all the ready-made webparts, is in `stdlib-web.md`.
 
 ## Writing rules
 

@@ -1,4 +1,4 @@
-# The grammar of Kavana 0.3
+# The grammar of Kavana 0.4
 
 The grammar is the core of the language. It says what can be written in a Kavana file, and nothing else. The ready-made webparts, such as `WebpartsCommon.Hero`, are outside the core: they are a library, and a library can be replaced or joined by another one.
 
@@ -429,4 +429,4 @@ The code of a unit that comes from a library carries the name of the library in 
 // kavana:end
 ```
 
-There is no conversion of a project from an earlier draft. A project of draft 2 or draft 3 is reviewed and built whole once with 0.3, and the tool says why. A project of 0.1 or 0.2 needs no conversion.
+There is no conversion of a project from an earlier draft. A project of draft 2 or draft 3 is reviewed and built whole once with 0.4, and the tool says why. A project of 0.1, 0.2 or 0.3 needs no conversion.

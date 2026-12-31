@@ -14,6 +14,8 @@ Kavana files can be written in Hebrew: [how](https://github.com/bresleveloper/Ka
 | `skills/reverse` | The skill `/kavana:reverse`, for a website or an app that was not built with Kavana: maps it to Kavana files, with two pages to read them in, and brings the files up to date after the code changed, plans new things on it, or changes the code after a Kavana file changed. A code base of any size is mapped, a large one area by area, after a plan that you can read, and only after you said yes |
 | `tool/kavana.mjs` | The tool. One file, no dependencies. It never calls a model, runs no other program, and opens no connection of its own: it reads only files, and an import line can name a folder on another computer. It checks the source, prepares the review, plans what changed, writes the briefs, writes the decisions of the builders into the source, compares the generated code with the source, puts back code that nobody asked to change, and records a build. `kavana next` runs a whole build one step at a time |
 | `tool/ide.html`, `tool/serve-ide.mjs` | The IDE, and a small server for the two pages of a mapped project. The server listens on this machine only, and stops after 60 minutes without a visit |
+| `skills/image` | The skill `/kavana:image`, or say "Kavana image": opens the image studio, for a picture that is described in words in a `.kavi` file and drawn as an SVG next to it |
+| `image/` | The image studio: a page in the browser, and a small server for it on this machine only. Save writes the description and the drawing, and agents draw again only what changed, each with `claude -p`, on your Claude plan. Opened by the skill, it stops after 60 minutes without use |
 | `agents/kavana-reviewer` | Stage 2 (Review): reads the project before anything is built. After the first review, only what changed |
 | `agents/kavana-builder-1` to `-3` | Stage 4 (Build): builders, chosen by the effort level of each unit. A builder reads files and writes files, and runs no command on the computer. What it decides it reports, and the tool writes it into the source |
 | `agents/kavana-planner-4`, `-5` | Stage 4 (Build), for the hardest units: writes a short plan that a builder then follows. It builds nothing and starts no agent |
@@ -54,7 +56,7 @@ The tool can also be run on its own:
 node claude-plugin/tool/kavana.mjs init --dir <a new folder>
 node claude-plugin/tool/kavana.mjs check --dir docs/examples/banana
 node claude-plugin/tool/kavana.mjs next --dir <a copy of docs/examples/banana>
-node claude-plugin/tool/kavana.mjs verify --dir v0.3/conformance/build/banana-phase1
+node claude-plugin/tool/kavana.mjs verify --dir v0.4/conformance/build/banana-phase1
 ```
 
 ## The effort of the agents
@@ -119,6 +121,7 @@ A settings file is read when a session starts, so open a new session afterwards.
 - **A library that comes from an address.** A library is taken from a folder on the disk.
 - **An app on a device.** No app was tried on a real phone or in a real desktop window. Neither was code in a language whose tools are not on the computer, such as Swift: it is written and not built.
 - **A large code base, from start to end.** Mapping area by area was tried only in part. No code of more than 15,000 lines was mapped as a whole by real agents.
+- **The image studio, away from Windows.** It was tried on Windows only, not on macOS or Linux, over ssh or on a phone, and with the plugin loaded from its folder.
 
 `kavana ide` and `kavana hebrew ide` put a project into a page of the browser IDE. Nothing comes back: an edit in that page does not reach the files of the project.
 

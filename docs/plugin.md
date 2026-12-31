@@ -11,6 +11,7 @@ Claude Code is a program of Anthropic in which a person works with an agent, in 
 | The skill | The instructions of the main agent: how a build is run, the rules of working with a Kavana project, and the language. |
 | The tool | The command `kavana`. See the page [The tool](tool.md). |
 | Thirteen agents | The reviewer, three builders, two planners, the checker, and six for existing code. |
+| The image studio | A picture described in words, next to its drawing. It has a skill of its own, `image` (`/kavana:image`). See [The image studio](image.md). |
 
 ## A guide, not a gate
 
@@ -51,6 +52,7 @@ The user opens a session of Claude Code in the folder of a project, and says wha
 | "Not like that. The banana should be bigger." | The main agent finds the smallest edit of the source that says so, in the user's words, and shows it. Then it builds, and only what changed is reviewed, built and checked. |
 | "What is this line?" | The main agent explains that place in a few plain sentences, and saves the explanation as a note. |
 | "What is planned, and what is built already?" | For code that was mapped to Kavana: the main agent lists what the Kavana files say and the code does not do yet, and what is in the code. It changes nothing. |
+| "Kavana image" | The image studio opens in the browser, with the newest picture of the folder, or with an example. The user changes a line and presses Save, and an agent draws that part again. See [The image studio](image.md). |
 
 Three rules hold in every such session:
 

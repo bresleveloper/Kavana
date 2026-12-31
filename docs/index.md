@@ -1,4 +1,4 @@
-# Kavana 0.3: the docs
+# Kavana 0.4: the docs
 
 Kavana is a programming language that sits one layer above the code. Structure is written as code: a website or an app, its pages, webparts, interfaces, a database, services and functions. Descriptions are written in words. What Kavana has no word for goes into a freedom-zone, in any language. Agents turn it all into code, in the technology the project chose.
 
@@ -63,6 +63,7 @@ The page [The six stages of a build](stages.md) has each stage in full.
 | [Kavana for existing code](reverse.md) | A site that was not built with Kavana: how Kavana writes the Kavana files that describe it. |
 | [The IDE](ide.md) | The editor in the browser: one HTML file. |
 | [Writing in Hebrew](hebrew.md) | How to write Kavana files in Hebrew, and what stays in English. |
+| [The image studio](image.md) | A picture that is described in words and drawn by agents: change a line, and only that part is drawn again. |
 | [What is left open](open.md) | What Kavana does not do yet, and what was not tried. |
 
 ## The words of these pages

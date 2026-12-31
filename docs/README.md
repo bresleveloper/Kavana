@@ -2,11 +2,12 @@
 
 **English** · [עברית](README.he.md)
 
-A programming language one layer above the code: you write the structure as code and the behavior in words, and AI agents build a real site or app from it, in the technology you name. What Kavana has no word for goes into a freedom-zone, in any language. Version 0.3, for trying out and for feedback.
+A programming language one layer above the code: you write the structure as code and the behavior in words, and AI agents build a real site or app from it, in the technology you name. What Kavana has no word for goes into a freedom-zone, in any language. Version 0.4, for trying out and for feedback.
 
 ## Where to start
 
 - **[The tutorial](https://bresleveloper.github.io/Kavana/tutorial.html)** (in Hebrew): learn the language step by step, with the banana game at the top of the page
+- **[The image studio](https://bresleveloper.github.io/Kavana/image.html)** (in Hebrew): describe a picture in words, change a line, and only that part is drawn again. In Claude Code, write `Kavana image`
 - **[The banana in the IDE, before the review](https://bresleveloper.github.io/Kavana/ide.html?sample=banana-pre-review)**: the code as a person wrote it, only in their own words
 - **[The banana in the IDE, after the review](https://bresleveloper.github.io/Kavana/ide.html?sample=banana-post-review)**: the same code after an agent added what it understood (`intent`) and what it decided (`agent`)
 - **[The source code of the banana](banana-code/web)**: the HTML, the CSS and the TypeScript (Vue files) that Kavana built from the files of the game
@@ -17,7 +18,7 @@ A programming language one layer above the code: you write the structure as code
 
 - The folder [`claude-plugin`](../claude-plugin): the plugin for Claude Code. This is what you install
 - The folder [`docs`](.): the docs, the tutorial, the IDE and the examples
-- The folder [`v0.3`](../v0.3): the source code of the tool and of the IDE, and the tests
+- The folder [`v0.4`](../v0.4): the source code of the tool and of the IDE, and the tests
 
 ## Install
 
@@ -42,6 +43,11 @@ Build me a site in Kavana: one page with a button that tells a joke
 ```
 
 That's it. Later, to update to a new version: `claude plugin update kavana@kavana`
+
+## What is new in 0.4
+
+- **The image studio**: describe a picture in words in a `.kavi` file, and agents draw it as an SVG. Change a line, press Save, and only that part is drawn again. In Claude Code, write `Kavana image`. See [the image studio](image.md)
+- **It stands alone**: a picture is no part of a build. A site uses a finished picture, as it uses any other file
 
 ## What is new in 0.3
 

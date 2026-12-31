@@ -9,6 +9,8 @@ A Kavana project is described by its `*.kav` files: the Kavana files. They are t
 
 **Existing code.** With `"code": "existing"` in `kavana.json`, the Kavana files describe code that exists already: use the skill `reverse` (`/kavana:reverse`). The code is then the source of truth, it may be shown to the user, and the build steps of this page do not apply. Use that skill too when the user asks to map code that is there already. Before you bring mapped Kavana files up to date, run `kavana plan`: a plain `kavana next` builds what is planned (with areas, `kavana next --area <name>` does). While something is planned and the user did not ask to build, run `kavana next --build none` instead (with areas, `kavana next --area <name> --build none`).
 
+**A picture.** When the user says "Kavana image", wants to draw or change a picture, or asks about a `.kavi` file, use the skill `image` (`/kavana:image`). A picture is no part of a build: a site uses a finished picture as any other file.
+
 The tool is one file, and it is run with Node: `node "${CLAUDE_PLUGIN_ROOT}/tool/kavana.mjs" <command>`. Below this is written `kavana <command>` for short. It is deterministic: it never calls a model, it runs no other program, and it opens no connection of its own. It reads only files, and an import line can name a folder on another computer. Run it from the project folder, or pass `--dir <project folder>`.
 
 ## Kavana is a guide, not a gate

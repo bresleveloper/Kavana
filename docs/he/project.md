@@ -36,7 +36,7 @@ bakery/
 
 ```text
 {
-  "kavana": "0.3",
+  "kavana": "0.4",
   "source": "src",
   "output": "app",
   "repository": "everything",

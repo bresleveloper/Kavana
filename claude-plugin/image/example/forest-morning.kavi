@@ -1,0 +1,22 @@
+image ForestMorning {
+
+    mood: "a quiet spring morning, soft golden light"
+
+    background: {
+        forest: "a deep forest far behind, soft and a little misty"
+        trees:  "two tall old trees, one on each side, their branches meeting at the top"
+        grass:  "soft green grass across the bottom, with small white flowers"
+    }
+
+    characters: {
+        fawn: {
+            look:  "a young fawn with a delicate, handsome head, big eyes and white spots on its back"
+            does:  "bends down to smell a flower"
+            place: "in the middle, on the grass"
+        }
+        rabbit:   "a small brown rabbit with one bent ear, sitting next to the fawn"
+        owl:      "a sleepy owl on a branch of the left tree"
+        squirrel: "a red squirrel holding an acorn, at the foot of the right tree"
+        hedgehog: "a little hedgehog peeking out of the grass"
+    }
+}

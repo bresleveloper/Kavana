@@ -1,0 +1,1534 @@
+<!doctype html>
+<html lang="he" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כוונה תמונה</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg:#1e1e1e; --side:#252526; --top:#3c3c3c; --edge:#3c3c3c; --fg:#ccc; --dim:#969696; --bright:#fff;
+    --accent:#007acc; --hover:#2a2d2e; --pick:#ffd93d;
+    --mono:"Cascadia Code", Consolas, "Courier New", monospace;
+  }
+  * { box-sizing:border-box }
+  html, body { height:100%; margin:0 }
+  body { display:flex; flex-direction:column; overflow:hidden; background:var(--bg); color:var(--fg); font:13px/1.4 "Segoe UI", system-ui, sans-serif }
+
+  header { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:7px 12px; background:var(--top) }
+  h1 { margin:0; font-size:14px; font-weight:600; color:var(--bright) }
+  .files { margin-inline-end:auto; color:var(--dim) }
+  button { font:inherit; color:var(--bright); background:#0e639c; border:0; border-radius:2px; padding:4px 11px; cursor:pointer }
+  button:hover:enabled { background:#1177bb }
+  button:disabled { background:#4a4a4a; color:#8c8c8c; cursor:default }
+  button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:1px }
+  label { display:flex; align-items:center; gap:5px; cursor:pointer; margin-inline-start:8px }
+
+  main { flex:1; min-height:0; display:grid; grid-template-columns:minmax(420px, 39%) minmax(0, 1fr) 190px }
+  .pane { display:flex; flex-direction:column; min-width:0; min-height:0 }
+  h2 { margin:0; padding:5px 12px; font-size:12px; font-weight:400; color:var(--bright); background:var(--side); border-bottom:1px solid var(--edge) }
+  h2 .range { color:var(--dim); margin-left:10px }
+  .scroll { flex:1; min-height:0; overflow:auto; padding:6px 0 }
+  .code { display:grid; grid-template-rows:minmax(0, 2fr) minmax(0, 1fr); min-height:0; border-right:1px solid var(--edge) }
+  .code > .pane + .pane { border-top:1px solid var(--edge) }
+
+  .ln { display:flex; width:max-content; min-width:100%; font:13px/1.65 var(--mono); white-space:pre; border-left:3px solid transparent }
+  .ln .no { flex:none; width:44px; padding-right:12px; text-align:right; color:#6e7681; user-select:none }
+  .ln .tx { padding-right:16px }
+  #ui-kav { outline:none; caret-color:var(--bright) }
+  #ui-kav .ln { display:block; position:relative; width:auto; padding:0 16px 0 44px; white-space:pre-wrap; overflow-wrap:anywhere }
+  #ui-kav .ln::before { content:attr(data-no); position:absolute; left:0; box-sizing:border-box; width:44px; padding-right:12px; text-align:right; color:#6e7681 }
+  #ui-kav .ln.hover { background:var(--hover) }
+  #ui-kav .ln.pick { background:#403916; border-left-color:var(--pick) }
+  #ui-kav .ln.added { background:#1d3524 }
+  #ui-kav .ln.added.pick { border-left-color:var(--pick) }
+  .k { color:#569cd6 } .p { color:#9cdcfe } .s { color:#ce9178 } .c { color:#6a9955 }
+  .empty { margin:0; padding:6px 14px; color:var(--dim) }
+
+  .stage { border-right:1px solid var(--edge) }
+  .view { flex:1; min-height:0; container-type:size; display:flex; align-items:center; justify-content:center; padding:14px }
+  .frame { position:relative; width:min(100cqw, calc(100cqh * var(--ratio))); aspect-ratio:var(--ratio); box-shadow:0 8px 28px #0009; background:#fff }
+  .frame > svg { position:absolute; inset:0; width:100%; height:100%; color:#000; touch-action:none; user-select:none }
+  .frame > svg g[data-layer] { cursor:grab }
+  .frame > svg.dragging g[data-layer] { cursor:grabbing }
+  .box { position:absolute; pointer-events:none; display:none }
+  .box.sel { border:2px dashed var(--pick); box-shadow:0 0 0 1px #000a }
+  .box.over { border:1px solid #fffb; box-shadow:0 0 0 1px #0006 }
+  .box span { position:absolute; left:-2px; bottom:100%; padding:1px 7px; background:var(--pick); color:#222; font:600 12px var(--mono); white-space:nowrap }
+  .box.inside span { bottom:auto; top:0; left:0 }
+  .status { min-height:34px; padding:7px 14px; background:var(--side); border-top:1px solid var(--edge) }
+  #ui-work { max-height:30vh; overflow:auto }
+
+  ul { list-style:none; margin:0; padding:4px 0; overflow:auto }
+  li { display:flex; align-items:center; gap:6px; padding:3px 8px; border-left:3px solid transparent; cursor:pointer; font-family:var(--mono) }
+  li:hover, li.hover { background:var(--hover) }
+  li.pick { background:#403916; border-left-color:var(--pick) }
+  li.off .name { color:#6e6e6e; text-decoration:line-through }
+  li .name { flex:1; overflow:hidden; text-overflow:ellipsis }
+  li button { display:flex; align-items:center; justify-content:center; width:22px; height:22px; padding:0; background:transparent; color:var(--fg); font-size:9px }
+  li button:hover:enabled { background:#505050 }
+  li button:disabled { background:transparent; color:#555 }
+  html[lang=he] :is(header, .empty, .status, h2.rtl, h2 .rtl) { direction:rtl }
+
+  @media (max-width:1000px) {
+    body { overflow:auto }
+    main { display:flex; flex-direction:column; flex:none }
+    .stage { order:-1 }
+    .view { flex:none; height:calc(75vw - 34px) }
+    .code { display:block }
+    .code .scroll { max-height:50vh }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ui-shade" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0.2"/>
+    <feComponentTransfer><feFuncR type="linear" slope="0.38"/><feFuncG type="linear" slope="0.38"/><feFuncB type="linear" slope="0.38"/></feComponentTransfer>
+  </filter>
+</svg>
+<header>
+  <h1 data-t="app"></h1>
+  <span class="files"><bdi id="ui-files"></bdi></span>
+  <label><input type="checkbox" id="ui-dim" checked><span data-t="dim"></span></label>
+  <button id="ui-save" data-t="save" title="Ctrl+S"></button>
+  <button id="ui-render" data-t="render"></button>
+  <button id="ui-undo" data-t="undo" title="Ctrl+Z"></button>
+  <button id="ui-home" data-t="home"></button>
+  <button id="ui-reset" data-t="reset"></button>
+  <button id="ui-download" data-t="download"></button>
+  <button id="ui-lang"></button>
+</header>
+<main>
+  <div class="code">
+    <section class="pane">
+      <h2 id="ui-kavname"></h2>
+      <div class="scroll" id="ui-kav" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true"></div>
+    </section>
+    <section class="pane">
+      <h2><span id="ui-svgname"></span><span class="range" id="ui-range"></span></h2>
+      <div class="scroll" id="ui-src"></div>
+    </section>
+  </div>
+  <section class="pane stage">
+    <div class="view">
+      <div class="frame" id="ui-frame">
+        <div class="box over" id="ui-over"></div>
+        <div class="box sel" id="ui-sel"><span></span></div>
+      </div>
+    </div>
+    <div class="status" id="ui-work" aria-live="polite" hidden></div>
+    <div class="status" id="ui-status" aria-live="polite"></div>
+  </section>
+  <section class="pane">
+    <h2 class="rtl" data-t="layers"></h2>
+    <ul id="ui-layers"></ul>
+  </section>
+</main>
+<script>
+const KAV_TEXT = __KAV__;
+const SVG_TEXT = __SVG__;
+const KAV_NAME = __KAV_NAME__;
+const SVG_NAME = __SVG_NAME__;
+const STUDIO = __STUDIO__;          // what the studio that serves the page knows; null in a page that nobody serves
+const DEMO = __DEMO__;              // drawings a real agent made, for a page with no agents
+
+const $ = id => document.getElementById('ui-' + id);
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const signed = n => (n > 0 ? '+' : '') + n;
+// a dictionary by name, where a part called "constructor" is a part like any other
+const dict = (...from) => Object.assign(Object.create(null), ...from);
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const XHTML_NS = 'http://www.w3.org/1999/xhtml';
+// the .kav text: names, values, comments, brackets and other words
+const WORDS = /(?<s>"""[\s\S]*?"""|"(?:(?!\n[^"\n]*:)[^"\\]|\\.)*"|"[^"\n]*)|(?<c>\/\/.*|\/\*[\s\S]*?\*\/)|(?<n>(?<=^[ \t]*)[^\s"{}:;,\/][^"{}:;,\n]*?(?=[ \t]*[:"{])|[\p{L}_][\p{L}\p{N}_-]*(?=[ \t]*:))|(?<b>[{}])|(?<w>[^\s"{}:;,]+)/gmu;
+// a value that lost its opening quote reads as it did with it
+const LOST_QUOTE = /^([ \t]*[\p{L}_][\p{L}\p{N}_-]*[ \t]*:[ \t]*)(?=[^\s"{}\/][^"\n]*"[ \t]*(?:\/\/.*)?$)/gmu;
+// the page has a studio behind it: it can save, and agents draw. A page from the web or from disk has neither
+const live = !!STUDIO && location.protocol !== 'file:';
+
+/* ---------- the words of the page, in two languages ---------- */
+const TEXTS = {
+  he: {
+    app: 'כוונה תמונה', dim: 'עמעום שאר השכבות', save: 'שמירה', render: 'רינדור מחדש', undo: 'ביטול פעולה',
+    home: 'החזרה למקום', reset: 'איפוס הכל', download: 'הורדת ה-SVG', other: 'English',
+    layers: 'שכבות, הקדמית למעלה', code: 'כאן יופיע הקוד של מה שנבחר.',
+    hint: 'לחיצה על שורה או בתמונה בוחרת, ואפשר לערוך את התיאור. גרירה מזיזה, ואחרי לחיצה בתמונה גם החצים (בפיקסל, Shift: בעשרה).',
+    empty: 'אין עדיין ציור. כותבים מה יש בתמונה, ולוחצים על שמירה.',
+    chosen: name => `נבחרה השכבה ${name}.`, isHidden: 'היא מוסתרת.',
+    moved: by => `הוזזה ${by} פיקסלים מהמקום המקורי.`, atHome: 'היא במקומה המקורי.',
+    show: 'להציג', hide: 'להסתיר', front: 'להביא קדימה', frontOf: name => `להביא קדימה את ${name}`,
+    back: 'לשלוח אחורה', backOf: name => `לשלוח אחורה את ${name}`,
+    greenRow: 'מוצג כאן בלבד, לא נכתב לקובץ. לחיצה ואז Ctrl+C מעתיקה את השורה',
+    asDrawn: 'הטקסט לא השתנה מאז הציור', noChange: 'השינוי בטקסט לא משנה כלום בציור.',
+    damaged: (file, saves) => `הקובץ ${file} פגום: זה מה שאפשר היה לקרוא ממנו.` + (saves ? ' השמירה הראשונה שומרת את הקובץ הישן בתיקייה <bdi dir="ltr">.kavana</bdi> שליד הציור.' : ''),
+    same: name => `${name}: הסוכן לא מצא מה לשנות.`,
+    tidied: name => `${name}: התשובה חזרה בצורה לא צפויה, והסטודיו סידר אותה.`,
+    failed: (name, isNew, why) => `${name} ${isNew ? 'לא צויר.' : 'לא צויר מחדש, והציור הקודם נשאר.'} אפשר ללחוץ שוב. הסיבה: ${why}`,
+    planFailed: why => `מה שהשתנה מחוץ לחלקים לא נקרא. אפשר ללחוץ שוב. הסיבה: ${why}`,
+    noDrawing: 'אין ציור בתשובה', onlyOthers: 'בתשובה יש רק חלקים אחרים',
+    reading: 'הסוכנים קוראים מה השתנה בטקסט', drawing: 'הסוכנים מציירים מחדש', redrawn: 'צויר מחדש', added: 'נוסף', removed: 'הוסר',
+    textSaved: 'הטקסט נשמר. התמונה תישמר כשהציור יהיה מוכן.',
+    saved: (files, folder) => `נשמר: ${files}` + (folder ? `, בתיקייה ${folder}` : ''),
+    kept: file => `הקובץ השתנה בינתיים מחוץ לסטודיו. הגרסה ההיא נשמרה בצד: ${file}`,
+    notSaved: why => `השמירה לא הצליחה, והכול עדיין כאן. אפשר ללחוץ שוב. הסיבה: ${why}`,
+    gone: 'הסטודיו לא עונה, כנראה הוא נסגר. הטקסט והתמונה עדיין כאן: אפשר להעתיק ולהוריד אותם, ולפתוח את הסטודיו שוב.',
+    noAgents: 'בדף הזה אין סוכנים. הוא מראה שינוי אחד שסוכן אמיתי כבר צייר: לכתוב four במקום two בשורה של trees. כדי לצייר באמת מתקינים את ה-plugin של Kavana וכותבים ב-Claude Code: Kavana image.',
+    played: 'הציור הזה נעשה קודם בידי סוכן אמיתי, וכאן הוא רק מוצג שוב.',
+    nothingWritten: 'בדף הזה לא נכתב כלום. בסטודיו שעל המחשב השמירה כותבת את שני הקבצים.',
+  },
+  en: {
+    app: 'Kavana Image', dim: 'Dim the other layers', save: 'Save', render: 'Redraw', undo: 'Undo',
+    home: 'Back in place', reset: 'Reset all', download: 'Download the SVG', other: 'עברית',
+    layers: 'Layers, the front one on top', code: 'The code of what you choose shows here.',
+    hint: 'Click a line or the picture to choose it, and edit the words. Drag to move, or use the arrows (1 px, Shift: 10).',
+    empty: 'There is no drawing yet. Write what is in the picture, and press Save.',
+    chosen: name => `The layer ${name} is chosen.`, isHidden: 'It is hidden.',
+    moved: by => `It was moved ${by} pixels from where it was.`, atHome: 'It is in its place.',
+    show: 'Show', hide: 'Hide', front: 'Bring forward', frontOf: name => `Bring ${name} forward`,
+    back: 'Send back', backOf: name => `Send ${name} back`,
+    greenRow: 'Shown here only, not written to the file. Click it and press Ctrl+C to copy the line',
+    asDrawn: 'The text has not changed since the drawing', noChange: 'The change in the text changes nothing in the drawing.',
+    damaged: (file, saves) => `${file} is damaged: this is what could be read of it.` + (saves ? ' The first save keeps the old file in .kavana.' : ''),
+    same: name => `${name}: the agent found nothing to change.`,
+    tidied: name => `${name}: the answer came back in an unexpected form, and the studio tidied it up.`,
+    failed: (name, isNew, why) => `${name} ${isNew ? 'was not drawn.' : 'was not redrawn, and the earlier drawing stays.'} You can press again. The reason: ${why}`,
+    planFailed: why => `What changed outside the parts was not read. You can press again. The reason: ${why}`,
+    noDrawing: 'there is no drawing in the answer', onlyOthers: 'the answer holds only other parts',
+    reading: 'The agents are reading what changed in the text', drawing: 'The agents are drawing',
+    redrawn: 'Redrawn', added: 'Added', removed: 'Removed',
+    textSaved: 'The text is saved. The picture is saved when its drawing is ready.',
+    saved: (files, folder) => `Saved: ${files}` + (folder ? `, in the folder ${folder}` : ''),
+    kept: file => `The file changed outside the studio meanwhile. That version was kept: ${file}`,
+    notSaved: why => `It was not saved, and everything is still here. You can press again. The reason: ${why}`,
+    gone: 'The studio does not answer, it was probably closed. The text and the picture are still here: copy and download them, and open the studio again.',
+    noAgents: 'This page has no agents. It shows one change that a real agent drew earlier: write four instead of two in the line of trees. To draw for real, install the Kavana plugin and write Kavana image in Claude Code.',
+    played: 'A real agent made this drawing earlier, and here it is only shown again.',
+    nothingWritten: 'This page writes nothing. In the studio on your computer, saving writes both files.',
+  },
+};
+const asked = new URLSearchParams(location.search).get('lang');
+let lang = Object.hasOwn(TEXTS, asked) ? asked : (navigator.languages ?? []).some(l => /^(he|iw)\b/i.test(l)) ? 'he' : 'en';
+let T = TEXTS[lang];
+
+/* ---------- reading the picture ---------- */
+const LOOSE = /^(title|desc|metadata|defs|style|namedview)$/;     // what draws nothing by itself
+// Inkscape and others keep elements of their own beside the drawing (sodipodi:namedview, rdf:RDF): they are not of
+// SVG, so they draw nothing and are never a part
+const paints = e => e.namespaceURI === SVG_NS && !LOOSE.test(e.localName);
+const isG = e => e.namespaceURI === SVG_NS && e.localName === 'g';
+// A group around the parts is opened: its children take its place, each inside a copy of the group's own attributes.
+// A picture that needs none of this stays letter for letter as it is
+function unwrapped(text) {
+  const read = t => {
+    const d = new DOMParser().parseFromString(t, 'image/svg+xml'), e = d.documentElement;
+    return d.getElementsByTagName('parsererror').length || e.localName !== 'svg' || e.namespaceURI !== SVG_NS ? null : e;
+  };
+  const code = el => new XMLSerializer().serializeToString(el);
+  let root = read(text), asIs = !!root;
+  if (!root) {                                               // not clean SVG: as a browser reads it, else an empty picture
+    const html = new DOMParser().parseFromString(text, 'text/html').querySelector('svg');
+    root = (html && read(code(html))) || read(`<svg xmlns="${SVG_NS}"></svg>`);
+  }
+  const box = (root.getAttribute('viewBox') ?? '').trim().split(/[\s,]+/).map(Number);
+  if (!(box.length === 4 && box.every(Number.isFinite) && box[2] > 0 && box[3] > 0)) {
+    const size = (a, other) => { const v = root.getAttribute(a) ?? '', n = parseFloat(v); return n > 0 && !v.includes('%') ? n : other; };
+    root.setAttribute('viewBox', `0 0 ${size('width', 1200)} ${size('height', 900)}`);
+    asIs = false;
+  }
+  const drawnIn = e => [...e.children].filter(paints);
+  const said = new Set([...KAV_TEXT.replace(LOST_QUOTE, '$1"').matchAll(WORDS)].map(m => m.groups.n).filter(n => n && !/^(look|does|place)$/.test(n)));
+  const holds = e => isG(e) && [...e.querySelectorAll('g[id]')].some(g => said.has(g.id));
+  const open = [];
+  // a part that holds another part stays whole; a named group is opened only when it is nothing but parts
+  (function find(e) {
+    for (const g of e.children) {
+      if (holds(g) && (!said.has(g.id) || drawnIn(g).every(c => holds(c) || isG(c) && said.has(c.id)))) { open.push(g); find(g); }
+    }
+  })(root);
+  if (!open.length && !drawnIn(root).some(e => isG(e) && said.has(e.id))) {   // names that are not in the description
+    const way = [];
+    for (let e = root; ;) {
+      const inner = drawnIn(e);
+      if (inner.filter(c => isG(c) && c.id && !(e.id && c.id.startsWith(e.id + '-'))).length > 1) { open.push(...way); break; }
+      if (inner.length !== 1 || !isG(inner[0])) break;
+      way.push(e = inner[0]);
+    }
+  }
+  for (const g of open.reverse()) {                          // the inner ones first
+    const own = [...g.attributes].filter(a => a.name !== 'id');
+    for (const child of [...g.childNodes]) {
+      if (child.nodeType !== 1 || !own.length || !paints(child)) { g.before(child); continue; }
+      const wrap = root.ownerDocument.createElementNS(SVG_NS, 'g');
+      if (isG(child) && child.id) { wrap.setAttribute('id', child.id); child.removeAttribute('id'); }
+      for (const a of own) wrap.setAttributeNS(a.namespaceURI, a.name, a.value);
+      wrap.append(child);
+      g.before(wrap);
+    }
+    g.remove();
+  }
+  return asIs && !open.length ? text : tidy(code(root));
+}
+
+// nothing that runs, whatever a downloaded picture holds: scripts, HTML brought along, event handlers, script links
+const runsCode = el => /^(script|foreignobject)$/i.test(el.localName) || el.namespaceURI === XHTML_NS;
+const codeIn = a => /^on/i.test(a.localName) || /javascript:/i.test(a.value.replace(/[\u0000- ]/g, ''));
+// what goes on the screen is cleaned of it, before it is part of the page; the file keeps it
+function harmless(root) {
+  for (const el of [root, ...root.querySelectorAll('*')]) {
+    if (el !== root && runsCode(el)) el.remove();
+    else for (const a of [...el.attributes]) if (codeIn(a)) el.removeAttributeNode(a);
+  }
+  return root;
+}
+
+/* ---------- the picture: every top-level <g id> is a layer ---------- */
+const PICTURE = unwrapped(SVG_TEXT);
+// a file that is not whole XML, a truncated one say, opens with what could be read, and the page says so
+let damaged = !!SVG_TEXT.trim() && !!new DOMParser().parseFromString(SVG_TEXT, 'image/svg+xml').getElementsByTagName('parsererror').length;
+const frame = $('frame');
+const svg = document.importNode(harmless(new DOMParser().parseFromString(PICTURE, 'image/svg+xml').documentElement), true);
+frame.prepend(svg);
+const view = svg.viewBox.baseVal;
+frame.parentElement.style.setProperty('--ratio', view.width / view.height);
+
+let layers = dict();
+let original = [];
+// the group of a layer on the screen, and what it came with
+function link(name, el) {
+  el.dataset.layer = name;
+  Object.assign(layers[name], { el, base: el.getAttribute('transform') || '', own: { opacity: el.style.opacity, filter: el.style.filter } });
+  // the mood is light over the whole picture: clicks go through it to what is under it
+  if (name === 'mood') el.style.pointerEvents = 'none';
+}
+for (const el of [...svg.children].filter(e => isG(e) && e.id)) {
+  if (Object.hasOwn(layers, el.id)) continue;      // a name used twice: only the first group is the part
+  original.push(el.id);
+  layers[el.id] = { dx: 0, dy: 0, hidden: false, raised: false };
+  link(el.id, el);
+}
+
+const order = () => [...svg.children].map(e => e.dataset?.layer).filter(Boolean);   // a foreign element has no dataset
+
+function setOrder(names) {
+  const slots = order().map(n => {
+    const mark = document.createTextNode('');
+    layers[n].el.replaceWith(mark);
+    return mark;
+  });
+  names.forEach((n, i) => slots[i].replaceWith(layers[n].el));
+}
+
+function apply(name) {
+  const L = layers[name];
+  const t = ((L.dx || L.dy ? `translate(${L.dx} ${L.dy}) ` : '') + L.base).trim();
+  if (t) L.el.setAttribute('transform', t); else L.el.removeAttribute('transform');
+  if (L.hidden) L.el.setAttribute('visibility', 'hidden'); else L.el.removeAttribute('visibility');
+}
+
+function boxOf(name) {
+  const el = layers[name].el;
+  const b = el.getBBox();
+  const m = svg.getScreenCTM().inverse().multiply(el.getScreenCTM());
+  const pts = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]]
+    .map(([x, y]) => new DOMPoint(x, y).matrixTransform(m));
+  const clamp = (v, max) => Math.min(Math.max(v, 0), max);
+  return {
+    x0: clamp(Math.min(...pts.map(p => p.x)), view.width), x1: clamp(Math.max(...pts.map(p => p.x)), view.width),
+    y0: clamp(Math.min(...pts.map(p => p.y)), view.height), y1: clamp(Math.max(...pts.map(p => p.y)), view.height),
+  };
+}
+
+/* ---------- the .kav text: which lines and which words belong to which layer ---------- */
+// `names` are the parts the studio knows: the layers of the picture
+function parseKav(text, names = layers) {
+  const lines = text.split('\n'), read = text.replace(LOST_QUOTE, '$1"');
+  const startsOf = all => { let at = 0; return all.map(l => { const start = at; at += l.length + 1; return start; }); };
+  const starts = startsOf(lines), readStarts = startsOf(read.split('\n'));
+  const lineOf = p => readStarts.findLastIndex(s => s <= p);
+  const indentOf = i => lines[i].match(/^\s*/)[0].length;
+  const layerOf = lines.map(() => null), noteAt = dict(), desc = dict(), rest = [];
+  let item = null;
+  for (const m of read.matchAll(WORDS)) {
+    const { s, c, n, b, w } = m.groups;
+    if (c) continue;
+    const from = lineOf(m.index), to = lineOf(m.index + m[0].length);
+    const word = s ? s.replace(/^"+|"+$/g, '').replace(/\s+/g, ' ').trim() : n ? n + ':' : w;
+    // a part ends at the next name or the next line, unless that line is indented under it (its bracket is missing)
+    if (item && !item.depth && (b === '}' || ((n || (item.full && from > item.to)) && indentOf(from) <= item.level))) item = null;
+    if (n && Object.hasOwn(names, n)) {      // a known name always starts its own part, also when a bracket is missing
+      item = { name: n, from, depth: 0, full: false, level: indentOf(from), indent: lines[from].match(/^\s*/)[0] + '    ' };
+      desc[n] ??= ''; rest.push('\0' + n);
+    } else if (!item) { if (!b) rest.push(word); continue; }
+    else { item.full = true; if (b) item.depth += b === '{' ? 1 : -1; else desc[item.name] = `${desc[item.name]} ${word}`.trim(); }
+    item.to = to;
+    for (let i = item.from; i <= to; i++) layerOf[i] ??= item.name;
+    const closed = b === '}' && !item.depth;
+    noteAt[item.name] = { after: closed && from > item.from ? from - 1 : to, indent: item.indent };
+    if (closed) item = null;
+  }
+  return { lines, starts, layerOf, noteAt, desc, rest };
+}
+
+/* ---------- the .svg file as text: one block of lines for every layer ---------- */
+function splitSvg(text) {
+  const pre = [], blocks = dict();
+  let buf = [], cur = null, depth = 0;
+  for (const line of text.split('\n')) {
+    const bare = line.replace(/<!--.*?-->/g, '');
+    if (!cur) {
+      const id = bare.match(/^\s*<g\b[^>]*?\sid="([^"]+)"/)?.[1];
+      if (id && layers[id] && !blocks[id]) { cur = id; blocks[id] = []; pre.push(buf); buf = []; }
+    }
+    (cur ? blocks[cur] : buf).push(line);
+    if (cur) {
+      for (const tag of bare.match(/<g\b[^>]*>|<\/g>/g) || []) depth += tag === '</g>' ? -1 : tag.endsWith('/>') ? 0 : 1;
+      if (depth <= 0) { cur = null; depth = 0; }
+    }
+  }
+  return { pre, blocks, post: buf };
+}
+// every layer has its block, and the first line of a block holds the whole opening tag of its group. In a picture with
+// no layer yet, the first one goes in before the line of </svg>, so that line has nothing else
+const wellSplit = split => split.pre.length === order().length && (order().length ? order().every(n =>
+  /^\s*<g\b[^<>]*[^<>\/]>/.test(split.blocks[n]?.[0] ?? '') && !/\stransform='/.test(split.blocks[n][0]))
+  : split.post.some(l => /^\s*<\/svg>\s*$/.test(l)));
+// the same picture, written with every top element on lines of its own
+function tidy(text) {
+  const root = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+  const code = node => new XMLSerializer().serializeToString(node);
+  const out = [code(root.cloneNode(false)).replace(/\s*\/>$/, '>')];
+  for (const node of root.childNodes) {
+    if (node.nodeType === 3 && !node.data.trim() || node.nodeType === 8 && node.data.includes('<')) continue;
+    if (node.localName === 'g') {
+      for (const a of node.attributes) a.value = a.value.replace(/\s+/g, ' ');
+      node.prepend('\n');
+      node.append('\n  ');
+    }
+    out.push(...('  ' + code(node).replace(` xmlns="${SVG_NS}"`, '')).split('\n'));
+  }
+  return [...out, '</svg>', ''].join('\n');
+}
+let source = splitSvg(PICTURE);
+if (!wellSplit(source)) source = splitSvg(tidy(PICTURE));
+// a part that the file hides was hidden by the person: it stays so, and the eye brings it back
+for (const n of order()) {
+  const line = source.blocks[n][0], shown = line.replace(/<g\b[^>]*>/, tag => tag.replace(/\svisibility\s*=\s*(["'])hidden\1/, ''));
+  if (shown !== line) { layers[n].hidden = true; source.blocks[n][0] = shown; }
+}
+
+function openingLine(name, shown) {
+  const L = layers[name];
+  return source.blocks[name][0].replace(/<g\b[^>]*>/, tag => {
+    if (L.dx || L.dy) {
+      const move = `translate(${L.dx} ${L.dy})`;
+      tag = /\stransform="/.test(tag)
+        ? tag.replace(/(\stransform=")/, `$1${move} `)
+        : tag.replace(/>$/, ` transform="${move}">`);
+    }
+    return L.hidden && !shown ? tag.replace(/>$/, ' visibility="hidden">') : tag;
+  });
+}
+
+// the file as it would be saved now, and the line numbers of every layer in it (`shown`: a layer to show even if hidden)
+function currentSvg(shown) {
+  const lines = [], where = {};
+  order().forEach((name, i) => {
+    lines.push(...source.pre[i]);
+    const first = lines.length + 1;
+    lines.push(openingLine(name, name === shown), ...source.blocks[name].slice(1));
+    where[name] = [first, lines.length];
+  });
+  lines.push(...source.post);
+  return { lines, where, text: lines.join('\n') };
+}
+
+/* ---------- drawing the interface ---------- */
+let selected = null, hovered = null, drag = null;
+const history = [];
+const kavEl = $('kav');
+
+const clean = t => t.replace(/\n$/, ''), END = KAV_TEXT.endsWith('\n') ? '\n' : '';
+let text = clean(KAV_TEXT);      // the description as it is now: the truth, the rows only show it
+let kav = parseKav(text);
+// what the drawing was made from: the words of every part, and `text`, the last text whose words outside the parts
+// are settled. `drawn` is the text the drawing is known to show, word for word. The studio keeps it with the files, so
+// a saved change that was not drawn yet comes back as not drawn
+const made = STUDIO?.made;
+let base = made ? { text: clean(made.text), words: dict(made.words ?? parseKav(clean(made.text)).desc), drawn: clean(made.drawn) }
+  : { text, words: dict(kav.desc), drawn: text };
+let typing = null, composing = false, edited = false, rowsHtml = '';
+
+// drawing again
+const runs = new Map();          // part -> the drawing of it that is under way
+let plan = null;                 // the reading of what changed outside the parts, while it is under way
+let lastSent = base.drawn;       // the text of the last click
+let done = { drawn: [], added: [], removed: [] }, told = [], workHtml = '';
+
+// saving
+let disk = STUDIO?.from ?? {};   // the two files as this page knows them: what they held, as the studio sums it up
+let onFile = { kav: disk.kav ? text : null, svg: disk.svg && !damaged ? currentSvg().text : null };   // and what was written there
+const isSaved = () => !live || text === onFile.kav && currentSvg().text === onFile.svg;
+// keeping: the text that was saved while its drawing is on the way; savedNow: the last click ended with both written
+let keeping = null, writing = false, again = false, savedNow = false;
+// the write on its way: a drawing renders its picture only after it is answered, or the answer would wait for that
+let answered = null;
+
+const KAV_COLORS = /(?<s>"(?:[^"\\]|\\.)*")|(?<k>\bimage\b)|(?<p>[\p{L}_][\p{L}\p{N}_]*(?=\s*:))/gu;
+const SVG_COLORS = /(?<c><!--.*?-->)|(?<s>"[^"]*")|(?<k><\/?[\w:-]+|\/?>)|(?<p>[\w:-]+(?==))/g;
+
+function paint(line, rules) {
+  let out = '', last = 0;
+  for (const m of line.matchAll(rules)) {
+    const kind = Object.keys(m.groups).find(k => m.groups[k] !== undefined);
+    out += esc(line.slice(last, m.index)) + `<span class="${kind}">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(line.slice(last));
+}
+
+// the agent line that records what was done by hand (shown here, not written to the .kav file)
+function agentNote(name) {
+  const L = layers[name];
+  if (!(L.dx || L.dy || L.raised)) return '';
+  const b = boxOf(name);
+  const o = order(), i = o.indexOf(name);
+  const place = `x ${Math.round((b.x0 + b.x1) / 2)}, y ${Math.round((b.y0 + b.y1) / 2)}`;
+  const depth = !L.raised ? '' : i > 0 ? `in front of ${o[i - 1]}` : 'behind everything';
+  const said = L.dx || L.dy
+    ? `A person moved this by hand to ${place}${depth ? ', ' + depth : ''}.`
+    : `A person put this ${depth} by hand.`;
+  return `agent: "${said}"`;
+}
+
+// `at`: where to put the selection, as [anchor, focus] places in the text
+function renderKav(at) {
+  let html = '';
+  kav.lines.forEach((line, i) => {
+    const name = kav.layerOf[i];
+    html += `<div class="ln" data-no="${i + 1}"${name ? ` data-layer="${esc(name)}"` : ''}>${line ? paint(line, KAV_COLORS) : '<br>'}</div>`;
+    for (const [layer, spot] of Object.entries(kav.noteAt)) {
+      const note = spot.after === i && agentNote(layer);
+      if (note) html += `<div class="ln added" data-no="+" data-layer="${esc(layer)}" contenteditable="false" title="${esc(T.greenRow)}">${spot.indent}${paint(note, KAV_COLORS)}</div>`;
+    }
+  });
+  if (!composing) {                  // while an input method is composing, the rows are its own
+    if (html !== rowsHtml) {
+      const keep = at ?? (document.activeElement === kavEl ? selectionOffsets() : null), top = kavEl.scrollTop;
+      kavEl.innerHTML = rowsHtml = html;
+      kavEl.scrollTop = top;
+      if (keep) setSelection(keep);
+    } else if (at) setSelection(at);
+  }
+  mark();
+}
+
+function mark() {
+  for (const el of document.querySelectorAll('#ui-kav .ln, #ui-layers li')) {
+    el.classList.toggle('pick', !!selected && el.dataset.layer === selected);
+    el.classList.toggle('hover', !!hovered && el.dataset.layer === hovered);
+  }
+}
+
+function renderSource() {
+  $('svgname').textContent = SVG_NAME;
+  if (!selected) {
+    $('range').textContent = '';
+    $('src').innerHTML = `<p class="empty">${T.code}</p>`;
+    return;
+  }
+  const { lines, where } = currentSvg();
+  const [a, b] = where[selected];
+  $('range').textContent = `lines ${a}–${b}`;
+  $('src').innerHTML = lines.slice(a - 1, b)
+    .map((line, i) => `<div class="ln"><span class="no">${a + i}</span><span class="tx">${paint(line, SVG_COLORS)}</span></div>`)
+    .join('');
+  $('src').scrollTo(0, 0);
+}
+
+const EYE = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8s2.5-4.5 7-4.5S15 8 15 8s-2.5 4.5-7 4.5S1 8 1 8Z"/><circle cx="8" cy="8" r="2"/></svg>';
+const EYE_OFF = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8s2.5-4.5 7-4.5S15 8 15 8s-2.5 4.5-7 4.5S1 8 1 8Z"/><path d="M2 14 14 2"/></svg>';
+
+function renderLayers() {
+  const o = order();
+  $('layers').innerHTML = [...o].reverse().map(n => {
+    const L = layers[n], name = esc(n), eye = L.hidden ? T.show : T.hide;
+    return `<li data-layer="${name}"${L.hidden ? ' class="off"' : ''} tabindex="0">
+      <button data-act="eye" aria-label="${eye} ${name}" title="${eye}">${L.hidden ? EYE_OFF : EYE}</button>
+      <span class="name">${name}</span>
+      <button data-act="up" title="${T.front}" aria-label="${esc(T.frontOf(n))}"${o.indexOf(n) === o.length - 1 ? ' disabled' : ''}>▲</button>
+      <button data-act="down" title="${T.back}" aria-label="${esc(T.backOf(n))}"${o.indexOf(n) === 0 ? ' disabled' : ''}>▼</button>
+    </li>`;
+  }).join('');
+  mark();
+}
+
+function place(box, name, label) {
+  if (!name || layers[name].hidden) { box.style.display = 'none'; return; }
+  const b = boxOf(name);
+  Object.assign(box.style, {
+    display: 'block',
+    left: 100 * b.x0 / view.width + '%', top: 100 * b.y0 / view.height + '%',
+    width: 100 * (b.x1 - b.x0) / view.width + '%', height: 100 * (b.y1 - b.y0) / view.height + '%',
+  });
+  if (label) { box.firstElementChild.textContent = name; box.classList.toggle('inside', b.y0 < 30); }
+}
+
+function renderPicture() {
+  place($('sel'), selected, true);
+  place($('over'), drag || hovered === selected ? null : hovered);
+  const dim = $('dim').checked && selected && selected !== 'mood' && !drag?.moved;
+  for (const [n, L] of Object.entries(layers)) {
+    const out = dim && n !== selected;
+    // the light of the mood is faded, everything else is darkened
+    L.el.style.opacity = out && n === 'mood' ? '.2' : L.own.opacity;
+    L.el.style.filter = out && n !== 'mood' ? 'url(#ui-shade)' : L.own.filter;
+  }
+}
+
+function renderStatus() {
+  if (!selected) {
+    // a new picture: nothing drawn, and nothing on the way
+    const bare = !plan && !runs.size && ![...svg.children].some(paints);
+    $('status').textContent = bare ? T.empty : T.hint;
+  } else {
+    const L = layers[selected];
+    $('status').innerHTML = `${T.chosen(bdi(selected))} ` + (L.hidden ? T.isHidden
+      : L.dx || L.dy ? T.moved(`<bdi dir="ltr">x ${signed(L.dx)}, y ${signed(L.dy)}</bdi>`)
+      : T.atHome);
+  }
+  const L = selected && layers[selected];
+  $('undo').disabled = !history.length;
+  $('home').disabled = !L || !(L.dx || L.dy || L.hidden);
+  const grey = isDrawn();
+  $('render').disabled = grey;
+  $('render').title = grey ? T.asDrawn : '';
+  $('save').disabled = grey && isSaved();
+}
+
+function refresh(at) { renderPicture(); renderKav(at); renderSource(); renderLayers(); renderStatus(); renderWork(); }
+
+function select(name, from) {
+  selected = name;
+  refresh();
+  if (from !== 'kav') document.querySelector('#ui-kav .ln.pick')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+function hover(name) {
+  if (name === hovered) return;
+  hovered = name;
+  renderPicture();
+  mark();
+}
+
+/* ---------- one history for moves, text and drawings ---------- */
+const copyLayers = from => dict(Object.fromEntries(Object.entries(from).map(([n, L]) => [n, { ...L }])));
+// text, base, source and original are never changed in place, so a step only holds on to them
+const snapshot = caret => ({ text, base, source, original, order: order(), layers: copyLayers(layers), caret });
+
+function restore(saved) {
+  const redraw = saved.source !== source;
+  const at = saved.text !== text && saved.caret != null && document.activeElement === kavEl ? [saved.caret, saved.caret] : undefined;
+  ({ text, base, original } = saved);
+  if (redraw) {
+    source = saved.source;
+    layers = copyLayers(saved.layers);
+    rebuild(saved.order);
+  } else {
+    setOrder(saved.order);
+    for (const [n, { dx, dy, hidden, raised }] of Object.entries(saved.layers)) { Object.assign(layers[n], { dx, dy, hidden, raised }); apply(n); }
+  }
+  typing = null;
+  edited = true;                     // an undo can leave no step behind and still differ from the files
+  layersChanged();
+  refresh(at);
+  if (at) scrollRow(at[1]);
+}
+const undo = () => { if (history.length) restore(history.pop()); };
+
+function change(fn) {
+  history.push(snapshot());
+  typing = null;
+  fn();
+  Object.keys(layers).forEach(apply);
+  refresh();
+}
+
+// the picture on the screen is made again from `source`; every layer keeps what was done to it by hand
+function rebuild(names) {
+  const lines = [];
+  names.forEach((n, i) => lines.push(...source.pre[i], ...source.blocks[n]));
+  lines.push(...source.post);
+  const doc = new DOMParser().parseFromString(lines.join('\n'), 'image/svg+xml');
+  const broken = doc.getElementsByTagName('parsererror')[0];
+  if (broken) throw new Error(broken.textContent);
+  const fresh = document.importNode(harmless(doc.documentElement), true);
+  // the first group of a name is the part, as at the start
+  const groups = new Map([...fresh.children].filter(e => isG(e) && e.id).reverse().map(e => [e.id, e]));
+  svg.replaceChildren(...fresh.childNodes);
+  for (const n of names) { link(n, groups.get(n)); apply(n); }
+}
+
+// what hangs on the set of layers, after a drawing came or went
+function layersChanged() {
+  kav = parseKav(text);
+  if (selected && !Object.hasOwn(layers, selected)) selected = null;
+  if (hovered && !Object.hasOwn(layers, hovered)) hovered = null;
+  if (drag && !Object.hasOwn(layers, drag.name)) drop();
+}
+
+/* ---------- mouse on the picture ---------- */
+const toPicture = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+const layerAt = e => e.target.closest('g[data-layer]')?.dataset.layer || null;
+// what waits for the mouse to let go
+const waiting = [];
+const still = () => new Promise(go => drag ? waiting.push(go) : go());
+
+svg.addEventListener('pointerdown', e => {
+  kavEl.blur();                      // the arrows move the item again
+  if (e.button !== 0) return;
+  const name = layerAt(e);
+  e.preventDefault();
+  if (name !== selected) select(name);
+  if (!name) return;
+  const L = layers[name];
+  drag = { name, from: toPicture(e), x: e.clientX, y: e.clientY, dx: L.dx, dy: L.dy, before: snapshot(), moved: false };
+  svg.setPointerCapture(e.pointerId);
+});
+
+svg.addEventListener('pointermove', e => {
+  if (!drag) { hover(layerAt(e)); return; }
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return;
+  drag.moved = true;
+  svg.classList.add('dragging');
+  const p = toPicture(e), L = layers[drag.name];
+  L.dx = Math.round(drag.dx + p.x - drag.from.x);
+  L.dy = Math.round(drag.dy + p.y - drag.from.y);
+  apply(drag.name);
+  renderPicture();
+  renderStatus();
+  const first = document.querySelector('#ui-src .ln .tx');
+  if (first) first.innerHTML = paint(openingLine(drag.name), SVG_COLORS);
+});
+
+function drop() {
+  if (!drag) return;
+  const moved = drag.moved && Object.hasOwn(layers, drag.name);
+  if (moved) { history.push(drag.before); typing = null; }
+  drag = null;
+  svg.classList.remove('dragging');
+  if (moved) refresh(); else renderPicture();
+  waiting.splice(0).forEach(go => go());
+}
+svg.addEventListener('pointerup', drop);
+svg.addEventListener('pointercancel', drop);
+svg.addEventListener('lostpointercapture', drop);    // answers wait for the drag to end, so it has to end
+svg.addEventListener('pointerleave', () => { if (!drag) hover(null); });
+
+/* ---------- the text: the browser shows the caret, every change goes into `text` ---------- */
+const lineAt = offset => kav.starts.findLastIndex(s => s <= offset);
+const rowAt = offset => kavEl.querySelector(`.ln[data-no="${lineAt(offset) + 1}"]`);
+const scrollRow = offset => rowAt(offset)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+const lineStart = offset => offset ? text.lastIndexOf('\n', offset - 1) + 1 : 0;
+
+// a place in the rows, as a place in the text
+function offsetAt(node, off) {
+  let row = node, column = 0;
+  if (node === kavEl) {
+    row = kavEl.children[off];                         // between rows: the start of the next line
+    if (!row) return text.length;
+  } else {
+    while (row.parentNode !== kavEl) row = row.parentNode;
+    const range = document.createRange();
+    range.setStart(row, 0);
+    range.setEnd(node, off);
+    column = range.toString().length;
+  }
+  let start = 0;
+  for (const other of kavEl.children) {
+    if (other === row) break;
+    if (!other.classList.contains('added')) start += other.textContent.length + 1;
+  }
+  if (row.classList?.contains('added')) return Math.max(0, start - 1);      // in a green row: the end of the line above
+  return start + Math.min(column, row.textContent.length);
+}
+
+// the other way: the node and offset of a place in the text
+function pointAt(offset) {
+  const row = rowAt(offset);
+  let left = offset - kav.starts[lineAt(offset)];
+  const walk = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+  for (let node; (node = walk.nextNode()); left -= node.length) if (left <= node.length) return [node, left];
+  return [row, 0];
+}
+
+function selectionOffsets() {
+  const s = getSelection();
+  if (!s.anchorNode || !kavEl.contains(s.anchorNode) || !kavEl.contains(s.focusNode)) return null;
+  return [offsetAt(s.anchorNode, s.anchorOffset), offsetAt(s.focusNode, s.focusOffset)];
+}
+function setSelection([anchor, focus]) {
+  if (document.activeElement === kavEl) getSelection().setBaseAndExtent(...pointAt(anchor), ...pointAt(focus));
+}
+
+// one change: `from`-`to` becomes `ins`; `sel` is what was selected before it. Typing is one undo step until a
+// pause of a second, a new line or a jump of the caret; a paste or a cut is a step of its own
+function write(from, to, ins, sel, typed = true) {
+  if (from === to && !ins) return;
+  const line = ins.includes('\n') || text.slice(from, to).includes('\n');
+  const goesOn = typed && !line && typing && sel[0] === sel[1] && sel[1] === typing.caret && Date.now() - typing.at < 1000;
+  if (!goesOn) history.push(snapshot(sel[1]));
+  text = text.slice(0, from) + ins + text.slice(to);
+  const caret = from + ins.length;
+  typing = typed && !line ? { caret, at: Date.now() } : null;
+  textChanged([caret, caret]);
+}
+
+function textChanged(at) {
+  edited = true;
+  kav = parseKav(text);
+  renderKav(at);
+  scrollRow(at[1]);
+  renderStatus();
+  renderWork();
+}
+
+const WORD_PARTS = new Intl.Segmenter(undefined, { granularity: 'word' });
+const LETTERS = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+// what a delete key removes when nothing is selected
+function reach(type, at) {
+  const start = lineStart(at), newline = text.indexOf('\n', at), end = newline < 0 ? text.length : newline;
+  const line = text.slice(start, end), column = at - start;
+  if (type.endsWith('Backward')) {
+    if (!column) return [Math.max(0, at - 1), at];
+    if (type.includes('Line')) return [start, at];
+    if (!type.includes('Word')) return [start + LETTERS.segment(line).containing(column - 1).index, at];
+    const i = line.slice(0, column).trimEnd().length;
+    return [start + (i ? WORD_PARTS.segment(line).containing(i - 1).index : 0), at];
+  }
+  if (type.endsWith('Forward')) {
+    if (column === line.length) return [at, Math.min(text.length, at + 1)];
+    if (type.includes('Line')) return [at, end];
+    const word = type.includes('Word'), i = word ? line.length - line.slice(column).trimStart().length : column;
+    const found = (word ? WORD_PARTS : LETTERS).segment(line).containing(i);
+    return [at, found ? start + found.index + found.segment.length : end];
+  }
+  return type === 'deleteEntireSoftLine' ? [start, end] : [at, at];
+}
+
+kavEl.addEventListener('beforeinput', e => {
+  const type = e.inputType;
+  if (e.isComposing || type === 'insertCompositionText') return;      // cannot be cancelled: it is read back when it ends
+  e.preventDefault();
+  if (type === 'historyUndo') return undo();
+  const sel = selectionOffsets();
+  if (!sel) return;
+  let from = Math.min(...sel), to = Math.max(...sel);
+  if (/^insert(Text|ReplacementText|FromYank|Transpose)$/.test(type)) {
+    const range = type === 'insertReplacementText' && e.getTargetRanges()[0];
+    if (range) { from = offsetAt(range.startContainer, range.startOffset); to = offsetAt(range.endContainer, range.endOffset); }
+    const data = e.data ?? e.dataTransfer?.getData('text/plain');
+    if (data) write(from, to, data.replace(/\r\n?/g, '\n'), sel);
+  } else if (type === 'insertParagraph' || type === 'insertLineBreak') {
+    write(from, to, '\n' + text.slice(lineStart(from), from).match(/^[ \t]*/)[0], sel);
+  } else if (type.startsWith('delete')) {
+    if (from === to) [from, to] = reach(type, from);
+    write(from, to, '', sel);
+  }
+});
+
+kavEl.addEventListener('paste', e => {
+  e.preventDefault();
+  const sel = selectionOffsets(), data = e.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n');
+  if (sel && data) write(Math.min(...sel), Math.max(...sel), data, sel, false);
+});
+for (const kind of ['copy', 'cut']) kavEl.addEventListener(kind, e => {
+  const sel = selectionOffsets();
+  if (!sel || sel[0] === sel[1]) {                   // nothing of the text is selected
+    // right after a click on a green line, a copy takes that line
+    const row = kind === 'copy' && leftAt !== null && selected && kavEl.querySelector(`.added[data-layer="${CSS.escape(selected)}"]`);
+    if (row) { e.preventDefault(); e.clipboardData.setData('text/plain', row.textContent.trim()); }
+    return;
+  }
+  e.preventDefault();
+  const from = Math.min(...sel), to = Math.max(...sel);
+  e.clipboardData.setData('text/plain', text.slice(from, to));
+  if (kind === 'cut') write(from, to, '', sel, false);
+});
+kavEl.addEventListener('dragstart', e => e.preventDefault());
+
+// an input method writes into the rows by itself, and the text is read back from them
+function readBack() {
+  const lines = [];
+  let loose = '';
+  for (const node of kavEl.childNodes) {
+    if (node.nodeType !== 1) loose += node.textContent;
+    else if (!node.classList.contains('added')) { lines.push(loose + node.textContent); loose = ''; }
+  }
+  if (loose) lines.push((lines.pop() ?? '') + loose);
+  const sel = selectionOffsets(), now = lines.join('\n'), changed = now !== text;
+  text = now;
+  const at = sel ?? [text.length, text.length];
+  rowsHtml = '';                     // the rows are no longer what was last written into them
+  if (changed) textChanged(at); else renderKav(at);
+  return at;
+}
+let composedFrom = null;
+kavEl.addEventListener('compositionstart', () => {
+  const sel = selectionOffsets();
+  const goesOn = typing && sel && sel[0] === sel[1] && sel[1] === typing.caret && Date.now() - typing.at < 1000;
+  const step = goesOn ? null : snapshot(sel?.[1]);
+  composing = true;
+  composedFrom = { text, step };
+  if (step) history.push(step);
+});
+kavEl.addEventListener('compositionend', () => {
+  composing = false;
+  const at = readBack();
+  if (text !== composedFrom.text) typing = { caret: at[1], at: Date.now() };
+  else if (history.includes(composedFrom.step)) { history.splice(history.indexOf(composedFrom.step), 1); renderStatus(); }
+});
+kavEl.addEventListener('input', e => { if (!composing && !e.isComposing) readBack(); });
+
+// A green row is not for editing, and a caret left in it gets no keys. While the mouse is down the green rows count as
+// text, so that the browser can put the caret there and drag a selection from it. Then both ends move out, to the end of
+// the line above
+let pressed = false, leftAt = null;
+const greenRows = edit => kavEl.querySelectorAll('.added').forEach(row =>
+  edit ? row.removeAttribute('contenteditable') : row.setAttribute('contenteditable', 'false'));
+const inGreen = node => !!(node?.nodeType === 1 ? node : node?.parentNode)?.closest?.('#ui-kav .added');
+function leaveGreen() {
+  const s = getSelection();
+  if (document.activeElement !== kavEl || !(inGreen(s.anchorNode) || inGreen(s.focusNode))) return;
+  const sel = selectionOffsets();
+  if (!sel) return;
+  leftAt = sel[1];
+  setSelection(sel);
+}
+function release() {
+  if (!pressed) return;
+  pressed = false;
+  leaveGreen();
+  // a click inside a selection puts the caret down only after this: the row has to count as text until then
+  setTimeout(() => { if (!pressed) greenRows(false); });
+}
+kavEl.addEventListener('mousedown', e => {
+  if (e.button !== 0) return;
+  // a second or third click on a green row selects nothing there, or it would take the line break above with it
+  if (e.detail > 1 && e.target.closest('.added')) return e.preventDefault();
+  leftAt = null;
+  pressed = true;
+  greenRows(true);
+});
+addEventListener('mouseup', release, true);
+addEventListener('blur', release);
+
+// the line of the caret selects its part
+document.addEventListener('selectionchange', () => {
+  if (composing || document.activeElement !== kavEl) return;
+  if (!pressed) leaveGreen();
+  const sel = selectionOffsets();
+  // a click on a green row has chosen its part: the line above takes over only when the caret moves in the text
+  if (!sel || sel[1] === leftAt) return;
+  leftAt = null;
+  const name = kav.layerOf[lineAt(sel[1])] || null;
+  if (name !== selected) select(name, 'kav');
+});
+kavEl.addEventListener('click', e => {
+  const name = e.target.closest('.ln')?.dataset.layer || null;
+  // a click that ends a selection of text does not take the choice away
+  if (name || getSelection().isCollapsed) select(name, 'kav');
+});
+// on Windows a double click also takes the space after the word: left out, typing over the word keeps the space
+kavEl.addEventListener('dblclick', () => {
+  const sel = selectionOffsets();
+  if (!sel) return;
+  const from = Math.min(...sel);
+  let to = Math.max(...sel);
+  while (to > from && /\s/.test(text[to - 1])) to--;
+  if (to > from) setSelection([from, to]);
+});
+kavEl.addEventListener('mouseover', e => hover(e.target.closest('.ln')?.dataset.layer || null));
+kavEl.addEventListener('mouseleave', () => hover(null));
+
+/* ---------- drawing again: what changed goes to agents (studio.mjs), and their answers come back ---------- */
+const changedParts = () => Object.keys(layers).filter(n => kav.desc[n] !== undefined && kav.desc[n] !== base.words[n]);
+// the words that belong to no part, without the marks of the parts in `skip`. Split alike with and without a colon or a
+// bracket, so that a line that lost one reads the same
+const restOf = (parsed, skip) => parsed.rest.filter(w => !(w[0] === '\0' && skip.has(w.slice(1)))).join(' ').split(/[\s:]+/).filter(Boolean).join(' ');
+
+// grey only when the text is exactly what is drawn, or is being drawn now
+function isDrawn() {
+  if (text !== base.drawn && text !== lastSent) return false;
+  if (Object.keys(layers).some(n => kav.desc[n] !== undefined && kav.desc[n] !== (runs.has(n) ? runs.get(n).words : base.words[n]))) return false;
+  const skip = new Set([...runs.keys(), ...changedParts()]);
+  return restOf(kav, skip) === restOf(parseKav(plan ? plan.sent : base.text), skip);
+}
+
+// once all of the last click is in, the drawing shows its text
+function settle() {
+  if (runs.size || plan) return;
+  const sent = parseKav(lastSent), none = new Set();
+  if (Object.keys(layers).every(n => sent.desc[n] === undefined || sent.desc[n] === base.words[n])
+    && restOf(sent, none) === restOf(parseKav(base.text), none)) base = { ...base, drawn: lastSent };
+}
+
+function drawAgain() {
+  if (keeping !== text) keeping = null;      // what is drawn from here on belongs to a text that was not saved
+  savedNow = false;
+  done = { drawn: [], added: [], removed: [] };
+  told = [];
+  const sent = lastSent = text, changed = changedParts(), skip = new Set(changed), rest = restOf(kav, skip);
+  // what is being made for an older text stops (an older drawing of a changed part gives way in drawPart)
+  if (plan && restOf(parseKav(plan.sent), skip) !== rest) stopPlan();
+  for (const run of [...runs.values()]) if (!run.plan && !skip.has(run.name) && run.words !== kav.desc[run.name]) stopRun(run);
+  const more = restOf(parseKav(base.text), skip) !== rest;      // something outside the parts changed
+  if (!changed.length && !more) {
+    base = { ...base, text: sent, drawn: sent };
+    tell(() => T.noChange);
+  } else {
+    for (const name of changed) if (runs.get(name)?.words !== kav.desc[name]) drawPart(name, sent);
+    if (!more) base = { ...base, text: sent };
+    else if (plan) plan.sent = sent;
+    else startPlan(sent, changed);
+  }
+  refresh();
+}
+
+// one agent draws one part again. A drawing of that part that is already under way gives up its place
+function drawPart(name, sent, { also = '', inFrontOf, among, plan: of } = {}) {
+  const old = runs.get(name);
+  const run = {
+    name, also: also || old?.also || '', inFrontOf: inFrontOf || old?.inFrontOf, among: among || old?.among,
+    plan: of, ctl: new AbortController(), at: Date.now(),
+    words: parseKav(sent, dict(layers, { [name]: true })).desc[name],
+  };
+  run.done = new Promise(end => run.end = end);
+  if (old) { old.ctl.abort(); old.end(run.done); }
+  runs.set(name, run);
+  sendDraw(run, sent)
+    .catch(error => { tell(failed(name, error.message)); return false; })
+    .then(ok => { run.end(ok); if (runs.get(name) === run) runs.delete(name); settle(); refresh(); landed(); });
+  return run;
+}
+
+// at most five agents at a time: the browser keeps six connections to the studio, and one stays free for saving
+let seats = 5;
+const queue = [];
+const sit = () => seats > 0 ? (seats--, Promise.resolve()) : new Promise(go => queue.push(go));
+const stand = () => { const next = queue.shift(); if (next) next(); else seats++; };
+
+// a drawing waits for a seat, and what goes to its agent is read then: a new picture's parts see those drawn before
+async function sendDraw(run, sent) {
+  await sit();
+  try { return !run.ctl.signal.aborted && await askDraw(run, sent); } finally { stand(); }
+}
+
+async function askDraw(run, sent) {
+  const { name } = run, signal = run.ctl.signal, isNew = !Object.hasOwn(layers, name);
+  const { dx = 0, dy = 0 } = layers[name] ?? {};
+  // the picture and the part as they are now, when the agent can start
+  const body = {
+    name, before: isNew ? '(a new part: there is no drawing of it yet)' : base.words[name] || '(the description had no words for it)', after: run.words ?? '',
+    also: run.also, text: sent, parts: partList(), part: partSvg(name), picture: currentSvg().text, look: '',
+  };
+  await answered;
+  body.look = await look(name);
+  if (signal.aborted) return false;
+  const answer = await post('draw', body, signal);
+  await still();                     // nothing changes under a drag
+  if (signal.aborted) return false;
+  if (answer.gone || answer.away) { tell(answer.gone ? () => T.gone : () => T.noAgents); return false; }
+  if (!answer.same && typeof answer.svg !== 'string') { tell(failed(name, answer.why, isNew)); return false; }
+  if (!isNew && !Object.hasOwn(layers, name)) return true;       // the part left meanwhile
+  if (answer.same) tell(() => T.same(bdi(name)));
+  else {
+    const before = snapshot(), adds = !Object.hasOwn(layers, name);
+    try {
+      // a drawing made earlier never had the hand move, so there is none to take out of it
+      const repaired = putBack(name, answer.svg, answer.played ? 0 : dx, answer.played ? 0 : dy, run.inFrontOf, run.among);
+      history.push(before);
+      typing = null;
+      addOnce(adds ? done.added : done.drawn, name);
+      if (repaired) {
+        tell(() => T.tidied(bdi(name)));
+        noteDown(`${name}: the drawing came back in an unexpected form`, 'the studio tidied it up');
+      }
+    } catch (error) {
+      restore(before);
+      tell(failed(name, error.message, adds));
+      return false;
+    }
+  }
+  const words = dict(base.words);
+  if (run.words === undefined) delete words[name]; else words[name] = run.words;
+  base = { ...base, words };
+  const said = spoken(answer.said);
+  if (said) {
+    tell(() => `${bdi(name)}: ${short(answer.played ? T.played : said)}`);
+    noteDown(`${name}: "${run.words || run.also}"`, said);
+  }
+  return true;
+}
+
+// an agent reads what changed outside the parts, and says which parts to draw and which to remove
+function startPlan(sent, changed) {
+  const p = plan = { sent, reading: true, runs: [], ctl: new AbortController(), at: Date.now() };
+  sendPlan(p, changed)
+    .catch(error => tell(planFailed(error.message)))
+    .finally(() => { p.reading = false; if (plan === p) plan = null; settle(); refresh(); landed(); });
+}
+
+async function sendPlan(p, changed) {
+  const signal = p.ctl.signal, before = base.text;
+  let answer;
+  await sit();                       // the seat is for the reading only, never for the drawings it asks for
+  try {
+    if (signal.aborted) return;
+    const body = { before, after: p.sent, parts: partList(), changed: changed.join(', '), size: svg.getAttribute('viewBox'), look: '' };
+    await answered;
+    body.look = await look();
+    if (signal.aborted) return;
+    answer = await post('plan', body, signal);
+  } finally { stand(); }
+  await still();
+  if (signal.aborted) return;
+  p.reading = false;
+  if (answer.gone || answer.away) return tell(answer.gone ? () => T.gone : () => T.noAgents);
+  if (answer.why !== undefined) {
+    // an answer in words only is an unclear case too
+    noteDown(otherLines(before, p.sent), 'left as it was: ' + spoken(answer.why));
+    return tell(planFailed(answer.why));
+  }
+  const list = x => [].concat(x ?? []).map(d => typeof d === 'string' ? { name: d } : d).filter(d => d?.name);
+  const draws = new Map();
+  for (const d of list(answer.draw)) { const name = partName(d.name); if (!changed.includes(name)) draws.set(name, d); }
+  const gone = list(answer.remove).map(d => partName(d.name)).filter(n => Object.hasOwn(layers, n) && !draws.has(n) && !changed.includes(n));
+  const said = spoken(answer.said);
+  if (said) tell(() => short(said));
+  const decided = [draws.size && 'draw ' + [...draws.keys()].join(', '), gone.length && 'remove ' + gone.join(', '), said];
+  noteDown(otherLines(before, p.sent), decided.filter(Boolean).join('; ') || 'nothing to change');
+  // said only when the whole click draws nothing, not when parts of it are drawn beside the plan
+  if (!draws.size && !gone.length && !changed.length && !runs.size && !done.drawn.length && !done.added.length) tell(() => T.noChange);
+  const among = [...draws.keys()].filter(n => !Object.hasOwn(layers, n));   // the new parts, in the plan's order
+  p.runs = [...draws].map(([name, d]) => {
+    // a plain name in a plan comes without words: if the description has none for it either, the changed lines go along
+    const also = String(d.words || (parseKav(p.sent, dict(layers, { [name]: true })).desc[name] ? '' : otherLines(before, p.sent)));
+    return drawPart(name, p.sent, { also, inFrontOf: d.inFrontOf && partName(d.inFrontOf), among, plan: p });
+  });
+  refresh();
+  const ok = (await Promise.all(p.runs.map(run => run.done))).every(Boolean);
+  await still();
+  // parts leave only after everything that replaces them is here
+  if (signal.aborted || !ok || (gone.length && !removeParts(gone))) return;
+  base = { ...base, text: p.sent };
+}
+
+function stopRun(run) {
+  run.ctl.abort();
+  run.end(false);
+  runs.delete(run.name);
+}
+function stopPlan() {
+  const p = plan;
+  plan = null;
+  p.ctl.abort();
+  for (const run of p.runs) if (runs.get(run.name) === run) stopRun(run);
+}
+
+async function post(to, body, signal) {
+  if (!live) return offline(to, body);
+  let res, raw, answer;
+  try {
+    res = await fetch(to, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, lang }), signal });
+    raw = await res.text();
+  } catch { return { gone: true }; }
+  try { answer = JSON.parse(raw); } catch {}
+  if (answer && typeof answer === 'object' && (res.ok || answer.why !== undefined)) return answer;
+  return { why: (res.ok && raw.trim()) || 'HTTP ' + res.status };
+}
+// a page that nobody serves answers by itself: it has drawings that a real agent made earlier, and shows them again
+async function offline(to, body) {
+  if (to === 'note' || to === 'alive') return {};
+  const demo = to === 'draw' && DEMO?.find(d => d.name === body.name && new RegExp(d.has, 'i').test(body.after));
+  if (!demo) return { away: true };
+  await new Promise(go => setTimeout(go, 2500));
+  return { svg: demo.svg, said: T.played, played: true };
+}
+
+/* ---------- saving ---------- */
+// Save: the text goes to disk at once, what changed goes to the agents, and the picture is written as each part comes in
+function save() {
+  if (!isDrawn()) drawAgain();
+  else if (!runs.size && !plan) { done = { drawn: [], added: [], removed: [] }; told = []; }
+  if (!live) return tell(() => T.nothingWritten);
+  keeping = text;
+  savedNow = false;
+  put();
+}
+// both files and what the drawing was made from. One write at a time: what comes meanwhile is written after it
+async function put() {
+  if (writing) { again = true; return; }
+  writing = true;
+  let ok;
+  do {
+    again = false;
+    const kav = keeping, svg = currentSvg().text;
+    const answer = await (answered = post('save', { kav: kav + END, svg, from: disk, made: base }));
+    ok = !!answer.from;
+    if (!ok) { const why = answer.why; tell(answer.gone ? () => T.gone : () => T.notSaved(short(why))); break; }
+    disk = answer.from;
+    damaged = false;                 // the file now holds what is shown
+    onFile = { kav, svg };
+    for (const name of answer.kept ?? []) tell(() => T.kept(bdi(name)));
+  } while (again && keeping !== null);
+  writing = false;
+  if (!runs.size && !plan) { savedNow = ok && keeping !== null; keeping = null; }
+  renderStatus();
+  renderWork();
+}
+// a part came in while the saved text waited for its drawing
+const landed = () => { if (keeping !== null) put(); };
+// what was unclear and what was done instead: the server writes it down
+const noteDown = (what, instead) => { post('note', { what, instead }); };
+// the lines that are new or gone: what a plan was about
+function otherLines(before, after) {
+  const a = before.split('\n').map(l => l.trim()), b = after.split('\n').map(l => l.trim());
+  return [...b.filter(l => l && !a.includes(l)).map(l => '+ ' + l), ...a.filter(l => l && !b.includes(l)).map(l => '- ' + l)].join(' | ')
+    || 'lines changed places';
+}
+// an agent answers OK when nothing was unclear
+const spoken = said => { const s = String(said ?? '').replace(/\s+/g, ' ').trim(); return /^ok\W*$/i.test(s) ? '' : s; };
+
+/* ---------- what an agent gets ---------- */
+const partList = () => order().map(n => {
+  const b = boxOf(n), r = Math.round;
+  return `${n}: x ${r(b.x0)}-${r(b.x1)}, y ${r(b.y0)}-${r(b.y1)}${layers[n].hidden ? ', hidden by the person' : ''}`;
+}).join('\n');
+
+// one part alone at its place, as it is seen (a new part is an empty group)
+function partSvg(name) {
+  const root = [...svg.attributes].filter(a => a.name === 'viewBox' || a.name.startsWith('xmlns')).map(a => ` ${a.name}="${esc(a.value)}"`).join('');
+  const lines = Object.hasOwn(layers, name) ? [openingLine(name, true), ...source.blocks[name].slice(1)] : [`  <g id="${name}">`, '  </g>'];
+  return `<svg${root}>\n${lines.join('\n')}\n</svg>\n`;
+}
+
+// the whole picture as a JPEG, for the agent to look at; it is never offered to the person
+async function look(shown) {
+  let url;
+  try {
+    const root = new DOMParser().parseFromString(currentSvg(shown).text, 'image/svg+xml').documentElement;
+    const k = 1200 / Math.max(view.width, view.height), width = Math.round(view.width * k), height = Math.round(view.height * k);
+    root.setAttribute('width', width);
+    root.setAttribute('height', height);
+    url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(root)], { type: 'image/svg+xml' }));
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const canvas = Object.assign(document.createElement('canvas'), { width, height }), ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(img, 0, 0, width, height);
+    return canvas.toDataURL('image/jpeg', .85).split(',')[1];
+  } catch { return ''; }
+  finally { if (url) URL.revokeObjectURL(url); }
+}
+
+/* ---------- putting a drawing back ---------- */
+// a part that is there keeps its name; a new one gets letters, digits, _ and - only, and not a name of the studio's own
+function partName(name) {
+  name = String(name ?? '').trim();
+  if (Object.hasOwn(layers, name)) return name;
+  name = name.replace(/[^\p{L}\p{N}_-]/gu, '') || 'part';
+  return name.startsWith('ui-') ? 'part-' + name : name;
+}
+
+// is the whole style sheet inside `selector { }` already?
+function inside(css, selector) {
+  css = css.trim();
+  if (!css.startsWith(selector) || !/^\s*\{/.test(css.slice(selector.length))) return false;
+  for (let i = css.indexOf('{'), depth = 0; i < css.length; i++) {
+    if (css[i] === '{') depth++;
+    else if (css[i] === '}' && !--depth) return i === css.length - 1;
+  }
+  return false;
+}
+
+// an agent's answer as one clean group with the name of the part
+function readDrawing(answer, name) {
+  let code = answer.trim(), repaired = false;
+  if (!/<(svg|g)\b/i.test(code)) throw new Error(T.noDrawing);
+  if (/^<g\b/.test(code)) code = `<svg xmlns="${SVG_NS}" xmlns:xlink="http://www.w3.org/1999/xlink">${code}</svg>`;
+  const xml = new DOMParser().parseFromString(code, 'image/svg+xml');
+  let root = xml.documentElement;
+  if (xml.getElementsByTagName('parsererror').length || root.localName !== 'svg' || root.namespaceURI !== SVG_NS) {
+    const html = s => new DOMParser().parseFromString(s, 'text/html').querySelector('svg');
+    root = html(code) || html(`<svg>${code}</svg>`);
+    repaired = true;
+  }
+  // other parts that came along are left out (unless one of them is all there is: the part under an old name)
+  const other = n => n.localName === 'g' && n.id && n.id !== name && Object.hasOwn(layers, n.id);
+  const all = [...root.childNodes].filter(n => n.nodeType !== 1 || n.namespaceURI === SVG_NS && !/^(title|desc|metadata)$/.test(n.localName));
+  let kept = all.filter(n => !other(n));
+  if (!kept.some(n => n.nodeType === 1)) {
+    kept = all.filter(other);
+    if (kept.length > 1) throw new Error(T.onlyOthers);
+  }
+  const elements = kept.filter(n => n.nodeType === 1);
+  let g = elements[0];
+  if (elements.length !== 1 || g.localName !== 'g' || g.prefix) {
+    const single = elements.length === 1 && g.localName === 'g';
+    const group = root.ownerDocument.createElementNS(SVG_NS, 'g');
+    if (single) { for (const a of g.attributes) group.setAttributeNS(a.namespaceURI, a.name, a.value); group.append(...g.childNodes); }
+    else { group.append('\n', ...kept); repaired = true; }
+    g = group;
+  }
+  g.setAttribute('id', name);
+  g.removeAttribute('visibility');   // hiding is the person's, and the studio adds it to the tag
+
+  // nothing that runs
+  for (const el of [g, ...g.querySelectorAll('*')]) {
+    if (runsCode(el)) { el.remove(); repaired = true; continue; }
+    for (const a of [...el.attributes]) if (codeIn(a)) { el.removeAttributeNode(a); repaired = true; }
+    // a style sheet reaches the whole page, so it is kept inside its part
+    const selector = '#' + CSS.escape(name);
+    if (el.localName === 'style' && !inside(el.textContent, selector)) el.textContent = `${selector} {\n${el.textContent}\n}`;
+  }
+
+  // ids that are taken elsewhere on the page get the name of the part in front
+  const taken = new Set([...document.querySelectorAll('[id]')].filter(el => !layers[name]?.el.contains(el)).map(el => el.id)).add(name);
+  const renamed = new Map();
+  for (const el of g.querySelectorAll('[id]')) {
+    const id = el.getAttribute('id');
+    if (!taken.has(id)) continue;
+    let next = `${name}-${id}`;
+    for (let k = 2; taken.has(next) || g.querySelector(`[id="${CSS.escape(next)}"]`); k++) next = `${name}-${id}-${k}`;
+    renamed.set(id, next);
+    el.setAttribute('id', next);
+  }
+  if (renamed.size) {
+    const to = id => renamed.get(id) ?? id;
+    const urls = s => s.replace(/url\(\s*(['"]?)#([^'")\s]+)\1\s*\)/g, (m, q, id) => `url(${q}#${to(id)}${q})`);
+    for (const el of [g, ...g.querySelectorAll('*')]) {
+      for (const a of el.attributes) {
+        const value = a.localName === 'href' && a.value.startsWith('#') ? '#' + to(a.value.slice(1)) : urls(a.value);
+        if (value !== a.value) a.value = value;
+      }
+      if (el.localName === 'style') el.textContent = urls(el.textContent).replace(/#([\p{L}\p{N}_-]+)/gu, (m, id) => '#' + to(id));
+    }
+  }
+  return { g, repaired };
+}
+
+// the hand move that went to the agent comes out again: the studio adds the move of this moment by itself
+function takeOut(g, dx, dy) {
+  if (!dx && !dy) return;
+  const t = g.getAttribute('transform') || '';
+  const m = t.match(/^\s*translate\(\s*([-+\d.eE]+)(?:[\s,]+([-+\d.eE]+))?\s*\)\s*/);
+  const rest = m && +m[1] === dx && +(m[2] ?? 0) === dy ? t.slice(m[0].length) : `translate(${-dx} ${-dy}) ${t}`.trim();
+  if (rest) g.setAttribute('transform', rest); else g.removeAttribute('transform');
+}
+
+// the lines of a group for `source`: the opening tag on one line, and never <g/>
+function groupLines(g, indent) {
+  for (const a of g.attributes) a.value = a.value.replace(/\s+/g, ' ');
+  const code = new XMLSerializer().serializeToString(g).replace(` xmlns="${SVG_NS}"`, '')
+    .replace(/^(<g\b[^>]*?)\s*\/>$/, `$1>\n${indent}</g>`);
+  return (indent + code).split('\n');
+}
+
+// a new part gets its place in the picture, in the original order and in the file. `among`: the new parts of one plan,
+// from back to front: they stack in that order, whichever comes in first
+function addPart(names, name, inFrontOf, among = []) {
+  const slot = list => {
+    if (list.includes(inFrontOf) && !among.includes(inFrontOf)) return list.indexOf(inFrontOf) + 1;
+    const i = among.indexOf(name), under = among.slice(0, Math.max(i, 0)).findLast(n => list.includes(n));
+    const over = i < 0 ? undefined : among.slice(i + 1).find(n => list.includes(n));
+    return under ? list.indexOf(under) + 1 : over ? list.indexOf(over) : list.includes('mood') ? list.indexOf('mood') : list.length;
+  };
+  const at = slot(names), pre = source.pre.slice();
+  let post = source.post;
+  if (names.length) pre.splice(Math.max(at, 1), 0, []);    // the lines before the first layer hold the <svg> tag
+  else { const end = post.findLastIndex(l => l.includes('</svg>')); pre.push(post.slice(0, end)); post = post.slice(end); }
+  names.splice(at, 0, name);
+  original = original.slice();
+  original.splice(slot(original), 0, name);
+  source = { ...source, pre, post };
+  layers[name] = { dx: 0, dy: 0, hidden: false, raised: false };
+}
+
+function putBack(name, answer, dx, dy, inFrontOf, among) {
+  const { g, repaired } = readDrawing(answer, name);
+  takeOut(g, dx, dy);
+  const names = order(), isNew = !Object.hasOwn(layers, name);
+  const lines = groupLines(g, isNew ? '  ' : source.blocks[name][0].match(/^\s*/)[0]);
+  if (isNew) addPart(names, name, inFrontOf, among);
+  source = { ...source, blocks: dict(source.blocks, { [name]: lines }) };
+  rebuild(names);
+  layersChanged();
+  return repaired;
+}
+
+// the lines before a part that leaves stay, with the part after it
+function removePart(name) {
+  const names = order(), i = names.indexOf(name), pre = source.pre.slice(), blocks = dict(source.blocks);
+  let post = source.post;
+  const [before] = pre.splice(i, 1);
+  if (i < pre.length) pre[i] = [...before, ...pre[i]]; else post = [...before, ...post];
+  delete blocks[name];
+  delete layers[name];
+  original = original.filter(n => n !== name);
+  source = { pre, blocks, post };
+  names.splice(i, 1);
+  rebuild(names);
+}
+
+function removeParts(names) {
+  const before = snapshot();
+  try {
+    const words = dict(base.words);
+    for (const name of names.filter(n => Object.hasOwn(layers, n))) {
+      if (runs.has(name)) stopRun(runs.get(name));
+      removePart(name);
+      delete words[name];
+      addOnce(done.removed, name);
+    }
+    history.push(before);
+    typing = null;
+    base = { ...base, words };
+    layersChanged();
+    return true;
+  } catch (error) {
+    restore(before);
+    tell(planFailed(error.message));
+    return false;
+  }
+}
+
+
+/* ---------- the work row: what is happening, and what happened since the last click ---------- */
+const bdi = s => `<bdi>${esc(s)}</bdi>`;
+// what comes from an agent: escaped, and cut at 300 characters
+const short = s => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return esc(s.length > 300 ? s.slice(0, 299) + '…' : s); };
+const failed = (name, why, isNew) => () => T.failed(bdi(name), isNew, short(why ?? T.noDrawing));
+const planFailed = why => () => T.planFailed(short(why));
+const addOnce = (list, x) => { if (!list.includes(x)) list.push(x); };
+// a line of the work row is kept as a function, so that a change of language says it again
+function tell(line) { if (!told.some(old => old() === line())) told.push(line); renderWork(); }
+
+function renderWork() {
+  const rows = [], clock = since => `<bdi dir="ltr" data-since="${since}" aria-hidden="true"></bdi>`;
+  if (damaged) rows.push(T.damaged(bdi(SVG_NAME), live));
+  if (plan?.reading) rows.push(`${T.reading} ${clock(plan.at)}`);
+  if (runs.size) rows.push(`${T.drawing}: ${bdi([...runs.keys()].join(', '))} ${clock(Math.min(...[...runs.values()].map(r => r.at)))}`);
+  if (keeping !== null && onFile.kav === keeping) rows.push(T.textSaved);
+  for (const [head, names] of [[T.redrawn, done.drawn], [T.added, done.added], [T.removed, done.removed]])
+    if (names.length) rows.push(`${head}: ${bdi(names.join(', '))}.`);
+  rows.push(...told.map(line => line()));
+  if (savedNow && isSaved())
+    rows.push(T.saved(`${bdi(KAV_NAME)}, ${bdi(SVG_NAME)}`, STUDIO.folder && `<bdi dir="ltr">${esc(STUDIO.folder)}</bdi>`));
+  const html = rows.map(row => `<div>${row}</div>`).join('');
+  $('work').hidden = !rows.length;
+  if (html !== workHtml) $('work').innerHTML = workHtml = html;
+  tick();
+}
+function tick() {
+  for (const el of $('work').querySelectorAll('[data-since]')) {
+    const s = Math.floor((Date.now() - el.dataset.since) / 1000);
+    el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
+}
+setInterval(tick, 1000);
+
+/* ---------- the layer list, the buttons, the keyboard ---------- */
+$('layers').addEventListener('mouseover', e => hover(e.target.closest('li')?.dataset.layer || null));
+$('layers').addEventListener('mouseleave', () => hover(null));
+$('layers').addEventListener('click', e => {
+  const name = e.target.closest('li')?.dataset.layer;
+  if (!name) return;
+  const act = e.target.closest('button')?.dataset.act;
+  if (!act) return select(name);
+  selected = name;
+  change(() => {
+    if (act === 'eye') { layers[name].hidden = !layers[name].hidden; return; }
+    const o = order(), i = o.indexOf(name), j = act === 'up' ? i + 1 : i - 1;
+    [o[i], o[j]] = [o[j], o[i]];
+    setOrder(o);
+    layers[name].raised = o.indexOf(name) !== original.indexOf(name);
+  });
+});
+$('layers').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.localName === 'li') select(e.target.dataset.layer);
+});
+
+$('dim').addEventListener('change', renderPicture);
+$('save').addEventListener('click', save);
+$('render').addEventListener('click', drawAgain);
+$('undo').addEventListener('click', undo);
+$('home').addEventListener('click', () => change(() => Object.assign(layers[selected], { dx: 0, dy: 0, hidden: false })));
+$('reset').addEventListener('click', () => change(() => {
+  setOrder(original);
+  for (const L of Object.values(layers)) Object.assign(L, { dx: 0, dy: 0, hidden: false, raised: false });
+}));
+$('download').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([currentSvg().text], { type: 'image/svg+xml' }));
+  a.download = SVG_NAME.replace(/\.svg$/, '') + '-edited.svg';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+addEventListener('keydown', e => {
+  const command = (e.ctrlKey || e.metaKey) && !e.altKey;
+  if (command && e.code === 'KeyS') { e.preventDefault(); if (!e.isComposing) save(); return; }
+  if (e.isComposing) return;
+  // in the text, Ctrl+Alt (AltGr) types a letter and is not an undo
+  if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !(e.altKey && document.activeElement === kavEl)) { e.preventDefault(); undo(); return; }
+  if (e.key === 'Escape') { kavEl.blur(); select(null); return; }
+  if (document.activeElement === kavEl) {            // in the text the other keys are the text's
+    // with a green last row, the browser's "select all" would leave the caret at the start of the text
+    if (command && e.code === 'KeyA') { e.preventDefault(); setSelection([0, text.length]); }
+    return;
+  }
+  const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!way || !selected) return;
+  e.preventDefault();
+  const step = e.shiftKey ? 10 : 1;
+  change(() => { layers[selected].dx += way[0] * step; layers[selected].dy += way[1] * step; });
+});
+
+/* ---------- the studio behind the page, and the language ---------- */
+// the studio stops by itself when no page asks for it, and the page says when it is not there any more
+if (live) setInterval(async () => {
+  const answer = await post('alive', {});
+  if (answer.gone || answer.why !== undefined) tell(() => T.gone);
+}, 30_000);
+addEventListener('beforeunload', e => {
+  if (live && (runs.size || plan || !isSaved() && (edited || history.length))) { e.preventDefault(); e.returnValue = ''; }
+});
+
+// the words of the page that do not change with the picture
+function words() {
+  document.documentElement.lang = lang;
+  document.title = T.app;
+  for (const el of document.querySelectorAll('header [data-t], h2[data-t]')) el.textContent = T[el.dataset.t];
+  $('lang').textContent = T.other;
+}
+$('lang').addEventListener('click', () => {
+  lang = lang === 'he' ? 'en' : 'he';
+  T = TEXTS[lang];
+  const url = new URL(location.href);
+  url.searchParams.set('lang', lang);
+  try { window.history.replaceState(null, '', url); } catch {}   // `history` alone is the page's list of steps
+  words();
+  refresh();
+});
+
+$('files').textContent = `${KAV_NAME} + ${SVG_NAME}`;
+$('files').title = STUDIO?.folder ?? '';
+$('kavname').textContent = KAV_NAME;
+words();
+refresh();
+</script>
+</body>
+</html>
