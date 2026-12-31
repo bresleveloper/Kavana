@@ -43,6 +43,7 @@
   #ui-kav .ln.added { background:#1d3524 }
   #ui-kav .ln.added.pick { border-left-color:var(--pick) }
   .k { color:#569cd6 } .p { color:#9cdcfe } .s { color:#ce9178 } .c { color:#6a9955 }
+  .a { color:#c586c0 } .n { color:#b5cea8 }
   .empty { margin:0; padding:6px 14px; color:var(--dim) }
 
   .stage { border-right:1px solid var(--edge) }
@@ -58,6 +59,10 @@
   .box.inside span { bottom:auto; top:0; left:0 }
   .status { min-height:34px; padding:7px 14px; background:var(--side); border-top:1px solid var(--edge) }
   #ui-work { max-height:30vh; overflow:auto }
+  #ui-ask { display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:#2f3540 }
+  #ui-ask[hidden] { display:none }
+  #ui-ask p { flex-basis:100%; margin:0 }
+  #ui-ask input { flex:1; min-width:14em; font:inherit; color:var(--fg); background:var(--bg); border:1px solid #5a5a5a; border-radius:2px; padding:3px 8px }
 
   ul { list-style:none; margin:0; padding:4px 0; overflow:auto }
   li { display:flex; align-items:center; gap:6px; padding:3px 8px; border-left:3px solid transparent; cursor:pointer; font-family:var(--mono) }
@@ -117,6 +122,7 @@
         <div class="box sel" id="ui-sel"><span></span></div>
       </div>
     </div>
+    <div class="status" id="ui-ask" aria-live="polite" hidden></div>
     <div class="status" id="ui-work" aria-live="polite" hidden></div>
     <div class="status" id="ui-status" aria-live="polite"></div>
   </section>
@@ -132,6 +138,7 @@ const KAV_NAME = __KAV_NAME__;
 const SVG_NAME = __SVG_NAME__;
 const STUDIO = __STUDIO__;          // what the studio that serves the page knows; null in a page that nobody serves
 const DEMO = __DEMO__;              // drawings a real agent made, for a page with no agents
+const CODE = __CODE__;              // the code of a picture that Blender draws: { dir, files }, or null
 
 const $ = id => document.getElementById('ui-' + id);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -171,11 +178,22 @@ const TEXTS = {
     textSaved: 'הטקסט נשמר. התמונה תישמר כשהציור יהיה מוכן.',
     saved: (files, folder) => `נשמר: ${files}` + (folder ? `, בתיקייה ${folder}` : ''),
     kept: file => `הקובץ השתנה בינתיים מחוץ לסטודיו. הגרסה ההיא נשמרה בצד: ${file}`,
+    keptCode: dir => `את הקוד שהיה בתיקייה לא כתב הסטודיו שבמחשב הזה, ולכן נשמר ממנו עותק: ${dir}`,
     notSaved: why => `השמירה לא הצליחה, והכול עדיין כאן. אפשר ללחוץ שוב. הסיבה: ${why}`,
     gone: 'הסטודיו לא עונה, כנראה הוא נסגר. הטקסט והתמונה עדיין כאן: אפשר להעתיק ולהוריד אותם, ולפתוח את הסטודיו שוב.',
-    noAgents: 'בדף הזה אין סוכנים. הוא מראה שינוי אחד שסוכן אמיתי כבר צייר: לכתוב four במקום two בשורה של trees. כדי לצייר באמת מתקינים את ה-plugin של Kavana וכותבים ב-Claude Code: Kavana image.',
+    noAgents: say => `בדף הזה אין סוכנים. הוא מראה שינוי אחד שסוכן אמיתי כבר צייר: ${say || 'לכתוב four במקום two בשורה של trees'}. כדי לצייר באמת מתקינים את ה-plugin של Kavana וכותבים ב-Claude Code: Kavana image.`,
     played: 'הציור הזה נעשה קודם בידי סוכן אמיתי, וכאן הוא רק מוצג שוב.',
     nothingWritten: 'בדף הזה לא נכתב כלום. בסטודיו שעל המחשב השמירה כותבת את שני הקבצים.',
+    steps: { write: 'סוכן כותב את הקוד ל-Blender', draft: 'Blender מצייר טיוטה', look: 'הסוכן מסתכל בטיוטה ומתקן', layers: 'Blender מצייר את התמונה, שכבה אחרי שכבה' },
+    where: made => 'כתוב כאן <bdi dir="ltr">@blender</bdi>, אבל Blender לא נמצא במחשב הזה.' + (made ? ` (התמונה נעשתה ב-Blender ${made}.)` : '')
+      + ' הוא חינמי: <bdi dir="ltr">blender.org/download</bdi>. אם הוא כאן, אפשר לכתוב איפה:',
+    there: 'זה שם', asSvgNow: 'לצייר הפעם ב-SVG',
+    toRun: (n, dir, uses) => `את הקוד של התמונה הזאת לא כתב הסטודיו שבמחשב הזה: ${n === 1 ? 'קובץ אחד' : `${n} קבצים`} ב-<bdi dir="ltr">${dir}</bdi>. כדי לצייר שוב הוא צריך לרוץ כאן.`
+      + (uses ? ` (הוא גם משתמש ב: <bdi dir="ltr">${uses}</bdi>)` : ''),
+    runIt: 'להריץ', notNow: 'לא עכשיו',
+    what: sign => `למעלה כתוב <bdi dir="ltr">@${sign}</bdi>, ואת זה הסטודיו לא מכיר. איך לצייר?`,
+    asSvg: 'ב-SVG', asBlender: 'ב-Blender', orSay: 'או במילים, מה הכוונה:', send: 'שליחה',
+    sceneFailed: why => `Blender לא צייר הפעם, והציור הקודם נשאר. אפשר ללחוץ שוב. הסיבה: ${why}`,
   },
   en: {
     app: 'Kavana Image', dim: 'Dim the other layers', save: 'Save', render: 'Redraw', undo: 'Undo',
@@ -200,11 +218,22 @@ const TEXTS = {
     textSaved: 'The text is saved. The picture is saved when its drawing is ready.',
     saved: (files, folder) => `Saved: ${files}` + (folder ? `, in the folder ${folder}` : ''),
     kept: file => `The file changed outside the studio meanwhile. That version was kept: ${file}`,
+    keptCode: dir => `The code that was in the folder was not written by the studio on this computer, so a copy of it is kept: ${dir}`,
     notSaved: why => `It was not saved, and everything is still here. You can press again. The reason: ${why}`,
     gone: 'The studio does not answer, it was probably closed. The text and the picture are still here: copy and download them, and open the studio again.',
-    noAgents: 'This page has no agents. It shows one change that a real agent drew earlier: write four instead of two in the line of trees. To draw for real, install the Kavana plugin and write Kavana image in Claude Code.',
+    noAgents: say => `This page has no agents. It shows one change that a real agent drew earlier: ${say || 'write four instead of two in the line of trees'}. To draw for real, install the Kavana plugin and write Kavana image in Claude Code.`,
     played: 'A real agent made this drawing earlier, and here it is only shown again.',
     nothingWritten: 'This page writes nothing. In the studio on your computer, saving writes both files.',
+    steps: { write: 'An agent writes the code for Blender', draft: 'Blender draws a draft', look: 'The agent looks at the draft and corrects it', layers: 'Blender draws the picture, layer by layer' },
+    where: made => 'The text says <bdi dir="ltr">@blender</bdi>, but Blender was not found on this computer.' + (made ? ` (The picture was made with Blender ${made}.)` : '')
+      + ' It is free: <bdi dir="ltr">blender.org/download</bdi>. If it is here, say where:',
+    there: 'It is there', asSvgNow: 'Draw it as SVG this time',
+    toRun: (n, dir, uses) => `The code of this picture was not written by the studio on this computer: ${n === 1 ? 'one file' : `${n} files`} in <bdi dir="ltr">${dir}</bdi>. To draw again it has to run here.`
+      + (uses ? ` (It also uses: <bdi dir="ltr">${uses}</bdi>)` : ''),
+    runIt: 'Run it', notNow: 'Not now',
+    what: sign => `It says <bdi dir="ltr">@${sign}</bdi> above the image, and the studio does not know it. How should it draw?`,
+    asSvg: 'As SVG', asBlender: 'With Blender', orSay: 'or say what it means:', send: 'Send',
+    sceneFailed: why => `Blender did not draw this time, and the earlier drawing stays. You can press again. The reason: ${why}`,
   },
 };
 const asked = new URLSearchParams(location.search).get('lang');
@@ -326,10 +355,13 @@ function apply(name) {
   if (L.hidden) L.el.setAttribute('visibility', 'hidden'); else L.el.removeAttribute('visibility');
 }
 
+// the click area of a layer that Blender drew: a path next to the picture of the part
+function clickArea(el) { return el.querySelector(':scope > image ~ path[data-shape]'); }
+
 function boxOf(name) {
-  const el = layers[name].el;
-  const b = el.getBBox();
-  const m = svg.getScreenCTM().inverse().multiply(el.getScreenCTM());
+  const el = layers[name].el, shape = clickArea(el) ?? el;
+  const b = shape.getBBox();
+  const m = svg.getScreenCTM().inverse().multiply(shape.getScreenCTM());
   const pts = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]]
     .map(([x, y]) => new DOMPoint(x, y).matrixTransform(m));
   const clamp = (v, max) => Math.min(Math.max(v, 0), max);
@@ -430,13 +462,14 @@ function openingLine(name, shown) {
   });
 }
 
-// the file as it would be saved now, and the line numbers of every layer in it (`shown`: a layer to show even if hidden)
+// the file as it would be saved now, and the line numbers of every layer in it (`shown`: a layer to show even if hidden,
+// or true for all of them)
 function currentSvg(shown) {
   const lines = [], where = {};
   order().forEach((name, i) => {
     lines.push(...source.pre[i]);
     const first = lines.length + 1;
-    lines.push(openingLine(name, name === shown), ...source.blocks[name].slice(1));
+    lines.push(openingLine(name, shown === true || name === shown), ...source.blocks[name].slice(1));
     where[name] = [first, lines.length];
   });
   lines.push(...source.post);
@@ -459,6 +492,27 @@ let base = made ? { text: clean(made.text), words: dict(made.words ?? parseKav(c
   : { text, words: dict(kav.desc), drawn: text };
 let typing = null, composing = false, edited = false, rowsHtml = '';
 
+/* ---------- what draws: a word above `image` that starts with @, such as @blender. Without one, SVG ---------- */
+const KNOWN = ['svg', 'blender'], once = dict();          // once: "as SVG this time", for the words that asked for Blender
+const answers = dict();                                    // what the person said that a word means, kept with the files
+for (const [sign, a] of Object.entries(STUDIO?.answers ?? {})) if (a && typeof a === 'object') answers[sign] = a;
+// what stands above `image`, without comments and strings
+const head = t => t.replace(/\/\/.*|\/\*[\s\S]*?\*\/|"[^"\n]*"/g, '').split(/(?<![\p{L}\p{N}_@])image(?![\p{L}\p{N}_])/u)[0];
+const signs = t => [...head(t).matchAll(/@([\p{L}_][\p{L}\p{N}_-]*)/gu)].map(m => m[1].toLowerCase()).filter(s => s !== 'note');
+// by the first word that is known or was answered; null: the page asks
+const toolOf = t => {
+  const all = signs(t);
+  if (!all.length) return 'svg';
+  for (const s of all) { const is = once[s] ?? (KNOWN.includes(s) ? s : answers[s]?.tool); if (is) return is; }
+  return null;
+};
+const aboutOf = t => signs(t).filter(s => answers[s]?.means).map(s => `@${s}: ${answers[s].means}`).join('; ');
+// a picture that Blender drew: its layers are pictures with a click area
+const isRender = () => order().some(n => clickArea(layers[n].el));
+let code = CODE;          // the code of such a picture, as the page holds it: { dir, files }, or null
+let scene = null;         // the Blender drawing under way: { sent, ctl, at, step }
+let question = null;      // what the page asks before it can draw
+
 // drawing again
 const runs = new Map();          // part -> the drawing of it that is under way
 let plan = null;                 // the reading of what changed outside the parts, while it is under way
@@ -467,14 +521,18 @@ let done = { drawn: [], added: [], removed: [] }, told = [], workHtml = '';
 
 // saving
 let disk = STUDIO?.from ?? {};   // the two files as this page knows them: what they held, as the studio sums it up
-let onFile = { kav: disk.kav ? text : null, svg: disk.svg && !damaged ? currentSvg().text : null };   // and what was written there
-const isSaved = () => !live || text === onFile.kav && currentSvg().text === onFile.svg;
+const codeText = () => JSON.stringify(code?.files ?? null);
+let onFile = { kav: disk.kav ? text : null, svg: disk.svg && !damaged ? currentSvg().text : null, code: codeText() };   // and what was written there
+const isSaved = () => !live || text === onFile.kav && currentSvg().text === onFile.svg && codeText() === onFile.code;
 // keeping: the text that was saved while its drawing is on the way; savedNow: the last click ended with both written
 let keeping = null, writing = false, again = false, savedNow = false;
 // the write on its way: a drawing renders its picture only after it is answered, or the answer would wait for that
 let answered = null;
 
-const KAV_COLORS = /(?<s>"(?:[^"\\]|\\.)*")|(?<k>\bimage\b)|(?<p>[\p{L}_][\p{L}\p{N}_]*(?=\s*:))/gu;
+const KAV_COLORS = /(?<s>"(?:[^"\\]|\\.)*")|(?<a>(?<![\p{L}\p{N}_@])@[\p{L}_][\p{L}\p{N}_-]*)|(?<k>\bimage\b)|(?<p>[\p{L}_][\p{L}\p{N}_]*(?=\s*:))/gu;
+const PY_COLORS = /(?<c>#.*)|(?<s>"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(?<k>\b(?:False|None|True|and|as|assert|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b)|(?<n>\b\d+(?:\.\d+)?\b)|(?<p>[\p{L}_][\p{L}\p{N}_]*(?=\())/gu;
+// a picture inside a line of SVG is shown by its start only
+const elide = line => line.replace(/(base64,[A-Za-z0-9+/]{24})[A-Za-z0-9+/=]{40,}/g, '$1…');
 const SVG_COLORS = /(?<c><!--.*?-->)|(?<s>"[^"]*")|(?<k><\/?[\w:-]+|\/?>)|(?<p>[\w:-]+(?==))/g;
 
 function paint(line, rules) {
@@ -530,7 +588,23 @@ function mark() {
   }
 }
 
+// a Blender picture shows the code of what is chosen (scene.py for nothing and for the background), else the SVG of the layer
+const showsCode = () => !!code && Object.keys(code.files ?? {}).length > 0 && isRender();
+const codeFile = () => (selected && [`parts/${selected}.py`, `parts/${selected}.svg`].find(f => f in code.files))
+  || ('scene.py' in code.files ? 'scene.py' : Object.keys(code.files)[0]);
+const rowsOf = (lines, first, rules) => lines
+  .map((line, i) => `<div class="ln"><span class="no">${first + i}</span><span class="tx">${paint(line, rules)}</span></div>`)
+  .join('');
+
 function renderSource() {
+  if (showsCode()) {
+    const file = codeFile();
+    $('svgname').textContent = `${code.dir}/${file}`;
+    $('range').textContent = '';
+    $('src').innerHTML = rowsOf(code.files[file].replace(/\n$/, '').split('\n').map(elide), 1, file.endsWith('.svg') ? SVG_COLORS : PY_COLORS);
+    $('src').scrollTo(0, 0);
+    return;
+  }
   $('svgname').textContent = SVG_NAME;
   if (!selected) {
     $('range').textContent = '';
@@ -540,9 +614,7 @@ function renderSource() {
   const { lines, where } = currentSvg();
   const [a, b] = where[selected];
   $('range').textContent = `lines ${a}–${b}`;
-  $('src').innerHTML = lines.slice(a - 1, b)
-    .map((line, i) => `<div class="ln"><span class="no">${a + i}</span><span class="tx">${paint(line, SVG_COLORS)}</span></div>`)
-    .join('');
+  $('src').innerHTML = rowsOf(lines.slice(a - 1, b).map(elide), a, SVG_COLORS);
   $('src').scrollTo(0, 0);
 }
 
@@ -577,7 +649,8 @@ function place(box, name, label) {
 function renderPicture() {
   place($('sel'), selected, true);
   place($('over'), drag || hovered === selected ? null : hovered);
-  const dim = $('dim').checked && selected && selected !== 'mood' && !drag?.moved;
+  // a hidden part has nothing to stand out, so the rest is shown as it is
+  const dim = $('dim').checked && selected && selected !== 'mood' && !layers[selected].hidden && !drag?.moved;
   for (const [n, L] of Object.entries(layers)) {
     const out = dim && n !== selected;
     // the light of the mood is faded, everything else is darkened
@@ -589,7 +662,7 @@ function renderPicture() {
 function renderStatus() {
   if (!selected) {
     // a new picture: nothing drawn, and nothing on the way
-    const bare = !plan && !runs.size && ![...svg.children].some(paints);
+    const bare = !working() && ![...svg.children].some(paints);
     $('status').textContent = bare ? T.empty : T.hint;
   } else {
     const L = layers[selected];
@@ -624,12 +697,12 @@ function hover(name) {
 /* ---------- one history for moves, text and drawings ---------- */
 const copyLayers = from => dict(Object.fromEntries(Object.entries(from).map(([n, L]) => [n, { ...L }])));
 // text, base, source and original are never changed in place, so a step only holds on to them
-const snapshot = caret => ({ text, base, source, original, order: order(), layers: copyLayers(layers), caret });
+const snapshot = caret => ({ text, base, source, original, order: order(), layers: copyLayers(layers), caret, code });
 
 function restore(saved) {
   const redraw = saved.source !== source;
   const at = saved.text !== text && saved.caret != null && document.activeElement === kavEl ? [saved.caret, saved.caret] : undefined;
-  ({ text, base, original } = saved);
+  ({ text, base, original, code } = saved);
   if (redraw) {
     source = saved.source;
     layers = copyLayers(saved.layers);
@@ -638,6 +711,8 @@ function restore(saved) {
     setOrder(saved.order);
     for (const [n, { dx, dy, hidden, raised }] of Object.entries(saved.layers)) { Object.assign(layers[n], { dx, dy, hidden, raised }); apply(n); }
   }
+  // an undo back to a render stops the SVG drawing that came after it
+  if (isRender()) { if (plan) stopPlan(); for (const run of [...runs.values()]) stopRun(run); }
   typing = null;
   edited = true;                     // an undo can leave no step behind and still differ from the files
   layersChanged();
@@ -707,7 +782,7 @@ svg.addEventListener('pointermove', e => {
   apply(drag.name);
   renderPicture();
   renderStatus();
-  const first = document.querySelector('#ui-src .ln .tx');
+  const first = !showsCode() && document.querySelector('#ui-src .ln .tx');
   if (first) first.innerHTML = paint(openingLine(drag.name), SVG_COLORS);
 });
 
@@ -957,8 +1032,11 @@ const changedParts = () => Object.keys(layers).filter(n => kav.desc[n] !== undef
 // bracket, so that a line that lost one reads the same
 const restOf = (parsed, skip) => parsed.rest.filter(w => !(w[0] === '\0' && skip.has(w.slice(1)))).join(' ').split(/[\s:]+/).filter(Boolean).join(' ');
 
+const working = () => runs.size > 0 || !!plan || !!scene;
+
 // grey only when the text is exactly what is drawn, or is being drawn now
 function isDrawn() {
+  if (scene) return text === scene.sent;
   if (text !== base.drawn && text !== lastSent) return false;
   if (Object.keys(layers).some(n => kav.desc[n] !== undefined && kav.desc[n] !== (runs.has(n) ? runs.get(n).words : base.words[n]))) return false;
   const skip = new Set([...runs.keys(), ...changedParts()]);
@@ -967,17 +1045,33 @@ function isDrawn() {
 
 // once all of the last click is in, the drawing shows its text
 function settle() {
-  if (runs.size || plan) return;
+  if (working()) return;
   const sent = parseKav(lastSent), none = new Set();
   if (Object.keys(layers).every(n => sent.desc[n] === undefined || sent.desc[n] === base.words[n])
     && restOf(sent, none) === restOf(parseKav(base.text), none)) base = { ...base, drawn: lastSent };
 }
 
-function drawAgain() {
+// one Redraw, or a Save of a text that is not drawn: what the words ask for draws it, or the page asks first
+function drawAgain(yes = '') {
   if (keeping !== text) keeping = null;      // what is drawn from here on belongs to a text that was not saved
   savedNow = false;
   done = { drawn: [], added: [], removed: [] };
   told = [];
+  ask(null);
+  const tool = toolOf(text);
+  if (!tool) ask({ type: 'what', sign: signs(text).find(s => !once[s] && !answers[s]?.tool) });
+  else if (tool === 'blender') drawScene(yes);
+  else if (!live && isRender()) tell(() => T.noAgents(demoSay()));     // the page on the web keeps its render
+  else {
+    if (scene) stopScene();
+    if (isRender()) emptyPicture();
+    drawParts();
+  }
+  refresh();
+}
+
+// SVG: an agent for every part that changed, and a plan for what changed outside them
+function drawParts() {
   const sent = lastSent = text, changed = changedParts(), skip = new Set(changed), rest = restOf(kav, skip);
   // what is being made for an older text stops (an older drawing of a changed part gives way in drawPart)
   if (plan && restOf(parseKav(plan.sent), skip) !== rest) stopPlan();
@@ -992,7 +1086,6 @@ function drawAgain() {
     else if (plan) plan.sent = sent;
     else startPlan(sent, changed);
   }
-  refresh();
 }
 
 // one agent draws one part again. A drawing of that part that is already under way gives up its place
@@ -1030,7 +1123,7 @@ async function askDraw(run, sent) {
   // the picture and the part as they are now, when the agent can start
   const body = {
     name, before: isNew ? '(a new part: there is no drawing of it yet)' : base.words[name] || '(the description had no words for it)', after: run.words ?? '',
-    also: run.also, text: sent, parts: partList(), part: partSvg(name), picture: currentSvg().text, look: '',
+    also: run.also, text: sent, parts: partList(), part: partSvg(name), picture: currentSvg().text, look: '', about: aboutOf(sent),
   };
   await answered;
   body.look = await look(name);
@@ -1038,7 +1131,7 @@ async function askDraw(run, sent) {
   const answer = await post('draw', body, signal);
   await still();                     // nothing changes under a drag
   if (signal.aborted) return false;
-  if (answer.gone || answer.away) { tell(answer.gone ? () => T.gone : () => T.noAgents); return false; }
+  if (answer.gone || answer.away) { tell(answer.gone ? () => T.gone : () => T.noAgents(demoSay())); return false; }
   if (!answer.same && typeof answer.svg !== 'string') { tell(failed(name, answer.why, isNew)); return false; }
   if (!isNew && !Object.hasOwn(layers, name)) return true;       // the part left meanwhile
   if (answer.same) tell(() => T.same(bdi(name)));
@@ -1085,7 +1178,7 @@ async function sendPlan(p, changed) {
   await sit();                       // the seat is for the reading only, never for the drawings it asks for
   try {
     if (signal.aborted) return;
-    const body = { before, after: p.sent, parts: partList(), changed: changed.join(', '), size: svg.getAttribute('viewBox'), look: '' };
+    const body = { before, after: p.sent, parts: partList(), changed: changed.join(', '), size: svg.getAttribute('viewBox'), look: '', about: aboutOf(p.sent) };
     await answered;
     body.look = await look();
     if (signal.aborted) return;
@@ -1094,7 +1187,7 @@ async function sendPlan(p, changed) {
   await still();
   if (signal.aborted) return;
   p.reading = false;
-  if (answer.gone || answer.away) return tell(answer.gone ? () => T.gone : () => T.noAgents);
+  if (answer.gone || answer.away) return tell(answer.gone ? () => T.gone : () => T.noAgents(demoSay()));
   if (answer.why !== undefined) {
     // an answer in words only is an unclear case too
     noteDown(otherLines(before, p.sent), 'left as it was: ' + spoken(answer.why));
@@ -1136,6 +1229,109 @@ function stopPlan() {
   for (const run of p.runs) if (runs.get(run.name) === run) stopRun(run);
 }
 
+/* ---------- @blender: one request draws all that changed. Agents write the code, and Blender renders it ---------- */
+// the lines that belong to no part
+const outside = t => { const p = parseKav(t); return p.lines.filter((l, i) => !p.layerOf[i]).join('\n'); };
+
+function drawScene(yes) {
+  if (scene) stopScene();
+  if (plan) stopPlan();
+  for (const run of [...runs.values()]) stopRun(run);
+  const sent = lastSent = text, all = !isRender();        // from SVG, or a new picture: all of it
+  let changed = [], other = '';
+  if (!all) {
+    const now = changedParts(), gone = order().filter(n => base.words[n] !== undefined && kav.desc[n] === undefined);
+    const skip = new Set([...now, ...gone]);
+    changed = [...now.map(n => ({ name: n, before: base.words[n] ?? '', after: kav.desc[n] })), ...gone.map(n => ({ name: n, before: base.words[n] }))];
+    if (restOf(kav, skip) !== restOf(parseKav(base.text), skip)) other = otherLines(outside(base.text), outside(sent));
+    if (!changed.length && !other) { base = { ...base, text: sent, drawn: sent }; return tell(() => T.noChange); }
+  }
+  const job = scene = { sent, ctl: new AbortController(), at: Date.now(), step: 'write' };
+  const body = { kav: sent, all, changed, other, moved: order().filter(n => layers[n].dx || layers[n].dy), about: aboutOf(sent),
+    size: svg.getAttribute('viewBox'), look: '', yes, code };
+  const poll = setInterval(async () => {
+    const answer = await post('step', {});
+    if (scene === job && answer.step && answer.step !== job.step) { job.step = answer.step; renderWork(); }
+  }, 2000);
+  sendScene(job, body)
+    .catch(error => tell(sceneFailed(error.message)))
+    .finally(() => { clearInterval(poll); if (scene === job) scene = null; settle(); refresh(); landed(); });
+}
+
+async function sendScene(job, body) {
+  const signal = job.ctl.signal;
+  await answered;                    // as for the other drawings: the save on its way is answered first
+  if (order().length) body.look = await look(true);
+  if (signal.aborted) return;
+  const answer = await post('scene', body, signal);
+  await still();
+  if (signal.aborted) return;
+  if (answer.gone || answer.away) return tell(answer.gone ? () => T.gone : () => T.noAgents(demoSay()));
+  if (answer.ask === 'where') return ask({ type: 'where', made: answer.made });
+  if (answer.ask === 'run') return ask({ type: 'run', count: [].concat(answer.files ?? []).length, uses: [].concat(answer.uses ?? []).join(', '), yes: answer.yes });
+  if (!Array.isArray(answer.layers) || !answer.layers.length) return tell(sceneFailed(answer.why));
+  const before = snapshot();
+  try {
+    putScene(answer, body.all || !body.code);     // with no code, all of it was drawn anew
+  } catch (error) {
+    restore(before);
+    return tell(sceneFailed(error.message));
+  }
+  history.push(before);
+  typing = null;
+  code = answer.code ?? code;
+  base = { text: job.sent, words: dict(parseKav(job.sent).desc), drawn: job.sent };
+  const said = spoken(answer.said);
+  if (said) {
+    tell(() => short(answer.played ? T.played : said));
+    noteDown(body.changed.map(c => `${c.name}: "${c.after ?? ''}"`).join(', ') || 'the picture', said);
+  }
+}
+
+function stopScene() {
+  const s = scene;
+  scene = null;
+  s.ctl.abort();                     // the studio stops its agent and its Blender when the request goes
+}
+
+// SVG over a render starts from an empty picture of the same size. One undo brings back the render and its code
+function emptyPicture() {
+  const tag = currentSvg().text.match(/<svg\b[^>]*>/)[0].replace(/\s+/g, ' ');
+  history.push(snapshot());
+  typing = null;
+  layers = dict();
+  original = [];
+  source = { pre: [], blocks: dict(), post: [tag, '</svg>', ''] };
+  code = null;
+  base = { text: '', words: dict(), drawn: '' };          // it shows no text, so all of it is drawn
+  rebuild([]);
+  layersChanged();
+}
+
+// the layers that Blender drew take the place of the picture's. Moves by hand stay, except when all of it was drawn anew
+// from a picture that showed them
+function putScene(answer, all) {
+  const was = order(), old = source.blocks, fresh = dict();
+  for (const l of answer.layers) fresh[l.name] = groupLines(readDrawing(l.svg.replace(/\n/g, '\n  '), l.name).g, '  ');
+  const names = answer.only ? was : answer.layers.map(l => l.name);
+  done = { drawn: names.filter(n => fresh[n] && was.includes(n) && old[n].join('\n') !== fresh[n].join('\n')),
+    added: names.filter(n => !was.includes(n)), removed: was.filter(n => !names.includes(n)) };
+  const next = dict(), blocks = dict();
+  for (const n of names) {
+    next[n] = !all && layers[n] || { dx: 0, dy: 0, hidden: !!layers[n]?.hidden, raised: false };
+    blocks[n] = fresh[n] ?? old[n];
+  }
+  if (answer.only) source = { ...source, blocks };
+  else {
+    const tag = currentSvg().text.match(/<svg\b[^>]*>/)[0].replace(/\s+/g, ' ');
+    source = { pre: names.map((n, i) => (i ? [] : [tag])), blocks, post: ['</svg>', ''] };
+    original = names.slice();
+  }
+  layers = next;
+  rebuild(names.some(n => next[n].raised) ? [...was.filter(n => names.includes(n)), ...names.filter(n => !was.includes(n))] : names);
+  layersChanged();
+}
+
 async function post(to, body, signal) {
   if (!live) return offline(to, body);
   let res, raw, answer;
@@ -1148,8 +1344,17 @@ async function post(to, body, signal) {
   return { why: (res.ok && raw.trim()) || 'HTTP ' + res.status };
 }
 // a page that nobody serves answers by itself: it has drawings that a real agent made earlier, and shows them again
+const demoSay = () => (DEMO ?? []).map(d => d.say?.[lang]).filter(Boolean).join('; ');
 async function offline(to, body) {
-  if (to === 'note' || to === 'alive') return {};
+  if (to === 'note' || to === 'alive' || to === 'step') return {};
+  if (to === 'scene') {
+    // every changed part has its earlier drawing, or none of it is played
+    const demos = body.other ? [] : body.changed.map(c => DEMO?.find(d => d.name === c.name && new RegExp(d.has, 'i').test(c.after ?? '')));
+    if (!demos.length || demos.some(d => !d)) return { away: true };
+    await new Promise(go => setTimeout(go, 2500));
+    const files = Object.assign({}, code?.files, ...demos.map(d => d.py && { [`parts/${d.name}.py`]: d.py }));
+    return { layers: demos.map(d => ({ name: d.name, svg: d.svg })), only: true, code: code && { ...code, files }, said: T.played, played: true };
+  }
   const demo = to === 'draw' && DEMO?.find(d => d.name === body.name && new RegExp(d.has, 'i').test(body.after));
   if (!demo) return { away: true };
   await new Promise(go => setTimeout(go, 2500));
@@ -1160,7 +1365,7 @@ async function offline(to, body) {
 // Save: the text goes to disk at once, what changed goes to the agents, and the picture is written as each part comes in
 function save() {
   if (!isDrawn()) drawAgain();
-  else if (!runs.size && !plan) { done = { drawn: [], added: [], removed: [] }; told = []; }
+  else if (!working()) { done = { drawn: [], added: [], removed: [] }; told = []; }
   if (!live) return tell(() => T.nothingWritten);
   keeping = text;
   savedNow = false;
@@ -1173,17 +1378,18 @@ async function put() {
   let ok;
   do {
     again = false;
-    const kav = keeping, svg = currentSvg().text;
-    const answer = await (answered = post('save', { kav: kav + END, svg, from: disk, made: base }));
+    const kav = keeping, svg = currentSvg().text, codes = codeText();
+    const answer = await (answered = post('save', { kav: kav + END, svg, from: disk, made: base, code, answers }));
     ok = !!answer.from;
     if (!ok) { const why = answer.why; tell(answer.gone ? () => T.gone : () => T.notSaved(short(why))); break; }
     disk = answer.from;
     damaged = false;                 // the file now holds what is shown
-    onFile = { kav, svg };
-    for (const name of answer.kept ?? []) tell(() => T.kept(bdi(name)));
+    onFile = { kav, svg, code: answer.why === undefined ? codes : onFile.code };
+    for (const name of answer.kept ?? []) tell(() => (/\.blender\.\d{8}-\d{6}$/.test(name) ? T.keptCode : T.kept)(bdi(name)));
+    if (answer.why !== undefined) { const why = answer.why; tell(() => short(why)); }     // the code folder was not written
   } while (again && keeping !== null);
   writing = false;
-  if (!runs.size && !plan) { savedNow = ok && keeping !== null; keeping = null; }
+  if (!working() && !question) { savedNow = ok && keeping !== null; keeping = null; }
   renderStatus();
   renderWork();
 }
@@ -1412,6 +1618,7 @@ const bdi = s => `<bdi>${esc(s)}</bdi>`;
 const short = s => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return esc(s.length > 300 ? s.slice(0, 299) + '…' : s); };
 const failed = (name, why, isNew) => () => T.failed(bdi(name), isNew, short(why ?? T.noDrawing));
 const planFailed = why => () => T.planFailed(short(why));
+const sceneFailed = why => () => T.sceneFailed(short(why ?? ''));
 const addOnce = (list, x) => { if (!list.includes(x)) list.push(x); };
 // a line of the work row is kept as a function, so that a change of language says it again
 function tell(line) { if (!told.some(old => old() === line())) told.push(line); renderWork(); }
@@ -1421,6 +1628,7 @@ function renderWork() {
   if (damaged) rows.push(T.damaged(bdi(SVG_NAME), live));
   if (plan?.reading) rows.push(`${T.reading} ${clock(plan.at)}`);
   if (runs.size) rows.push(`${T.drawing}: ${bdi([...runs.keys()].join(', '))} ${clock(Math.min(...[...runs.values()].map(r => r.at)))}`);
+  if (scene) rows.push(`${T.steps[scene.step] ?? T.steps.write} ${clock(scene.at)}`);
   if (keeping !== null && onFile.kav === keeping) rows.push(T.textSaved);
   for (const [head, names] of [[T.redrawn, done.drawn], [T.added, done.added], [T.removed, done.removed]])
     if (names.length) rows.push(`${head}: ${bdi(names.join(', '))}.`);
@@ -1439,6 +1647,48 @@ function tick() {
   }
 }
 setInterval(tick, 1000);
+
+/* ---------- a question: what the page has to know before it can draw ---------- */
+function ask(q) {
+  question = q;
+  renderAsk();
+}
+// written only when the question or the language changes, so that a refresh never wipes what is being typed
+function renderAsk() {
+  const box = $('ask'), q = question;
+  box.hidden = !q;
+  if (!q) return box.replaceChildren();
+  const button = (how, label) => `<button data-how="${how}">${label}</button>`;
+  const input = dir => `<input id="ui-answer" dir="${dir}">`;
+  const folder = code?.dir ?? SVG_NAME.replace(/\.svg$/i, '') + '.blender';
+  box.innerHTML = q.type === 'where'
+    ? `<p>${T.where(q.made && esc(q.made))}</p>${input('ltr')}${button('there', T.there)}${button('once', T.asSvgNow)}${q.why ? `<p>${short(q.why)}</p>` : ''}`
+    : q.type === 'run' ? `<p>${T.toRun(q.count, esc(folder), esc(q.uses))}</p>${button('run', T.runIt)}${button('later', T.notNow)}`
+    : `<p>${T.what(esc(q.sign))}</p>${button('svg', T.asSvg)}${button('blender', T.asBlender)}<p>${T.orSay}</p>${input('auto')}${button('send', T.send)}`;
+  const field = box.querySelector('input');
+  if (field) field.value = q.typed ?? '';
+}
+async function reply(how) {
+  const q = question, words = (q?.typed ?? '').trim();
+  if (!q || (how === 'there' || how === 'send') && !words) return;
+  if (how === 'there') {
+    const answer = await post('blender', { path: words });
+    if (question !== q) return;
+    if (!answer.version) { q.why = answer.gone ? T.gone : answer.why ?? ''; return renderAsk(); }
+  }
+  if (how === 'once') for (const s of signs(text)) once[s] = 'svg';
+  if (how === 'svg' || how === 'blender' || how === 'send') {
+    // words of the person's own: SVG is the default, unless they name Blender
+    const tool = how !== 'send' ? how : /blender/i.test(words) ? 'blender' : 'svg';
+    answers[q.sign] = how === 'send' ? { tool, means: words } : { tool };
+    noteDown(`@${q.sign} above the image`, (tool === 'blender' ? 'drawn with Blender' : 'drawn as SVG') + (how === 'send' ? `; the person said: ${words}` : ''));
+  }
+  if (how === 'later') { ask(null); refresh(); }
+  else drawAgain(how === 'run' ? q.yes : '');
+  if (!working() && !question) landed();    // nothing is on the way: what was saved is written, with the answer
+}
+$('ask').addEventListener('input', e => { if (question) question.typed = e.target.value; });
+$('ask').addEventListener('click', e => { const how = e.target.closest('button')?.dataset.how; if (how) reply(how); });
 
 /* ---------- the layer list, the buttons, the keyboard ---------- */
 $('layers').addEventListener('mouseover', e => hover(e.target.closest('li')?.dataset.layer || null));
@@ -1463,7 +1713,7 @@ $('layers').addEventListener('keydown', e => {
 
 $('dim').addEventListener('change', renderPicture);
 $('save').addEventListener('click', save);
-$('render').addEventListener('click', drawAgain);
+$('render').addEventListener('click', () => drawAgain());
 $('undo').addEventListener('click', undo);
 $('home').addEventListener('click', () => change(() => Object.assign(layers[selected], { dx: 0, dy: 0, hidden: false })));
 $('reset').addEventListener('click', () => change(() => {
@@ -1482,6 +1732,10 @@ addEventListener('keydown', e => {
   const command = (e.ctrlKey || e.metaKey) && !e.altKey;
   if (command && e.code === 'KeyS') { e.preventDefault(); if (!e.isComposing) save(); return; }
   if (e.isComposing) return;
+  if (e.target.closest?.('#ui-ask')) {                 // the keys in a question are its own
+    if (e.key === 'Enter' && e.target.localName === 'input') { e.preventDefault(); reply(question.type === 'where' ? 'there' : 'send'); }
+    return;
+  }
   // in the text, Ctrl+Alt (AltGr) types a letter and is not an undo
   if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !(e.altKey && document.activeElement === kavEl)) { e.preventDefault(); undo(); return; }
   if (e.key === 'Escape') { kavEl.blur(); select(null); return; }
@@ -1504,7 +1758,7 @@ if (live) setInterval(async () => {
   if (answer.gone || answer.why !== undefined) tell(() => T.gone);
 }, 30_000);
 addEventListener('beforeunload', e => {
-  if (live && (runs.size || plan || !isSaved() && (edited || history.length))) { e.preventDefault(); e.returnValue = ''; }
+  if (live && (working() || !isSaved() && (edited || history.length))) { e.preventDefault(); e.returnValue = ''; }
 });
 
 // the words of the page that do not change with the picture
@@ -1521,6 +1775,7 @@ $('lang').addEventListener('click', () => {
   url.searchParams.set('lang', lang);
   try { window.history.replaceState(null, '', url); } catch {}   // `history` alone is the page's list of steps
   words();
+  renderAsk();
   refresh();
 });
 

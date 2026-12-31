@@ -15,7 +15,7 @@ Kavana files can be written in Hebrew: [how](https://github.com/bresleveloper/Ka
 | `tool/kavana.mjs` | The tool. One file, no dependencies. It never calls a model, runs no other program, and opens no connection of its own: it reads only files, and an import line can name a folder on another computer. It checks the source, prepares the review, plans what changed, writes the briefs, writes the decisions of the builders into the source, compares the generated code with the source, puts back code that nobody asked to change, and records a build. `kavana next` runs a whole build one step at a time |
 | `tool/ide.html`, `tool/serve-ide.mjs` | The IDE, and a small server for the two pages of a mapped project. The server listens on this machine only, and stops after 60 minutes without a visit |
 | `skills/image` | The skill `/kavana:image`, or say "Kavana image": opens the image studio, for a picture that is described in words in a `.kavi` file and drawn as an SVG next to it |
-| `image/` | The image studio: a page in the browser, and a small server for it on this machine only. Save writes the description and the drawing, and agents draw again only what changed, each with `claude -p`, on your Claude plan. Opened by the skill, it stops after 60 minutes without use |
+| `image/` | The image studio: a page in the browser, and a small server for it on this machine only. Save writes the description and the drawing, and agents draw again only what changed, each with `claude -p`, on your Claude plan. Opened by the skill, it stops after 60 minutes without use. With `@blender` above a picture, agents write Python that builds it, and the studio runs Blender on that code on this machine; before it runs code that it did not write there, it asks |
 | `agents/kavana-reviewer` | Stage 2 (Review): reads the project before anything is built. After the first review, only what changed |
 | `agents/kavana-builder-1` to `-3` | Stage 4 (Build): builders, chosen by the effort level of each unit. A builder reads files and writes files, and runs no command on the computer. What it decides it reports, and the tool writes it into the source |
 | `agents/kavana-planner-4`, `-5` | Stage 4 (Build), for the hardest units: writes a short plan that a builder then follows. It builds nothing and starts no agent |
@@ -121,7 +121,7 @@ A settings file is read when a session starts, so open a new session afterwards.
 - **A library that comes from an address.** A library is taken from a folder on the disk.
 - **An app on a device.** No app was tried on a real phone or in a real desktop window. Neither was code in a language whose tools are not on the computer, such as Swift: it is written and not built.
 - **A large code base, from start to end.** Mapping area by area was tried only in part. No code of more than 15,000 lines was mapped as a whole by real agents.
-- **The image studio, away from Windows.** It was tried on Windows only, not on macOS or Linux, over ssh or on a phone, and with the plugin loaded from its folder.
+- **The image studio, away from Windows.** It was tried on Windows only, not on macOS or Linux, over ssh or on a phone, and with the plugin loaded from its folder. Drawing with Blender was tried with Blender 5.3, on the processor only.
 
 `kavana ide` and `kavana hebrew ide` put a project into a page of the browser IDE. Nothing comes back: an edit in that page does not reach the files of the project.
 

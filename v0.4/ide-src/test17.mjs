@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const IMAGE = path.join(dir, '../../claude-plugin/image');
-const WEB = path.join(dir, '../../docs/image-studio.html');
+const DOCS = path.join(dir, '../../docs');
 const WINDOWS = process.platform === 'win32';
 
 // ------------------------------------------------------------------------------------------------ the helpers
@@ -88,10 +88,10 @@ function environment(more = {}, onlyPath) {
 
 // a copy of the studio whose page is only the values, one to a line
 const STUB = path.join(TMP, 'stub');
-for (const f of ['studio.mjs', 'page.mjs', 'prompts/draw.md', 'prompts/plan.md', 'example/forest-morning.kavi', 'example/forest-morning.svg']) {
+for (const f of ['studio.mjs', 'page.mjs', 'blender.mjs', 'blender/render.py', 'prompts/draw.md', 'prompts/plan.md', 'prompts/blender.md', 'example/forest-morning.kavi', 'example/forest-morning.svg']) {
   put(STUB, { [f]: fs.readFileSync(path.join(IMAGE, f)) });
 }
-put(STUB, { 'template.html': '<!doctype html>\n__KAV__\n__SVG__\n__KAV_NAME__\n__SVG_NAME__\n__STUDIO__\n__DEMO__\n' });
+put(STUB, { 'template.html': '<!doctype html>\n__KAV__\n__SVG__\n__KAV_NAME__\n__SVG_NAME__\n__STUDIO__\n__DEMO__\n__CODE__\n' });
 
 function start(cwd, args = [], { image = STUB, env, onlyPath } = {}) {
   return new Promise((resolve, reject) => {
@@ -136,8 +136,8 @@ async function post(s, to, body, signal) {
 // the values that the page got
 async function load(s) {
   const r = await request(s.url);
-  const [, kav, svg, kavName, svgName, studio, demo] = r.text.split('\n').map((l, i) => (i ? l && JSON.parse(l) : l));
-  return { status: r.status, kav, svg, kavName, svgName, studio, demo };
+  const [, kav, svg, kavName, svgName, studio, demo, code] = r.text.split('\n').map((l, i) => (i ? l && JSON.parse(l) : l));
+  return { status: r.status, kav, svg, kavName, svgName, studio, demo, code };
 }
 
 const KAV = 'image Cat {\n    mood: "late evening"\n    background: {\n        trees: "two old trees"\n    }\n}\n';
@@ -172,7 +172,7 @@ try {
   const s = await start(CAT);
   const first = await load(s);
   ok(first.status === 200 && first.kavName === 'cat.kavi' && first.svgName === 'cat.svg' && first.kav === KAV && first.svg === SVG, 'the page gets the two files with \\n line ends: ' + J([first.kavName, first.svgName]));
-  ok(first.studio.made === null && first.studio.from.kav === sha(KAV) && first.studio.from.svg === sha(SVG) && fs.realpathSync(first.studio.folder) === fs.realpathSync(CAT) && first.demo === null,
+  ok(first.studio.made === null && first.studio.from.kav === sha(KAV) && first.studio.from.svg === sha(SVG) && fs.realpathSync(first.studio.folder) === fs.realpathSync(CAT) && first.demo === null && first.code === null,
     'the drawing is taken as drawn from the text, with the hashes of both files ' + J(first.studio));
   ok(there(CAT, '.kavana/cat.svg.json') && JSON.parse(read(CAT, '.kavana/cat.svg.json')).drawn === KAV, 'and the record of it is written');
   const kav2 = KAV.replace('two', 'four'), svg2 = SVG.replace('width="10"', 'width="20"');
@@ -387,7 +387,7 @@ try {
   ok(!!m && /after 60 minutes/.test(lines[2]), 'the third line says how it stops, by itself after 60 minutes: ' + lines[2]);
   let page = null;
   try { page = await request(url); } catch (e) {}
-  ok(page?.status === 200 && page.text.includes('two old trees') && !/__(KAV|SVG|KAV_NAME|SVG_NAME|STUDIO|DEMO)__/.test(page.text), 'the link answers with the page of the plugin, filled ' + J(page?.status));
+  ok(page?.status === 200 && page.text.includes('two old trees') && !/__(KAV|SVG|KAV_NAME|SVG_NAME|STUDIO|DEMO|CODE)__/.test(page.text), 'the link answers with the page of the plugin, filled ' + J(page?.status));
   if (m) {
     const pid = Number(m[1] ?? m[2]);
     if (m[1]) spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' });
@@ -398,31 +398,41 @@ try {
   ok(gone, 'and after that line it does not answer');
 } catch (e) { crashed(e); }
 
-section('the page on the web is its build');
+section('the pages on the web are their builds');
 try {
   const out = folder();
-  const build = (name) => spawnSync(process.execPath, [path.join(dir, 'build-image.mjs'), path.join(out, name)], { encoding: 'utf8' });
-  const a = build('a.html'), b = build('b.html');
-  ok(a.status === 0 && b.status === 0 && read(out, 'a.html') === read(out, 'b.html'), 'build-image writes the same bytes each time ' + J([a.stderr, b.stderr]));
-  const web = fs.existsSync(WEB) ? fs.readFileSync(WEB, 'utf8') : null;
-  ok(web === read(out, 'a.html'), web === null ? 'docs/image-studio.html is not there: node build-image.mjs ../../docs/image-studio.html' : 'docs/image-studio.html is that build (if not: node build-image.mjs ../../docs/image-studio.html)');
-  ok(!/__(KAV|SVG|KAV_NAME|SVG_NAME|STUDIO|DEMO)__/.test(read(out, 'a.html')), 'and no value of it is missing');
+  const build = (name, which) => spawnSync(process.execPath, [path.join(dir, 'build-image.mjs'), path.join(out, name), ...which], { encoding: 'utf8' });
+  for (const [page, which] of [['image-studio.html', []], ['image-studio-blender.html', ['cat']]]) {
+    const a = build('a.html', which), b = build('b.html', which);
+    ok(a.status === 0 && b.status === 0 && read(out, 'a.html') === read(out, 'b.html'), 'build-image writes the same bytes of ' + page + ' each time ' + J([a.stderr, b.stderr]));
+    const web = there(DOCS, page) ? read(DOCS, page) : null, how = ['node build-image.mjs ../../docs/' + page, ...which].join(' ');
+    ok(web === read(out, 'a.html'), web === null ? 'docs/' + page + ' is not there: ' + how : 'docs/' + page + ' is that build (if not: ' + how + ')');
+    ok(!/__(KAV|SVG|KAV_NAME|SVG_NAME|STUDIO|DEMO|CODE)__/.test(read(out, 'a.html')), 'and no value of it is missing');
+  }
+  ok(read(IMAGE, 'example/cat.blender/render.py') === read(IMAGE, 'blender/render.py'), 'the example of the cat has the render.py of the studio');
 } catch (e) { crashed(e); }
 
 section('the folder of the studio holds nothing private');
 try {
   // written apart, so that this file holds none of them
-  const NEVER = ['ari|el', 'c:\\|users', 'c:/|users', 'app|data', 'scratch|pad', 'kavana-|image', 'bri|ef', 'user-|messages'].map((w) => w.replace('|', ''));
+  const NEVER = ['ari|el', 'scratch|pad', 'kavana-|image', 'bri|ef', 'user-|messages'].map((w) => w.replace('|', ''));
   const user = os.userInfo().username.toLowerCase();
   if (user.length > 3) NEVER.push(user);
   // the folder for pictures in the home folder is public, though a private name is the start of it
   const open = 'kavana-|images'.replace('|', '');
+  // a path of one computer. The name of a variable, such as the one of the folder for app data, is not one
+  const PATHS = ['c:[\\\\/]+us|ers', 'app|data[\\\\/]'].map((w) => new RegExp(w.replace('|', '')));
+  // the pictures inside a drawing are read apart: their base64 can spell a short word by chance, and a picture can hold a path
+  const PICTURE = /base64,[a-z0-9+/]{64,}={0,2}/gi;
   const found = [];
   const all = Object.entries(files(IMAGE));
   for (const [name, text] of all) {
-    const low = (name + '\n' + text).toLowerCase().replaceAll(open, '');
+    const written = (name + '\n' + text.replace(PICTURE, 'base64,')).toLowerCase().replaceAll(open, '');
+    const inside = (text.match(PICTURE) ?? []).map((m) => Buffer.from(m.slice(7), 'base64').toString('latin1'));
+    const low = [written, ...inside].join('\n').toLowerCase();
     for (const w of NEVER) if (low.includes(w)) found.push(name + ': ' + w);
-    if (/[\w.+-]+@[\w-]+(\.[\w-]+)+/.test(low)) found.push(name + ': an address of mail');
+    if (PATHS.some((p) => p.test(low))) found.push(name + ': a path of one computer');
+    if (/[\w.+-]+@[\w-]+(\.[\w-]+)+/.test(written)) found.push(name + ': an address of mail');
     if (/(^|\/)(\.kavana\/|dal\.cs$)|\.png$/i.test(name)) found.push(name + ': should not be there');
   }
   ok(all.length >= 8 && !found.length, 'no private word, address or left-over file in ' + all.length + ' entries' + (found.length ? ' (found: ' + found.join('; ') + ')' : ''));

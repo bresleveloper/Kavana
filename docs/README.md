@@ -47,6 +47,7 @@ That's it. Later, to update to a new version: `claude plugin update kavana@kavan
 ## What is new in 0.4
 
 - **The image studio**: describe a picture in words in a `.kavi` file, and agents draw it as an SVG. Change a line, press Save, and only that part is drawn again. In Claude Code, write `Kavana image`. See [the image studio](image.md)
+- **Pictures with Blender**: add one line, `@blender`, above a picture, and it is drawn in 3D, with material, light and shadow. You need [Blender](https://www.blender.org/download/), which is free. See [drawing with Blender](image.md)
 - **It stands alone**: a picture is no part of a build. A site uses a finished picture, as it uses any other file
 
 ## What is new in 0.3

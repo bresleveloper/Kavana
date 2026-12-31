@@ -43,6 +43,7 @@
   #ui-kav .ln.added { background:#1d3524 }
   #ui-kav .ln.added.pick { border-left-color:var(--pick) }
   .k { color:#569cd6 } .p { color:#9cdcfe } .s { color:#ce9178 } .c { color:#6a9955 }
+  .a { color:#c586c0 } .n { color:#b5cea8 }
   .empty { margin:0; padding:6px 14px; color:var(--dim) }
 
   .stage { border-right:1px solid var(--edge) }
@@ -58,6 +59,10 @@
   .box.inside span { bottom:auto; top:0; left:0 }
   .status { min-height:34px; padding:7px 14px; background:var(--side); border-top:1px solid var(--edge) }
   #ui-work { max-height:30vh; overflow:auto }
+  #ui-ask { display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:#2f3540 }
+  #ui-ask[hidden] { display:none }
+  #ui-ask p { flex-basis:100%; margin:0 }
+  #ui-ask input { flex:1; min-width:14em; font:inherit; color:var(--fg); background:var(--bg); border:1px solid #5a5a5a; border-radius:2px; padding:3px 8px }
 
   ul { list-style:none; margin:0; padding:4px 0; overflow:auto }
   li { display:flex; align-items:center; gap:6px; padding:3px 8px; border-left:3px solid transparent; cursor:pointer; font-family:var(--mono) }
@@ -117,6 +122,7 @@
         <div class="box sel" id="ui-sel"><span></span></div>
       </div>
     </div>
+    <div class="status" id="ui-ask" aria-live="polite" hidden></div>
     <div class="status" id="ui-work" aria-live="polite" hidden></div>
     <div class="status" id="ui-status" aria-live="polite"></div>
   </section>
@@ -132,6 +138,7 @@ const KAV_NAME = "forest-morning.kavi";
 const SVG_NAME = "forest-morning.svg";
 const STUDIO = null;          // what the studio that serves the page knows; null in a page that nobody serves
 const DEMO = [{"name":"trees","has":"four|4|ארבע","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 900\">\n  \u003cg id=\"trees\">\n    \u003cdefs>\n      \u003clinearGradient id=\"trees-bark-left\" x1=\"30\" y1=\"0\" x2=\"195\" y2=\"0\" gradientUnits=\"userSpaceOnUse\">\u003cstop offset=\"0\" stop-color=\"#3b2a20\"/>\u003cstop offset=\"0.55\" stop-color=\"#5d412d\"/>\u003cstop offset=\"0.86\" stop-color=\"#8a6040\"/>\u003cstop offset=\"1\" stop-color=\"#b98a52\"/>\u003c/linearGradient>\n      \u003clinearGradient id=\"trees-bark-right\" x1=\"1170\" y1=\"0\" x2=\"1005\" y2=\"0\" gradientUnits=\"userSpaceOnUse\">\u003cstop offset=\"0\" stop-color=\"#3b2a20\"/>\u003cstop offset=\"0.55\" stop-color=\"#5d412d\"/>\u003cstop offset=\"0.86\" stop-color=\"#8a6040\"/>\u003cstop offset=\"1\" stop-color=\"#b98a52\"/>\u003c/linearGradient>\n      \u003clinearGradient id=\"trees-join-a\" x1=\"112\" y1=\"0\" x2=\"182\" y2=\"0\" gradientUnits=\"userSpaceOnUse\">\u003cstop offset=\"0\" stop-color=\"#62452f\" stop-opacity=\"0\"/>\u003cstop offset=\"1\" stop-color=\"#62452f\"/>\u003c/linearGradient>\n      \u003clinearGradient id=\"trees-join-b\" x1=\"1092\" y1=\"0\" x2=\"1022\" y2=\"0\" gradientUnits=\"userSpaceOnUse\">\u003cstop offset=\"0\" stop-color=\"#62452f\" stop-opacity=\"0\"/>\u003cstop offset=\"1\" stop-color=\"#62452f\"/>\u003c/linearGradient>\n      \u003clinearGradient id=\"trees-join-c\" x1=\"114\" y1=\"0\" x2=\"180\" y2=\"0\" gradientUnits=\"userSpaceOnUse\">\u003cstop offset=\"0\" stop-color=\"#6a4a32\" stop-opacity=\"0\"/>\u003cstop offset=\"1\" stop-color=\"#6a4a32\"/>\u003c/linearGradient>\n      \u003clinearGradient id=\"trees-join-d\" x1=\"1088\" y1=\"0\" x2=\"1026\" y2=\"0\" gradientUnits=\"userSpaceOnUse\">\u003cstop offset=\"0\" stop-color=\"#6a4a32\" stop-opacity=\"0\"/>\u003cstop offset=\"1\" stop-color=\"#6a4a32\"/>\u003c/linearGradient>\n      \u003cradialGradient id=\"trees-shadow\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\">\u003cstop offset=\"0\" stop-color=\"#203a17\" stop-opacity=\"0.55\"/>\u003cstop offset=\"0.55\" stop-color=\"#203a17\" stop-opacity=\"0.41\"/>\u003cstop offset=\"1\" stop-color=\"#203a17\" stop-opacity=\"0\"/>\u003c/radialGradient>\n      \u003cg id=\"trees-leaves-a\" fill=\"currentColor\">\u003ccircle cx=\"0\" cy=\"0\" r=\"15\" fill=\"currentColor\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(-1.3) translate(12.1 0) scale(1.22)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(31.8) translate(11.1 0) scale(1.06)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(56.6) translate(11.2 0) scale(1.08)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(106.4) translate(3.7 0) scale(0.94)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(119.4) translate(16.6 0) scale(1.11)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(150.8) translate(19.7 0) scale(1.23)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(200.7) translate(13.1 0) scale(0.87)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(215.5) translate(11.5 0) scale(0.83)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(253.1) translate(6.4 0) scale(0.81)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(293.5) translate(9.9 0) scale(1.18)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(327.8) translate(13.5 0) scale(1.02)\"/>\u003c/g>\n      \u003cg id=\"trees-leaves-b\" fill=\"currentColor\">\u003ccircle cx=\"0\" cy=\"0\" r=\"15\" fill=\"currentColor\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(4.5) translate(10.2 0) scale(0.93)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(46.7) translate(19.9 0) scale(1.18)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(71.3) translate(7.7 0) scale(0.90)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(92.3) translate(3.3 0) scale(1.14)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(128.1) translate(17.2 0) scale(0.97)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(176.5) translate(17.3 0) scale(0.80)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(188.2) translate(18.4 0) scale(1.01)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(242.5) translate(9.2 0) scale(0.83)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(265.4) translate(16 0) scale(0.92)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(283) translate(8 0) scale(1.23)\"/>\u003cpath d=\"M0,0 C5,-9 17,-10 25,0 C17,10 5,9 0,0Z\" transform=\"rotate(334.5) translate(4.1 0) scale(0.91)\"/>\u003c/g>\n    \u003c/defs>\n    \u003c!-- the second tree on each side, a step farther back, behind everything else of the trees -->\n    \u003cg id=\"trees-rear\">\n      \u003cdefs>\n        \u003clinearGradient id=\"trees-bark-rear-left\" x1=\"362\" y1=\"0\" x2=\"434\" y2=\"0\" gradientUnits=\"userSpaceOnUse\">\u003cstop offset=\"0\" stop-color=\"#55443a\"/>\u003cstop offset=\"0.55\" stop-color=\"#745a46\"/>\u003cstop offset=\"0.86\" stop-color=\"#917252\"/>\u003cstop offset=\"1\" stop-color=\"#b4956a\"/>\u003c/linearGradient>\n        \u003clinearGradient id=\"trees-bark-rear-right\" x1=\"938\" y1=\"0\" x2=\"866\" y2=\"0\" gradientUnits=\"userSpaceOnUse\">\u003cstop offset=\"0\" stop-color=\"#55443a\"/>\u003cstop offset=\"0.55\" stop-color=\"#745a46\"/>\u003cstop offset=\"0.86\" stop-color=\"#917252\"/>\u003cstop offset=\"1\" stop-color=\"#b4956a\"/>\u003c/linearGradient>\n      \u003c/defs>\n      \u003cellipse cx=\"402\" cy=\"701\" rx=\"90\" ry=\"12\" fill=\"url(#trees-shadow)\"/>\u003cellipse cx=\"900\" cy=\"699\" rx=\"90\" ry=\"12\" fill=\"url(#trees-shadow)\"/>\n      \u003c!-- their branches, reaching up to meet -->\n      \u003cpath d=\"M412,312 C428,236 478,166 580,90 L594,102 C512,176 450,260 420,380Z\" fill=\"#7b604a\"/>\n      \u003cpath d=\"M382,268 C372,210 346,166 296,134 L304,122 C360,148 396,190 408,240Z\" fill=\"#6d5543\"/>\n      \u003cpath d=\"M888,304 C870,230 818,164 716,94 L704,108 C786,176 848,258 880,372Z\" fill=\"#7b604a\"/>\n      \u003cpath d=\"M918,262 C928,204 954,164 1006,132 L998,120 C942,146 904,186 892,236Z\" fill=\"#6d5543\"/>\n      \u003cpath d=\"M458,206 C478,206 492,214 502,228\" fill=\"none\" stroke=\"#745a46\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n      \u003cpath d=\"M842,204 C824,206 810,216 802,232\" fill=\"none\" stroke=\"#745a46\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n      \u003c!-- trunks and roots -->\n      \u003cpath d=\"M352,704 C368,696 377,680 378,658 C384,580 379,500 378,420 C377,320 383,230 374,150 C370,100 362,70 350,36 L424,36 C418,80 418,120 420,160 C425,240 417,330 420,420 C423,520 416,600 422,654 C425,681 440,694 462,701 C446,709 433,698 419,699 C414,712 401,713 391,703 C381,699 368,710 352,704Z\" fill=\"url(#trees-bark-rear-left)\"/>\n      \u003cpath d=\"M950,701 C934,694 924,678 923,654 C917,580 924,500 923,420 C922,330 916,240 925,160 C929,110 938,74 950,36 L878,36 C884,80 884,120 882,160 C876,240 885,320 882,420 C879,520 886,600 880,652 C877,680 862,692 840,699 C856,707 869,696 883,697 C888,710 901,711 911,701 C921,697 934,707 950,701Z\" fill=\"url(#trees-bark-rear-right)\"/>\n      \u003cg fill=\"none\" stroke=\"#453429\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"0.6\">\n        \u003cpath d=\"M394,650 C400,570 391,500 395,420 C398,350 391,280 394,210\"/>\n        \u003cpath d=\"M409,540 C405,500 411,470 407,430\"/>\n        \u003cpath d=\"M390,190 C394,160 386,130 388,100\"/>\n        \u003cpath d=\"M376,698 C387,688 391,678 391,664\"/>\n        \u003cpath d=\"M908,656 C901,580 911,510 906,430 C903,360 911,290 907,220\"/>\n        \u003cpath d=\"M893,510 C897,470 891,440 895,400\"/>\n        \u003cpath d=\"M912,192 C907,160 915,130 913,96\"/>\n        \u003cpath d=\"M926,695 C915,685 911,675 911,660\"/>\n      \u003c/g>\n      \u003cg fill=\"none\" stroke=\"#d9b677\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.6\">\n        \u003cpath d=\"M416,640 C411,560 417,490 416,430\"/>\n        \u003cpath d=\"M417,296 C440,232 478,180 540,126\"/>\n        \u003cpath d=\"M886,636 C891,560 885,480 886,420\"/>\n        \u003cpath d=\"M884,290 C862,228 822,178 760,128\"/>\n      \u003c/g>\n      \u003cellipse cx=\"901\" cy=\"385\" rx=\"8\" ry=\"13\" fill=\"#33241b\" stroke=\"#917252\" stroke-width=\"3\"/>\n      \u003c!-- grass in front of their roots -->\n      \u003cpath d=\"M346,712 l4,-15 l4,11 l5,-19 l4,18 l6,-11 l2,16Z M390,716 l3,-13 l5,10 l5,-18 l3,17 l7,-10 l1,14Z M438,710 l3,-14 l5,11 l5,-17 l3,16 l7,-10 l1,14Z M834,708 l3,-14 l5,11 l5,-17 l3,16 l7,-10 l1,14Z M880,713 l4,-15 l4,11 l5,-18 l4,17 l6,-10 l2,15Z M932,710 l3,-13 l5,10 l5,-18 l3,17 l7,-10 l1,14Z\" fill=\"#7ba24a\"/>\n      \u003c!-- their leaves -->\n      \u003cg color=\"#41703c\">\u003cuse href=\"#trees-leaves-a\" transform=\"translate(372 44) rotate(40) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(418 34) rotate(190) scale(1.0)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(882 62) rotate(75) scale(0.95)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(930 68) rotate(260) scale(1.05)\"/>\u003c/g>\n      \u003cg color=\"#5f8f43\">\u003cuse href=\"#trees-leaves-b\" transform=\"translate(504 232) rotate(20) scale(0.6)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(800 236) rotate(150) scale(0.6)\"/>\u003c/g>\n      \u003cg color=\"#84a847\">\u003cuse href=\"#trees-leaves-a\" transform=\"translate(512 224) rotate(300) scale(0.42)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(792 226) rotate(80) scale(0.42)\"/>\u003c/g>\n    \u003c/g>\n    \u003c!-- leaves behind the branches -->\n    \u003cpath d=\"M-20,-20 H1220 V150 C1130,190 1060,110 960,100 C860,90 820,34 720,30 C640,24 560,20 480,36 C380,56 330,95 240,108 C150,122 80,200 -20,170Z\" fill=\"#2c4f34\"/>\n    \u003cg color=\"#294a33\">\u003cuse href=\"#trees-leaves-a\" transform=\"translate(611 10) rotate(202) scale(1.23)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(435 35) rotate(197) scale(1.07)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(902 99) rotate(309) scale(1.11)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(77 74) rotate(255) scale(1.04)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(758 21) rotate(38) scale(1.17)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(788 31) rotate(97) scale(1.35)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1039 99) rotate(66) scale(1.12)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(687 11) rotate(333) scale(1.52)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(409 -21) rotate(249) scale(1.24)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1129 19) rotate(88) scale(1.48)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(642 18) rotate(296) scale(1.26)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(130 55) rotate(55) scale(1.45)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(854 79) rotate(275) scale(1.01)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1090 -3) rotate(222) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(104 -22) rotate(97) scale(1.30)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(853 75) rotate(189) scale(1.10)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(980 84) rotate(258) scale(1.47)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1160 128) rotate(272) scale(1.19)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(476 -25) rotate(50) scale(1.11)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(296 8) rotate(326) scale(1.19)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(943 58) rotate(27) scale(1.35)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1073 -14) rotate(153) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(982 20) rotate(43) scale(1.17)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(426 9) rotate(99) scale(1.20)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(647 7) rotate(1) scale(1.50)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(637 -6) rotate(58) scale(1.49)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(423 33) rotate(226) scale(1.33)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(473 -9) rotate(29) scale(1.07)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(799 -4) rotate(230) scale(1.01)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(495 57) rotate(19) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(836 -17) rotate(334) scale(1.22)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(388 17) rotate(125) scale(1.01)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(958 82) rotate(307) scale(1.43)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(99 43) rotate(248) scale(1.49)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1090 65) rotate(60) scale(1.50)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(683 -3) rotate(12) scale(1.29)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(374 -24) rotate(305) scale(1.40)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(103 160) rotate(35) scale(1.30)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(625 -18) rotate(151) scale(1.49)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(9 197) rotate(241) scale(1.17)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(884 11) rotate(171) scale(1.50)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1215 -21) rotate(255) scale(1.25)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(586 -10) rotate(18) scale(1.32)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(225 126) rotate(166) scale(1.03)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(161 -27) rotate(134) scale(1.27)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1054 148) rotate(110) scale(1.12)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(474 28) rotate(250) scale(1.42)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(297 80) rotate(250) scale(1.07)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(494 -4) rotate(197) scale(1.46)\"/>\u003c/g>\u003cg color=\"#2e5236\">\u003cuse href=\"#trees-leaves-a\" transform=\"translate(206 137) rotate(74) scale(1.33)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(129 65) rotate(108) scale(1.36)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(568 2) rotate(306) scale(1.17)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(692 -10) rotate(46) scale(1.32)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(702 12) rotate(158) scale(1.46)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(728 17) rotate(314) scale(1.13)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(140 38) rotate(141) scale(1.49)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(220 104) rotate(273) scale(1.14)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(538 -12) rotate(281) scale(1.49)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1208 -4) rotate(124) scale(1.48)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(114 -29) rotate(278) scale(1.21)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(751 -19) rotate(101) scale(1.40)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(48 192) rotate(200) scale(1.25)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(481 -11) rotate(43) scale(1.09)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(97 157) rotate(139) scale(1.54)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(530 -1) rotate(81) scale(1.37)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(456 68) rotate(253) scale(1.47)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(860 -24) rotate(26) scale(1.23)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(47 33) rotate(113) scale(1.23)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(908 87) rotate(319) scale(1.04)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1008 -28) rotate(253) scale(1.17)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(83 69) rotate(264) scale(1.47)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(43 7) rotate(32) scale(1.16)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(985 107) rotate(5) scale(1.49)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(352 -11) rotate(8) scale(1.51)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(706 57) rotate(94) scale(1.02)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(581 6) rotate(113) scale(1.53)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(644 -17) rotate(76) scale(1.42)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1006 -16) rotate(355) scale(1.15)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(481 24) rotate(38) scale(1.55)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(810 -1) rotate(158) scale(1.11)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(477 52) rotate(116) scale(1.33)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(11 218) rotate(218) scale(1.24)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1161 119) rotate(125) scale(1.11)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(572 7) rotate(136) scale(1.18)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(925 22) rotate(16) scale(1.09)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1038 137) rotate(102) scale(1.34)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(489 -27) rotate(88) scale(1.29)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(376 62) rotate(63) scale(1.49)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1034 14) rotate(355) scale(1.48)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(985 6) rotate(50) scale(1.41)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(277 13) rotate(230) scale(1.18)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1077 11) rotate(161) scale(1.47)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(767 -10) rotate(156) scale(1.48)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(847 85) rotate(114) scale(1.24)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(602 -4) rotate(154) scale(1.15)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1209 85) rotate(307) scale(1.29)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(709 21) rotate(145) scale(1.23)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1215 20) rotate(77) scale(1.10)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(840 70) rotate(210) scale(1.43)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1213 8) rotate(123) scale(1.25)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(120 142) rotate(186) scale(1.23)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(75 165) rotate(201) scale(1.18)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(338 13) rotate(322) scale(1.12)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(294 88) rotate(61) scale(1.17)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(429 -23) rotate(253) scale(1.22)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(696 59) rotate(313) scale(1.42)\"/>\u003c/g>\u003cg color=\"#36603b\">\u003cuse href=\"#trees-leaves-a\" transform=\"translate(97 -17) rotate(229) scale(1.44)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(62 -10) rotate(307) scale(1.32)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(200 -4) rotate(81) scale(1.50)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(284 -23) rotate(185) scale(1.16)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(144 56) rotate(9) scale(1.18)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(65 93) rotate(180) scale(1.41)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1094 38) rotate(102) scale(1.37)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1006 -11) rotate(195) scale(1.26)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1 183) rotate(322) scale(1.13)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(618 -17) rotate(72) scale(1.37)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1190 102) rotate(274) scale(1.32)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(979 61) rotate(275) scale(1.27)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(548 12) rotate(252) scale(1.22)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(211 72) rotate(18) scale(1.51)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(227 71) rotate(119) scale(1.35)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1123 108) rotate(308) scale(1.19)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(367 80) rotate(68) scale(1.12)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1019 44) rotate(206) scale(1.43)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(858 49) rotate(246) scale(1.19)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(67 86) rotate(202) scale(1.27)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1205 -24) rotate(227) scale(1.34)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(511 15) rotate(267) scale(1.54)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(94 142) rotate(309) scale(1.50)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(419 -13) rotate(233) scale(1.20)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(312 61) rotate(122) scale(1.31)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(209 11) rotate(321) scale(1.54)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(652 -23) rotate(323) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(883 61) rotate(183) scale(1.16)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(901 20) rotate(90) scale(1.21)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(899 92) rotate(332) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(412 58) rotate(249) scale(1.18)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(981 39) rotate(83) scale(1.23)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1219 70) rotate(217) scale(1.09)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(974 84) rotate(80) scale(1.33)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(943 -8) rotate(264) scale(1.50)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(942 98) rotate(148) scale(1.46)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(86 0) rotate(98) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1138 2) rotate(247) scale(1.11)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(357 24) rotate(150) scale(1.31)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(741 22) rotate(290) scale(1.32)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(553 -19) rotate(291) scale(1.54)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(478 46) rotate(343) scale(1.51)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(997 37) rotate(156) scale(1.20)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1026 33) rotate(272) scale(1.26)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1098 8) rotate(236) scale(1.12)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(579 -27) rotate(57) scale(1.16)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1049 -24) rotate(319) scale(1.06)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(598 -3) rotate(254) scale(1.21)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(558 7) rotate(307) scale(1.53)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1149 195) rotate(129) scale(1.37)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(359 84) rotate(82) scale(1.51)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(497 -7) rotate(104) scale(1.44)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1222 152) rotate(214) scale(1.47)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(199 15) rotate(52) scale(1.22)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(736 19) rotate(106) scale(1.10)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(363 21) rotate(160) scale(1.30)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(884 58) rotate(273) scale(1.08)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(87 44) rotate(298) scale(1.23)\"/>\u003c/g>\u003cg color=\"#3f6b3d\">\u003cuse href=\"#trees-leaves-a\" transform=\"translate(500 -10) rotate(107) scale(1.15)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(239 10) rotate(197) scale(1.42)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(69 -19) rotate(200) scale(1.06)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(294 84) rotate(35) scale(1.33)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1126 15) rotate(228) scale(1.01)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(772 21) rotate(37) scale(1.40)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(776 76) rotate(355) scale(1.48)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(802 24) rotate(73) scale(1.49)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(824 -6) rotate(255) scale(1.09)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1079 47) rotate(69) scale(1.32)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1014 19) rotate(158) scale(1.33)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(115 -8) rotate(350) scale(1.29)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(870 -7) rotate(201) scale(1.15)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1104 177) rotate(8) scale(1.54)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1166 -9) rotate(267) scale(1.12)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(215 7) rotate(125) scale(1.38)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(761 53) rotate(59) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(203 4) rotate(296) scale(1.46)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(558 16) rotate(324) scale(1.24)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(707 3) rotate(81) scale(1.42)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(996 38) rotate(92) scale(1.49)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(481 40) rotate(240) scale(1.04)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(500 20) rotate(247) scale(1.33)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(795 32) rotate(7) scale(1.16)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1101 127) rotate(114) scale(1.03)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(727 33) rotate(148) scale(1.38)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(895 2) rotate(140) scale(1.06)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1207 96) rotate(253) scale(1.19)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1026 108) rotate(77) scale(1.24)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(435 38) rotate(280) scale(1.54)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(926 89) rotate(236) scale(1.10)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(798 6) rotate(291) scale(1.50)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(719 58) rotate(271) scale(1.38)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(703 -1) rotate(140) scale(1.30)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(502 37) rotate(201) scale(1.27)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(203 17) rotate(133) scale(1.09)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(561 1) rotate(96) scale(1.47)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(655 17) rotate(159) scale(1.09)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(531 7) rotate(234) scale(1.26)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(761 67) rotate(284) scale(1.41)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1161 104) rotate(195) scale(1.40)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(802 38) rotate(175) scale(1.01)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1010 76) rotate(180) scale(1.09)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(655 21) rotate(171) scale(1.31)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(728 -18) rotate(123) scale(1.45)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(394 -15) rotate(328) scale(1.13)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1229 169) rotate(288) scale(1.48)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1056 -7) rotate(120) scale(1.38)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(46 -15) rotate(337) scale(1.43)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(736 -7) rotate(132) scale(1.24)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(154 28) rotate(301) scale(1.02)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(486 21) rotate(217) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(478 33) rotate(236) scale(1.03)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(62 127) rotate(265) scale(1.20)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(425 -14) rotate(123) scale(1.52)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(882 89) rotate(230) scale(1.01)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(868 22) rotate(52) scale(1.21)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(578 -29) rotate(110) scale(1.42)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(673 2) rotate(323) scale(1.07)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(453 3) rotate(81) scale(1.27)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1136 16) rotate(266) scale(1.42)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1037 25) rotate(12) scale(1.40)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(15 51) rotate(342) scale(1.21)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1088 101) rotate(15) scale(1.21)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(18 4) rotate(184) scale(1.28)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(566 -28) rotate(132) scale(1.33)\"/>\u003c/g>\n    \u003c!-- the ground shadow, the trunks and their roots -->\n    \u003cellipse cx=\"112\" cy=\"786\" rx=\"170\" ry=\"20\" fill=\"url(#trees-shadow)\"/>\u003cellipse cx=\"1092\" cy=\"788\" rx=\"170\" ry=\"20\" fill=\"url(#trees-shadow)\"/>\n    \u003cpath d=\"M-12,792 C26,780 60,752 68,720 C84,640 74,520 72,430 C70,330 66,230 46,130 C36,80 18,40 -10,6 L-10,-20 L126,-20 C132,40 150,96 170,136 C182,200 150,262 152,330 C154,420 140,540 150,640 C154,702 172,742 238,780 C216,788 188,772 164,772 C162,790 146,798 124,794 C112,776 100,772 86,780 C66,796 28,800 -12,792Z\" fill=\"url(#trees-bark-left)\"/>\n    \u003cpath d=\"M1212,792 C1172,780 1142,752 1136,720 C1122,640 1130,540 1134,450 C1138,350 1144,240 1162,140 C1172,90 1190,44 1214,12 L1214,-20 L1072,-20 C1066,44 1052,96 1034,140 C1028,204 1054,262 1050,340 C1046,430 1058,540 1050,640 C1044,706 1026,744 964,778 C984,790 1016,770 1040,772 C1044,790 1062,800 1084,796 C1094,776 1108,772 1122,782 C1144,798 1180,800 1212,792Z\" fill=\"url(#trees-bark-right)\"/>\n    \u003c!-- bark and a hollow -->\n    \u003cpath d=\"M96,720 C104,620 92,520 96,430 C100,340 92,260 82,180\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M126,700 C118,620 128,560 122,490\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M118,420 C128,350 116,290 126,230 C132,190 118,140 104,100\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M92,300 C98,270 96,250 90,220\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M128,650 C132,610 130,580 134,560\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M70,100 C84,80 82,52 72,30\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M70,760 C86,744 94,736 96,716\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M140,772 C130,752 128,736 130,712\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M1108,724 C1098,640 1112,560 1106,470 C1100,380 1112,290 1122,210\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M1078,700 C1086,620 1076,560 1082,500\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M1084,360 C1076,300 1088,240 1078,190 C1074,160 1092,110 1104,80\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M1112,330 C1108,300 1110,280 1116,262\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M1076,660 C1072,630 1074,610 1070,590\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M1138,110 C1126,86 1130,56 1138,36\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M1130,762 C1114,744 1106,736 1104,716\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M1062,774 C1072,752 1072,736 1070,712\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.7\"/>\n    \u003cpath d=\"M148,690 C138,600 140,500 150,420\" fill=\"none\" stroke=\"#e0b265\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.65\"/>\n    \u003cpath d=\"M152,318 C150,280 160,240 168,200\" fill=\"none\" stroke=\"#e0b265\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.65\"/>\n    \u003cpath d=\"M1052,690 C1062,600 1054,500 1050,430\" fill=\"none\" stroke=\"#e0b265\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.65\"/>\n    \u003cpath d=\"M1050,320 C1048,280 1040,240 1034,200\" fill=\"none\" stroke=\"#e0b265\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.65\"/>\n    \u003cpath d=\"M1036,150 C1052,100 1064,60 1070,10\" fill=\"none\" stroke=\"#e0b265\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.65\"/>\n    \u003cellipse cx=\"1094\" cy=\"452\" rx=\"16\" ry=\"26\" fill=\"#2a1c14\"/>\u003cellipse cx=\"1094\" cy=\"452\" rx=\"16\" ry=\"26\" fill=\"none\" stroke=\"#8a6040\" stroke-width=\"5\"/>\u003cpath d=\"M1074,426 C1066,452 1070,476 1084,488\" fill=\"none\" stroke=\"#32231a\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003c!-- branches: two long ones cross and meet at the top, one carries the owl, two leave the picture -->\n    \u003cpath d=\"M300,128 C340,138 372,154 398,184\" fill=\"none\" stroke=\"#62452f\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003cpath d=\"M440,100 C466,82 478,56 506,32\" fill=\"none\" stroke=\"#62452f\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003cpath d=\"M890,130 C852,140 824,158 800,188\" fill=\"none\" stroke=\"#62452f\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003cpath d=\"M756,102 C732,84 716,60 690,30\" fill=\"none\" stroke=\"#62452f\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003cpath d=\"M590,92 C578,108 560,116 542,118\" fill=\"none\" stroke=\"#62452f\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003cpath d=\"M614,92 C628,110 648,118 668,118\" fill=\"none\" stroke=\"#62452f\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003cpath d=\"M556,76 C552,62 540,50 526,42\" fill=\"none\" stroke=\"#62452f\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003cpath d=\"M646,76 C652,62 662,52 676,44\" fill=\"none\" stroke=\"#62452f\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003cpath d=\"M1092,204 C976,136 880,110 772,100 C694,92 618,82 528,46 C522,50 522,58 528,62 C606,106 686,122 756,128 C858,142 954,188 1050,276Z\" fill=\"url(#trees-join-b)\"/>\n    \u003cpath d=\"M1040,262 C950,184 858,140 756,126 C690,119 614,104 534,62\" fill=\"none\" stroke=\"#d3a262\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n    \u003cpath d=\"M112,204 C226,132 330,108 432,98 C510,90 582,80 672,46 C678,50 678,58 672,62 C596,104 522,120 450,126 C344,140 248,186 150,276Z\" fill=\"url(#trees-join-a)\"/>\n    \u003cpath d=\"M548,82 C587,74 627,63 672,46\" fill=\"none\" stroke=\"#36241a\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.85\"/>\u003cpath d=\"M672,62 C634,83 597,98 560,108\" fill=\"none\" stroke=\"#36241a\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.85\"/>\n    \u003cpath d=\"M162,262 C256,182 348,138 450,124 C528,115 600,100 668,62\" fill=\"none\" stroke=\"#d3a262\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.8\"/>\n    \u003cpath d=\"M72,230 C40,190 22,170 -12,160\" fill=\"none\" stroke=\"#4a3326\" stroke-width=\"22\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003cpath d=\"M1140,250 C1170,206 1188,190 1216,182\" fill=\"none\" stroke=\"#4a3326\" stroke-width=\"22\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003cpath d=\"M112,434 C186,392 256,372 352,364 C361,366 361,374 352,376 C272,388 202,426 138,496Z\" fill=\"url(#trees-join-c)\"/>\n    \u003cpath d=\"M168,416 C216,388 270,375 350,366\" fill=\"none\" stroke=\"#c39358\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.75\"/>\n    \u003cpath d=\"M316,370 C332,352 344,340 366,334\" fill=\"none\" stroke=\"#6a4a32\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003cpath d=\"M1088,356 C1036,336 992,332 940,336 C932,338 932,347 940,348 C990,350 1024,364 1066,398Z\" fill=\"url(#trees-join-d)\"/>\n    \u003cpath d=\"M982,338 C966,322 950,314 930,310\" fill=\"none\" stroke=\"#6a4a32\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    \u003c!-- leaves in front of the branches, the lit ones last -->\n    \u003cg color=\"#41703c\">\u003cuse href=\"#trees-leaves-b\" transform=\"translate(658 4) rotate(177) scale(0.73)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(174 -1) rotate(288) scale(0.76)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(473 33) rotate(188) scale(0.98)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1199 106) rotate(64) scale(0.75)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(887 81) rotate(277) scale(0.75)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(516 -18) rotate(140) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(664 -23) rotate(2) scale(0.70)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1151 74) rotate(12) scale(0.97)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(155 20) rotate(320) scale(0.99)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(771 2) rotate(135) scale(0.81)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(235 16) rotate(93) scale(0.76)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(62 80) rotate(242) scale(0.93)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(646 -4) rotate(240) scale(0.80)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(614 -27) rotate(265) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(89 85) rotate(286) scale(0.91)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(809 12) rotate(322) scale(0.71)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(193 53) rotate(132) scale(0.72)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(838 45) rotate(102) scale(0.84)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(698 -7) rotate(346) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(253 51) rotate(299) scale(0.85)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1092 -15) rotate(302) scale(0.85)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1168 109) rotate(61) scale(1.01)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(517 -17) rotate(55) scale(0.85)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(639 -28) rotate(199) scale(0.74)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(380 51) rotate(160) scale(0.97)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(484 51) rotate(187) scale(0.70)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(208 -14) rotate(47) scale(1.00)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(387 1) rotate(29) scale(1.03)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(92 56) rotate(294) scale(0.95)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(36 152) rotate(124) scale(1.02)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(587 4) rotate(50) scale(1.09)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(286 -11) rotate(83) scale(1.09)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(928 41) rotate(186) scale(1.06)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(115 103) rotate(127) scale(1.02)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(424 -14) rotate(129) scale(1.06)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(972 -8) rotate(27) scale(1.00)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(439 35) rotate(118) scale(1.08)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(106 67) rotate(181) scale(0.75)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1146 141) rotate(171) scale(0.74)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(735 38) rotate(44) scale(1.10)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(706 13) rotate(333) scale(0.83)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(791 -6) rotate(94) scale(0.91)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(36 80) rotate(37) scale(0.76)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(152 -9) rotate(98) scale(1.02)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(627 -11) rotate(41) scale(1.02)\"/>\u003c/g>\u003cg color=\"#4f7f3f\">\u003cuse href=\"#trees-leaves-b\" transform=\"translate(182 97) rotate(129) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(331 64) rotate(249) scale(0.88)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(20 42) rotate(281) scale(0.92)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1213 66) rotate(13) scale(1.03)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(914 7) rotate(32) scale(0.91)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(362 24) rotate(205) scale(0.97)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1022 30) rotate(295) scale(1.06)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1159 134) rotate(164) scale(1.00)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(602 -1) rotate(270) scale(0.92)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(758 10) rotate(77) scale(0.94)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(69 62) rotate(187) scale(0.72)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(404 48) rotate(232) scale(1.04)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(810 3) rotate(240) scale(1.06)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(439 -17) rotate(85) scale(0.86)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(415 20) rotate(154) scale(0.91)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(631 1) rotate(5) scale(0.94)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(496 -24) rotate(168) scale(0.80)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1220 78) rotate(174) scale(0.86)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(499 26) rotate(42) scale(1.09)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(377 43) rotate(341) scale(0.73)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(545 8) rotate(256) scale(0.79)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(675 -9) rotate(142) scale(0.73)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(73 71) rotate(1) scale(0.93)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1061 -20) rotate(15) scale(0.97)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(492 -18) rotate(269) scale(1.06)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(934 -11) rotate(152) scale(1.07)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1058 123) rotate(95) scale(0.71)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(834 23) rotate(190) scale(0.93)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(451 -5) rotate(7) scale(0.94)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(881 73) rotate(177) scale(0.76)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(819 -18) rotate(269) scale(0.83)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(10 128) rotate(83) scale(0.86)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(36 49) rotate(112) scale(1.03)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(506 -3) rotate(175) scale(0.73)\"/>\u003c/g>\u003cg color=\"#5f8f43\">\u003cuse href=\"#trees-leaves-b\" transform=\"translate(109 -27) rotate(351) scale(1.02)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(289 8) rotate(35) scale(0.77)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(868 5) rotate(290) scale(0.83)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(229 53) rotate(241) scale(0.82)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(706 48) rotate(352) scale(1.09)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(175 119) rotate(182) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(206 38) rotate(247) scale(1.10)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(745 42) rotate(127) scale(0.80)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1169 -28) rotate(204) scale(0.91)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(395 41) rotate(348) scale(0.78)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1174 14) rotate(35) scale(0.86)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(820 63) rotate(268) scale(0.83)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1207 56) rotate(56) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(270 73) rotate(53) scale(0.96)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(201 17) rotate(60) scale(1.07)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1153 97) rotate(65) scale(0.78)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1147 86) rotate(35) scale(0.84)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(784 -9) rotate(307) scale(0.89)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(527 -17) rotate(210) scale(0.98)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1191 176) rotate(29) scale(0.86)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(63 57) rotate(254) scale(0.86)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1219 94) rotate(339) scale(0.73)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(90 61) rotate(302) scale(0.82)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(110 -7) rotate(288) scale(1.06)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1091 5) rotate(201) scale(1.10)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(756 -6) rotate(43) scale(0.94)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(125 21) rotate(280) scale(0.91)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1175 110) rotate(161) scale(1.04)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(772 -28) rotate(245) scale(1.07)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1163 80) rotate(212) scale(1.07)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(382 -16) rotate(241) scale(1.08)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(485 45) rotate(252) scale(1.07)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(522 -7) rotate(103) scale(0.89)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(868 17) rotate(271) scale(0.95)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1031 -25) rotate(170) scale(0.98)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1150 -1) rotate(278) scale(0.86)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(252 5) rotate(10) scale(0.76)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(64 118) rotate(179) scale(1.09)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(396 3) rotate(24) scale(0.71)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(271 78) rotate(129) scale(0.77)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(540 -13) rotate(347) scale(1.07)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(365 -23) rotate(126) scale(0.90)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(650 -24) rotate(111) scale(1.01)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1208 53) rotate(105) scale(0.75)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(64 -0) rotate(175) scale(0.90)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(790 -28) rotate(169) scale(1.07)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1217 77) rotate(347) scale(0.72)\"/>\u003c/g>\u003cg color=\"#6d9a46\">\u003cuse href=\"#trees-leaves-a\" transform=\"translate(823 -7) rotate(122) scale(0.70)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(344 14) rotate(330) scale(0.85)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(994 94) rotate(20) scale(0.82)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(316 -2) rotate(24) scale(0.97)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1041 -4) rotate(114) scale(0.73)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(466 23) rotate(279) scale(1.01)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(755 -6) rotate(187) scale(0.79)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(514 -29) rotate(164) scale(0.90)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1207 2) rotate(108) scale(0.95)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(744 -0) rotate(62) scale(0.88)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1018 71) rotate(196) scale(0.88)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(981 32) rotate(250) scale(0.91)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(327 40) rotate(123) scale(0.73)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(496 20) rotate(36) scale(0.71)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(161 67) rotate(233) scale(0.87)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(146 -10) rotate(252) scale(0.74)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(445 22) rotate(142) scale(1.05)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(70 1) rotate(113) scale(0.90)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(493 -26) rotate(285) scale(0.79)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(264 69) rotate(150) scale(0.74)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(512 8) rotate(230) scale(0.84)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(426 57) rotate(191) scale(0.91)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(244 46) rotate(205) scale(1.02)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(91 71) rotate(128) scale(0.74)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(526 -13) rotate(227) scale(0.88)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1011 73) rotate(353) scale(0.98)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(-2 145) rotate(231) scale(0.96)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(692 -14) rotate(167) scale(0.93)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(510 -1) rotate(351) scale(0.92)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(823 -21) rotate(52) scale(0.98)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(497 10) rotate(285) scale(0.73)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(45 -24) rotate(73) scale(1.08)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(274 55) rotate(190) scale(0.79)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(771 -21) rotate(308) scale(0.89)\"/>\u003c/g>\n    \u003cg color=\"#84a847\">\u003cuse href=\"#trees-leaves-b\" transform=\"translate(571 -11) rotate(219) scale(0.52)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(610 -12) rotate(120) scale(0.47)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(659 -0) rotate(324) scale(0.52)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(62 169) rotate(28) scale(0.50)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(157 134) rotate(13) scale(0.55)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(955 117) rotate(218) scale(0.49)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(108 167) rotate(241) scale(0.69)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(915 99) rotate(341) scale(0.68)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(261 108) rotate(342) scale(0.63)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(226 110) rotate(13) scale(0.55)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1044 125) rotate(237) scale(0.69)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(896 86) rotate(33) scale(0.50)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(427 75) rotate(110) scale(0.50)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(528 1) rotate(300) scale(0.58)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(474 63) rotate(106) scale(0.62)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1090 168) rotate(326) scale(0.56)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(190 115) rotate(204) scale(0.48)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(736 61) rotate(343) scale(0.60)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(141 127) rotate(222) scale(0.48)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(685 -0) rotate(12) scale(0.58)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(207 128) rotate(140) scale(0.51)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(399 69) rotate(311) scale(0.65)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(307 96) rotate(348) scale(0.43)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(636 2) rotate(283) scale(0.54)\"/>\u003c/g>\u003cg color=\"#9ab84f\">\u003cuse href=\"#trees-leaves-a\" transform=\"translate(643 -11) rotate(239) scale(0.68)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(363 76) rotate(298) scale(0.44)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(401 74) rotate(353) scale(0.56)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(961 119) rotate(140) scale(0.69)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(123 163) rotate(252) scale(0.64)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1014 124) rotate(355) scale(0.69)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(499 51) rotate(219) scale(0.55)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(644 -5) rotate(94) scale(0.47)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(105 131) rotate(99) scale(0.44)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1091 170) rotate(137) scale(0.44)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(999 108) rotate(229) scale(0.43)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(734 58) rotate(242) scale(0.51)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(290 88) rotate(288) scale(0.59)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(723 53) rotate(30) scale(0.53)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(598 -14) rotate(186) scale(0.60)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(453 56) rotate(296) scale(0.62)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(640 -10) rotate(320) scale(0.60)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1002 138) rotate(60) scale(0.49)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1043 140) rotate(10) scale(0.43)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(820 78) rotate(359) scale(0.51)\"/>\u003c/g>\u003cg color=\"#b9c95a\">\u003cuse href=\"#trees-leaves-b\" transform=\"translate(76 153) rotate(352) scale(0.43)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(802 67) rotate(351) scale(0.58)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(441 54) rotate(148) scale(0.44)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(934 110) rotate(124) scale(0.47)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(233 101) rotate(130) scale(0.50)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(750 62) rotate(11) scale(0.53)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(760 67) rotate(27) scale(0.68)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(98 174) rotate(147) scale(0.57)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(275 101) rotate(35) scale(0.49)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(655 0) rotate(331) scale(0.62)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(562 4) rotate(206) scale(0.70)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(940 94) rotate(44) scale(0.66)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(827 66) rotate(8) scale(0.44)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(284 101) rotate(108) scale(0.48)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(829 64) rotate(46) scale(0.54)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(877 82) rotate(320) scale(0.69)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(917 96) rotate(50) scale(0.56)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(714 56) rotate(148) scale(0.57)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(441 69) rotate(353) scale(0.44)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(588 -19) rotate(319) scale(0.65)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(606 -5) rotate(331) scale(0.59)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1101 147) rotate(93) scale(0.54)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1049 144) rotate(110) scale(0.47)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(891 84) rotate(30) scale(0.66)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(647 -17) rotate(307) scale(0.43)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(354 83) rotate(239) scale(0.61)\"/>\u003c/g>\n    \u003cg color=\"#4f7f3f\">\u003cuse href=\"#trees-leaves-a\" transform=\"translate(362 334) rotate(287) scale(0.55)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(346 326) rotate(127) scale(0.42)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(926 308) rotate(133) scale(0.60)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(912 332) rotate(303) scale(0.42)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(6 160) rotate(227) scale(0.90)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(1196 184) rotate(200) scale(0.90)\"/>\u003c/g>\u003cg color=\"#5f8f43\">\u003cuse href=\"#trees-leaves-b\" transform=\"translate(374 346) rotate(127) scale(0.45)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(940 326) rotate(186) scale(0.50)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(400 188) rotate(49) scale(0.70)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(1170 208) rotate(317) scale(0.60)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(648 42) rotate(256) scale(0.40)\"/>\u003c/g>\u003cg color=\"#84a847\">\u003cuse href=\"#trees-leaves-b\" transform=\"translate(930 344) rotate(88) scale(0.45)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(30 186) rotate(11) scale(0.60)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(670 120) rotate(285) scale(0.45)\"/>\u003c/g>\u003cg color=\"#9ab84f\">\u003cuse href=\"#trees-leaves-a\" transform=\"translate(384 204) rotate(159) scale(0.50)\"/>\u003cuse href=\"#trees-leaves-a\" transform=\"translate(798 192) rotate(211) scale(0.70)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(814 208) rotate(258) scale(0.50)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(540 120) rotate(267) scale(0.45)\"/>\u003cuse href=\"#trees-leaves-b\" transform=\"translate(560 40) rotate(232) scale(0.40)\"/>\u003c/g>\n  \u003c/g>\n\u003c/svg>\n"}];              // drawings a real agent made, for a page with no agents
+const CODE = null;              // the code of a picture that Blender draws: { dir, files }, or null
 
 const $ = id => document.getElementById('ui-' + id);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -171,11 +178,22 @@ const TEXTS = {
     textSaved: 'הטקסט נשמר. התמונה תישמר כשהציור יהיה מוכן.',
     saved: (files, folder) => `נשמר: ${files}` + (folder ? `, בתיקייה ${folder}` : ''),
     kept: file => `הקובץ השתנה בינתיים מחוץ לסטודיו. הגרסה ההיא נשמרה בצד: ${file}`,
+    keptCode: dir => `את הקוד שהיה בתיקייה לא כתב הסטודיו שבמחשב הזה, ולכן נשמר ממנו עותק: ${dir}`,
     notSaved: why => `השמירה לא הצליחה, והכול עדיין כאן. אפשר ללחוץ שוב. הסיבה: ${why}`,
     gone: 'הסטודיו לא עונה, כנראה הוא נסגר. הטקסט והתמונה עדיין כאן: אפשר להעתיק ולהוריד אותם, ולפתוח את הסטודיו שוב.',
-    noAgents: 'בדף הזה אין סוכנים. הוא מראה שינוי אחד שסוכן אמיתי כבר צייר: לכתוב four במקום two בשורה של trees. כדי לצייר באמת מתקינים את ה-plugin של Kavana וכותבים ב-Claude Code: Kavana image.',
+    noAgents: say => `בדף הזה אין סוכנים. הוא מראה שינוי אחד שסוכן אמיתי כבר צייר: ${say || 'לכתוב four במקום two בשורה של trees'}. כדי לצייר באמת מתקינים את ה-plugin של Kavana וכותבים ב-Claude Code: Kavana image.`,
     played: 'הציור הזה נעשה קודם בידי סוכן אמיתי, וכאן הוא רק מוצג שוב.',
     nothingWritten: 'בדף הזה לא נכתב כלום. בסטודיו שעל המחשב השמירה כותבת את שני הקבצים.',
+    steps: { write: 'סוכן כותב את הקוד ל-Blender', draft: 'Blender מצייר טיוטה', look: 'הסוכן מסתכל בטיוטה ומתקן', layers: 'Blender מצייר את התמונה, שכבה אחרי שכבה' },
+    where: made => 'כתוב כאן <bdi dir="ltr">@blender</bdi>, אבל Blender לא נמצא במחשב הזה.' + (made ? ` (התמונה נעשתה ב-Blender ${made}.)` : '')
+      + ' הוא חינמי: <bdi dir="ltr">blender.org/download</bdi>. אם הוא כאן, אפשר לכתוב איפה:',
+    there: 'זה שם', asSvgNow: 'לצייר הפעם ב-SVG',
+    toRun: (n, dir, uses) => `את הקוד של התמונה הזאת לא כתב הסטודיו שבמחשב הזה: ${n === 1 ? 'קובץ אחד' : `${n} קבצים`} ב-<bdi dir="ltr">${dir}</bdi>. כדי לצייר שוב הוא צריך לרוץ כאן.`
+      + (uses ? ` (הוא גם משתמש ב: <bdi dir="ltr">${uses}</bdi>)` : ''),
+    runIt: 'להריץ', notNow: 'לא עכשיו',
+    what: sign => `למעלה כתוב <bdi dir="ltr">@${sign}</bdi>, ואת זה הסטודיו לא מכיר. איך לצייר?`,
+    asSvg: 'ב-SVG', asBlender: 'ב-Blender', orSay: 'או במילים, מה הכוונה:', send: 'שליחה',
+    sceneFailed: why => `Blender לא צייר הפעם, והציור הקודם נשאר. אפשר ללחוץ שוב. הסיבה: ${why}`,
   },
   en: {
     app: 'Kavana Image', dim: 'Dim the other layers', save: 'Save', render: 'Redraw', undo: 'Undo',
@@ -200,11 +218,22 @@ const TEXTS = {
     textSaved: 'The text is saved. The picture is saved when its drawing is ready.',
     saved: (files, folder) => `Saved: ${files}` + (folder ? `, in the folder ${folder}` : ''),
     kept: file => `The file changed outside the studio meanwhile. That version was kept: ${file}`,
+    keptCode: dir => `The code that was in the folder was not written by the studio on this computer, so a copy of it is kept: ${dir}`,
     notSaved: why => `It was not saved, and everything is still here. You can press again. The reason: ${why}`,
     gone: 'The studio does not answer, it was probably closed. The text and the picture are still here: copy and download them, and open the studio again.',
-    noAgents: 'This page has no agents. It shows one change that a real agent drew earlier: write four instead of two in the line of trees. To draw for real, install the Kavana plugin and write Kavana image in Claude Code.',
+    noAgents: say => `This page has no agents. It shows one change that a real agent drew earlier: ${say || 'write four instead of two in the line of trees'}. To draw for real, install the Kavana plugin and write Kavana image in Claude Code.`,
     played: 'A real agent made this drawing earlier, and here it is only shown again.',
     nothingWritten: 'This page writes nothing. In the studio on your computer, saving writes both files.',
+    steps: { write: 'An agent writes the code for Blender', draft: 'Blender draws a draft', look: 'The agent looks at the draft and corrects it', layers: 'Blender draws the picture, layer by layer' },
+    where: made => 'The text says <bdi dir="ltr">@blender</bdi>, but Blender was not found on this computer.' + (made ? ` (The picture was made with Blender ${made}.)` : '')
+      + ' It is free: <bdi dir="ltr">blender.org/download</bdi>. If it is here, say where:',
+    there: 'It is there', asSvgNow: 'Draw it as SVG this time',
+    toRun: (n, dir, uses) => `The code of this picture was not written by the studio on this computer: ${n === 1 ? 'one file' : `${n} files`} in <bdi dir="ltr">${dir}</bdi>. To draw again it has to run here.`
+      + (uses ? ` (It also uses: <bdi dir="ltr">${uses}</bdi>)` : ''),
+    runIt: 'Run it', notNow: 'Not now',
+    what: sign => `It says <bdi dir="ltr">@${sign}</bdi> above the image, and the studio does not know it. How should it draw?`,
+    asSvg: 'As SVG', asBlender: 'With Blender', orSay: 'or say what it means:', send: 'Send',
+    sceneFailed: why => `Blender did not draw this time, and the earlier drawing stays. You can press again. The reason: ${why}`,
   },
 };
 const asked = new URLSearchParams(location.search).get('lang');
@@ -326,10 +355,13 @@ function apply(name) {
   if (L.hidden) L.el.setAttribute('visibility', 'hidden'); else L.el.removeAttribute('visibility');
 }
 
+// the click area of a layer that Blender drew: a path next to the picture of the part
+function clickArea(el) { return el.querySelector(':scope > image ~ path[data-shape]'); }
+
 function boxOf(name) {
-  const el = layers[name].el;
-  const b = el.getBBox();
-  const m = svg.getScreenCTM().inverse().multiply(el.getScreenCTM());
+  const el = layers[name].el, shape = clickArea(el) ?? el;
+  const b = shape.getBBox();
+  const m = svg.getScreenCTM().inverse().multiply(shape.getScreenCTM());
   const pts = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]]
     .map(([x, y]) => new DOMPoint(x, y).matrixTransform(m));
   const clamp = (v, max) => Math.min(Math.max(v, 0), max);
@@ -430,13 +462,14 @@ function openingLine(name, shown) {
   });
 }
 
-// the file as it would be saved now, and the line numbers of every layer in it (`shown`: a layer to show even if hidden)
+// the file as it would be saved now, and the line numbers of every layer in it (`shown`: a layer to show even if hidden,
+// or true for all of them)
 function currentSvg(shown) {
   const lines = [], where = {};
   order().forEach((name, i) => {
     lines.push(...source.pre[i]);
     const first = lines.length + 1;
-    lines.push(openingLine(name, name === shown), ...source.blocks[name].slice(1));
+    lines.push(openingLine(name, shown === true || name === shown), ...source.blocks[name].slice(1));
     where[name] = [first, lines.length];
   });
   lines.push(...source.post);
@@ -459,6 +492,27 @@ let base = made ? { text: clean(made.text), words: dict(made.words ?? parseKav(c
   : { text, words: dict(kav.desc), drawn: text };
 let typing = null, composing = false, edited = false, rowsHtml = '';
 
+/* ---------- what draws: a word above `image` that starts with @, such as @blender. Without one, SVG ---------- */
+const KNOWN = ['svg', 'blender'], once = dict();          // once: "as SVG this time", for the words that asked for Blender
+const answers = dict();                                    // what the person said that a word means, kept with the files
+for (const [sign, a] of Object.entries(STUDIO?.answers ?? {})) if (a && typeof a === 'object') answers[sign] = a;
+// what stands above `image`, without comments and strings
+const head = t => t.replace(/\/\/.*|\/\*[\s\S]*?\*\/|"[^"\n]*"/g, '').split(/(?<![\p{L}\p{N}_@])image(?![\p{L}\p{N}_])/u)[0];
+const signs = t => [...head(t).matchAll(/@([\p{L}_][\p{L}\p{N}_-]*)/gu)].map(m => m[1].toLowerCase()).filter(s => s !== 'note');
+// by the first word that is known or was answered; null: the page asks
+const toolOf = t => {
+  const all = signs(t);
+  if (!all.length) return 'svg';
+  for (const s of all) { const is = once[s] ?? (KNOWN.includes(s) ? s : answers[s]?.tool); if (is) return is; }
+  return null;
+};
+const aboutOf = t => signs(t).filter(s => answers[s]?.means).map(s => `@${s}: ${answers[s].means}`).join('; ');
+// a picture that Blender drew: its layers are pictures with a click area
+const isRender = () => order().some(n => clickArea(layers[n].el));
+let code = CODE;          // the code of such a picture, as the page holds it: { dir, files }, or null
+let scene = null;         // the Blender drawing under way: { sent, ctl, at, step }
+let question = null;      // what the page asks before it can draw
+
 // drawing again
 const runs = new Map();          // part -> the drawing of it that is under way
 let plan = null;                 // the reading of what changed outside the parts, while it is under way
@@ -467,14 +521,18 @@ let done = { drawn: [], added: [], removed: [] }, told = [], workHtml = '';
 
 // saving
 let disk = STUDIO?.from ?? {};   // the two files as this page knows them: what they held, as the studio sums it up
-let onFile = { kav: disk.kav ? text : null, svg: disk.svg && !damaged ? currentSvg().text : null };   // and what was written there
-const isSaved = () => !live || text === onFile.kav && currentSvg().text === onFile.svg;
+const codeText = () => JSON.stringify(code?.files ?? null);
+let onFile = { kav: disk.kav ? text : null, svg: disk.svg && !damaged ? currentSvg().text : null, code: codeText() };   // and what was written there
+const isSaved = () => !live || text === onFile.kav && currentSvg().text === onFile.svg && codeText() === onFile.code;
 // keeping: the text that was saved while its drawing is on the way; savedNow: the last click ended with both written
 let keeping = null, writing = false, again = false, savedNow = false;
 // the write on its way: a drawing renders its picture only after it is answered, or the answer would wait for that
 let answered = null;
 
-const KAV_COLORS = /(?<s>"(?:[^"\\]|\\.)*")|(?<k>\bimage\b)|(?<p>[\p{L}_][\p{L}\p{N}_]*(?=\s*:))/gu;
+const KAV_COLORS = /(?<s>"(?:[^"\\]|\\.)*")|(?<a>(?<![\p{L}\p{N}_@])@[\p{L}_][\p{L}\p{N}_-]*)|(?<k>\bimage\b)|(?<p>[\p{L}_][\p{L}\p{N}_]*(?=\s*:))/gu;
+const PY_COLORS = /(?<c>#.*)|(?<s>"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(?<k>\b(?:False|None|True|and|as|assert|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b)|(?<n>\b\d+(?:\.\d+)?\b)|(?<p>[\p{L}_][\p{L}\p{N}_]*(?=\())/gu;
+// a picture inside a line of SVG is shown by its start only
+const elide = line => line.replace(/(base64,[A-Za-z0-9+/]{24})[A-Za-z0-9+/=]{40,}/g, '$1…');
 const SVG_COLORS = /(?<c><!--.*?-->)|(?<s>"[^"]*")|(?<k><\/?[\w:-]+|\/?>)|(?<p>[\w:-]+(?==))/g;
 
 function paint(line, rules) {
@@ -530,7 +588,23 @@ function mark() {
   }
 }
 
+// a Blender picture shows the code of what is chosen (scene.py for nothing and for the background), else the SVG of the layer
+const showsCode = () => !!code && Object.keys(code.files ?? {}).length > 0 && isRender();
+const codeFile = () => (selected && [`parts/${selected}.py`, `parts/${selected}.svg`].find(f => f in code.files))
+  || ('scene.py' in code.files ? 'scene.py' : Object.keys(code.files)[0]);
+const rowsOf = (lines, first, rules) => lines
+  .map((line, i) => `<div class="ln"><span class="no">${first + i}</span><span class="tx">${paint(line, rules)}</span></div>`)
+  .join('');
+
 function renderSource() {
+  if (showsCode()) {
+    const file = codeFile();
+    $('svgname').textContent = `${code.dir}/${file}`;
+    $('range').textContent = '';
+    $('src').innerHTML = rowsOf(code.files[file].replace(/\n$/, '').split('\n').map(elide), 1, file.endsWith('.svg') ? SVG_COLORS : PY_COLORS);
+    $('src').scrollTo(0, 0);
+    return;
+  }
   $('svgname').textContent = SVG_NAME;
   if (!selected) {
     $('range').textContent = '';
@@ -540,9 +614,7 @@ function renderSource() {
   const { lines, where } = currentSvg();
   const [a, b] = where[selected];
   $('range').textContent = `lines ${a}–${b}`;
-  $('src').innerHTML = lines.slice(a - 1, b)
-    .map((line, i) => `<div class="ln"><span class="no">${a + i}</span><span class="tx">${paint(line, SVG_COLORS)}</span></div>`)
-    .join('');
+  $('src').innerHTML = rowsOf(lines.slice(a - 1, b).map(elide), a, SVG_COLORS);
   $('src').scrollTo(0, 0);
 }
 
@@ -577,7 +649,8 @@ function place(box, name, label) {
 function renderPicture() {
   place($('sel'), selected, true);
   place($('over'), drag || hovered === selected ? null : hovered);
-  const dim = $('dim').checked && selected && selected !== 'mood' && !drag?.moved;
+  // a hidden part has nothing to stand out, so the rest is shown as it is
+  const dim = $('dim').checked && selected && selected !== 'mood' && !layers[selected].hidden && !drag?.moved;
   for (const [n, L] of Object.entries(layers)) {
     const out = dim && n !== selected;
     // the light of the mood is faded, everything else is darkened
@@ -589,7 +662,7 @@ function renderPicture() {
 function renderStatus() {
   if (!selected) {
     // a new picture: nothing drawn, and nothing on the way
-    const bare = !plan && !runs.size && ![...svg.children].some(paints);
+    const bare = !working() && ![...svg.children].some(paints);
     $('status').textContent = bare ? T.empty : T.hint;
   } else {
     const L = layers[selected];
@@ -624,12 +697,12 @@ function hover(name) {
 /* ---------- one history for moves, text and drawings ---------- */
 const copyLayers = from => dict(Object.fromEntries(Object.entries(from).map(([n, L]) => [n, { ...L }])));
 // text, base, source and original are never changed in place, so a step only holds on to them
-const snapshot = caret => ({ text, base, source, original, order: order(), layers: copyLayers(layers), caret });
+const snapshot = caret => ({ text, base, source, original, order: order(), layers: copyLayers(layers), caret, code });
 
 function restore(saved) {
   const redraw = saved.source !== source;
   const at = saved.text !== text && saved.caret != null && document.activeElement === kavEl ? [saved.caret, saved.caret] : undefined;
-  ({ text, base, original } = saved);
+  ({ text, base, original, code } = saved);
   if (redraw) {
     source = saved.source;
     layers = copyLayers(saved.layers);
@@ -638,6 +711,8 @@ function restore(saved) {
     setOrder(saved.order);
     for (const [n, { dx, dy, hidden, raised }] of Object.entries(saved.layers)) { Object.assign(layers[n], { dx, dy, hidden, raised }); apply(n); }
   }
+  // an undo back to a render stops the SVG drawing that came after it
+  if (isRender()) { if (plan) stopPlan(); for (const run of [...runs.values()]) stopRun(run); }
   typing = null;
   edited = true;                     // an undo can leave no step behind and still differ from the files
   layersChanged();
@@ -707,7 +782,7 @@ svg.addEventListener('pointermove', e => {
   apply(drag.name);
   renderPicture();
   renderStatus();
-  const first = document.querySelector('#ui-src .ln .tx');
+  const first = !showsCode() && document.querySelector('#ui-src .ln .tx');
   if (first) first.innerHTML = paint(openingLine(drag.name), SVG_COLORS);
 });
 
@@ -957,8 +1032,11 @@ const changedParts = () => Object.keys(layers).filter(n => kav.desc[n] !== undef
 // bracket, so that a line that lost one reads the same
 const restOf = (parsed, skip) => parsed.rest.filter(w => !(w[0] === '\0' && skip.has(w.slice(1)))).join(' ').split(/[\s:]+/).filter(Boolean).join(' ');
 
+const working = () => runs.size > 0 || !!plan || !!scene;
+
 // grey only when the text is exactly what is drawn, or is being drawn now
 function isDrawn() {
+  if (scene) return text === scene.sent;
   if (text !== base.drawn && text !== lastSent) return false;
   if (Object.keys(layers).some(n => kav.desc[n] !== undefined && kav.desc[n] !== (runs.has(n) ? runs.get(n).words : base.words[n]))) return false;
   const skip = new Set([...runs.keys(), ...changedParts()]);
@@ -967,17 +1045,33 @@ function isDrawn() {
 
 // once all of the last click is in, the drawing shows its text
 function settle() {
-  if (runs.size || plan) return;
+  if (working()) return;
   const sent = parseKav(lastSent), none = new Set();
   if (Object.keys(layers).every(n => sent.desc[n] === undefined || sent.desc[n] === base.words[n])
     && restOf(sent, none) === restOf(parseKav(base.text), none)) base = { ...base, drawn: lastSent };
 }
 
-function drawAgain() {
+// one Redraw, or a Save of a text that is not drawn: what the words ask for draws it, or the page asks first
+function drawAgain(yes = '') {
   if (keeping !== text) keeping = null;      // what is drawn from here on belongs to a text that was not saved
   savedNow = false;
   done = { drawn: [], added: [], removed: [] };
   told = [];
+  ask(null);
+  const tool = toolOf(text);
+  if (!tool) ask({ type: 'what', sign: signs(text).find(s => !once[s] && !answers[s]?.tool) });
+  else if (tool === 'blender') drawScene(yes);
+  else if (!live && isRender()) tell(() => T.noAgents(demoSay()));     // the page on the web keeps its render
+  else {
+    if (scene) stopScene();
+    if (isRender()) emptyPicture();
+    drawParts();
+  }
+  refresh();
+}
+
+// SVG: an agent for every part that changed, and a plan for what changed outside them
+function drawParts() {
   const sent = lastSent = text, changed = changedParts(), skip = new Set(changed), rest = restOf(kav, skip);
   // what is being made for an older text stops (an older drawing of a changed part gives way in drawPart)
   if (plan && restOf(parseKav(plan.sent), skip) !== rest) stopPlan();
@@ -992,7 +1086,6 @@ function drawAgain() {
     else if (plan) plan.sent = sent;
     else startPlan(sent, changed);
   }
-  refresh();
 }
 
 // one agent draws one part again. A drawing of that part that is already under way gives up its place
@@ -1030,7 +1123,7 @@ async function askDraw(run, sent) {
   // the picture and the part as they are now, when the agent can start
   const body = {
     name, before: isNew ? '(a new part: there is no drawing of it yet)' : base.words[name] || '(the description had no words for it)', after: run.words ?? '',
-    also: run.also, text: sent, parts: partList(), part: partSvg(name), picture: currentSvg().text, look: '',
+    also: run.also, text: sent, parts: partList(), part: partSvg(name), picture: currentSvg().text, look: '', about: aboutOf(sent),
   };
   await answered;
   body.look = await look(name);
@@ -1038,7 +1131,7 @@ async function askDraw(run, sent) {
   const answer = await post('draw', body, signal);
   await still();                     // nothing changes under a drag
   if (signal.aborted) return false;
-  if (answer.gone || answer.away) { tell(answer.gone ? () => T.gone : () => T.noAgents); return false; }
+  if (answer.gone || answer.away) { tell(answer.gone ? () => T.gone : () => T.noAgents(demoSay())); return false; }
   if (!answer.same && typeof answer.svg !== 'string') { tell(failed(name, answer.why, isNew)); return false; }
   if (!isNew && !Object.hasOwn(layers, name)) return true;       // the part left meanwhile
   if (answer.same) tell(() => T.same(bdi(name)));
@@ -1085,7 +1178,7 @@ async function sendPlan(p, changed) {
   await sit();                       // the seat is for the reading only, never for the drawings it asks for
   try {
     if (signal.aborted) return;
-    const body = { before, after: p.sent, parts: partList(), changed: changed.join(', '), size: svg.getAttribute('viewBox'), look: '' };
+    const body = { before, after: p.sent, parts: partList(), changed: changed.join(', '), size: svg.getAttribute('viewBox'), look: '', about: aboutOf(p.sent) };
     await answered;
     body.look = await look();
     if (signal.aborted) return;
@@ -1094,7 +1187,7 @@ async function sendPlan(p, changed) {
   await still();
   if (signal.aborted) return;
   p.reading = false;
-  if (answer.gone || answer.away) return tell(answer.gone ? () => T.gone : () => T.noAgents);
+  if (answer.gone || answer.away) return tell(answer.gone ? () => T.gone : () => T.noAgents(demoSay()));
   if (answer.why !== undefined) {
     // an answer in words only is an unclear case too
     noteDown(otherLines(before, p.sent), 'left as it was: ' + spoken(answer.why));
@@ -1136,6 +1229,109 @@ function stopPlan() {
   for (const run of p.runs) if (runs.get(run.name) === run) stopRun(run);
 }
 
+/* ---------- @blender: one request draws all that changed. Agents write the code, and Blender renders it ---------- */
+// the lines that belong to no part
+const outside = t => { const p = parseKav(t); return p.lines.filter((l, i) => !p.layerOf[i]).join('\n'); };
+
+function drawScene(yes) {
+  if (scene) stopScene();
+  if (plan) stopPlan();
+  for (const run of [...runs.values()]) stopRun(run);
+  const sent = lastSent = text, all = !isRender();        // from SVG, or a new picture: all of it
+  let changed = [], other = '';
+  if (!all) {
+    const now = changedParts(), gone = order().filter(n => base.words[n] !== undefined && kav.desc[n] === undefined);
+    const skip = new Set([...now, ...gone]);
+    changed = [...now.map(n => ({ name: n, before: base.words[n] ?? '', after: kav.desc[n] })), ...gone.map(n => ({ name: n, before: base.words[n] }))];
+    if (restOf(kav, skip) !== restOf(parseKav(base.text), skip)) other = otherLines(outside(base.text), outside(sent));
+    if (!changed.length && !other) { base = { ...base, text: sent, drawn: sent }; return tell(() => T.noChange); }
+  }
+  const job = scene = { sent, ctl: new AbortController(), at: Date.now(), step: 'write' };
+  const body = { kav: sent, all, changed, other, moved: order().filter(n => layers[n].dx || layers[n].dy), about: aboutOf(sent),
+    size: svg.getAttribute('viewBox'), look: '', yes, code };
+  const poll = setInterval(async () => {
+    const answer = await post('step', {});
+    if (scene === job && answer.step && answer.step !== job.step) { job.step = answer.step; renderWork(); }
+  }, 2000);
+  sendScene(job, body)
+    .catch(error => tell(sceneFailed(error.message)))
+    .finally(() => { clearInterval(poll); if (scene === job) scene = null; settle(); refresh(); landed(); });
+}
+
+async function sendScene(job, body) {
+  const signal = job.ctl.signal;
+  await answered;                    // as for the other drawings: the save on its way is answered first
+  if (order().length) body.look = await look(true);
+  if (signal.aborted) return;
+  const answer = await post('scene', body, signal);
+  await still();
+  if (signal.aborted) return;
+  if (answer.gone || answer.away) return tell(answer.gone ? () => T.gone : () => T.noAgents(demoSay()));
+  if (answer.ask === 'where') return ask({ type: 'where', made: answer.made });
+  if (answer.ask === 'run') return ask({ type: 'run', count: [].concat(answer.files ?? []).length, uses: [].concat(answer.uses ?? []).join(', '), yes: answer.yes });
+  if (!Array.isArray(answer.layers) || !answer.layers.length) return tell(sceneFailed(answer.why));
+  const before = snapshot();
+  try {
+    putScene(answer, body.all || !body.code);     // with no code, all of it was drawn anew
+  } catch (error) {
+    restore(before);
+    return tell(sceneFailed(error.message));
+  }
+  history.push(before);
+  typing = null;
+  code = answer.code ?? code;
+  base = { text: job.sent, words: dict(parseKav(job.sent).desc), drawn: job.sent };
+  const said = spoken(answer.said);
+  if (said) {
+    tell(() => short(answer.played ? T.played : said));
+    noteDown(body.changed.map(c => `${c.name}: "${c.after ?? ''}"`).join(', ') || 'the picture', said);
+  }
+}
+
+function stopScene() {
+  const s = scene;
+  scene = null;
+  s.ctl.abort();                     // the studio stops its agent and its Blender when the request goes
+}
+
+// SVG over a render starts from an empty picture of the same size. One undo brings back the render and its code
+function emptyPicture() {
+  const tag = currentSvg().text.match(/<svg\b[^>]*>/)[0].replace(/\s+/g, ' ');
+  history.push(snapshot());
+  typing = null;
+  layers = dict();
+  original = [];
+  source = { pre: [], blocks: dict(), post: [tag, '</svg>', ''] };
+  code = null;
+  base = { text: '', words: dict(), drawn: '' };          // it shows no text, so all of it is drawn
+  rebuild([]);
+  layersChanged();
+}
+
+// the layers that Blender drew take the place of the picture's. Moves by hand stay, except when all of it was drawn anew
+// from a picture that showed them
+function putScene(answer, all) {
+  const was = order(), old = source.blocks, fresh = dict();
+  for (const l of answer.layers) fresh[l.name] = groupLines(readDrawing(l.svg.replace(/\n/g, '\n  '), l.name).g, '  ');
+  const names = answer.only ? was : answer.layers.map(l => l.name);
+  done = { drawn: names.filter(n => fresh[n] && was.includes(n) && old[n].join('\n') !== fresh[n].join('\n')),
+    added: names.filter(n => !was.includes(n)), removed: was.filter(n => !names.includes(n)) };
+  const next = dict(), blocks = dict();
+  for (const n of names) {
+    next[n] = !all && layers[n] || { dx: 0, dy: 0, hidden: !!layers[n]?.hidden, raised: false };
+    blocks[n] = fresh[n] ?? old[n];
+  }
+  if (answer.only) source = { ...source, blocks };
+  else {
+    const tag = currentSvg().text.match(/<svg\b[^>]*>/)[0].replace(/\s+/g, ' ');
+    source = { pre: names.map((n, i) => (i ? [] : [tag])), blocks, post: ['</svg>', ''] };
+    original = names.slice();
+  }
+  layers = next;
+  rebuild(names.some(n => next[n].raised) ? [...was.filter(n => names.includes(n)), ...names.filter(n => !was.includes(n))] : names);
+  layersChanged();
+}
+
 async function post(to, body, signal) {
   if (!live) return offline(to, body);
   let res, raw, answer;
@@ -1148,8 +1344,17 @@ async function post(to, body, signal) {
   return { why: (res.ok && raw.trim()) || 'HTTP ' + res.status };
 }
 // a page that nobody serves answers by itself: it has drawings that a real agent made earlier, and shows them again
+const demoSay = () => (DEMO ?? []).map(d => d.say?.[lang]).filter(Boolean).join('; ');
 async function offline(to, body) {
-  if (to === 'note' || to === 'alive') return {};
+  if (to === 'note' || to === 'alive' || to === 'step') return {};
+  if (to === 'scene') {
+    // every changed part has its earlier drawing, or none of it is played
+    const demos = body.other ? [] : body.changed.map(c => DEMO?.find(d => d.name === c.name && new RegExp(d.has, 'i').test(c.after ?? '')));
+    if (!demos.length || demos.some(d => !d)) return { away: true };
+    await new Promise(go => setTimeout(go, 2500));
+    const files = Object.assign({}, code?.files, ...demos.map(d => d.py && { [`parts/${d.name}.py`]: d.py }));
+    return { layers: demos.map(d => ({ name: d.name, svg: d.svg })), only: true, code: code && { ...code, files }, said: T.played, played: true };
+  }
   const demo = to === 'draw' && DEMO?.find(d => d.name === body.name && new RegExp(d.has, 'i').test(body.after));
   if (!demo) return { away: true };
   await new Promise(go => setTimeout(go, 2500));
@@ -1160,7 +1365,7 @@ async function offline(to, body) {
 // Save: the text goes to disk at once, what changed goes to the agents, and the picture is written as each part comes in
 function save() {
   if (!isDrawn()) drawAgain();
-  else if (!runs.size && !plan) { done = { drawn: [], added: [], removed: [] }; told = []; }
+  else if (!working()) { done = { drawn: [], added: [], removed: [] }; told = []; }
   if (!live) return tell(() => T.nothingWritten);
   keeping = text;
   savedNow = false;
@@ -1173,17 +1378,18 @@ async function put() {
   let ok;
   do {
     again = false;
-    const kav = keeping, svg = currentSvg().text;
-    const answer = await (answered = post('save', { kav: kav + END, svg, from: disk, made: base }));
+    const kav = keeping, svg = currentSvg().text, codes = codeText();
+    const answer = await (answered = post('save', { kav: kav + END, svg, from: disk, made: base, code, answers }));
     ok = !!answer.from;
     if (!ok) { const why = answer.why; tell(answer.gone ? () => T.gone : () => T.notSaved(short(why))); break; }
     disk = answer.from;
     damaged = false;                 // the file now holds what is shown
-    onFile = { kav, svg };
-    for (const name of answer.kept ?? []) tell(() => T.kept(bdi(name)));
+    onFile = { kav, svg, code: answer.why === undefined ? codes : onFile.code };
+    for (const name of answer.kept ?? []) tell(() => (/\.blender\.\d{8}-\d{6}$/.test(name) ? T.keptCode : T.kept)(bdi(name)));
+    if (answer.why !== undefined) { const why = answer.why; tell(() => short(why)); }     // the code folder was not written
   } while (again && keeping !== null);
   writing = false;
-  if (!runs.size && !plan) { savedNow = ok && keeping !== null; keeping = null; }
+  if (!working() && !question) { savedNow = ok && keeping !== null; keeping = null; }
   renderStatus();
   renderWork();
 }
@@ -1412,6 +1618,7 @@ const bdi = s => `<bdi>${esc(s)}</bdi>`;
 const short = s => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return esc(s.length > 300 ? s.slice(0, 299) + '…' : s); };
 const failed = (name, why, isNew) => () => T.failed(bdi(name), isNew, short(why ?? T.noDrawing));
 const planFailed = why => () => T.planFailed(short(why));
+const sceneFailed = why => () => T.sceneFailed(short(why ?? ''));
 const addOnce = (list, x) => { if (!list.includes(x)) list.push(x); };
 // a line of the work row is kept as a function, so that a change of language says it again
 function tell(line) { if (!told.some(old => old() === line())) told.push(line); renderWork(); }
@@ -1421,6 +1628,7 @@ function renderWork() {
   if (damaged) rows.push(T.damaged(bdi(SVG_NAME), live));
   if (plan?.reading) rows.push(`${T.reading} ${clock(plan.at)}`);
   if (runs.size) rows.push(`${T.drawing}: ${bdi([...runs.keys()].join(', '))} ${clock(Math.min(...[...runs.values()].map(r => r.at)))}`);
+  if (scene) rows.push(`${T.steps[scene.step] ?? T.steps.write} ${clock(scene.at)}`);
   if (keeping !== null && onFile.kav === keeping) rows.push(T.textSaved);
   for (const [head, names] of [[T.redrawn, done.drawn], [T.added, done.added], [T.removed, done.removed]])
     if (names.length) rows.push(`${head}: ${bdi(names.join(', '))}.`);
@@ -1439,6 +1647,48 @@ function tick() {
   }
 }
 setInterval(tick, 1000);
+
+/* ---------- a question: what the page has to know before it can draw ---------- */
+function ask(q) {
+  question = q;
+  renderAsk();
+}
+// written only when the question or the language changes, so that a refresh never wipes what is being typed
+function renderAsk() {
+  const box = $('ask'), q = question;
+  box.hidden = !q;
+  if (!q) return box.replaceChildren();
+  const button = (how, label) => `<button data-how="${how}">${label}</button>`;
+  const input = dir => `<input id="ui-answer" dir="${dir}">`;
+  const folder = code?.dir ?? SVG_NAME.replace(/\.svg$/i, '') + '.blender';
+  box.innerHTML = q.type === 'where'
+    ? `<p>${T.where(q.made && esc(q.made))}</p>${input('ltr')}${button('there', T.there)}${button('once', T.asSvgNow)}${q.why ? `<p>${short(q.why)}</p>` : ''}`
+    : q.type === 'run' ? `<p>${T.toRun(q.count, esc(folder), esc(q.uses))}</p>${button('run', T.runIt)}${button('later', T.notNow)}`
+    : `<p>${T.what(esc(q.sign))}</p>${button('svg', T.asSvg)}${button('blender', T.asBlender)}<p>${T.orSay}</p>${input('auto')}${button('send', T.send)}`;
+  const field = box.querySelector('input');
+  if (field) field.value = q.typed ?? '';
+}
+async function reply(how) {
+  const q = question, words = (q?.typed ?? '').trim();
+  if (!q || (how === 'there' || how === 'send') && !words) return;
+  if (how === 'there') {
+    const answer = await post('blender', { path: words });
+    if (question !== q) return;
+    if (!answer.version) { q.why = answer.gone ? T.gone : answer.why ?? ''; return renderAsk(); }
+  }
+  if (how === 'once') for (const s of signs(text)) once[s] = 'svg';
+  if (how === 'svg' || how === 'blender' || how === 'send') {
+    // words of the person's own: SVG is the default, unless they name Blender
+    const tool = how !== 'send' ? how : /blender/i.test(words) ? 'blender' : 'svg';
+    answers[q.sign] = how === 'send' ? { tool, means: words } : { tool };
+    noteDown(`@${q.sign} above the image`, (tool === 'blender' ? 'drawn with Blender' : 'drawn as SVG') + (how === 'send' ? `; the person said: ${words}` : ''));
+  }
+  if (how === 'later') { ask(null); refresh(); }
+  else drawAgain(how === 'run' ? q.yes : '');
+  if (!working() && !question) landed();    // nothing is on the way: what was saved is written, with the answer
+}
+$('ask').addEventListener('input', e => { if (question) question.typed = e.target.value; });
+$('ask').addEventListener('click', e => { const how = e.target.closest('button')?.dataset.how; if (how) reply(how); });
 
 /* ---------- the layer list, the buttons, the keyboard ---------- */
 $('layers').addEventListener('mouseover', e => hover(e.target.closest('li')?.dataset.layer || null));
@@ -1463,7 +1713,7 @@ $('layers').addEventListener('keydown', e => {
 
 $('dim').addEventListener('change', renderPicture);
 $('save').addEventListener('click', save);
-$('render').addEventListener('click', drawAgain);
+$('render').addEventListener('click', () => drawAgain());
 $('undo').addEventListener('click', undo);
 $('home').addEventListener('click', () => change(() => Object.assign(layers[selected], { dx: 0, dy: 0, hidden: false })));
 $('reset').addEventListener('click', () => change(() => {
@@ -1482,6 +1732,10 @@ addEventListener('keydown', e => {
   const command = (e.ctrlKey || e.metaKey) && !e.altKey;
   if (command && e.code === 'KeyS') { e.preventDefault(); if (!e.isComposing) save(); return; }
   if (e.isComposing) return;
+  if (e.target.closest?.('#ui-ask')) {                 // the keys in a question are its own
+    if (e.key === 'Enter' && e.target.localName === 'input') { e.preventDefault(); reply(question.type === 'where' ? 'there' : 'send'); }
+    return;
+  }
   // in the text, Ctrl+Alt (AltGr) types a letter and is not an undo
   if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !(e.altKey && document.activeElement === kavEl)) { e.preventDefault(); undo(); return; }
   if (e.key === 'Escape') { kavEl.blur(); select(null); return; }
@@ -1504,7 +1758,7 @@ if (live) setInterval(async () => {
   if (answer.gone || answer.why !== undefined) tell(() => T.gone);
 }, 30_000);
 addEventListener('beforeunload', e => {
-  if (live && (runs.size || plan || !isSaved() && (edited || history.length))) { e.preventDefault(); e.returnValue = ''; }
+  if (live && (working() || !isSaved() && (edited || history.length))) { e.preventDefault(); e.returnValue = ''; }
 });
 
 // the words of the page that do not change with the picture
@@ -1521,6 +1775,7 @@ $('lang').addEventListener('click', () => {
   url.searchParams.set('lang', lang);
   try { window.history.replaceState(null, '', url); } catch {}   // `history` alone is the page's list of steps
   words();
+  renderAsk();
   refresh();
 });
 

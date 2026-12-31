@@ -47,6 +47,7 @@ node build.mjs ../../claude-plugin/tool/ide-he.html he-empty
 node build-stdlib.mjs ../../claude-plugin/skills/kavana/reference/stdlib-web.md
 node build-docs.mjs ../../docs
 node build-image.mjs ../../docs/image-studio.html
+node build-image.mjs ../../docs/image-studio-blender.html cat
 node test1.mjs
 node test2.mjs
 node test3.mjs
@@ -62,6 +63,7 @@ node test10.mjs
 node test11.mjs
 node test12.mjs
 node test17.mjs
+node test18.mjs
 node check-tutorial.mjs
 cd ../..
 claude plugin validate ./claude-plugin

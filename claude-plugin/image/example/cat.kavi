@@ -1,0 +1,13 @@
+@blender
+image Cat {
+    mood: "late evening, quiet, everything like a small clay model"
+    background: {
+        room: "a small living room, a plain wall and a wooden floor"
+        window: "a little window with the moon in it"
+        lamp: "a standing lamp in the corner, the only warm light"
+        rug: "a round woven rug"
+    }
+    characters: {
+        cat: "a fat orange cat asleep on the rug, curled up"
+    }
+}

@@ -2,9 +2,10 @@
 // The image studio: a picture described in words in a .kavi file, next to its drawing, an .svg, in a page on this
 // machine. Save writes the two files, and agents draw again the parts whose words changed.
 //   node studio.mjs [picture.kavi] [picture.svg] [--lang he|en] [--no-open] [--detach] [--minutes N]
-// It listens on 127.0.0.1, on a free port. The address holds a random key: the page is there, and five POSTs under it,
-// save, draw, plan, note and alive. Everything else is 404. A draw or a plan is one agent, `claude -p`, in a folder of
-// its own under the temp folder. An agent is stopped when its page leaves, and when the studio stops. No packages.
+// It listens on 127.0.0.1, on a free port. The address holds a random key: the page is there, and eight POSTs under it,
+// save, draw, plan, note, alive, and for @blender scene, step and blender. Everything else is 404. A draw or a plan is
+// one agent, `claude -p`, in a folder of its own under the temp folder. A scene is drawn by blender.mjs: its agents
+// write code, and Blender renders it. All of them are stopped when their page leaves, and when the studio stops. No packages.
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -13,6 +14,8 @@ import { homedir, tmpdir, userInfo } from 'node:os';
 import { basename, dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { page } from './page.mjs';
+// @blender: a picture that Blender draws from code. blender.mjs brings its own render.py and prompt
+import { codeFolder, draw as drawPicture, readCode, saveCode, step, useBlender } from './blender.mjs';
 
 process.stdout.on('error', () => {});   // a window that was closed, or a parent that ended, is no reason to fail
 process.stderr.on('error', () => {});
@@ -109,6 +112,11 @@ function skeleton() {
 // the files of the studio itself are in .kavana, next to the picture
 const side = name => join(dirname(kavFile), '.kavana', name), record = () => side(basename(svgFile) + '.json');
 function remember(r) { try { mkdirSync(dirname(record()), { recursive: true }); writeFileSync(record(), JSON.stringify(r) + '\n'); } catch {} }
+// what the person said that a word above `image` means, kept with the record whatever the drawing is
+function answersOf() {
+  try { const a = JSON.parse(readFileSync(record(), 'utf8')).answers; return a && typeof a === 'object' ? a : undefined; }
+  catch { return undefined; }
+}
 
 // What the drawing was made from. The record says it for the drawing that it was written for. A drawing seen for the
 // first time is taken as drawn from the text of now, so that a change made later, anywhere, shows as not drawn yet
@@ -121,7 +129,7 @@ function madeFrom(text, svgHash) {
       return { text: r.text, drawn: r.drawn, ...(r.words && typeof r.words === 'object' ? { words: r.words } : {}) };
     }
   } catch {}
-  remember({ svg: svgHash, text, drawn: text });
+  remember({ svg: svgHash, text, drawn: text, answers: answersOf() });
   return null;
 }
 
@@ -175,6 +183,8 @@ function save(b, say) {
       } else if (was && file === svgFile && (isCutOff(was.text) || (own && own.hash !== now))) {
         aside(file, stamp());   // cut off, or not as the studio left it: the page may not have read all of it
       }
+      // a render takes minutes to make: one that gives way to a drawing without it is kept
+      if (file === svgFile && was?.text.includes('data-shape=""') && !text.includes('data-shape=""')) aside(file, 'render');
       mkdirSync(dirname(file), { recursive: true });
       writeFileSync(file, (was?.bom ? '\uFEFF' : '') + (was?.crlf ? text.replace(/\n/g, '\r\n') : text));
       wrote.set(file, { hash: hash(text), heard: false });
@@ -183,8 +193,13 @@ function save(b, say) {
   for (const [file, text] of both) wrote.set(file, { hash: hash(text), heard: true });
   const made = b.made ?? {};
   remember({ svg: hash(svg), text: str(made.text), drawn: str(made.drawn),
-    ...(made.words && typeof made.words === 'object' ? { words: made.words } : {}) });
-  return { from: { kav: hash(kav), svg: hash(svg) }, kept };
+    ...(made.words && typeof made.words === 'object' ? { words: made.words } : {}),
+    answers: b.answers && typeof b.answers === 'object' ? b.answers : answersOf() });
+  const answer = { from: { kav: hash(kav), svg: hash(svg) }, kept };
+  // the code of a Blender picture goes to its folder. When that fails, the two files stay written, and it is said
+  try { kept.push(...saveCode(b.code, { kavFile, svgFile }).kept); }
+  catch (e) { answer.why = say.codeNotWritten + e.message; }
+  return answer;
 }
 
 // ---- the two languages of the page: what the studio says when something fails --------------------------------
@@ -195,6 +210,7 @@ const SAY = {
     noName: 'חסר שם לחלק',
     noPicture: 'הדף לא שלח ציור תקין, ולכן לא נכתב כלום.',
     notWritten: 'הכתיבה נכשלה: ',
+    codeNotWritten: 'כתיבת תיקיית הקוד נכשלה: ',
     cannotRead: 'הסטודיו לא מצליח לקרוא את הקובץ. סוגרים את התוכנה שמחזיקה בו, ומרעננים את הדף.',
     error: 'הסטודיו נתקל בשגיאה: ',
     unreadable: 'הסטודיו לא הצליח לקרוא את התשובה: ',
@@ -212,6 +228,7 @@ const SAY = {
     noName: 'The part has no name.',
     noPicture: 'The page sent no proper drawing, so nothing was written.',
     notWritten: 'Writing failed: ',
+    codeNotWritten: 'Writing the code folder failed: ',
     cannotRead: 'The studio cannot read the file. Close the program that holds it, and reload this page.',
     error: 'The studio ran into an error: ',
     unreadable: 'The studio could not read the answer: ',
@@ -242,7 +259,7 @@ function sizeOf(box) {
 // would ask is refused. No flag here skips permissions.
 const CLAUDE = 'claude -p --model sonnet --effort high --safe-mode --setting-sources project --tools "Read,Edit,Write"'
   + ' --permission-mode acceptEdits --permission-prompts none --no-session-persistence --output-format json';
-const agents = new Map();   // the process of each agent that works -> its folder
+const agents = new Map();   // the process of each agent or Blender that works -> the folder that goes with it, or null
 
 // Inside a Claude Code session, what the session hands down is not for these agents, so it is cut. The person's own
 // configuration stays: ANTHROPIC_*, the folder of Claude Code, Bedrock, Vertex and the like, and a token of their own.
@@ -265,14 +282,13 @@ function noClaude(code, err) {
   return spawnSync(where, ['claude'], { cwd: tmpdir(), windowsHide: true, stdio: 'ignore' }).status === 1;
 }
 
-// One agent: `claude -p` in a folder of its own, with the files written there and the prompt on its standard input.
-// It ends with what it said, the .svg and .json files as it left them, and why it failed, if it did. kill() stops it.
-function run(label, files, prompt, say) {
-  const dir = realpathSync.native(mkdtempSync(join(tmpdir(), 'kavana-studio-')));
-  for (const [name, data] of Object.entries(files)) writeFileSync(join(dir, name), data);
+// One agent: `claude -p` in a folder, with the prompt on its standard input. It ends with what it said and why it
+// failed, if it did. kill() stops it. The folder is the caller's: nothing is made, filled or deleted here. `own` is a
+// folder that goes when the studio stops
+function agentIn(label, dir, prompt, say, own = false) {
   const started = Date.now();
   const child = spawn(CLAUDE, { shell: true, cwd: dir, env: agentEnv(), windowsHide: true, detached: process.platform !== 'win32' });
-  agents.set(child, dir);
+  agents.set(child, own ? dir : null);
   let out = '', err = '', stopped = false, late = false, done = false, finish;
   const finished = new Promise(r => { finish = r; });
   const timer = setTimeout(() => { late = true; stopTree(child); }, 15 * 60_000);
@@ -284,8 +300,6 @@ function run(label, files, prompt, say) {
     let r = null;
     try { r = JSON.parse(out); } catch {}
     const said = String(r && typeof r.result === 'string' ? r.result : out).trim();
-    const left = readBack(dir);
-    rmFolder(dir);
     let why = '';
     if (late) why = say.late;
     else if (failure) why = say.notStarted + failure.message;
@@ -296,7 +310,7 @@ function run(label, files, prompt, say) {
     const cost = Number(r && r.total_cost_usd) || 0;
     const status = stopped ? 'stopped' : why ? 'failed' : '';
     console.log(`${label}: ${Math.round((Date.now() - started) / 1000)} s, $${cost.toFixed(4)}${status ? ', ' + status : ''}`);
-    finish({ said, left, why, stopped });
+    finish({ said, why, stopped });
   };
   child.stdout.setEncoding('utf8').on('data', d => { out += d; });
   child.stderr.setEncoding('utf8').on('data', d => { err += d; });
@@ -308,6 +322,15 @@ function run(label, files, prompt, say) {
     finished,
     kill() { if (!done) { stopped = true; stopTree(child); } },
   };
+}
+// The agent of one drawing or plan, in a folder of its own with its files. It ends also with the .svg and .json files as
+// it left them, and the folder goes
+function run(label, files, prompt, say) {
+  const dir = realpathSync.native(mkdtempSync(join(tmpdir(), 'kavana-studio-')));
+  for (const [name, data] of Object.entries(files)) writeFileSync(join(dir, name), data);
+  const agent = agentIn(label, dir, prompt, say, true);
+  const finished = agent.finished.then(r => { const left = readBack(dir); rmFolder(dir); return { ...r, left }; });
+  return { finished, kill: agent.kill };
 }
 
 // The agent and whatever it started: on Windows the tree under cmd.exe, elsewhere its own process group
@@ -400,7 +423,7 @@ function note(b) {
 // ---- the server ----------------------------------------------------------------------------------------------
 const key = randomBytes(16).toString('hex');
 const home = '/' + key + '/';
-const POSTS = ['save', 'draw', 'plan', 'note', 'alive'];
+const POSTS = ['save', 'draw', 'plan', 'note', 'alive', 'scene', 'step', 'blender'];
 let port = 0, idle = 0;   // idle: the one-minute ticks since the last request
 const SECURITY = {
   'cache-control': 'no-store',
@@ -436,7 +459,8 @@ function sendPage(res, lang) {
     return sendHtml(res, 500, `<!doctype html><meta charset="utf-8"><p dir="auto">${safe(sayFor(lang).cannotRead)}</p><p>${safe(e.message)}</p>\n`);
   }
   sendHtml(res, 200, page({ kav: now.kav, svg: now.svg, kavName: basename(kavFile), svgName: basename(svgFile),
-    studio: { made: now.made, from: now.from, folder: dirname(kavFile) } }));
+    studio: { made: now.made, from: now.from, folder: dirname(kavFile), answers: answersOf() },
+    code: readCode(codeFolder(svgFile)) }));
 }
 // The answer comes when the agent ends. Until then a blank line goes out every 10 seconds, so that the request is not
 // dropped as silent. When the page leaves, its agent is stopped.
@@ -452,6 +476,8 @@ function answerLater(res, job, answer, say) {
     if (!res.writableEnded) res.end(JSON.stringify(body));
   });
 }
+// what the person said that a word above `image` means
+const aboutLine = b => (str(b.about).trim() ? `\n\nThe person said what the words above the image mean: ${str(b.about).trim()}` : '');
 function draw(res, b, say) {
   const name = str(b.name);
   if (!name) return reply(res, 400, { why: say.noName });
@@ -460,14 +486,19 @@ function draw(res, b, say) {
   if (str(b.look)) files['picture.jpg'] = Buffer.from(str(b.look), 'base64');
   const prompt = fill(prompts.draw, { name, before: str(b.before) || NEW_PART, after: str(b.after), also: str(b.also),
     text: str(b.text), parts: str(b.parts) || '(none yet)', language: say.language });
-  answerLater(res, run('draw ' + name, files, prompt, say), r => drawn(r, part, picture), say);
+  answerLater(res, run('draw ' + name, files, prompt + aboutLine(b), say), r => drawn(r, part, picture), say);
 }
 function plan(res, b, say) {
   const files = {};
   if (str(b.look)) files['picture.jpg'] = Buffer.from(str(b.look), 'base64');
   const prompt = fill(prompts.plan, { before: str(b.before), after: str(b.after), parts: str(b.parts) || '(none yet)',
     changed: str(b.changed) || '(none)', size: sizeOf(b.size), language: say.language });
-  answerLater(res, run('plan', files, prompt, say), r => planned(r, say), say);
+  answerLater(res, run('plan', files, prompt + aboutLine(b), say), r => planned(r, say), say);
+}
+// @blender: agents write the code and Blender renders it (blender.mjs). Its processes are the studio's, so they stop with it
+function scene(res, b, say) {
+  const tools = { kavFile, svgFile, processes: agents, agent: (label, dir, prompt) => agentIn(label, dir, prompt, say) };
+  answerLater(res, drawPicture(b, tools), r => r, say);
 }
 
 // A foreign Host, a wrong key, a POST without the Origin of this page, and any other address are all the same 404.
@@ -490,7 +521,10 @@ async function route(req, res) {
   if (at === 'alive') return reply(res, 200, {});
   if (at === 'note') return reply(res, 200, note(b));
   if (at === 'save') return reply(res, 200, save(b, say));
+  if (at === 'step') return reply(res, 200, step());
+  if (at === 'blender') return reply(res, 200, await useBlender(b.path, b.lang));
   if (at === 'draw') return draw(res, b, say);
+  if (at === 'scene') return scene(res, b, say);
   return plan(res, b, say);
 }
 
@@ -541,9 +575,9 @@ function greeting(url) {
   return lines;
 }
 
-// every agent is stopped and its folder goes
+// every agent and Blender is stopped, and the folders that go with them
 function stopAll() {
-  for (const [child, dir] of agents) { stopTree(child); rmFolder(dir); }
+  for (const [child, dir] of agents) { stopTree(child); if (dir) rmFolder(dir); }
   agents.clear();
 }
 function quit() { stopAll(); process.exit(0); }

@@ -4,7 +4,7 @@ The image studio draws a picture from words. The words are in one file, and the 
 
 The studio stands on its own in Kavana. A website or an app that Kavana builds does not draw pictures: it uses a finished picture, as it uses any other file.
 
-You can see it on the web first: [the studio with a finished picture](https://bresleveloper.github.io/Kavana/image.html), in Hebrew. That page has no agents, and shows one change that a real agent drew earlier.
+You can see it on the web first: [the studio with a finished SVG picture and a finished Blender picture](https://bresleveloper.github.io/Kavana/image.html), in Hebrew. That page has no agents, and shows changes that a real agent drew earlier.
 
 ## Open it
 
@@ -85,13 +85,50 @@ The studio keeps its own files in a folder `.kavana` next to the picture.
 | `cat.20261230-231500.kavi` | A file that changed outside the studio while it was open. It is kept aside, and then saved over. |
 | `missing.md` | What was unclear or missing, and what was done instead. Nothing sends this file. |
 
-The studio listens on your computer only, and its address holds a random key. Each agent works in a temporary folder of its own, only reads and writes files, and runs no command on your computer. What leaves your computer is what Claude Code sends for the agents: the words and the picture.
+The studio listens on your computer only, and its address holds a random key. Each agent works in a temporary folder of its own, only reads and writes files, and runs no command on your computer. What leaves your computer is what Claude Code sends for the agents: the words and the picture, and with Blender also the code and the drafts.
+
+## Draw with Blender
+
+Add one line, `@blender`, above `image`, and the picture is drawn in 3D, with material, light and shadow. Without the line the drawing is SVG.
+
+```text
+@blender
+image Cat {
+    mood: "late evening, a warm lamp"
+    background: {
+        room: "a small living room with a round rug"
+    }
+    characters: {
+        cat: "a fat orange cat asleep on the rug"
+    }
+}
+```
+
+[Blender](https://www.blender.org/download/) is a free program for 3D pictures, and it has to be on your computer. An agent on your own Claude plan writes the code that builds the picture, Blender draws a small draft from it, and the agent looks at it and corrects. Then Blender draws the picture, one layer for each part. The page says which of these it is doing. It takes long: in our tries, on the processor, one drawing took about a quarter of an hour or more. Keep the page open until it is done.
+
+You choose, hide and move the parts as before, and a hidden part takes its shadow with it. When you choose a part, its code shows under the description. When you change the words of a part and save, the agent changes only the code of that part, and Blender draws the picture again, so the rest looks as it did.
+
+- **What is kept.** Next to `cat.svg` there is a folder `cat.blender` with the code: one file for each part, and a README that says which Blender made the picture and how to use the folder without the studio. The finished picture is inside `cat.svg`, so it also shows on a computer without Blender. Keep the folder with the picture. Before a save changes the code, the studio copies the folder into `.kavana`.
+- **Opening a picture runs nothing.** The code is a program. Before the studio runs code that it did not write on this computer, such as the code of a picture that somebody gave you, it asks. If you say yes, that code runs with your rights, like any program: when you do not know who wrote it, read it first. The studio also looks for things that a drawing does not need, such as reading files, tells you about them, and does not run an agent's code that does them. This is a help, not a wall: the Python inside Blender cannot be sealed.
+- **Without Blender,** the page says that it was not found, and the picture stays as it is. Write there where Blender is, and the studio remembers it, or draw this once as SVG. Two settings, made before you start Claude Code, also help: `KAVANA_BLENDER` is the full path of Blender, and `KAVANA_BLENDER_CPU` makes Blender draw on the processor, with that many threads. Without the second one, the studio uses the graphics card when there is a free one, and else the processor.
+- **Another word** after the `@`, such as `@remotion`, is one that the studio does not know. It asks how to draw: as SVG, with Blender, or what you mean in your own words. With your words it draws as SVG, unless you name Blender. You can also ask Claude to use that tool itself.
+
+Not there yet: movement, and models or textures from files. What you change by hand inside Blender does not come back into the picture. Drawing with Blender was tried with Blender 5.3 on Windows only, and on the processor only.
+
+Hiding and moving a part are not perfect. In the cat picture:
+
+- a faint soft outline stays where a hidden window stood;
+- with the room hidden, what is left looks pale and tinted;
+- a faint trace shows on the wall when the lamp moves;
+- a small dark mark can stay on the rug where a hidden or moved cat lay.
+
+The lights and shadows of such a picture are made with `mix-blend-mode`, and a viewer without it draws them wrong.
 
 ## What is not there yet
 
 - A `.kav` file has no picture of its own: a website or an app uses the finished `.svg`, and the studio is not part of a build.
 - There is no drawing with the mouse. A part is drawn from its words, or moved by hand.
-- The page on the web has no agents. It only shows one change that a real agent drew earlier.
+- The studios on the web have no agents. Each only shows one change that a real agent drew earlier.
 - After a reload, **Undo** cannot bring back an earlier drawing. The files in `.kavana` hold the ones from before the first save.
 - Nobody checks a drawing for you. Look at it, and say in words what to change.
 

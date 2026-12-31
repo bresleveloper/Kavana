@@ -41,6 +41,7 @@ node build.mjs ../../claude-plugin/tool/ide-he.html he-empty   # the page that `
 node build-stdlib.mjs ../../claude-plugin/skills/kavana/reference/stdlib-web.md   # the list of the ready-made webparts, from the dictionary
 node build-docs.mjs ../../docs                # the lists inside the docs, in English and in docs/he
 node build-image.mjs ../../docs/image-studio.html   # the image studio on the web: the page of claude-plugin/image with its example, and the drawing in image-demo-trees.svg
+node build-image.mjs ../../docs/image-studio-blender.html cat   # the same page for the cat that Blender drew, with its code, and the gray cat in image-demo-cat.svg and .py
 ```
 
 `build-agents.cjs` writes six pages. The other seven, in `../../claude-plugin/agents/`, are written by hand, and the script leaves them alone: the reviewer and, for existing code, the map lead, the map planner, the outliner, the mapper, the map checker and the builder of existing code.
@@ -66,6 +67,7 @@ node test10.mjs              # a large code base: the areas, look, only and the 
 node test11.mjs              # a guide, not a gate: what is large, unclear or missing does not stop the work, and what protects the user still does, with made-up agents. Build the tool first
 node test12.mjs              # a technology that Kavana does not know, with made-up agents: the frame, the marks, the files that no description claims. Build the tool first
 node test17.mjs              # the image studio, claude-plugin/image: its server, with a stand-in for claude, and its page on the web. Build the page first
+node test18.mjs              # the image studio with @blender: its server and blender.mjs, with stand-ins for claude and for Blender
 ```
 
 `test3.mjs` runs the tool as a program, in folders of its own outside this folder. It holds, among others: every example through the check, a whole build through `kavana next` in which made-up agents stand in for the real ones, the copy of the code that the tool keeps, libraries, the files that the tool reads and writes, the docs, and what the pages of the plugin say against what the tool does.

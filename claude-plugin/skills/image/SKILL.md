@@ -37,6 +37,15 @@ Every name with words is one part, and names are free. A part may also hold `loo
 
 To change the words from here, edit the `.kavi`, and tell the user to reload the page and press save. Leave the `.svg` to the studio.
 
+## What to draw with
+
+A line above `image` that starts with `@` says it, such as `@blender`. Without one the drawing is SVG. It is the user's wish, not a limit.
+
+- `@blender`: an agent writes code and the studio runs Blender on this computer. It takes long, about a quarter of an hour or more a drawing on the processor, so tell the user, and that the page stays open until it is done. If the studio says that Blender is not there, tell the user: it is free, at https://www.blender.org/download/. Install it only when they ask. If it is somewhere else, they write the path in the page, or you start the studio with `KAVANA_BLENDER` set to it.
+- The code is in `cat.blender/`, next to the picture. Keep it in the repository: its README says what to install. Opening a picture runs nothing, and the studio asks before it runs code from elsewhere. Do not answer that for the user.
+- Another tool, such as `@remotion`: the studio asks what is meant. If the user wants the tool itself, do it here. See that it is on the computer, and say so if it is not. Write the code to `cat.<tool>/`, with `parts/` and a README that says what to install, and put the picture into `cat.svg`, one `<g id>` for every part if the tool can give them apart.
+- A word you do not understand: ask the user.
+
 ## A guide, not a gate
 
 Nothing unclear or missing stops the work. The agents decide the way the user most likely means it, and the page says what they decided. What Kavana had no way for is noted in `.kavana/missing.md` next to the picture. Never say that Kavana cannot.
